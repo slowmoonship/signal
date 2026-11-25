@@ -32,12 +32,31 @@ export type FieldQuality = Readonly<{
   stale: boolean
   firstDt: string | null
   lastDt: string | null
+  firstZeroDt: string | null
   observations: number
   nulls: number
   explicitNulls: number
   absent: number
   zeros: number
+  /** 表的更早日期。这个字段当时还没有序列。 */
+  coverageDays: number
+  /** 本字段自己的起点和最新观测之间，上游没有值的天数。 */
+  internalMissing: number
+  /** 表里晚于本字段最新观测的天数。 */
+  lagDays: number
+  /** 表里的 0 对不上上游原文。 */
+  unverifiedZeros: number
   warnings: readonly string[]
+}>
+
+export type FindingKind = 'real-zero' | 'coverage' | 'upstream-missing' | 'delay' | 'source-anomaly'
+
+export type QualityFinding = Readonly<{
+  kind: FindingKind
+  field: string
+  count: number
+  noteZh: string
+  noteEn: string
 }>
 
 const BACKFILL_NOTE_ZH =
@@ -50,18 +69,43 @@ export function fieldQuality(field: OpenField, rows: readonly { dt: string; cell
   let explicitNulls = 0
   let absent = 0
   let zeros = 0
+  let unverifiedZeros = 0
   let firstDt: string | null = null
   let lastDt: string | null = null
+  let firstZeroDt: string | null = null
   for (const row of rows) {
     const cell = row.cells[field.spec.name] ?? null
     const point = field.series.byDay.get(row.dt)
     if (cell !== null) {
       observations += 1
-      if (Number(cell) === 0) zeros += 1
+      if (Number(cell) === 0) {
+        zeros += 1
+        if (firstZeroDt === null) firstZeroDt = row.dt
+        const upstreamZero = point !== undefined && point.raw !== null && Number(point.raw) === 0
+        const inflow = row.cells['exchange_inflow_btc'] ?? null
+        const outflow = row.cells['exchange_outflow_btc'] ?? null
+        // 净流入可以按已核对的口径由父序列补上。补出来的 0 仍然是算出来的 0，不是对不上的 0。
+        const explainedByParents =
+          field.spec.name === 'exchange_netflow_btc' &&
+          inflow !== null &&
+          outflow !== null &&
+          Math.abs(Number(inflow) - Number(outflow)) <= 1e-6
+        if (!upstreamZero && !explainedByParents) unverifiedZeros += 1
+      }
       if (firstDt === null) firstDt = row.dt
       lastDt = row.dt
     } else if (point?.raw === null) explicitNulls += 1
     else absent += 1
+  }
+  let coverageDays = 0
+  let internalMissing = 0
+  let lagDays = 0
+  for (const row of rows) {
+    const cell = row.cells[field.spec.name] ?? null
+    if (cell !== null) continue
+    if (firstDt === null || row.dt < firstDt) coverageDays += 1
+    else if (lastDt !== null && row.dt > lastDt) lagDays += 1
+    else internalMissing += 1
   }
   return {
     name: field.spec.name,
@@ -70,13 +114,77 @@ export function fieldQuality(field: OpenField, rows: readonly { dt: string; cell
     stale: field.series.stale,
     firstDt,
     lastDt,
+    firstZeroDt,
     observations,
     nulls: explicitNulls + absent,
     explicitNulls,
     absent,
     zeros,
+    coverageDays,
+    internalMissing,
+    lagDays,
+    unverifiedZeros,
     warnings: field.series.warnings,
   }
+}
+
+export function classifyField(field: FieldQuality): QualityFinding[] {
+  const findings: QualityFinding[] = []
+  if (field.zeros > 0 && field.unverifiedZeros === 0) {
+    findings.push({
+      kind: 'real-zero',
+      field: field.name,
+      count: field.zeros,
+      noteZh: `上游原文有 ${field.zeros} 个 0，最早在 ${field.firstZeroDt ?? '未知日期'}。这些 0 保留，不删。`,
+      noteEn: `${field.zeros} zeros match the upstream tokens. The earliest is ${field.firstZeroDt ?? 'unknown'}. They are kept.`,
+    })
+  }
+  if (field.unverifiedZeros > 0) {
+    findings.push({
+      kind: 'source-anomaly',
+      field: field.name,
+      count: field.unverifiedZeros,
+      noteZh: `${field.unverifiedZeros} 个 0 对不上上游原文。`,
+      noteEn: `${field.unverifiedZeros} zeros do not match the upstream token.`,
+    })
+  }
+  if (field.coverageDays > 0) {
+    findings.push({
+      kind: 'coverage',
+      field: field.name,
+      count: field.coverageDays,
+      noteZh: `本字段从 ${field.firstDt ?? '无观测'} 开始。更早的 ${field.coverageDays} 天是覆盖不足。`,
+      noteEn: `This field starts at ${field.firstDt ?? 'no observation'}. ${field.coverageDays} earlier days are outside its coverage.`,
+    })
+  }
+  if (field.internalMissing > 0) {
+    findings.push({
+      kind: 'upstream-missing',
+      field: field.name,
+      count: field.internalMissing,
+      noteZh: `起点与最新观测之间有 ${field.internalMissing} 天上游没有值。`,
+      noteEn: `${field.internalMissing} days inside this field's own span have no upstream value.`,
+    })
+  }
+  if (field.lagDays > 0) {
+    findings.push({
+      kind: 'delay',
+      field: field.name,
+      count: field.lagDays,
+      noteZh: `最新观测是 ${field.lastDt ?? '无'}。表里还有 ${field.lagDays} 天来自其他字段。`,
+      noteEn: `Latest observation is ${field.lastDt ?? 'none'}. ${field.lagDays} later table days come from other fields.`,
+    })
+  }
+  if (field.stale) {
+    findings.push({
+      kind: 'source-anomaly',
+      field: field.name,
+      count: 1,
+      noteZh: '来源快照标记为 stale。这种暂时缺失不撤销已有有效值。',
+      noteEn: 'The source snapshot is stale. That temporary gap does not revoke an existing value.',
+    })
+  }
+  return findings
 }
 
 function sourceLine(series: LoadedSeries): string {
@@ -127,6 +235,8 @@ export function schemaDocument(fields: readonly OpenField[], withheld: readonly 
   })
   return {
     dataset: 'dwd_btc_daily',
+    columnCount: fields.length + 1,
+    businessFieldCount: fields.length,
     nameZh: 'BTC 日频基础数据',
     nameEn: 'BTC daily fundamentals',
     grainZh: 'BTC 网络 × UTC 自然日',
@@ -157,7 +267,11 @@ export function dictionaryMarkdown(fields: readonly OpenField[], withheld: reado
     '',
     '颗粒度：BTC 网络 × UTC 自然日。每个日期一行。主键是 `dt`。',
     '',
+    `列数：${fields.length + 1}。其中主键 dt 1 列，业务字段 ${fields.length} 列。`,
+    '',
     'Grain: one row per UTC calendar day of the BTC network. Primary key: `dt`.',
+    '',
+    `Columns: ${fields.length + 1}. One is the primary key dt, and ${fields.length} are business fields.`,
     '',
     '## 口径边界',
     '',

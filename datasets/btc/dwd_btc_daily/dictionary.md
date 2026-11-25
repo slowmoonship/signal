@@ -6,7 +6,11 @@ English name: BTC daily fundamentals.
 
 颗粒度：BTC 网络 × UTC 自然日。每个日期一行。主键是 `dt`。
 
+列数：16。其中主键 dt 1 列，业务字段 15 列。
+
 Grain: one row per UTC calendar day of the BTC network. Primary key: `dt`.
+
+Columns: 16. One is the primary key dt, and 15 are business fields.
 
 ## 口径边界
 

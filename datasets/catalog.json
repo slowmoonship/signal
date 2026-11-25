@@ -15,12 +15,14 @@
         "end": "2026-11-24"
       },
       "rows": 6535,
-      "fields": 15,
-      "updatedAt": "2026-11-25T15:45:30.565Z",
-      "frequencyZh": "每日。计划时刻为北京时间 12:37，实际发布时间见 manifest 的 publishedAt。",
+      "columns": 16,
+      "businessFields": 15,
+      "publishedAt": null,
+      "generatedAt": "2026-11-25T16:12:08.407Z",
+      "frequencyZh": "每日。计划时刻为北京时间 12:37。实际发布时间是 publishedAt；generatedAt 只是导出程序的本地时间。",
       "bytes": {
-        "csv": 1292787,
-        "parquet": 749398,
+        "csv": 1292960,
+        "parquet": 749470,
         "latestDelta": null
       },
       "license": {

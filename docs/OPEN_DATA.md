@@ -46,6 +46,8 @@ datasets/btc/dwd_btc_daily/
   LICENSE.md
   sample.json
   manifest.json
+  baseline/full.csv                   首次发布基线，之后不覆盖
+  baseline/full.parquet
   daily/YYYY-MM-DD/delta.zip          上线之后才会出现
 ```
 
@@ -57,15 +59,20 @@ datasets/btc/dwd_btc_daily/
 协议名 `signal-opendata-delta-v1`。
 
 - 工作区里的 `full.csv` / `full.parquet` 是当前全量。
-- `manifest.baseline` 记下第一次发布的 sha256，之后不改写。基线字节留在引入那个哈希的提交里，不在工作区再放一份。
+- `baseline/full.csv` 与 `baseline/full.parquet` 是首次发布基线，字节不再改写。后续 full 更新不会覆盖它们。
+- 每个发布批次有唯一 `batchId`。基线是 `baseline`。增量是 `YYYY-MM-DD.rN`。
 - 增量包一旦写好就不覆盖。同一天再次发布写到 `daily/YYYY-MM-DD/rN/`。
-- 增量是整行替换。删除操作留在协议里，日更不主动删日期。
-- 上游少了一天，保留旧行。某个格子新值是空而旧值不是空，保留旧值。这是合并，不是向前填充。
+- 增量是整行替换，也可以带删除。基线加上全部增量可以重建最新全量。
+- `generatedAt` 是导出程序的本地时间。`publishedAt` 是正式发布时间，只在带 `--publish` 时写入，并且只盖一次。本地预览不把生成时间当成发布时间。
+- 来源快照标记为 stale 时，消失的日期和变成空的格子保留上一份有效值。这是暂时缺失，不是向前填充。
+- 来源快照是新鲜的，而某个已发布的值明确变成空或日期从序列里消失，按撤销处理，不把错误值永久留下。
+- 两个交易所父序列都有效、净流入却为空时，按流入减流出补上。不从净流入反推流入或流出。
 - 列发生变化时，增量带上全部行，方便把新列重建出来。
-- 重复执行且 CSV 与质量报告都没变，状态是 `unchanged`，不重写数据集目录。
+- 重复执行且 CSV 与质量报告都没变，状态是 `unchanged`，不重写数据集目录。只补 `publishedAt` 时状态是 `published`，不改基线字节。
 - 第一次发布 `isBackfilled: true`，`deltas` 为空。不补造历史上的每日包。
 - 逐日 `ingested_at` 没有存过就保持空。每个字段有整段序列的 `sourceTime` 和 `ingestedAt`。
-- 基线加上之后的增量，可以还原最新全量。
+- 质量报告按字段列出覆盖、有效值、空值、零值和最新观测。`issues` 为空只表示没有对账失败。
+- 文件是 16 列：主键 `dt` 加 15 个业务字段。
 
 ## 许可
 

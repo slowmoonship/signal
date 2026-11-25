@@ -43,21 +43,21 @@
     {
       "dt": "2026-11-24",
       "values": {
-        "price_usd": null,
-        "market_cap_usd": null,
-        "circulating_supply_btc": null,
-        "active_addresses": null,
-        "tx_count": null,
-        "block_count": null,
-        "hashrate_hs": null,
-        "issuance_btc": null,
-        "issuance_usd": null,
-        "total_fees_btc": null,
+        "price_usd": "59790.6555823933",
+        "market_cap_usd": "1202801023351.966",
+        "circulating_supply_btc": "20116872.97347778",
+        "active_addresses": "680127",
+        "tx_count": "519029",
+        "block_count": "142",
+        "hashrate_hs": "951702360357110800000",
+        "issuance_btc": "443.75",
+        "issuance_usd": "26532103.414687026",
+        "total_fees_btc": "2.87941915",
         "exchange_inflow_btc": "25236.79896715",
         "exchange_outflow_btc": "25269.84858177",
-        "exchange_netflow_btc": null,
-        "exchange_balance_btc": null,
-        "mvrv": null
+        "exchange_netflow_btc": "-33.049614619998465",
+        "exchange_balance_btc": "2709516.49061371",
+        "mvrv": "1.1260151922398443"
       }
     }
   ]

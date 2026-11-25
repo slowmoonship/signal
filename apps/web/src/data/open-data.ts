@@ -26,8 +26,10 @@ export type PublishedDataset = Readonly<{
   grainZh: string
   coverage: Readonly<{ start: string | null; end: string | null }>
   rows: number
-  fields: number
-  updatedAt: string
+  columns: number
+  businessFields: number
+  publishedAt: string | null
+  generatedAt: string
   frequencyZh: string
   bytes: Readonly<{ csv: number; parquet: number; latestDelta: number | null }>
   license: Readonly<{ name: string; url: string; summaryZh: string }>
@@ -65,11 +67,15 @@ export type DatasetFieldQuality = Readonly<{
   observations: number
   nulls: number
   zeros: number
+  coverageDays: number
+  internalMissing: number
+  lagDays: number
   firstDt: string | null
   lastDt: string | null
   sourceTime: string | null
   ingestedAt: string | null
   stale: boolean
+  notes: readonly string[]
 }>
 
 export type DatasetDetail = Readonly<{
@@ -200,8 +206,10 @@ function publishedCard(row: Record<string, unknown>): PublishedDataset {
     grainZh: requiredString(row, 'grainZh'),
     coverage: { start: optionalString(coverage['start']), end: optionalString(coverage['end']) },
     rows: requiredNumber(row, 'rows'),
-    fields: requiredNumber(row, 'fields'),
-    updatedAt: requiredString(row, 'updatedAt'),
+    columns: requiredNumber(row, 'columns'),
+    businessFields: requiredNumber(row, 'businessFields'),
+    publishedAt: row['publishedAt'] === null ? null : requiredString(row, 'publishedAt'),
+    generatedAt: requiredString(row, 'generatedAt'),
     frequencyZh: requiredString(row, 'frequencyZh'),
     bytes: {
       csv: requiredNumber(bytes, 'csv'),
@@ -300,18 +308,32 @@ export function loadDatasetDetail(id: string): DatasetDetail | null {
       sourceZh,
     }
   })
+  const notes = new Map<string, string[]>()
+  if (Array.isArray(quality['findings'])) {
+    for (const item of quality['findings']) {
+      if (!isRecord(item) || typeof item['field'] !== 'string' || typeof item['noteZh'] !== 'string') continue
+      const list = notes.get(item['field']) ?? []
+      list.push(item['noteZh'])
+      notes.set(item['field'], list)
+    }
+  }
   const qualityMap = new Map<string, DatasetFieldQuality>()
   for (const item of quality['fields']) {
     if (!isRecord(item)) continue
-    qualityMap.set(requiredString(item, 'name'), {
+    const name = requiredString(item, 'name')
+    qualityMap.set(name, {
       observations: requiredNumber(item, 'observations'),
       nulls: requiredNumber(item, 'nulls'),
       zeros: requiredNumber(item, 'zeros'),
+      coverageDays: typeof item['coverageDays'] === 'number' ? item['coverageDays'] : 0,
+      internalMissing: typeof item['internalMissing'] === 'number' ? item['internalMissing'] : 0,
+      lagDays: typeof item['lagDays'] === 'number' ? item['lagDays'] : 0,
       firstDt: optionalString(item['firstDt']),
       lastDt: optionalString(item['lastDt']),
       sourceTime: optionalString(item['sourceTime']),
       ingestedAt: optionalString(item['ingestedAt']),
       stale: item['stale'] === true,
+      notes: notes.get(name) ?? [],
     })
   }
   const sampleRows = isRecord(sample) && Array.isArray(sample['rows']) ? sample['rows'] : []

@@ -1,9 +1,10 @@
 /**
  * 导出 dwd_btc_daily。
  *
- * 工作树里只保留一份最新全量。每日增量一旦写进 `daily/` 就不再覆盖。
- * 同一批输入再跑一次不产生新的增量，也不改已有文件。
- * 上游少给了几天时，已发布的日期还留在全量里。
+ * `baseline/` 是首次发布的全量，写入后字节不再改。
+ * `full.csv` / `full.parquet` 是当前最新全量。
+ * `daily/` 里的增量包一旦写好就不再覆盖。
+ * 新鲜快照里明确消失的旧值会撤销。标记为 stale 的快照只表示暂时缺失，不撤销。
  */
 
 import { cpSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
@@ -15,12 +16,14 @@ import { DWD_COLUMNS, PLANNED_DATASETS, REDISTRIBUTABLE_LICENSES, type ColumnSpe
 import {
   BACKFILL_NOTE_EN,
   BACKFILL_NOTE_ZH,
+  classifyField,
   dictionaryMarkdown,
   fieldQuality,
   licenseMarkdown,
   schemaDocument,
   type FieldQuality,
   type OpenField,
+  type QualityFinding,
   type WithheldColumn,
 } from './documents.js'
 import {
@@ -46,19 +49,26 @@ const PROTOCOL = 'signal-opendata-delta-v1'
 type FileRef = Readonly<{ path: string; sha256: string; bytes: number }>
 
 type BaselineRef = Readonly<{
+  batchId: 'baseline'
   releaseDate: string
-  publishedAt: string
+  generatedAt: string
+  publishedAt: string | null
   revision: 1
   isBackfilled: true
   rowCount: number
+  columnCount: number
+  businessFieldCount: number
+  files: Readonly<{ csv: FileRef; parquet: FileRef }>
   sha256: Readonly<{ csv: string; parquet: string }>
   noteZh: string
   noteEn: string
 }>
 
 type DeltaRef = Readonly<{
+  batchId: string
   releaseDate: string
-  publishedAt: string
+  generatedAt: string
+  publishedAt: string | null
   revision: number
   isBackfilled: false
   path: string
@@ -76,12 +86,15 @@ export type DatasetManifest = Readonly<{
   merge: 'upsert-full-row'
   baseline: BaselineRef
   latest: Readonly<{
+    batchId: string
     releaseDate: string
-    publishedAt: string
+    generatedAt: string
+    publishedAt: string | null
     revision: number
     isBackfilled: boolean
     rowCount: number
     columnCount: number
+    businessFieldCount: number
     files: Readonly<{
       csv: FileRef
       parquet: FileRef
@@ -95,23 +108,31 @@ export type DatasetManifest = Readonly<{
 }>
 
 export type ExportResult = Readonly<{
-  status: 'created' | 'unchanged' | 'revised'
+  status: 'created' | 'unchanged' | 'revised' | 'published'
   rows: number
   columns: readonly string[]
   withheld: readonly WithheldColumn[]
   manifest: DatasetManifest
   quality: QualityReport
+  transition: Readonly<{
+    retainedDates: number
+    retainedCells: number
+    revokedCells: number
+    deletedDates: number
+  }>
 }>
 
 type QualityReport = Readonly<{
   dataset: typeof DATASET
+  summaryZh: string
+  summaryEn: string
+  completeness: 'partial' | 'aligned'
   baselineNoteZh: string
   baselineNoteEn: string
   latestIsBackfill: boolean
-  retainedDates: number
-  retainedCells: number
-  netflow: Readonly<{ compared: number; mismatches: number }>
+  netflow: Readonly<{ compared: number; mismatches: number; filledFromParents: number; omittedDespiteParents: number }>
   fields: readonly FieldQuality[]
+  findings: readonly QualityFinding[]
   withheld: readonly WithheldColumn[]
   issues: readonly string[]
 }>
@@ -130,6 +151,10 @@ function readManifest(file: string): DatasetManifest | null {
   const parsed: unknown = JSON.parse(readFileSync(file, 'utf8'))
   if (!isRecord(parsed) || parsed['protocol'] !== PROTOCOL || !isRecord(parsed['baseline']) || !isRecord(parsed['latest'])) {
     throw new Error(`${file} 不是可识别的开放数据清单，拒绝另起一份基线盖住它`)
+  }
+  const baseline = parsed['baseline']
+  if (!isRecord(baseline) || !isRecord(baseline['files'])) {
+    throw new Error(`${file} 没有不可变基线文件，拒绝在这份旧清单上继续`)
   }
   return parsed as DatasetManifest
 }
@@ -249,38 +274,61 @@ function openColumn(dataDir: string, spec: ColumnSpec): { field: OpenField } | {
   return { field: { spec, series, licenseName, licenseUrl: known.url } }
 }
 
-function buildIncoming(fields: readonly OpenField[]): TableRow[] {
+function buildIncoming(fields: readonly OpenField[]): { rows: TableRow[]; filledFromParents: number } {
   const dates = new Set<string>()
   for (const field of fields) {
     for (const dt of field.series.byDay.keys()) dates.add(dt)
   }
-  return [...dates].sort().map((dt) => {
+  let filledFromParents = 0
+  const rows = [...dates].sort().map((dt) => {
     const cells: Record<string, string | null> = {}
     for (const field of fields) cells[field.spec.name] = field.series.byDay.get(dt)?.raw ?? null
+    // 净流入的口径就是流入减流出。网页快照还没写到这一天时，两个父序列都有效就按这个差计算。
+    if ((cells['exchange_netflow_btc'] ?? null) === null) {
+      const inflow = cells['exchange_inflow_btc'] ?? null
+      const outflow = cells['exchange_outflow_btc'] ?? null
+      if (inflow !== null && outflow !== null) {
+        const value = Number(inflow) - Number(outflow)
+        if (Number.isFinite(value)) {
+          cells['exchange_netflow_btc'] = JSON.stringify(value)
+          filledFromParents += 1
+        }
+      }
+    }
     return { dt, cells }
   })
+  return { rows, filledFromParents }
 }
 
 function mergeRows(
   previous: readonly TableRow[] | null,
   incoming: readonly TableRow[],
-  columns: readonly string[],
-): { rows: TableRow[]; retainedDates: number; retainedCells: number } {
-  if (!previous) return { rows: [...incoming], retainedDates: 0, retainedCells: 0 }
+  fields: readonly OpenField[],
+): { rows: TableRow[]; retainedDates: number; retainedCells: number; revokedCells: number; deleted: TableRow[] } {
+  const columns = fields.map((field) => field.spec.name)
+  if (!previous) return { rows: [...incoming], retainedDates: 0, retainedCells: 0, revokedCells: 0, deleted: [] }
+  const byName = new Map(fields.map((field) => [field.spec.name, field]))
   const prevByDay = new Map(previous.map((row) => [row.dt, row]))
   const nextByDay = new Map(incoming.map((row) => [row.dt, row]))
   const dates = [...new Set([...prevByDay.keys(), ...nextByDay.keys()])].sort()
   const rows: TableRow[] = []
+  const deleted: TableRow[] = []
   let retainedDates = 0
   let retainedCells = 0
+  let revokedCells = 0
   for (const dt of dates) {
     const prev = prevByDay.get(dt)
     const next = nextByDay.get(dt)
     if (!next && prev) {
-      retainedDates += 1
-      const cells: Record<string, string | null> = {}
-      for (const name of columns) cells[name] = prev.cells[name] ?? null
-      rows.push({ dt, cells })
+      const temporary = fields.some((field) => field.series.stale)
+      if (temporary) {
+        retainedDates += 1
+        const cells: Record<string, string | null> = {}
+        for (const name of columns) cells[name] = prev.cells[name] ?? null
+        rows.push({ dt, cells })
+      } else {
+        deleted.push(prev)
+      }
       continue
     }
     if (!prev || !next) {
@@ -289,16 +337,29 @@ function mergeRows(
     }
     const cells: Record<string, string | null> = {}
     for (const name of columns) {
+      const field = byName.get(name)
       const oldValue = prev.cells[name] ?? null
-      const newValue = next.cells[name] ?? null
-      if (newValue === null && oldValue !== null) {
-        cells[name] = oldValue
-        retainedCells += 1
-      } else cells[name] = newValue
+      const incomingValue = next.cells[name] ?? null
+      const point = field?.series.byDay.get(dt)
+      const fresh = field ? !field.series.stale : true
+      if (!fresh) {
+        if (incomingValue === null && oldValue !== null) {
+          cells[name] = oldValue
+          retainedCells += 1
+        } else cells[name] = incomingValue
+        continue
+      }
+      if (incomingValue !== null) {
+        cells[name] = incomingValue
+        continue
+      }
+      // 新鲜快照明确给出空值，或这个日期已经不在文件里。旧的有效值不能一直留着。
+      if (oldValue !== null && (point === undefined || point.raw === null)) revokedCells += 1
+      cells[name] = null
     }
     rows.push({ dt, cells })
   }
-  return { rows, retainedDates, retainedCells }
+  return { rows, retainedDates, retainedCells, revokedCells, deleted }
 }
 
 function changedRows(previous: readonly TableRow[] | null, rows: readonly TableRow[], columns: readonly string[]): TableRow[] {
@@ -323,18 +384,23 @@ function revisionLog(previous: readonly TableRow[] | null, touched: readonly Tab
   return revisions
 }
 
-function netflowCheck(rows: readonly TableRow[]): { compared: number; mismatches: number } {
+function netflowCheck(rows: readonly TableRow[]): { compared: number; mismatches: number; omittedDespiteParents: number } {
   let compared = 0
   let mismatches = 0
+  let omittedDespiteParents = 0
   for (const row of rows) {
     const inflow = row.cells['exchange_inflow_btc'] ?? null
     const outflow = row.cells['exchange_outflow_btc'] ?? null
     const netflow = row.cells['exchange_netflow_btc'] ?? null
-    if (inflow === null || outflow === null || netflow === null) continue
+    if (inflow === null || outflow === null) continue
+    if (netflow === null) {
+      omittedDespiteParents += 1
+      continue
+    }
     compared += 1
     if (Math.abs(Number(inflow) - Number(outflow) - Number(netflow)) > 1e-6) mismatches += 1
   }
-  return { compared, mismatches }
+  return { compared, mismatches, omittedDespiteParents }
 }
 
 function sampleRows(rows: readonly TableRow[], columns: readonly string[]): TableRow[] {
@@ -359,41 +425,62 @@ function deltaPaths(releaseDate: string, revision: number): { zipPath: string; m
   return { zipPath: `${dir}/delta.zip`, manifestPath: `${dir}/manifest.json` }
 }
 
-function replaceDatasetDir(dest: string, files: ReadonlyMap<string, Buffer>): void {
+function replaceDatasetDir(
+  dest: string,
+  files: ReadonlyMap<string, Buffer>,
+  catalog: { path: string; body: string } | null,
+): void {
   const staging = `${dest}.staging`
   const prev = `${dest}.prev`
+  const catalogTmp = catalog ? `${catalog.path}.${process.pid}.tmp` : ''
   if (existsSync(dest) && existsSync(prev)) rmSync(prev, { recursive: true, force: true })
   if (!existsSync(dest) && existsSync(prev)) renameSync(prev, dest)
   rmSync(staging, { recursive: true, force: true })
   try {
-    if (existsSync(join(dest, 'daily'))) cpSync(join(dest, 'daily'), join(staging, 'daily'), { recursive: true })
+    for (const keep of ['daily', 'baseline']) {
+      if (existsSync(join(dest, keep))) cpSync(join(dest, keep), join(staging, keep), { recursive: true })
+    }
     for (const [rel, body] of files) {
-      if (rel.startsWith('daily/') && existsSync(join(dest, rel))) {
+      if ((rel.startsWith('daily/') || rel.startsWith('baseline/')) && existsSync(join(dest, rel))) {
         const current = readFileSync(join(dest, rel))
-        if (!current.equals(body)) throw new Error(`拒绝覆盖已发布的增量 ${rel}`)
+        if (!current.equals(body)) throw new Error(`拒绝覆盖已发布的 ${rel}`)
         continue
       }
       const target = join(staging, rel)
       mkdirSync(dirname(target), { recursive: true })
       writeFileSync(target, body)
     }
+    if (catalog) {
+      mkdirSync(dirname(catalog.path), { recursive: true })
+      writeFileSync(catalogTmp, catalog.body)
+    }
     if (existsSync(dest)) renameSync(dest, prev)
     renameSync(staging, dest)
+    if (catalog) {
+      try {
+        renameSync(catalogTmp, catalog.path)
+      } catch (error) {
+        rmSync(dest, { recursive: true, force: true })
+        if (existsSync(prev)) renameSync(prev, dest)
+        throw error
+      }
+    }
     rmSync(prev, { recursive: true, force: true })
   } catch (error) {
     rmSync(staging, { recursive: true, force: true })
+    if (catalogTmp) rmSync(catalogTmp, { force: true })
     if (!existsSync(dest) && existsSync(prev)) renameSync(prev, dest)
     throw error
   }
 }
 
-function writeCatalog(outRoot: string, manifest: DatasetManifest, quality: QualityReport, withheld: readonly WithheldColumn[]): void {
+function catalogDocument(manifest: DatasetManifest, quality: QualityReport, withheld: readonly WithheldColumn[]): string {
   const latestDelta = manifest.deltas[manifest.deltas.length - 1] ?? null
   const csv = manifest.latest.files.csv
   const parquet = manifest.latest.files.parquet
   const starts = quality.fields.map((field) => field.firstDt).filter((dt): dt is string => dt !== null).sort()
   const ends = quality.fields.map((field) => field.lastDt).filter((dt): dt is string => dt !== null).sort()
-  const catalog = {
+  return pretty({
     version: 'V0.2.0',
     datasets: [
       {
@@ -407,9 +494,11 @@ function writeCatalog(outRoot: string, manifest: DatasetManifest, quality: Quali
         grainZh: 'BTC 网络 × UTC 自然日',
         coverage: { start: starts[0] ?? null, end: ends[ends.length - 1] ?? null },
         rows: manifest.latest.rowCount,
-        fields: manifest.latest.columnCount,
-        updatedAt: manifest.latest.publishedAt,
-        frequencyZh: '每日。计划时刻为北京时间 12:37，实际发布时间见 manifest 的 publishedAt。',
+        columns: manifest.latest.columnCount,
+        businessFields: manifest.latest.businessFieldCount,
+        publishedAt: manifest.latest.publishedAt,
+        generatedAt: manifest.latest.generatedAt,
+        frequencyZh: '每日。计划时刻为北京时间 12:37。实际发布时间是 publishedAt；generatedAt 只是导出程序的本地时间。',
         bytes: { csv: csv.bytes, parquet: parquet.bytes, latestDelta: latestDelta?.bytes ?? null },
         license: { name: 'CC BY-NC 4.0', url: 'https://creativecommons.org/licenses/by-nc/4.0/', summaryZh: '非商业使用，必须署名 Coin Metrics。代码许可另计。' },
         backfill: manifest.baseline.isBackfilled,
@@ -426,6 +515,7 @@ function writeCatalog(outRoot: string, manifest: DatasetManifest, quality: Quali
           deltas: manifest.deltas.map((delta) => ({
             releaseDate: delta.releaseDate,
             revision: delta.revision,
+            batchId: delta.batchId,
             path: `btc/${DATASET}/${delta.path}`,
           })),
         },
@@ -438,27 +528,41 @@ function writeCatalog(outRoot: string, manifest: DatasetManifest, quality: Quali
         summaryZh: item.summaryZh,
       })),
     ],
-  }
+  })
+}
+
+function writeCatalogFile(outRoot: string, body: string): void {
   const target = join(outRoot, 'catalog.json')
   mkdirSync(outRoot, { recursive: true })
   const tmp = `${target}.${process.pid}.tmp`
-  writeFileSync(tmp, pretty(catalog))
+  writeFileSync(tmp, body)
   renameSync(tmp, target)
+}
+
+function stampPublishedAt(manifest: DatasetManifest, publishedAt: string | null): DatasetManifest | null {
+  if (publishedAt === null || manifest.baseline.publishedAt !== null) return null
+  return {
+    ...manifest,
+    baseline: { ...manifest.baseline, publishedAt },
+    latest: { ...manifest.latest, publishedAt: manifest.latest.publishedAt ?? publishedAt },
+  }
 }
 
 export function exportDwdBtcDaily(input: {
   dataDir: string
   outRoot: string
   releaseDate: string
-  publishedAt: string
+  generatedAt: string
+  publishedAt: string | null
 }): ExportResult {
   const opened = DWD_COLUMNS.map((spec) => openColumn(input.dataDir, spec))
   const fields = opened.flatMap((item) => ('field' in item ? [item.field] : []))
   const withheld = opened.flatMap((item) => ('withheld' in item ? [item.withheld] : []))
   if (fields.length === 0) throw new Error('没有可开放的字段，拒绝发布空数据集')
   const columns = fields.map((field) => field.spec.name)
-  const incoming = buildIncoming(fields)
-  if (incoming.length === 0) throw new Error('开放字段没有任何日期，拒绝发布')
+  const columnCount = columns.length + 1
+  const built = buildIncoming(fields)
+  if (built.rows.length === 0) throw new Error('开放字段没有任何日期，拒绝发布')
 
   const datasetDir = join(input.outRoot, 'btc', DATASET)
   const manifestPath = join(datasetDir, 'manifest.json')
@@ -472,34 +576,76 @@ export function exportDwdBtcDaily(input: {
     if (sha256(csvText) !== previousManifest.latest.files.csv.sha256) {
       throw new Error('全量 CSV 与清单哈希不一致，拒绝在失真的基线上继续')
     }
+    const baselinePath = join(datasetDir, previousManifest.baseline.files.csv.path)
+    if (!existsSync(baselinePath) || sha256(readFileSync(baselinePath, 'utf8')) !== previousManifest.baseline.sha256.csv) {
+      throw new Error('基线 CSV 与清单不一致，拒绝继续')
+    }
     const parsed = parseCsv(csvText)
     previousRows = parsed.rows
     previousColumns = parsed.columns
   }
 
-  const merged = mergeRows(previousRows, incoming, columns)
+  const merged = mergeRows(previousRows, built.rows, fields)
   const rows = merged.rows
+  const shapeChanged =
+    previousColumns !== null &&
+    (previousColumns.length !== columns.length || previousColumns.some((name, index) => name !== columns[index]))
+  const rowChanges = !previousManifest ? [] : shapeChanged ? rows : changedRows(previousRows, rows, columns)
+  // 还没有任何增量、这一轮也没有改行时，最新全量仍是那份回填基线。
+  const latestIsBackfill =
+    previousManifest === null ||
+    (previousManifest.deltas.length === 0 && merged.deleted.length === 0 && rowChanges.length === 0 && !shapeChanged)
   const qualities = fields.map((field) => fieldQuality(field, rows))
-  const netflow = netflowCheck(rows)
+  const checked = netflowCheck(rows)
+  const netflow = { ...checked, filledFromParents: built.filledFromParents }
+  const findings = [
+    ...qualities.flatMap((field) => classifyField(field)),
+    ...(netflow.mismatches > 0
+      ? [{
+          kind: 'source-anomaly' as const,
+          field: 'exchange_netflow_btc',
+          count: netflow.mismatches,
+          noteZh: `有 ${netflow.mismatches} 天和流入减流出不一致。`,
+          noteEn: `${netflow.mismatches} days disagree with inflow minus outflow.`,
+        }]
+      : []),
+    ...(netflow.omittedDespiteParents > 0
+      ? [{
+          kind: 'source-anomaly' as const,
+          field: 'exchange_netflow_btc',
+          count: netflow.omittedDespiteParents,
+          noteZh: `有 ${netflow.omittedDespiteParents} 天两个父序列都有效，净流入仍然是空。`,
+          noteEn: `${netflow.omittedDespiteParents} days have both parents but no netflow.`,
+        }]
+      : []),
+  ]
+  const aligned = qualities.every((field) => field.coverageDays === 0 && field.internalMissing === 0 && field.lagDays === 0)
   const issues = [
-    ...qualities.filter((field) => field.stale).map((field) => `${field.name} 的来源快照标记为 stale，本列保留上一份有效值`),
-    ...qualities.filter((field) => field.ingestedAt === null).map((field) => `${field.name} 没有可恢复的 ingestedAt`),
+    ...qualities.filter((field) => field.unverifiedZeros > 0).map((field) => `${field.name} 有 ${field.unverifiedZeros} 个对不上上游的 0`),
     ...(netflow.mismatches > 0 ? [`交易所净流入与父序列有 ${netflow.mismatches} 天不一致`] : []),
-    ...(merged.retainedDates > 0 ? [`有 ${merged.retainedDates} 个日期只存在于上一份全量，已保留`] : []),
+    ...(netflow.omittedDespiteParents > 0 ? [`有 ${netflow.omittedDespiteParents} 天父序列齐全但净流入为空`] : []),
   ]
   const quality: QualityReport = {
     dataset: DATASET,
+    summaryZh: 'findings 按字段列出真实零值、覆盖不足、上游缺失、延迟和来源异常。issues 为空只表示没有对账失败，不表示每个字段都覆盖整张表。',
+    summaryEn: 'findings list real zeros, coverage gaps, upstream gaps, delays, and source anomalies by field. An empty issues list means no reconciliation failure. It does not mean every field covers the whole table.',
+    completeness: aligned ? 'aligned' : 'partial',
     baselineNoteZh: BACKFILL_NOTE_ZH,
     baselineNoteEn: BACKFILL_NOTE_EN,
-    latestIsBackfill: previousManifest === null,
-    retainedDates: merged.retainedDates,
-    retainedCells: merged.retainedCells,
+    latestIsBackfill,
     netflow,
     fields: qualities,
+    findings,
     withheld,
     issues,
   }
   const qualityText = pretty(quality)
+  const transition = {
+    retainedDates: merged.retainedDates,
+    retainedCells: merged.retainedCells,
+    revokedCells: merged.revokedCells,
+    deletedDates: merged.deleted.length,
+  }
   const csvText = toCsv(columns, rows)
   const csvHash = sha256(csvText)
   if (
@@ -508,11 +654,19 @@ export function exportDwdBtcDaily(input: {
     existsSync(join(datasetDir, 'quality.json')) &&
     readFileSync(join(datasetDir, 'quality.json'), 'utf8') === qualityText
   ) {
-    writeCatalog(input.outRoot, previousManifest, quality, withheld)
-    return { status: 'unchanged', rows: rows.length, columns, withheld, manifest: previousManifest, quality }
+    const stamped = stampPublishedAt(previousManifest, input.publishedAt)
+    const manifest = stamped ?? previousManifest
+    if (stamped) {
+      const tmp = `${manifestPath}.${process.pid}.tmp`
+      writeFileSync(tmp, pretty(stamped))
+      renameSync(tmp, manifestPath)
+    }
+    writeCatalogFile(input.outRoot, catalogDocument(manifest, quality, withheld))
+    return { status: stamped ? 'published' : 'unchanged', rows: rows.length, columns, withheld, manifest, quality, transition }
   }
 
   const parquet = toParquet(columns, rows)
+  const parquetHash = sha256(parquet)
   const schemaText = pretty(schemaDocument(fields, withheld))
   const dictionaryText = dictionaryMarkdown(fields, withheld)
   const licenseText = licenseMarkdown(fields, withheld)
@@ -533,18 +687,34 @@ export function exportDwdBtcDaily(input: {
   put('quality.json', qualityText)
   put('LICENSE.md', licenseText)
   put('sample.json', pretty(sample))
+  if (!previousManifest) {
+    put('baseline/full.csv', csvText)
+    put('baseline/full.parquet', parquet)
+  }
 
-  const shapeChanged =
-    previousColumns !== null &&
-    (previousColumns.length !== columns.length || previousColumns.some((name, index) => name !== columns[index]))
-  // 列集合变了就必须把整行放进增量，否则只靠旧基线补不出新列。
-  const touched = !previousManifest ? [] : shapeChanged ? rows : changedRows(previousRows, rows, columns)
+  const touched = rowChanges
   const deltas = [...(previousManifest?.deltas ?? [])]
-  if (previousManifest && touched.length > 0) {
+  const deltaRows: DeltaRow[] = [
+    ...merged.deleted.map((row) => ({ op: 'delete' as const, dt: row.dt, cells: row.cells })),
+    ...touched.map((row) => ({ op: 'upsert' as const, dt: row.dt, cells: row.cells })),
+  ]
+  if (previousManifest && deltaRows.length > 0) {
     const revision = deltas.filter((delta) => delta.releaseDate === input.releaseDate).reduce((max, delta) => Math.max(max, delta.revision), 0) + 1
+    const batchId = `${input.releaseDate}.r${revision}`
+    if (batchId === 'baseline' || deltas.some((delta) => delta.batchId === batchId)) {
+      throw new Error(`发布批次 ${batchId} 已经存在`)
+    }
     const paths = deltaPaths(input.releaseDate, revision)
-    const deltaRows: DeltaRow[] = touched.map((row) => ({ op: 'upsert', dt: row.dt, cells: row.cells }))
-    const revisions = revisionLog(previousRows, touched, columns)
+    const revisions = [
+      ...revisionLog(previousRows, touched, columns),
+      ...merged.deleted.map((row) => ({
+        dt: row.dt,
+        op: 'delete',
+        fields: columns
+          .filter((name) => (row.cells[name] ?? null) !== null)
+          .map((name) => ({ name, old: row.cells[name] ?? null, new: null })),
+      })),
+    ]
     const payload = zip([
       { name: 'rows.csv', data: Buffer.from(toDeltaCsv(columns, deltaRows)) },
       { name: 'revisions.json', data: Buffer.from(pretty(revisions)) },
@@ -552,20 +722,24 @@ export function exportDwdBtcDaily(input: {
     const deltaManifest = {
       dataset: DATASET,
       protocol: PROTOCOL,
+      batchId,
       releaseDate: input.releaseDate,
+      generatedAt: input.generatedAt,
       publishedAt: input.publishedAt,
       revision,
       isBackfilled: false,
       op: 'upsert-full-row',
       primaryKey: ['dt'],
-      upserts: deltaRows.length,
-      deletes: 0,
+      upserts: touched.length,
+      deletes: merged.deleted.length,
       sha256: sha256(payload),
     }
     put(paths.zipPath, payload)
     put(paths.manifestPath, pretty(deltaManifest))
     deltas.push({
+      batchId,
       releaseDate: input.releaseDate,
+      generatedAt: input.generatedAt,
       publishedAt: input.publishedAt,
       revision,
       isBackfilled: false,
@@ -573,21 +747,33 @@ export function exportDwdBtcDaily(input: {
       manifestPath: paths.manifestPath,
       sha256: sha256(payload),
       bytes: payload.length,
-      upserts: deltaRows.length,
-      deletes: 0,
+      upserts: touched.length,
+      deletes: merged.deleted.length,
     })
   }
 
-  const baseline: BaselineRef = previousManifest?.baseline ?? {
-    releaseDate: input.releaseDate,
-    publishedAt: input.publishedAt,
-    revision: 1,
-    isBackfilled: true,
-    rowCount: rows.length,
-    sha256: { csv: csvHash, parquet: sha256(parquet) },
-    noteZh: BACKFILL_NOTE_ZH,
-    noteEn: BACKFILL_NOTE_EN,
-  }
+  const baseline: BaselineRef = previousManifest
+    ? { ...previousManifest.baseline, publishedAt: previousManifest.baseline.publishedAt ?? input.publishedAt }
+    : {
+        batchId: 'baseline',
+        releaseDate: input.releaseDate,
+        generatedAt: input.generatedAt,
+        publishedAt: input.publishedAt,
+        revision: 1,
+        isBackfilled: true,
+        rowCount: rows.length,
+        columnCount,
+        businessFieldCount: columns.length,
+        files: {
+          csv: fileOf('baseline/full.csv', csvText),
+          parquet: fileOf('baseline/full.parquet', parquet),
+        },
+        sha256: { csv: csvHash, parquet: parquetHash },
+        noteZh: BACKFILL_NOTE_ZH,
+        noteEn: BACKFILL_NOTE_EN,
+      }
+  const changed = deltaRows.length > 0
+  const latestBatch = deltas.length === 0 ? baseline.batchId : (deltas[deltas.length - 1]?.batchId ?? baseline.batchId)
   const manifest: DatasetManifest = {
     protocol: PROTOCOL,
     dataset: DATASET,
@@ -595,12 +781,15 @@ export function exportDwdBtcDaily(input: {
     merge: 'upsert-full-row',
     baseline,
     latest: {
-      releaseDate: previousManifest && touched.length === 0 ? previousManifest.latest.releaseDate : input.releaseDate,
-      publishedAt: previousManifest && touched.length === 0 ? previousManifest.latest.publishedAt : input.publishedAt,
+      batchId: latestBatch,
+      releaseDate: previousManifest && !changed ? previousManifest.latest.releaseDate : input.releaseDate,
+      generatedAt: previousManifest && !changed ? previousManifest.latest.generatedAt : input.generatedAt,
+      publishedAt: previousManifest && !changed ? (previousManifest.latest.publishedAt ?? input.publishedAt) : input.publishedAt,
       revision: deltas.length === 0 ? 1 : (deltas[deltas.length - 1]?.revision ?? 1),
       isBackfilled: deltas.length === 0,
       rowCount: rows.length,
-      columnCount: columns.length,
+      columnCount,
+      businessFieldCount: columns.length,
       files: {
         csv: fileOf('full.csv', csvText),
         parquet: fileOf('full.parquet', parquet),
@@ -613,8 +802,10 @@ export function exportDwdBtcDaily(input: {
     deltas,
   }
   put('manifest.json', pretty(manifest))
-  replaceDatasetDir(datasetDir, files)
-  writeCatalog(input.outRoot, manifest, quality, withheld)
+  replaceDatasetDir(datasetDir, files, {
+    path: join(input.outRoot, 'catalog.json'),
+    body: catalogDocument(manifest, quality, withheld),
+  })
   return {
     status: previousManifest ? 'revised' : 'created',
     rows: rows.length,
@@ -622,6 +813,7 @@ export function exportDwdBtcDaily(input: {
     withheld,
     manifest,
     quality,
+    transition,
   }
 }
 

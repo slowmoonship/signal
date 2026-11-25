@@ -35,23 +35,29 @@ const root = repoRoot()
 const args = process.argv.slice(2)
 const command = args[0] ?? 'export'
 if (command !== 'export') {
-  console.error('用法：tsx src/cli.ts export [--release-date YYYY-MM-DD] [--published-at ISO]')
+  console.error('用法：tsx src/cli.ts export [--release-date YYYY-MM-DD] [--generated-at ISO] [--publish] [--published-at ISO]')
   process.exit(1)
 }
 
-const publishedAt = flag(args, '--published-at') ?? new Date().toISOString()
-const releaseDate = flag(args, '--release-date') ?? publishedAt.slice(0, 10)
+const generatedAt = flag(args, '--generated-at') ?? new Date().toISOString()
+const explicitPublishedAt = flag(args, '--published-at')
+const publishedAt = args.includes('--publish') || explicitPublishedAt !== undefined ? (explicitPublishedAt ?? generatedAt) : null
+const releaseDate = flag(args, '--release-date') ?? (publishedAt ?? generatedAt).slice(0, 10)
 const result = exportDwdBtcDaily({
   dataDir: flag(args, '--data') ?? join(root, 'public/data'),
   outRoot: flag(args, '--out') ?? join(root, 'datasets'),
   releaseDate,
+  generatedAt,
   publishedAt,
 })
 
 console.log(
-  `${result.status}：dwd_btc_daily ${result.rows} 行，${result.columns.length} 列` +
+  `${result.status}：dwd_btc_daily ${result.rows} 行，${result.columns.length + 1} 列（主键 dt + ${result.columns.length} 个业务字段）` +
     (result.withheld.length > 0 ? `，未开放 ${result.withheld.map((column) => column.name).join(', ')}` : ''),
 )
+console.log(`generatedAt ${generatedAt}`)
+console.log(publishedAt ? `publishedAt ${publishedAt}` : 'publishedAt 尚未正式发布')
+console.log(`质量结论 ${result.quality.completeness}，分类 ${result.quality.findings.length} 条`)
 if (result.quality.issues.length > 0) {
   for (const issue of result.quality.issues) console.log(`  ! ${issue}`)
 }

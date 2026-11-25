@@ -40,7 +40,11 @@ function valuesFor(name: string, index: number): number | null {
   return [10, 1, 0][index] ?? null
 }
 
-function writeInputs(dataDir: string, mutate?: (name: string, points: { ts: number; value: number | null }[]) => { ts: number; value: number | null }[]): void {
+function writeInputs(
+  dataDir: string,
+  mutate?: (name: string, points: { ts: number; value: number | null }[]) => { ts: number; value: number | null }[],
+  stale = false,
+): void {
   mkdirSync(join(dataDir, 'sources'), { recursive: true })
   for (const spec of DWD_COLUMNS) {
     const contract = spec.kind === 'metric'
@@ -61,7 +65,7 @@ function writeInputs(dataDir: string, mutate?: (name: string, points: { ts: numb
       points,
       sourceTime: '2026-11-03T00:00:00.000Z',
       ingestedAt: '2026-11-04T00:00:00.000Z',
-      stale: false,
+      stale,
       sources: [
         {
           provider: 'Coin Metrics',
@@ -79,6 +83,21 @@ function writeInputs(dataDir: string, mutate?: (name: string, points: { ts: numb
   }
 }
 
+function release(
+  dataDir: string,
+  outRoot: string,
+  releaseDate: string,
+  publishedAt: string | null,
+) {
+  return exportDwdBtcDaily({
+    dataDir,
+    outRoot,
+    releaseDate,
+    generatedAt: publishedAt ?? `${releaseDate}T00:00:00.000Z`,
+    publishedAt,
+  })
+}
+
 async function parquetRows(file: string): Promise<Record<string, unknown>[]> {
   const buf = readFileSync(file)
   const copy = new ArrayBuffer(buf.byteLength)
@@ -92,14 +111,12 @@ describe('dwd_btc_daily 发布协议', () => {
     const dataDir = join(root, 'data')
     const outRoot = join(root, 'datasets')
     writeInputs(dataDir)
-    const result = exportDwdBtcDaily({
-      dataDir,
-      outRoot,
-      releaseDate: '2026-11-25',
-      publishedAt: '2026-11-25T15:00:00.000Z',
-    })
+    const result = release(dataDir, outRoot, '2026-11-25', '2026-11-25T15:00:00.000Z')
     expect(result.status).toBe('created')
     expect(result.columns).toHaveLength(15)
+    expect(result.manifest.latest.columnCount).toBe(16)
+    expect(result.manifest.latest.businessFieldCount).toBe(15)
+    expect(existsSync(join(outRoot, 'btc/dwd_btc_daily/baseline/full.csv'))).toBe(true)
     expect(result.manifest.baseline.isBackfilled).toBe(true)
     expect(result.manifest.deltas).toHaveLength(0)
     const csv = readFileSync(join(outRoot, 'btc/dwd_btc_daily/full.csv'), 'utf8')
@@ -116,59 +133,55 @@ describe('dwd_btc_daily 发布协议', () => {
     expect(rows).toHaveLength(3)
     expect(rows[1]?.['price_usd']).toBeNull()
     expect(rows[2]?.['exchange_inflow_btc']).toBe(0)
-    expect(result.quality.netflow).toEqual({ compared: 3, mismatches: 0 })
+    expect(result.quality.netflow.compared).toBe(3)
+    expect(result.quality.netflow.mismatches).toBe(0)
+    expect(result.quality.netflow.omittedDespiteParents).toBe(0)
+    expect(result.quality.findings.length).toBeGreaterThan(0)
+    expect(result.quality.completeness).toBe('partial')
     const dates = lines.slice(1).map((line) => line.split(',')[0])
     expect(new Set(dates).size).toBe(dates.length)
     expect(dates).toEqual([...dates].sort())
   })
 
-  it('日更变短时保留旧日期，修订进入增量，重复执行不产生新行', async () => {
+  it('新鲜快照会撤销消失的日期，stale 快照只保留，基线加增量能重建', () => {
     root = mkdtempSync(join(tmpdir(), 'signal-opendata-'))
     const dataDir = join(root, 'data')
     const outRoot = join(root, 'datasets')
     writeInputs(dataDir)
-    const first = exportDwdBtcDaily({
-      dataDir,
-      outRoot,
-      releaseDate: '2026-11-25',
-      publishedAt: '2026-11-25T15:00:00.000Z',
-    })
-    const baselineCsv = readFileSync(join(outRoot, 'btc/dwd_btc_daily/full.csv'), 'utf8')
+    const first = release(dataDir, outRoot, '2026-11-25', '2026-11-25T15:00:00.000Z')
+    const baselineFile = join(outRoot, 'btc/dwd_btc_daily/baseline/full.csv')
+    const baselineCsv = readFileSync(baselineFile)
+    writeInputs(dataDir, (name, points) => points.filter((point) => point.ts !== day(0)), true)
+    const stale = release(dataDir, outRoot, '2026-11-26', '2026-11-26T04:37:00.000Z')
+    expect(stale.rows).toBe(first.rows)
+    expect(stale.transition.retainedDates).toBe(1)
+    expect(stale.transition.deletedDates).toBe(0)
+    expect(readFileSync(baselineFile).equals(baselineCsv)).toBe(true)
+
     writeInputs(dataDir, (name, points) => {
       const rest = points.filter((point) => point.ts !== day(0))
-      if (name === 'price_usd') {
-        return rest.map((point) => (point.ts === day(2) ? { ...point, value: 3 } : point))
-      }
+      if (name === 'price_usd') return rest.map((point) => (point.ts === day(2) ? { ...point, value: 3 } : point))
       return rest
     })
-    const second = exportDwdBtcDaily({
-      dataDir,
-      outRoot,
-      releaseDate: '2026-11-26',
-      publishedAt: '2026-11-26T04:37:00.000Z',
-    })
+    const second = release(dataDir, outRoot, '2026-11-26', '2026-11-26T04:37:00.000Z')
     expect(second.status).toBe('revised')
-    expect(second.rows).toBe(first.rows)
+    expect(second.rows).toBe(first.rows - 1)
     expect(second.manifest.baseline.sha256.csv).toBe(first.manifest.baseline.sha256.csv)
+    expect(readFileSync(baselineFile).equals(baselineCsv)).toBe(true)
     expect(second.manifest.deltas).toHaveLength(1)
+    expect(second.manifest.deltas[0]?.batchId).toBe('2026-11-26.r1')
     const latest = readFileSync(join(outRoot, 'btc/dwd_btc_daily/full.csv'), 'utf8')
-    expect(latest.split('\n')[1]?.startsWith('2026-11-01')).toBe(true)
-    expect(second.quality.retainedDates).toBe(1)
+    expect(latest.includes('2026-11-01')).toBe(false)
     const packed = unzip(readFileSync(join(outRoot, 'btc/dwd_btc_daily/daily/2026-11-26/delta.zip')))
     const delta = parseDeltaCsv(packed.get('rows.csv')?.toString('utf8') ?? '')
-    expect(delta.rows.every((row) => row.op === 'upsert')).toBe(true)
+    expect(delta.rows.some((row) => row.op === 'delete' && row.dt === '2026-11-01')).toBe(true)
     const revisions = JSON.parse(packed.get('revisions.json')?.toString('utf8') ?? '[]') as { dt: string; fields: { name: string; old: string | null; new: string | null }[] }[]
     const priceChange = revisions.find((row) => row.dt === '2026-11-03')?.fields.find((field) => field.name === 'price_usd')
     expect(priceChange).toEqual({ name: 'price_usd', old: '0', new: '3' })
-    const again = exportDwdBtcDaily({
-      dataDir,
-      outRoot,
-      releaseDate: '2026-11-26',
-      publishedAt: '2026-11-26T05:00:00.000Z',
-    })
+    const again = release(dataDir, outRoot, '2026-11-26', '2026-11-26T05:00:00.000Z')
     expect(again.status).toBe('unchanged')
     expect(again.manifest.deltas).toHaveLength(1)
-    const rebuilt = applyDeltas(parseCsv(baselineCsv).rows, [delta.rows])
+    const rebuilt = applyDeltas(parseCsv(baselineCsv.toString('utf8')).rows, [delta.rows])
     expect(rebuilt.map((row) => row.dt)).toEqual(parseCsv(latest).rows.map((row) => row.dt))
     expect(rebuilt.map((row) => row.cells['price_usd'])).toEqual(parseCsv(latest).rows.map((row) => row.cells['price_usd']))
   })
@@ -178,16 +191,16 @@ describe('dwd_btc_daily 发布协议', () => {
     const dataDir = join(root, 'data')
     const outRoot = join(root, 'datasets')
     writeInputs(dataDir)
-    exportDwdBtcDaily({ dataDir, outRoot, releaseDate: '2026-11-25', publishedAt: '2026-11-25T15:00:00.000Z' })
+    release(dataDir, outRoot, '2026-11-25', '2026-11-25T15:00:00.000Z')
     writeInputs(dataDir, (name, points) => (
       name === 'price_usd' ? points.map((point) => (point.ts === day(2) ? { ...point, value: 4 } : point)) : points
     ))
-    exportDwdBtcDaily({ dataDir, outRoot, releaseDate: '2026-11-26', publishedAt: '2026-11-26T04:37:00.000Z' })
+    release(dataDir, outRoot, '2026-11-26', '2026-11-26T04:37:00.000Z')
     const firstZip = readFileSync(join(outRoot, 'btc/dwd_btc_daily/daily/2026-11-26/delta.zip'))
     writeInputs(dataDir, (name, points) => (
       name === 'price_usd' ? points.map((point) => (point.ts === day(2) ? { ...point, value: 8 } : point)) : points
     ))
-    const third = exportDwdBtcDaily({ dataDir, outRoot, releaseDate: '2026-11-26', publishedAt: '2026-11-26T06:00:00.000Z' })
+    const third = release(dataDir, outRoot, '2026-11-26', '2026-11-26T06:00:00.000Z')
     expect(third.manifest.deltas.map((delta) => delta.revision)).toEqual([1, 2])
     expect(readFileSync(join(outRoot, 'btc/dwd_btc_daily/daily/2026-11-26/delta.zip')).equals(firstZip)).toBe(true)
     expect(existsSync(join(outRoot, 'btc/dwd_btc_daily/daily/2026-11-26/r2/delta.zip'))).toBe(true)
@@ -210,12 +223,7 @@ describe('dwd_btc_daily 发布协议', () => {
     if (!source) throw new Error('测试夹具缺少来源')
     delete source.license
     writeFileSync(fees, JSON.stringify(parsed, null, 2))
-    const result = exportDwdBtcDaily({
-      dataDir,
-      outRoot,
-      releaseDate: '2026-11-25',
-      publishedAt: '2026-11-25T15:00:00.000Z',
-    })
+    const result = release(dataDir, outRoot, '2026-11-25', '2026-11-25T15:00:00.000Z')
     expect(result.withheld.map((column) => column.name)).toContain('total_fees_btc')
     expect(result.columns).toContain('price_usd')
     expect(result.columns).not.toContain('total_fees_btc')
@@ -223,5 +231,59 @@ describe('dwd_btc_daily 发布协议', () => {
     expect(license).toContain('CC BY-NC 4.0')
     expect(license).toContain('不约束 Signal 仓库里的代码')
     expect(license).toContain('不得把本数据集声明为 MIT')
+  })
+
+  it('父序列齐全但已发布净流入缺失时，按流入减流出补上', () => {
+    root = mkdtempSync(join(tmpdir(), 'signal-opendata-'))
+    const dataDir = join(root, 'data')
+    const outRoot = join(root, 'datasets')
+    writeInputs(dataDir)
+    const published = JSON.parse(readFileSync(join(dataDir, 'exchange-netflow.json'), 'utf8')) as {
+      points: { ts: number; value: number | null }[]
+    }
+    published.points = published.points.filter((point) => point.ts !== day(2))
+    writeFileSync(join(dataDir, 'exchange-netflow.json'), JSON.stringify(published))
+    const result = release(dataDir, outRoot, '2026-11-25', null)
+    const row = parseCsv(readFileSync(join(outRoot, 'btc/dwd_btc_daily/full.csv'), 'utf8')).rows.find((item) => item.dt === '2026-11-03')
+    expect(row?.cells['exchange_netflow_btc']).toBe('0')
+    expect(result.quality.netflow.filledFromParents).toBe(1)
+    expect(result.quality.netflow.omittedDespiteParents).toBe(0)
+    expect(result.manifest.baseline.publishedAt).toBeNull()
+  })
+
+  it('首次正式发布时间只盖一次，导出失败不改已有文件', () => {
+    root = mkdtempSync(join(tmpdir(), 'signal-opendata-'))
+    const dataDir = join(root, 'data')
+    const outRoot = join(root, 'datasets')
+    writeInputs(dataDir)
+    const draft = release(dataDir, outRoot, '2026-11-25', null)
+    expect(draft.status).toBe('created')
+    const baseline = readFileSync(join(outRoot, 'btc/dwd_btc_daily/baseline/full.csv'))
+    const full = readFileSync(join(outRoot, 'btc/dwd_btc_daily/full.csv'))
+    const stamped = exportDwdBtcDaily({
+      dataDir,
+      outRoot,
+      releaseDate: '2026-11-25',
+      generatedAt: '2026-11-25T04:37:00.000Z',
+      publishedAt: '2026-11-25T04:37:00.000Z',
+    })
+    expect(stamped.status).toBe('published')
+    expect(stamped.manifest.baseline.publishedAt).toBe('2026-11-25T04:37:00.000Z')
+    expect(readFileSync(join(outRoot, 'btc/dwd_btc_daily/baseline/full.csv')).equals(baseline)).toBe(true)
+    expect(readFileSync(join(outRoot, 'btc/dwd_btc_daily/full.csv')).equals(full)).toBe(true)
+    const later = exportDwdBtcDaily({
+      dataDir,
+      outRoot,
+      releaseDate: '2026-11-26',
+      generatedAt: '2026-11-26T04:37:00.000Z',
+      publishedAt: '2026-11-26T04:37:00.000Z',
+    })
+    expect(later.status).toBe('unchanged')
+    expect(later.manifest.baseline.publishedAt).toBe('2026-11-25T04:37:00.000Z')
+
+    rmSync(dataDir, { recursive: true, force: true })
+    expect(() => release(dataDir, outRoot, '2026-11-26', '2026-11-26T05:00:00.000Z')).toThrow(/没有可开放的字段/)
+    expect(readFileSync(join(outRoot, 'btc/dwd_btc_daily/full.csv')).equals(full)).toBe(true)
+    expect(readFileSync(join(outRoot, 'btc/dwd_btc_daily/baseline/full.csv')).equals(baseline)).toBe(true)
   })
 })

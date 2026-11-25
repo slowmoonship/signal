@@ -49,6 +49,14 @@ export function DatasetDetailView({ detail }: { detail: DatasetDetail }) {
                   零值 {quality?.zeros.toLocaleString('zh-CN') ?? '—'}
                 </div>
                 <div>
+                  覆盖不足 {quality?.coverageDays.toLocaleString('zh-CN') ?? '—'} · 区间内缺失{' '}
+                  {quality?.internalMissing.toLocaleString('zh-CN') ?? '—'} · 较表内最新日期滞后{' '}
+                  {quality?.lagDays.toLocaleString('zh-CN') ?? '—'}
+                </div>
+                {(quality?.notes ?? []).map((note) => (
+                  <div key={note}>{note}</div>
+                ))}
+                <div>
                   {quality?.firstDt ?? '—'} – {quality?.lastDt ?? '—'}
                   {quality?.ingestedAt ? ` · 采集 ${formatUtcDateTime(quality.ingestedAt)} UTC` : ' · 采集时间未恢复'}
                   {quality?.stale ? ' · 待更新' : ''}

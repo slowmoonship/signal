@@ -43,8 +43,12 @@ function PublishedRow({ item }: { item: Extract<DatasetCard, { status: 'publishe
         <Fact label="颗粒度" value={item.grainZh} />
         <Fact label="历史覆盖" value={coverage} />
         <Fact label="记录数" value={item.rows.toLocaleString('zh-CN')} />
-        <Fact label="字段数" value={String(item.fields)} />
-        <Fact label="最后更新" value={`${formatUtcDateTime(item.updatedAt)} UTC`} />
+        <Fact label="列数" value={`${item.columns} 列，含主键 dt 与 ${item.businessFields} 个业务字段`} />
+        <Fact
+          label="实际发布时间"
+          value={item.publishedAt ? `${formatUtcDateTime(item.publishedAt)} UTC` : '尚未正式发布'}
+        />
+        <Fact label="本地生成时间" value={`${formatUtcDateTime(item.generatedAt)} UTC`} />
         <Fact label="更新频率" value={item.frequencyZh} />
         <Fact label="文件大小" value={`CSV ${formatBytes(item.bytes.csv)} · Parquet ${formatBytes(item.bytes.parquet)}`} />
         <Fact label="数据许可" value={item.license.summaryZh} />

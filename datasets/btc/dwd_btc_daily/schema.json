@@ -1,5 +1,7 @@
 {
   "dataset": "dwd_btc_daily",
+  "columnCount": 16,
+  "businessFieldCount": 15,
   "nameZh": "BTC 日频基础数据",
   "nameEn": "BTC daily fundamentals",
   "grainZh": "BTC 网络 × UTC 自然日",
