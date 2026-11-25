@@ -283,6 +283,28 @@ describe('差值派生', () => {
     expect(store.readPoints('exchange-netflow').map((p) => p.value)).toEqual([6, null])
   })
 
+  it('live 发布时把流入和流出父序列落盘，不用净流入反推', async () => {
+    const ts = days(2)
+    const publishDir = join(dir, 'published')
+    mkdirSync(publishDir)
+    const outcome = await ingestMetric(netflow, {
+      asset: 'btc',
+      store,
+      ctx: ctx(),
+      logger: silentLogger,
+      publishDir,
+      adapters: [
+        adapter({ provider: 'coin-metrics', metrics: ['FlowInExNtv'], contract: BTC_DAY, points: [{ ts: at(ts, 0), value: 10 }, { ts: at(ts, 1), value: null }] }),
+        adapter({ provider: 'coin-metrics', metrics: ['FlowOutExNtv'], contract: BTC_DAY, points: [{ ts: at(ts, 0), value: 4 }, { ts: at(ts, 1), value: 3 }] }),
+      ],
+    })
+    expect(outcome.status).toBe('ok')
+    const inflow = JSON.parse(readFileSync(join(publishDir, 'sources/FlowInExNtv.json'), 'utf8')) as { points: { value: number | null }[] }
+    const outflow = JSON.parse(readFileSync(join(publishDir, 'sources/FlowOutExNtv.json'), 'utf8')) as { points: { value: number | null }[] }
+    expect(inflow.points.map((point) => point.value)).toEqual([10, null])
+    expect(outflow.points.map((point) => point.value)).toEqual([4, 3])
+  })
+
   it('一侧完全取不到时整体失败，不用残缺数据出曲线', async () => {
     const outcome = await ingestMetric(netflow, {
       asset: 'btc',

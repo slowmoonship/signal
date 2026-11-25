@@ -40,16 +40,22 @@ Next.js 15 (App Router) · TypeScript · Tailwind CSS v4 · Vitest · npm worksp
 
 ```
 apps/web ──→ packages/metrics ←── packages/ingest
+                     ↑
+             packages/opendata
 ```
 
-1. `packages/metrics` 是**唯一事实源**（类型 + 指标注册表 + 派生计算）。三个包都依赖它。
-2. **`apps/web` 不得 import `packages/ingest`**，不得直连任何外部 API，页面只读 `public/data/*.json`。
-3. **`packages/ingest` 不得 import `apps/web`**，不得感知前端存在。
+1. `packages/metrics` 是**唯一事实源**（类型 + 指标注册表 + 派生计算）。web、ingest、opendata 都依赖它。
+2. **`apps/web` 不得 import `packages/ingest` 或 `packages/opendata`**，不得直连任何外部 API。
+   页面只读 `public/data/*.json` 和已经生成的 `datasets/catalog.json`。
+3. **`packages/ingest` 不得 import `apps/web` 或 `packages/opendata`**，不得感知前端存在。
+   `packages/opendata` 只依赖 `packages/metrics`，从已经发布的快照导出，不再请求上游。
 4. 任何一方**硬编码指标列表**都是 bug。指标只能通过 `packages/metrics` 的 `defineMetric` 定义。
 5. 页面的数据新鲜度上限 = 抓取频率（日更）。**不要引入实时轮询、SSE、WebSocket、客户端轮询。**
 6. 站点是**纯静态导出**（`output: 'export'`，ADR-024）：没有服务端运行时，
    没有 middleware，没有 API 路由。`public/data/*.json` 在**构建期**被读进 HTML，
    运行时不再有任何数据请求。
+7. `public/data/sources/` 是采集时留下的父序列，不是注册指标。`data:verify` 只检查顶层 JSON。
+8. `datasets/` 是开放数据的唯一入库副本。构建时镜像到 `apps/web/public/datasets/`，那份不入库。
 
 ## 开发纪律
 

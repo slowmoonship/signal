@@ -97,6 +97,14 @@ describe('GitHub Actions 工作流文件', () => {
     expect(publish?.src).toMatch(/cancel-in-progress:\s*false/)
   })
 
+  it('开放数据导出失败不挡住站点，也不把半份文件提交进去', () => {
+    const publish = files.find((f) => f.name === 'publish.yml')
+    expect(publish?.src).toContain('npm run opendata:export')
+    expect(publish?.src).toMatch(/id:\s*opendata[\s\S]*continue-on-error:\s*true/)
+    expect(publish?.src).toContain('steps.opendata.outcome')
+    expect(publish?.src).toContain('git add datasets')
+  })
+
   it('数据推送用默认 GITHUB_TOKEN（它不会再次触发工作流）', () => {
     const publish = files.find((f) => f.name === 'publish.yml')
     if (!publish) return

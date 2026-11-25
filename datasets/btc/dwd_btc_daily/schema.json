@@ -1,0 +1,735 @@
+{
+  "dataset": "dwd_btc_daily",
+  "nameZh": "BTC 日频基础数据",
+  "nameEn": "BTC daily fundamentals",
+  "grainZh": "BTC 网络 × UTC 自然日",
+  "grainEn": "BTC network by UTC calendar day",
+  "primaryKey": [
+    "dt"
+  ],
+  "nullEncoding": {
+    "csv": "empty field",
+    "parquet": "null",
+    "zero": "a real zero, never a substitute for null"
+  },
+  "jsonSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "dwd_btc_daily",
+    "type": "object",
+    "required": [
+      "dt"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "dt": {
+        "type": "string",
+        "format": "date",
+        "description": "UTC calendar date, primary key"
+      },
+      "price_usd": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Arithmetic mean of reference-exchange USD quotes inside the UTC day. A daily reference average, not an exchange close and not the US-equity-close print."
+      },
+      "market_cap_usd": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Coin Metrics circulating market cap as published. Not recomputed from this table’s price and supply."
+      },
+      "circulating_supply_btc": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Last observation of the UTC day, not a daily mean. It is still aligned to the calendar day and is not the later point-in-time table."
+      },
+      "active_addresses": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Distinct addresses that appeared in a transaction input or output that day. Not a count of people."
+      },
+      "tx_count": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Confirmed transactions that day, not the amount of BTC moved."
+      },
+      "block_count": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Blocks whose timestamp falls in the UTC day."
+      },
+      "hashrate_hs": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "The upstream HashRate is in TH/s. Signal multiplies by 10^12 and stores H/s. Values above 2^53 keep the same binary64 value as the site JSON."
+      },
+      "issuance_btc": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Miner issuance: block subsidy only. Transaction fees are not included."
+      },
+      "issuance_usd": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Issuance valued in USD. Fees are excluded. This is not total miner revenue."
+      },
+      "total_fees_btc": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Sum of transaction fees that day, in BTC. Not added to issuance."
+      },
+      "exchange_inflow_btc": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "BTC the provider labels as flowing into exchange addresses that day. The cluster is not an on-chain fact. It is not inferred from netflow."
+      },
+      "exchange_outflow_btc": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "BTC the provider labels as flowing out of exchange addresses that day. The cluster is not an on-chain fact. It is not inferred from netflow."
+      },
+      "exchange_netflow_btc": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "FlowInExNtv minus FlowOutExNtv. A missing parent makes the day null. Positive means net inflow under that clustering."
+      },
+      "exchange_balance_btc": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Balance the provider attributes to exchange addresses. The cluster is not an on-chain fact."
+      },
+      "mvrv": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Coin Metrics CapMVRVCur. The free tier does not publish realised cap itself, and this column does not invent it."
+      }
+    }
+  },
+  "fields": [
+    {
+      "name": "price_usd",
+      "logicalType": "usd",
+      "storageType": "double",
+      "nullable": true,
+      "unit": "usd",
+      "aggregation": "mean",
+      "window": "calendar-day-utc",
+      "descriptionZh": "BTC 以美元计的日均价，每个 UTC 自然日一个点。",
+      "descriptionEn": "Daily average BTC price in US dollars, one point per UTC day.",
+      "methodologyZh": "Coin Metrics 依据其参考交易所行情聚合出的 00:00–24:00 UTC 区间内全部美元报价的算术平均。既不是收盘价，也不是成交量加权价。",
+      "methodologyEn": "Arithmetic mean of the reference-exchange USD quotes within 00:00–24:00 UTC, aggregated by Coin Metrics from its reference exchange feed. It is not a closing price and not a volume-weighted average.",
+      "noteZh": "UTC 自然日内参考交易所美元报价的算术平均，是日均参考价，不是交易所收盘价，也不是美股收盘时刻的价格。",
+      "noteEn": "Arithmetic mean of reference-exchange USD quotes inside the UTC day. A daily reference average, not an exchange close and not the US-equity-close print.",
+      "labelSemantics": "n/a",
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD",
+          "endpoint": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=PriceUSD&frequency=1d",
+          "auth": "none",
+          "labelConfidence": "verified",
+          "license": {
+            "name": "CC BY-NC 4.0",
+            "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+          }
+        }
+      ],
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "attribution": "Coin Metrics",
+        "redistribution": "noncommercial",
+        "commercialUse": "prohibited",
+        "codeLicense": "separate"
+      }
+    },
+    {
+      "name": "market_cap_usd",
+      "logicalType": "usd",
+      "storageType": "double",
+      "nullable": true,
+      "unit": "usd",
+      "aggregation": "last",
+      "window": "calendar-day-utc",
+      "descriptionZh": "按当日价格计算的流通中 BTC 总量市值。",
+      "descriptionEn": "The circulating BTC supply valued at the price of the same day.",
+      "methodologyZh": "由 Coin Metrics 给出，为流通量 × 该 UTC 自然日最后观测价格。此处原样展示：Signal 不用自己的供应量与价格序列重算，因此末位数字可能与\"流通量 × 价格\"略有出入。",
+      "methodologyEn": "Published by Coin Metrics as circulating supply × price at the last observation of the UTC day. Shown here unmodified: Signal does not recompute it from its own supply and price series, so it may differ in the last digits from Supply × Price.",
+      "noteZh": "沿用 Coin Metrics 已发布的流通市值，不用本表的价格和流通量重算。",
+      "noteEn": "Coin Metrics circulating market cap as published. Not recomputed from this table’s price and supply.",
+      "labelSemantics": "n/a",
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD",
+          "endpoint": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=CapMrktCurUSD&frequency=1d",
+          "auth": "none",
+          "labelConfidence": "verified",
+          "license": {
+            "name": "CC BY-NC 4.0",
+            "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+          }
+        }
+      ],
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "attribution": "Coin Metrics",
+        "redistribution": "noncommercial",
+        "commercialUse": "prohibited",
+        "codeLicense": "separate"
+      }
+    },
+    {
+      "name": "circulating_supply_btc",
+      "logicalType": "btc",
+      "storageType": "double",
+      "nullable": true,
+      "unit": "btc",
+      "aggregation": "last",
+      "window": "point",
+      "descriptionZh": "截至当日已挖出的 BTC 总量，由数据源统计。",
+      "descriptionEn": "The total BTC mined so far, as tracked by the source.",
+      "methodologyZh": "区块补贴产出的累计计数，取自数据源的日频序列，按每个 UTC 自然日的最后观测值记录。这是\"存在多少枚币\"的计数，不是估值。",
+      "methodologyEn": "Cumulative count of block subsidy outputs, taken from the source’s daily series and reported as the last observation of each UTC day. This is a count of coins that exist, not a valuation.",
+      "noteZh": "该 UTC 日的最后观测，不是日均。它仍按自然日对齐，不是后续时点采样表里的采样。",
+      "noteEn": "Last observation of the UTC day, not a daily mean. It is still aligned to the calendar day and is not the later point-in-time table.",
+      "labelSemantics": "n/a",
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur",
+          "endpoint": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=SplyCur&frequency=1d",
+          "auth": "none",
+          "labelConfidence": "verified",
+          "license": {
+            "name": "CC BY-NC 4.0",
+            "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+          }
+        }
+      ],
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "attribution": "Coin Metrics",
+        "redistribution": "noncommercial",
+        "commercialUse": "prohibited",
+        "codeLicense": "separate"
+      }
+    },
+    {
+      "name": "active_addresses",
+      "logicalType": "count",
+      "storageType": "double",
+      "nullable": true,
+      "unit": "count",
+      "aggregation": "sum",
+      "window": "calendar-day-utc",
+      "descriptionZh": "当日有发送或接收交易的去重地址数量，用来粗略反映当天有多少独立参与方在使用这条链。",
+      "descriptionEn": "Distinct addresses that sent or received a transaction that day. A rough read on how many independent parties used the network.",
+      "methodologyZh": "按 UTC 自然日统计的去重地址数：某地址当日只要出现在任一确认交易的输入或输出中，当天就计一次。它不区分该地址当日转的是 1 聪还是一大笔余额。",
+      "methodologyEn": "Distinct address count per UTC day: an address counts once for the day if it appears as an input or an output address in any transaction confirmed that day. Reported by the source as a daily count. One address is still one address whether it moved one satoshi or a large balance.",
+      "noteZh": "当日出现在交易输入或输出中的去重地址数，不是真实用户数。",
+      "noteEn": "Distinct addresses that appeared in a transaction input or output that day. Not a count of people.",
+      "labelSemantics": "n/a",
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt",
+          "endpoint": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=AdrActCnt&frequency=1d",
+          "auth": "none",
+          "labelConfidence": "verified",
+          "license": {
+            "name": "CC BY-NC 4.0",
+            "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+          }
+        }
+      ],
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "attribution": "Coin Metrics",
+        "redistribution": "noncommercial",
+        "commercialUse": "prohibited",
+        "codeLicense": "separate"
+      }
+    },
+    {
+      "name": "tx_count",
+      "logicalType": "count",
+      "storageType": "double",
+      "nullable": true,
+      "unit": "count",
+      "aggregation": "sum",
+      "window": "calendar-day-utc",
+      "descriptionZh": "当日确认的交易笔数。这里数的是交易条数，不是转账的币量。",
+      "descriptionEn": "Transactions confirmed that day. A count of records, not of coins moved.",
+      "methodologyZh": "确认时间落在该 UTC 自然日内的交易笔数。不含未确认交易，也不含被内存池丢弃的交易。它不是 BTC 转账量，也不是未花费输出个数。",
+      "methodologyEn": "Count of transactions whose confirmation falls inside the UTC day. Excludes unconfirmed transactions and transactions that were dropped from the mempool. Not transaction volume in BTC, and not the number of unspent outputs.",
+      "noteZh": "当日确认的交易笔数，不是转账的 BTC 数量。",
+      "noteEn": "Confirmed transactions that day, not the amount of BTC moved.",
+      "labelSemantics": "n/a",
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt",
+          "endpoint": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=TxCnt&frequency=1d",
+          "auth": "none",
+          "labelConfidence": "verified",
+          "license": {
+            "name": "CC BY-NC 4.0",
+            "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+          }
+        }
+      ],
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "attribution": "Coin Metrics",
+        "redistribution": "noncommercial",
+        "commercialUse": "prohibited",
+        "codeLicense": "separate"
+      }
+    },
+    {
+      "name": "block_count",
+      "logicalType": "blocks",
+      "storageType": "double",
+      "nullable": true,
+      "unit": "blocks",
+      "aggregation": "sum",
+      "window": "calendar-day-utc",
+      "descriptionZh": "当日挖出的区块数。",
+      "descriptionEn": "Blocks mined that day.",
+      "methodologyZh": "区块时间戳落在该 UTC 自然日内的区块数。长期来看每天接近 144 个；偏低说明有区块没挖出来，或该日在边界处被截断。",
+      "methodologyEn": "Count of blocks whose block timestamp falls inside the UTC day. Long-run this sits near 144 per day; a shortfall means blocks were missed or the day was cut short at the boundary.",
+      "noteZh": "区块时间戳落在该 UTC 日的区块数。",
+      "noteEn": "Blocks whose timestamp falls in the UTC day.",
+      "labelSemantics": "n/a",
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt",
+          "endpoint": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=BlkCnt&frequency=1d",
+          "auth": "none",
+          "labelConfidence": "verified",
+          "license": {
+            "name": "CC BY-NC 4.0",
+            "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+          }
+        }
+      ],
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "attribution": "Coin Metrics",
+        "redistribution": "noncommercial",
+        "commercialUse": "prohibited",
+        "codeLicense": "separate"
+      }
+    },
+    {
+      "name": "hashrate_hs",
+      "logicalType": "hashrate",
+      "storageType": "double",
+      "nullable": true,
+      "unit": "hashrate",
+      "aggregation": "mean",
+      "window": "calendar-day-utc",
+      "descriptionZh": "维护这条网络所需的总算力，单位为每秒哈希次数。算力随新增硬件上升，随老旧设备退出挖矿而下降。",
+      "descriptionEn": "The total computing power securing the network, in hashes per second. It rises when hardware is added and decays as older hardware is retired.",
+      "methodologyZh": "取数据源算力估计的日均值，并换算为每秒哈希次数：该数据源以 TH/s 发布，Signal 乘以 10¹²——原始值大约是十亿这个数量级，只有换算之后才能与其他算力口径比较。该估计本身是模型推导的：由出块难度所隐含的工作量与实际出块间隔反推算力，因此一段运气特别好或特别差的出块会让它偏移。它与 mempool.space 的难度调整预估不是同一口径——后者假设未来一个调整周期内算力恒定。",
+      "methodologyEn": "Daily mean of the source’s hashrate estimate, converted to hashes per second. The source reports TH/s, so Signal multiplies by 10¹² — the value as published is roughly a billion, and only after conversion is it comparable with other hashrate figures. The estimate itself is model-based: it infers hashrate from the work implied by block difficulty and the observed block interval, so a stretch of unusually lucky or unlucky blocks shifts it. Not the same measure as mempool.space’s difficulty-adjustment projection, which assumes a fixed hashrate over the coming retarget window.",
+      "noteZh": "上游 HashRate 以 TH/s 发布，Signal 乘以 10¹² 后记为 H/s。这是单位换算，不是另一条序列。超过 2^53 的值与站内 JSON 一样，只保留二进制双精度能表示的值。",
+      "noteEn": "The upstream HashRate is in TH/s. Signal multiplies by 10^12 and stores H/s. Values above 2^53 keep the same binary64 value as the site JSON.",
+      "labelSemantics": "n/a",
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate",
+          "endpoint": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=HashRate&frequency=1d",
+          "auth": "none",
+          "labelConfidence": "verified",
+          "license": {
+            "name": "CC BY-NC 4.0",
+            "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+          }
+        }
+      ],
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "attribution": "Coin Metrics",
+        "redistribution": "noncommercial",
+        "commercialUse": "prohibited",
+        "codeLicense": "separate"
+      }
+    },
+    {
+      "name": "issuance_btc",
+      "logicalType": "btc",
+      "storageType": "double",
+      "nullable": true,
+      "unit": "btc",
+      "aggregation": "sum",
+      "window": "calendar-day-utc",
+      "descriptionZh": "当日区块奖励新发行的 BTC，单位 BTC。不含交易手续费，手续费单列在\"手续费总额\"。",
+      "descriptionEn": "Newly issued BTC from block rewards in a day, in BTC. Transaction fees are not included; they show up under Total Fees.",
+      "methodologyZh": "该 UTC 自然日挖出的每个区块的补贴之和：2012-11-28 减半前每块 50 BTC，其后 25，2016-07-09 后 12.5，2020-05-11 后 6.25，2024-04-20 后 3.125。每个区块只计一次补贴，与其中打包了多少笔交易无关。",
+      "methodologyEn": "Sum of the subsidy of every block mined in the UTC day: 50 BTC per block before the 2012-11-28 halving, 25 until 2016-07-09, 12.5 until 2020-05-11, 6.25 until 2024-04-20, and 3.125 since. One subsidy per block no matter how many transactions the block carries.",
+      "noteZh": "矿工发行收入，只计区块补贴，不含交易手续费。",
+      "noteEn": "Miner issuance: block subsidy only. Transaction fees are not included.",
+      "labelSemantics": "n/a",
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotNtv",
+          "endpoint": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=IssTotNtv&frequency=1d",
+          "auth": "none",
+          "labelConfidence": "verified",
+          "license": {
+            "name": "CC BY-NC 4.0",
+            "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+          }
+        }
+      ],
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "attribution": "Coin Metrics",
+        "redistribution": "noncommercial",
+        "commercialUse": "prohibited",
+        "codeLicense": "separate"
+      }
+    },
+    {
+      "name": "issuance_usd",
+      "logicalType": "usd",
+      "storageType": "double",
+      "nullable": true,
+      "unit": "usd",
+      "aggregation": "sum",
+      "window": "calendar-day-utc",
+      "descriptionZh": "当日新发行 BTC 按当日价格折算的美元金额。不含交易手续费。",
+      "descriptionEn": "The value of newly issued BTC at that day’s price, in US dollars. Transaction fees are not included.",
+      "methodologyZh": "该 UTC 自然日的发行量 × 同日美元日均价，由数据源聚合给出。这里用的是与\"价格\"指标相同的日均价，因此并不是逐个区块在其出块时刻的估值。",
+      "methodologyEn": "Issued BTC for the UTC day × the daily mean USD price for the same day, aggregated by the source. It uses the same daily mean price as the Price metric, so it is not a valuation of each block at the moment it was mined.",
+      "noteZh": "发行收入的美元计价，同样不含手续费。不是矿工总收入。",
+      "noteEn": "Issuance valued in USD. Fees are excluded. This is not total miner revenue.",
+      "labelSemantics": "n/a",
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD",
+          "endpoint": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=IssTotUSD&frequency=1d",
+          "auth": "none",
+          "labelConfidence": "verified",
+          "license": {
+            "name": "CC BY-NC 4.0",
+            "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+          }
+        }
+      ],
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "attribution": "Coin Metrics",
+        "redistribution": "noncommercial",
+        "commercialUse": "prohibited",
+        "codeLicense": "separate"
+      }
+    },
+    {
+      "name": "total_fees_btc",
+      "logicalType": "btc",
+      "storageType": "double",
+      "nullable": true,
+      "unit": "btc",
+      "aggregation": "sum",
+      "window": "calendar-day-utc",
+      "descriptionZh": "当日全部用户支付的交易手续费总额，单位 BTC。手续费归出块方所有，是矿工收入中取决于需求而非补贴的那一部分。",
+      "descriptionEn": "Fees paid by all users in a day, in BTC. Fees go to whoever mines the block, so this is the part of miner revenue that depends on demand rather than on the subsidy.",
+      "methodologyZh": "该 UTC 自然日确认的每笔交易 fee 字段求和，单位 BTC（数据源以 BTC 而非聪计价）。按交易计一次：一笔含多个输出的交易也只付一次手续费。不含区块补贴。",
+      "methodologyEn": "Sum of the fee field of every transaction confirmed that UTC day, in BTC — the source reports fees in BTC, not satoshis. Counted once per transaction: a transaction with many outputs still pays its fee once. Excludes the block subsidy.",
+      "noteZh": "当日交易手续费合计，单位 BTC。不与发行收入相加。",
+      "noteEn": "Sum of transaction fees that day, in BTC. Not added to issuance.",
+      "labelSemantics": "n/a",
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv",
+          "endpoint": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=FeeTotNtv&frequency=1d",
+          "auth": "none",
+          "labelConfidence": "verified",
+          "license": {
+            "name": "CC BY-NC 4.0",
+            "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+          }
+        }
+      ],
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "attribution": "Coin Metrics",
+        "redistribution": "noncommercial",
+        "commercialUse": "prohibited",
+        "codeLicense": "separate"
+      }
+    },
+    {
+      "name": "exchange_inflow_btc",
+      "logicalType": "btc",
+      "storageType": "double",
+      "nullable": true,
+      "unit": "btc",
+      "aggregation": "sum",
+      "window": "calendar-day-utc",
+      "descriptionZh": "数据商标成交易所地址的当日流入。聚类标签不是可直接验证的链上事实。不能由净流入反推。",
+      "descriptionEn": "BTC the provider labels as flowing into exchange addresses that day. The cluster is not an on-chain fact. It is not inferred from netflow.",
+      "methodologyZh": "数据商标成交易所地址的当日流入。聚类标签不是可直接验证的链上事实。不能由净流入反推。",
+      "methodologyEn": "BTC the provider labels as flowing into exchange addresses that day. The cluster is not an on-chain fact. It is not inferred from netflow.",
+      "noteZh": "数据商标成交易所地址的当日流入。聚类标签不是可直接验证的链上事实。不能由净流入反推。",
+      "noteEn": "BTC the provider labels as flowing into exchange addresses that day. The cluster is not an on-chain fact. It is not inferred from netflow.",
+      "labelSemantics": "provider exchange-address cluster labels",
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv",
+          "endpoint": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=FlowInExNtv&frequency=1d",
+          "auth": "none",
+          "labelConfidence": "heuristic",
+          "license": {
+            "name": "CC BY-NC 4.0",
+            "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+          }
+        }
+      ],
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "attribution": "Coin Metrics",
+        "redistribution": "noncommercial",
+        "commercialUse": "prohibited",
+        "codeLicense": "separate"
+      }
+    },
+    {
+      "name": "exchange_outflow_btc",
+      "logicalType": "btc",
+      "storageType": "double",
+      "nullable": true,
+      "unit": "btc",
+      "aggregation": "sum",
+      "window": "calendar-day-utc",
+      "descriptionZh": "数据商标成交易所地址的当日流出。聚类标签不是可直接验证的链上事实。不能由净流入反推。",
+      "descriptionEn": "BTC the provider labels as flowing out of exchange addresses that day. The cluster is not an on-chain fact. It is not inferred from netflow.",
+      "methodologyZh": "数据商标成交易所地址的当日流出。聚类标签不是可直接验证的链上事实。不能由净流入反推。",
+      "methodologyEn": "BTC the provider labels as flowing out of exchange addresses that day. The cluster is not an on-chain fact. It is not inferred from netflow.",
+      "noteZh": "数据商标成交易所地址的当日流出。聚类标签不是可直接验证的链上事实。不能由净流入反推。",
+      "noteEn": "BTC the provider labels as flowing out of exchange addresses that day. The cluster is not an on-chain fact. It is not inferred from netflow.",
+      "labelSemantics": "provider exchange-address cluster labels",
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv",
+          "endpoint": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=FlowOutExNtv&frequency=1d",
+          "auth": "none",
+          "labelConfidence": "heuristic",
+          "license": {
+            "name": "CC BY-NC 4.0",
+            "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+          }
+        }
+      ],
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "attribution": "Coin Metrics",
+        "redistribution": "noncommercial",
+        "commercialUse": "prohibited",
+        "codeLicense": "separate"
+      }
+    },
+    {
+      "name": "exchange_netflow_btc",
+      "logicalType": "btc",
+      "storageType": "double",
+      "nullable": true,
+      "unit": "btc",
+      "aggregation": "sum",
+      "window": "calendar-day-utc",
+      "descriptionZh": "按数据源标注为交易所的地址流入的 BTC，减去流出的部分。净值为正表示按该标注口径有 BTC 净流入交易所。",
+      "descriptionEn": "BTC moving into addresses the source labels as exchanges, minus BTC moving out, per day. Positive means net movement onto exchanges under that labelling.",
+      "methodologyZh": "FlowInExNtv(t) − FlowOutExNtv(t)，按 UTC 自然日求和，单位 BTC，由 Signal 用两条已发布的上游序列相减得到。哪些地址算交易所地址，由数据商自己的聚类决定，因此\"交易所\"与\"其他持有者\"的划分沿用该数据商的归类方式，而非链上可查的事实。任一序列当天缺失，该天记为 null。",
+      "methodologyEn": "FlowInExNtv(t) − FlowOutExNtv(t), summed over the UTC day, in BTC. Computed by Signal from two published source series. Which addresses count as exchange addresses is the source provider’s own clustering, so the split between \"exchange\" and \"other holder\" follows that provider’s classification rather than anything the chain itself records. Where either series is missing a day, that day is null.",
+      "noteZh": "FlowInExNtv − FlowOutExNtv。任一父序列当天缺失则为空。正数表示按该聚类净流入。",
+      "noteEn": "FlowInExNtv minus FlowOutExNtv. A missing parent makes the day null. Positive means net inflow under that clustering.",
+      "labelSemantics": "provider exchange-address cluster labels",
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv",
+          "endpoint": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=FlowInExNtv&frequency=1d",
+          "auth": "none",
+          "labelConfidence": "heuristic",
+          "license": {
+            "name": "CC BY-NC 4.0",
+            "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+          }
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv",
+          "endpoint": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=FlowOutExNtv&frequency=1d",
+          "auth": "none",
+          "labelConfidence": "heuristic",
+          "license": {
+            "name": "CC BY-NC 4.0",
+            "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+          }
+        }
+      ],
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "attribution": "Coin Metrics",
+        "redistribution": "noncommercial",
+        "commercialUse": "prohibited",
+        "codeLicense": "separate"
+      }
+    },
+    {
+      "name": "exchange_balance_btc",
+      "logicalType": "btc",
+      "storageType": "double",
+      "nullable": true,
+      "unit": "btc",
+      "aggregation": "last",
+      "window": "calendar-day-utc",
+      "descriptionZh": "数据源标注为交易所的地址所持有的 BTC 存量。常见用法是观察有多少流通筹码放在交易所托管。",
+      "descriptionEn": "BTC held by the addresses the source labels as exchanges, as of each day. A common way to watch how much of the float sits in exchange custody.",
+      "methodologyZh": "数据源标注为交易所的地址余额之和，取每个 UTC 自然日的最后观测值，单位 BTC。地址归属来自数据商的聚类标注；数据商修订地址表时归属会变，早期数值也会被一并重述。",
+      "methodologyEn": "Sum of the balances of the source’s exchange-labelled addresses, as the last observation of each UTC day, in BTC. Address-to-exchange attribution comes from the provider’s cluster labels; it changes when the provider revises its address list, and such revisions also restate earlier values.",
+      "noteZh": "数据商标成交易所地址的持币量。聚类标签不是可直接验证的链上事实。",
+      "noteEn": "Balance the provider attributes to exchange addresses. The cluster is not an on-chain fact.",
+      "labelSemantics": "provider exchange-address cluster labels",
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv",
+          "endpoint": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=SplyExNtv&frequency=1d",
+          "auth": "none",
+          "labelConfidence": "heuristic",
+          "license": {
+            "name": "CC BY-NC 4.0",
+            "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+          }
+        }
+      ],
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "attribution": "Coin Metrics",
+        "redistribution": "noncommercial",
+        "commercialUse": "prohibited",
+        "codeLicense": "separate"
+      }
+    },
+    {
+      "name": "mvrv",
+      "logicalType": "index",
+      "storageType": "double",
+      "nullable": true,
+      "unit": "index",
+      "aggregation": "last",
+      "window": "calendar-day-utc",
+      "descriptionZh": "流通市值除以已实现市值。大于 1 表示当前价格高于现存这批币平均的取得成本，小于 1 表示低于。这是个估值比值，不是收益预测。",
+      "descriptionEn": "Circulating market cap divided by realised market cap. Above 1 means the current price is above what the coins in circulation cost, on average, to acquire; below 1 means it is below. It is a valuation ratio, not a return forecast.",
+      "methodologyZh": "由 Coin Metrics 以 CapMVRVCur 给出：流通量 × 当前价格，除以已实现市值。已实现市值按每枚币最后一次移动时的价格逐枚累加，因此这个比值回答的是今天的价格离持有者实际付出的成本有多远，而不是价格还能涨到多高。免 key 接口不返回 CapRealUSD 本身。链上平均成本用流通市值除以 CapMVRVCur 再除以流通量，就是这个定义，不是市场价格的均线。",
+      "methodologyEn": "Published by Coin Metrics as CapMVRVCur: circulating supply × current price, divided by realised cap. Realised cap is accumulated as supply times price at the time each coin is last moved, so the ratio answers \"how far is today’s price from what holders actually paid\", not \"how high can price go\". The free API does not return CapRealUSD itself. The dollar cost published as btc-realized-price is circulating market cap divided by CapMVRVCur and by circulating supply, which is that definition. It is not a moving average of the market price.",
+      "noteZh": "Coin Metrics 的 CapMVRVCur。免 key 层不提供已实现市值本身，本列不反推那个数。",
+      "noteEn": "Coin Metrics CapMVRVCur. The free tier does not publish realised cap itself, and this column does not invent it.",
+      "labelSemantics": "n/a",
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur",
+          "endpoint": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=CapMVRVCur&frequency=1d",
+          "auth": "none",
+          "labelConfidence": "verified",
+          "license": {
+            "name": "CC BY-NC 4.0",
+            "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+          }
+        }
+      ],
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "attribution": "Coin Metrics",
+        "redistribution": "noncommercial",
+        "commercialUse": "prohibited",
+        "codeLicense": "separate"
+      }
+    }
+  ],
+  "withheld": [],
+  "excluded": [
+    {
+      "zh": "推荐费率",
+      "en": "Recommended fee rate"
+    },
+    {
+      "zh": "链尖区块权重",
+      "en": "Chain-tip block weight"
+    },
+    {
+      "zh": "链尖区块交易笔数",
+      "en": "Chain-tip block transaction count"
+    },
+    {
+      "zh": "链尖区块难度",
+      "en": "Chain-tip difficulty"
+    },
+    {
+      "zh": "矿池集中度",
+      "en": "Pool concentration"
+    },
+    {
+      "zh": "Strategy 与 MSTR",
+      "en": "Strategy and MSTR"
+    },
+    {
+      "zh": "估值与周期的派生指标、市场特征、每日判定和定投回测",
+      "en": "Derived valuation, market features, daily readings, and DCA backtests"
+    }
+  ]
+}

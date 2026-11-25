@@ -44,6 +44,9 @@ GitHub Actions 每天 04:37 UTC（北京时间 12:37）自动采集、计算、�
   用户取消则停止，不能分享或被拒绝才下载。Open Graph 小图保持原样。
   日更时间与指标公式没有改。
 
+本地还有尚未发布的 V0.2.0：Signal Open Data 的第一张表 `dwd_btc_daily`。
+正式站仍是 V0.15.0。字段、许可和增量协议见 `docs/OPEN_DATA.md`。
+
 ## 环境变量
 
 | 变量 | 作用 | 未配置时 |
@@ -61,11 +64,12 @@ GitHub Actions 每天 04:37 UTC（北京时间 12:37）自动采集、计算、�
 ```
 packages/metrics    指标类型 + 注册表 + 派生计算   ← 唯一事实源
 packages/ingest     数据源适配器 + SQLite + 原子发布
+packages/opendata   从已发布快照导出可下载的数据集
 apps/web            Next.js 站点
 docs/               规划、指标编写规范、架构决策记录
 ```
 
-依赖方向固定为 `web → metrics ← ingest`。详见 `CLAUDE.md`。
+依赖方向固定为 `web → metrics ← ingest`，`opendata → metrics`。详见 `CLAUDE.md`。
 
 ## 常用命令
 

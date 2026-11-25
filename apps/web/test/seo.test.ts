@@ -9,6 +9,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 
 import sitemap from '../src/app/sitemap.js'
 import robots from '../src/app/robots.js'
+import { datasetSitemapPaths } from '../src/data/open-data.js'
 import { siteUrl } from '../src/lib/site-url.js'
 import { registry } from '@slowmoonship/metrics'
 
@@ -52,8 +53,9 @@ describe('sitemap', () => {
   it('配置域名后覆盖首页与全部指标，且每条 URL 都是绝对的', () => {
     process.env[ENV_KEY] = 'https://signal.example'
     const entries = sitemap()
-    // 全部指标 + 首页 + 指标库（只有中文，不再有第二个语言版本）
-    expect(entries).toHaveLength(registry.all().length + 2)
+    // 全部指标 + 首页 + 指标库，再加上已经发布的数据集页面。
+    // 数据集数量从清单推导：没有 catalog 时就是 0，不在测试里写死。
+    expect(entries).toHaveLength(registry.all().length + 2 + datasetSitemapPaths().length)
 
     for (const entry of entries) {
       expect(entry.url.startsWith('https://signal.example/')).toBe(true)
@@ -78,6 +80,9 @@ describe('sitemap', () => {
     const urls = sitemap().map((e) => e.url)
     expect(urls).toContain('https://signal.example/signal/')
     expect(urls).toContain('https://signal.example/signal/metrics/')
+    for (const path of datasetSitemapPaths()) {
+      expect(urls).toContain(`https://signal.example${path}`)
+    }
     expect(urls).toContain('https://signal.example/signal/metrics/price/')
   })
 })

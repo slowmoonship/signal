@@ -100,6 +100,13 @@ jobs:
         # 少了任何一个指标、或任何一个指标被清空，这一轮就不该上线。
         run: npm run data:verify
 
+      # 开放数据用的是这一轮已经写好的 public/data，不再请求 BTC。
+      # 导出失败只跳过数据集提交，不让站点更新停下来，也不提交半份文件。
+      - name: 导出开放数据
+        id: opendata
+        continue-on-error: true
+        run: npm run opendata:export
+
       - name: 指标定义校验
         run: npm run metrics:validate
 
@@ -125,13 +132,22 @@ jobs:
           # Actions 不预置 git 身份，缺这两行 commit 会直接失败。
           git config --local user.name 'github-actions[bot]'
           git config --local user.email 'github-actions[bot]@users.noreply.github.com'
-          if [ -z "$(git status --porcelain -- public/data)" ]; then
+          DATA_CHANGED=0
+          DATASET_CHANGED=0
+          if [ -n "$(git status --porcelain -- public/data)" ]; then
+            DATA_CHANGED=1
+          fi
+          # outcome 是 continue-on-error 生效前的结果。失败时工作区里即使有残留，也不入库。
+          if [ "${{ steps.opendata.outcome }}" = "success" ] && [ -n "$(git status --porcelain -- datasets)" ]; then
+            DATASET_CHANGED=1
+          fi
+          if [ "$DATA_CHANGED" = 0 ] && [ "$DATASET_CHANGED" = 0 ]; then
             echo '数据无变化，跳过提交与推送。'
             echo 'changed=false' >> "$GITHUB_OUTPUT"
             exit 0
           fi
           echo 'public/data 发生变化：'
-          git status --porcelain -- public/data
+          git status --porcelain -- public/data datasets
           INGESTED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)
           TOTAL=$(ls public/data/*.json | wc -l)
           # `shell: bash` 带 -o pipefail：grep 一份都没匹配到时退出码是 1，
@@ -139,9 +155,18 @@ jobs:
           # 也就是说"今天没有任何指标变 stale"反而提交不了数据。
           # 这里的 || true 只吞掉 grep 的"没找到"，wc 的计数仍然是准的。
           STALE=$(grep -l '"stale": true' public/data/*.json 2>/dev/null | wc -l || true)
-          git add public/data
-          git commit -m "chore(data): 更新市场与 Strategy 快照（${INGESTED_AT}）" \
+          if [ "$DATA_CHANGED" = 1 ]; then
+            git add public/data
+          fi
+          COMMIT_ARGS=(
+            -m "chore(data): 更新市场与 Strategy 快照（${INGESTED_AT}）"
             -m "共 ${TOTAL} 份，其中 ${STALE} 份标记为 stale（沿用上一份有效快照）"
+          )
+          if [ "$DATASET_CHANGED" = 1 ]; then
+            git add datasets
+            COMMIT_ARGS+=(-m "开放数据 dwd_btc_daily 已随同一批快照导出。")
+          fi
+          git commit "${COMMIT_ARGS[@]}"
           echo 'changed=true' >> "$GITHUB_OUTPUT"
 
       - name: 推送数据

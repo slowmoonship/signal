@@ -49,3 +49,16 @@ for (const name of files) {
 }
 
 console.log(`已同步 ${files.length} 份发布数据 → apps/web/public/data/`)
+
+const datasets = join(repoRoot, 'datasets')
+const datasetTarget = join(repoRoot, 'apps/web/public/datasets')
+const catalog = join(datasets, 'catalog.json')
+if (!existsSync(catalog)) {
+  console.error(`找不到开放数据清单：${catalog}`)
+  console.error('先跑一次 `npm run opendata:export`。下载页不能带一个点进去会 404 的链接。')
+  process.exit(1)
+}
+rmSync(datasetTarget, { recursive: true, force: true })
+mkdirSync(datasetTarget, { recursive: true })
+cpSync(datasets, datasetTarget, { recursive: true })
+console.log('已同步开放数据 → apps/web/public/datasets/')

@@ -828,6 +828,75 @@ describe.skipIf(!available)('真实浏览器：静态导出', () => {
     }
   }, 180_000)
 
+  it('数据集目录可以打开，规划中没有下载，CSV 能取到，分享和指标页还在', async () => {
+    const browser = await launch()
+    try {
+      const page = await browser.newPage({ viewport: { width: 1366, height: 768 } })
+      const problems = trackPage(page)
+      const catalog = await page.goto(`${SITE}/datasets/`, { waitUntil: 'networkidle', timeout: TIMEOUT })
+      expect(catalog?.status()).toBe(200)
+      expect(await page.locator('h1').innerText()).toContain('Signal Open Data')
+      const plannedLinks = (await page.evaluate(`
+        [...document.querySelectorAll('article')]
+          .filter((article) => article.innerText.includes('规划中'))
+          .flatMap((article) => [...article.querySelectorAll('a')]).length
+      `)) as number
+      expect(plannedLinks).toBe(0)
+      await page.locator('a[href*="/datasets/dwd_btc_daily"]').first().click({ timeout: TIMEOUT })
+      await page.waitForURL(`**/datasets/dwd_btc_daily/**`, { timeout: TIMEOUT })
+      expect(problems).toEqual([])
+
+      const pending = page.waitForEvent('download', { timeout: TIMEOUT })
+      await page.locator('a[href$="full.csv"]').click({ timeout: TIMEOUT })
+      const download = await pending
+      expect(download.suggestedFilename()).toBe('full.csv')
+      const csvFile = join(tmpdir(), `dwd-btc-daily-${Date.now()}.csv`)
+      await download.saveAs(csvFile)
+      expect(readFileSync(csvFile, 'utf8').startsWith('dt,price_usd,')).toBe(true)
+      rmSync(csvFile, { force: true })
+
+      const parquetPending = page.waitForEvent('download', { timeout: TIMEOUT })
+      await page.locator('a[href$="full.parquet"]').click({ timeout: TIMEOUT })
+      const parquetDownload = await parquetPending
+      expect(parquetDownload.suggestedFilename()).toBe('full.parquet')
+      const parquetFile = join(tmpdir(), `dwd-btc-daily-${Date.now()}.parquet`)
+      await parquetDownload.saveAs(parquetFile)
+      expect(readFileSync(parquetFile).subarray(0, 4).toString()).toBe('PAR1')
+      rmSync(parquetFile, { force: true })
+
+      const parquet = (await page.evaluate(
+        `fetch(${JSON.stringify(`${BASE_PATH}/datasets/btc/dwd_btc_daily/full.parquet`)}).then(async (res) => ({ status: res.status, type: res.headers.get('content-type'), size: (await res.arrayBuffer()).byteLength }))`,
+      )) as { status: number; type: string | null; size: number }
+      expect(parquet.status).toBe(200)
+      expect(parquet.type).toContain('parquet')
+      expect(parquet.size).toBeGreaterThan(1000)
+
+      const narrow = await browser.newPage({ viewport: { width: 375, height: 800 } })
+      await narrow.goto(`${SITE}/datasets/`, { waitUntil: 'networkidle', timeout: TIMEOUT })
+      const overflow = (await narrow.evaluate(
+        `document.documentElement.scrollWidth > document.documentElement.clientWidth + 1`,
+      )) as boolean
+      expect(overflow).toBe(false)
+      await narrow.goto(`${SITE}/datasets/dwd_btc_daily/`, { waitUntil: 'networkidle', timeout: TIMEOUT })
+      const detailOverflow = (await narrow.evaluate(
+        `document.documentElement.scrollWidth > document.documentElement.clientWidth + 1`,
+      )) as boolean
+      expect(detailOverflow).toBe(false)
+      await narrow.close()
+
+      const home = await openHome(browser)
+      expect(await home.locator('a[href*="/datasets"]').count()).toBeGreaterThan(0)
+      expect(await home.locator('button[data-share-kind="home"]').count()).toBe(1)
+      const metric = await browser.newPage({ viewport: { width: 1366, height: 768 } })
+      await metric.goto(`${SITE}/metrics/price/`, { waitUntil: 'networkidle', timeout: TIMEOUT })
+      expect(await metric.locator('button[data-share-kind="metric"]').count()).toBe(1)
+      await metric.close()
+      await home.close()
+    } finally {
+      await browser.close()
+    }
+  }, 180_000)
+
   it('canonical 指向带子路径的规范地址', async () => {
     const browser = await launch()
     try {

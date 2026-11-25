@@ -14,6 +14,7 @@ import { DEFAULT_DB_PATH, SnapshotStore } from './store/db.js'
 import { consoleLogger, runIngest } from './runners/index.js'
 import { runStrategy } from './strategy/run.js'
 import { publishDir } from './paths.js'
+import { publishExchangeFlowParents } from './publish/source-series.js'
 import { DEFAULT_CACHE_PATH, runBackfill } from './backfill/cli.js'
 import {
   FIXTURE_DIR,
@@ -178,7 +179,8 @@ async function main(): Promise<number> {
         }
         if (metric.stale === true) stale += 1
       }
-      // 发布目录里不该有注册表之外的文件（多半是手工误放）
+      // 发布目录顶层不该有注册表之外的文件。
+      // `sources/` 是父序列，不是指标，不能放到这一层，否则会被当成未知指标。
       const known = new Set(ids.map((id) => `${id}.json`))
       for (const name of readdirSync(dir)) {
         if (name.endsWith('.json') && !known.has(name)) {
@@ -213,6 +215,20 @@ async function main(): Promise<number> {
         poolWindowDays: Number(flag(rest, '--pool-window-days') ?? '31'),
         only: only ? only.split(',').filter((id) => id.length > 0) : null,
       })
+    }
+    case 'exchange-flows': {
+      // 日更计算净流入时会把父序列一并落盘。这条命令只用于历史上还没有父序列文件的时候，
+      // 不重抓已经在 public/data 里的其他指标。
+      if (!live) console.log('⚠ dry-run：不写入父序列。加 --live 才会落盘。\n')
+      const written = await publishExchangeFlowParents({
+        publishDir: publishDir(),
+        dryRun: !live,
+        ctx: { ...makeCtx(), timeoutMs: 120_000 },
+      })
+      for (const row of written) {
+        console.log(`${row.seriesId}: ${row.points} 点${row.written ? '，已写入' : '（未写入）'}`)
+      }
+      return 0
     }
     case 'sources': {
       console.log(`已注册适配器 ${adapters.length} 个：`)

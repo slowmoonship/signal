@@ -44,6 +44,7 @@ import type { FetchContext, Logger, RawSeries, SourceAdapter } from '../sources/
 import type { SnapshotStore } from '../store/db.js'
 import { publishJson, assertPublishable } from '../publish/atomic.js'
 import { collapseToDailySamples, mergePublishedPoints, readPublished } from '../publish/merge.js'
+import { publishSourceSeries } from '../publish/source-series.js'
 import { publishDir as defaultPublishDir } from '../paths.js'
 
 export const consoleLogger: Logger = {
@@ -95,10 +96,18 @@ class NoSourceError extends Error {
   }
 }
 
+/** 差值派生顺便带回来的父序列。只在已经请求过的情况下存在。 */
+type CapturedParent = {
+  readonly seriesId: string
+  readonly raw: RawSeries
+  readonly source: SourceRef
+}
+
 /** 一次取数的结果：序列 + 实际用到的来源 */
 type Resolved = {
   readonly raw: RawSeries
   readonly sources: readonly SourceRef[]
+  readonly parents?: readonly CapturedParent[]
 }
 
 /** 定义里某个来源对应的适配器；null = 当前没有适配器能取这条 */
@@ -217,6 +226,11 @@ async function fetchDifference(
       warnings: [...left.raw.warnings, ...right.raw.warnings],
     },
     sources: [left.source, right.source],
+    // 父序列已经在这次请求里了。落盘发生在写入净流入之后，这里只带着走。
+    parents: [
+      { seriesId: d.left, raw: left.raw, source: left.source },
+      { seriesId: d.right, raw: right.raw, source: right.source },
+    ],
   }
 }
 
@@ -493,6 +507,32 @@ export async function ingestMetric(
 
     assertPublishable({ metricId: def.id, snapshot })
     opts.store.commitSnapshot(snapshot)
+    if (opts.publishDir && resolved.parents && resolved.parents.length > 0) {
+      for (const parent of resolved.parents) {
+        try {
+          publishSourceSeries({
+            publishDir: opts.publishDir,
+            seriesId: parent.seriesId,
+            asset: def.asset,
+            contract: parent.raw.contract,
+            points: parent.raw.points,
+            sourceTime: parent.raw.sourceTime,
+            ingestedAt: snapshot.ingestedAt,
+            source: parent.source,
+            warnings: parent.raw.warnings,
+            usedBy: [def.id],
+          })
+        } catch (error) {
+          // 净流入本身已经落库。父序列写失败不能把这条指标改判成失败，
+          // 否则下一轮会把仍有效的净流入标成 stale。
+          logger.warn(
+            `${def.id}: 父序列 ${parent.seriesId} 未能落盘（净流入已保留）：${
+              error instanceof Error ? error.message : String(error)
+            }`,
+          )
+        }
+      }
+    }
     logger.info(
       `${def.id}: ${raw.points.length} 点（${nullPoints} 缺失），来源时间 ${raw.sourceTime}`,
     )

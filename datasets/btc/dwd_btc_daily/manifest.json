@@ -1,0 +1,62 @@
+{
+  "protocol": "signal-opendata-delta-v1",
+  "dataset": "dwd_btc_daily",
+  "primaryKey": [
+    "dt"
+  ],
+  "merge": "upsert-full-row",
+  "baseline": {
+    "releaseDate": "2026-11-25",
+    "publishedAt": "2026-11-25T15:45:30.565Z",
+    "revision": 1,
+    "isBackfilled": true,
+    "rowCount": 6535,
+    "sha256": {
+      "csv": "895e0646c4ad3777683a8353b6e15637182ce5b96bfd66df72f5c777a5459ec4",
+      "parquet": "60a61a7b9eb415fed8d5f8629e7a1867745dd9f9fbc441177938434a71e9be1b"
+    },
+    "noteZh": "这份全量是 Signal Open Data 的历史回填基线，不是这些日期当天已经由 Signal 发布的增量。各字段只有整段序列的 sourceTime 与 ingestedAt；逐日的采集时间如果文件里没有，就保持为空，不补造。",
+    "noteEn": "This full file is a historical backfill baseline for Signal Open Data. It is not a set of daily releases Signal had already published on those dates. Each field has one sourceTime and one ingestedAt for the whole series. Per-day collection times that were not stored stay null."
+  },
+  "latest": {
+    "releaseDate": "2026-11-25",
+    "publishedAt": "2026-11-25T15:45:30.565Z",
+    "revision": 1,
+    "isBackfilled": true,
+    "rowCount": 6535,
+    "columnCount": 15,
+    "files": {
+      "csv": {
+        "path": "full.csv",
+        "sha256": "895e0646c4ad3777683a8353b6e15637182ce5b96bfd66df72f5c777a5459ec4",
+        "bytes": 1292787
+      },
+      "parquet": {
+        "path": "full.parquet",
+        "sha256": "60a61a7b9eb415fed8d5f8629e7a1867745dd9f9fbc441177938434a71e9be1b",
+        "bytes": 749398
+      },
+      "schema": {
+        "path": "schema.json",
+        "sha256": "a2352830e6934563ccebaba9c810bd6957241a538eb79e2e4914144a4f6edb6f",
+        "bytes": 36589
+      },
+      "dictionary": {
+        "path": "dictionary.md",
+        "sha256": "11f436ebd0f9e25a6414d5c3a903bf96a3d494c1bf8578f5f129a8e53c61663f",
+        "bytes": 19917
+      },
+      "quality": {
+        "path": "quality.json",
+        "sha256": "da113bcec15666d566827adba0dad83be7978e3f0a6887c67c9aaee5984eaffd",
+        "bytes": 6145
+      },
+      "license": {
+        "path": "LICENSE.md",
+        "sha256": "f9986f5de62e2ce181aa3bc9aa174c4d437ac3cce067b521cba99d3c98f48b85",
+        "bytes": 2631
+      }
+    }
+  },
+  "deltas": []
+}

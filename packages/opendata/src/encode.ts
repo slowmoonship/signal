@@ -1,0 +1,209 @@
+/**
+ * CSV、Parquet 和增量 ZIP。
+ *
+ * CSV 的空字段是 NULL，不是 0，也不是字符串 "null"。
+ * Parquet 用真正的空值。两边都不再做一次数值格式化。
+ */
+
+import { crc32, deflateRawSync, inflateRawSync } from 'node:zlib'
+
+import { parquetWriteBuffer } from 'hyparquet-writer'
+
+export type Cell = string | null
+
+export type TableRow = Readonly<{
+  dt: string
+  cells: Readonly<Record<string, Cell>>
+}>
+
+export type DeltaRow = Readonly<{
+  op: 'upsert' | 'delete'
+  dt: string
+  cells: Readonly<Record<string, Cell>>
+}>
+
+export function toCsv(columns: readonly string[], rows: readonly TableRow[]): string {
+  const header = ['dt', ...columns].join(',')
+  const lines = [header]
+  for (const row of rows) {
+    lines.push([row.dt, ...columns.map((name) => row.cells[name] ?? '')].join(','))
+  }
+  return `${lines.join('\n')}\n`
+}
+
+export function parseCsv(text: string): { columns: string[]; rows: TableRow[] } {
+  const lines = text.replace(/\n$/, '').split('\n')
+  const header = lines[0]?.split(',') ?? []
+  if (header[0] !== 'dt') throw new Error('CSV 缺少 dt 列')
+  const columns = header.slice(1)
+  const rows: TableRow[] = []
+  for (const line of lines.slice(1)) {
+    if (line.length === 0) continue
+    const fields = line.split(',')
+    const dt = fields[0]
+    if (!dt) throw new Error('CSV 有空的日期')
+    const cells: Record<string, Cell> = {}
+    for (let i = 0; i < columns.length; i += 1) {
+      const name = columns[i]
+      if (!name) continue
+      const field = fields[i + 1] ?? ''
+      cells[name] = field === '' ? null : field
+    }
+    rows.push({ dt, cells })
+  }
+  return { columns, rows }
+}
+
+export function toDeltaCsv(columns: readonly string[], rows: readonly DeltaRow[]): string {
+  const lines = [['op', 'dt', ...columns].join(',')]
+  for (const row of rows) {
+    const values = row.op === 'delete' ? columns.map(() => '') : columns.map((name) => row.cells[name] ?? '')
+    lines.push([row.op, row.dt, ...values].join(','))
+  }
+  return `${lines.join('\n')}\n`
+}
+
+export function parseDeltaCsv(text: string): { columns: string[]; rows: DeltaRow[] } {
+  const lines = text.replace(/\n$/, '').split('\n')
+  const header = lines[0]?.split(',') ?? []
+  if (header[0] !== 'op' || header[1] !== 'dt') throw new Error('增量 CSV 必须以 op,dt 开头')
+  const columns = header.slice(2)
+  const rows: DeltaRow[] = []
+  for (const line of lines.slice(1)) {
+    if (line.length === 0) continue
+    const fields = line.split(',')
+    const op = fields[0]
+    const dt = fields[1]
+    if ((op !== 'upsert' && op !== 'delete') || !dt) throw new Error(`无法识别的增量行：${line}`)
+    const cells: Record<string, Cell> = {}
+    for (let i = 0; i < columns.length; i += 1) {
+      const name = columns[i]
+      if (!name) continue
+      const field = fields[i + 2] ?? ''
+      cells[name] = field === '' ? null : field
+    }
+    rows.push({ op, dt, cells })
+  }
+  return { columns, rows }
+}
+
+/** 按主键把增量应用到基线。upsert 替换整行，delete 删掉该日。 */
+export function applyDeltas(baseline: readonly TableRow[], deltas: readonly (readonly DeltaRow[])[]): TableRow[] {
+  const byDay = new Map<string, TableRow>()
+  for (const row of baseline) byDay.set(row.dt, row)
+  for (const delta of deltas) {
+    for (const row of delta) {
+      if (row.op === 'delete') byDay.delete(row.dt)
+      else byDay.set(row.dt, { dt: row.dt, cells: row.cells })
+    }
+  }
+  return [...byDay.values()].sort((a, b) => (a.dt < b.dt ? -1 : a.dt > b.dt ? 1 : 0))
+}
+
+export function toParquet(columns: readonly string[], rows: readonly TableRow[]): Buffer {
+  const columnData = [
+    { name: 'dt', data: rows.map((row) => row.dt), type: 'STRING' as const, nullable: false },
+    ...columns.map((name) => ({
+      name,
+      data: rows.map((row) => {
+        const raw = row.cells[name] ?? null
+        return raw === null ? null : Number(raw)
+      }),
+      type: 'DOUBLE' as const,
+      nullable: true,
+    })),
+  ]
+  const arrayBuffer = parquetWriteBuffer({
+    columnData,
+    codec: 'UNCOMPRESSED',
+    // 第一版行数是几千，一个行组就够。默认的 1000 行前缀会把同一张表拆成两截。
+    rowGroupSize: 1_000_000,
+    createdBy: 'signal-opendata',
+  })
+  return Buffer.from(arrayBuffer)
+}
+
+type ZipEntry = Readonly<{ name: string; data: Buffer }>
+
+function dosStamp(): { time: number; date: number } {
+  return { time: 0, date: 0 }
+}
+
+/** 最小 ZIP。只给每日增量用，文件名由本程序生成。 */
+export function zip(entries: readonly ZipEntry[]): Buffer {
+  const locals: Buffer[] = []
+  const centrals: Buffer[] = []
+  let offset = 0
+  for (const entry of entries) {
+    const name = Buffer.from(entry.name, 'utf8')
+    const compressed = deflateRawSync(entry.data)
+    const checksum = crc32(entry.data)
+    const local = Buffer.alloc(30)
+    local.writeUInt32LE(0x04034b50, 0)
+    local.writeUInt16LE(20, 4)
+    local.writeUInt16LE(0x0800, 6)
+    local.writeUInt16LE(8, 8)
+    const stamp = dosStamp()
+    local.writeUInt16LE(stamp.time, 10)
+    local.writeUInt16LE(stamp.date, 12)
+    local.writeUInt32LE(checksum, 14)
+    local.writeUInt32LE(compressed.length, 18)
+    local.writeUInt32LE(entry.data.length, 22)
+    local.writeUInt16LE(name.length, 26)
+    local.writeUInt16LE(0, 28)
+    locals.push(Buffer.concat([local, name, compressed]))
+
+    const central = Buffer.alloc(46)
+    central.writeUInt32LE(0x02014b50, 0)
+    central.writeUInt16LE(20, 4)
+    central.writeUInt16LE(20, 6)
+    central.writeUInt16LE(0x0800, 8)
+    central.writeUInt16LE(8, 10)
+    central.writeUInt16LE(stamp.time, 12)
+    central.writeUInt16LE(stamp.date, 14)
+    central.writeUInt32LE(checksum, 16)
+    central.writeUInt32LE(compressed.length, 20)
+    central.writeUInt32LE(entry.data.length, 24)
+    central.writeUInt16LE(name.length, 28)
+    central.writeUInt16LE(0, 30)
+    central.writeUInt16LE(0, 32)
+    central.writeUInt16LE(0, 34)
+    central.writeUInt16LE(0, 36)
+    central.writeUInt32LE(0, 38)
+    central.writeUInt32LE(offset, 42)
+    centrals.push(Buffer.concat([central, name]))
+    offset += local.length + name.length + compressed.length
+  }
+  const centralDir = Buffer.concat(centrals)
+  const eocd = Buffer.alloc(22)
+  eocd.writeUInt32LE(0x06054b50, 0)
+  eocd.writeUInt16LE(0, 4)
+  eocd.writeUInt16LE(0, 6)
+  eocd.writeUInt16LE(entries.length, 8)
+  eocd.writeUInt16LE(entries.length, 10)
+  eocd.writeUInt32LE(centralDir.length, 12)
+  eocd.writeUInt32LE(offset, 16)
+  eocd.writeUInt16LE(0, 20)
+  return Buffer.concat([...locals, centralDir, eocd])
+}
+
+export function unzip(archive: Buffer): Map<string, Buffer> {
+  const out = new Map<string, Buffer>()
+  let offset = 0
+  while (offset + 4 <= archive.length) {
+    const signature = archive.readUInt32LE(offset)
+    if (signature !== 0x04034b50) break
+    const method = archive.readUInt16LE(offset + 8)
+    const compressedSize = archive.readUInt32LE(offset + 18)
+    const nameLength = archive.readUInt16LE(offset + 26)
+    const extraLength = archive.readUInt16LE(offset + 28)
+    const nameStart = offset + 30
+    const name = archive.subarray(nameStart, nameStart + nameLength).toString('utf8')
+    const dataStart = nameStart + nameLength + extraLength
+    const compressed = archive.subarray(dataStart, dataStart + compressedSize)
+    const data = method === 0 ? Buffer.from(compressed) : inflateRawSync(compressed)
+    out.set(name, data)
+    offset = dataStart + compressedSize
+  }
+  return out
+}

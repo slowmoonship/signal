@@ -62,3 +62,25 @@ export type PublishedMetric = Readonly<{
    */
   fixture?: true
 }>
+
+/**
+ * 已发布的上游父序列。
+ *
+ * 它不是注册表里的指标。交易所净流入只把两条父序列的差写进
+ * `exchange-netflow.json`，差本身无法拆回流入和流出。
+ * 父序列因此单独落在 `public/data/sources/`，给开放数据用，
+ * 不进入指标库，也不接受页面层的硬编码指标清单。
+ */
+export type PublishedSourceSeries = Readonly<{
+  seriesId: string
+  asset: Asset
+  contract: MetricContract
+  points: readonly PublishedPoint[]
+  sourceTime: string
+  ingestedAt: string
+  stale: boolean
+  sources: readonly SourceRef[]
+  warnings: readonly string[]
+  /** 哪些已注册指标把这条序列当作输入。 */
+  usedBy: readonly string[]
+}>

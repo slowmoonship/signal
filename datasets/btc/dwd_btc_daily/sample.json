@@ -1,0 +1,64 @@
+{
+  "rows": [
+    {
+      "dt": "2009-01-03",
+      "values": {
+        "price_usd": null,
+        "market_cap_usd": null,
+        "circulating_supply_btc": "0",
+        "active_addresses": "0",
+        "tx_count": "0",
+        "block_count": "0",
+        "hashrate_hs": null,
+        "issuance_btc": null,
+        "issuance_usd": null,
+        "total_fees_btc": "0",
+        "exchange_inflow_btc": null,
+        "exchange_outflow_btc": null,
+        "exchange_netflow_btc": null,
+        "exchange_balance_btc": null,
+        "mvrv": null
+      }
+    },
+    {
+      "dt": "2017-12-14",
+      "values": {
+        "price_usd": "16602.8928033314",
+        "market_cap_usd": "277962079725.58185",
+        "circulating_supply_btc": "16741786.08620591",
+        "active_addresses": "1290363",
+        "tx_count": "498142",
+        "block_count": "185",
+        "hashrate_hs": "14630524313285499000",
+        "issuance_btc": "2312.5",
+        "issuance_usd": "38394189.607703865",
+        "total_fees_btc": "652.489752019877",
+        "exchange_inflow_btc": "65633.07809667",
+        "exchange_outflow_btc": "70475.74386398",
+        "exchange_netflow_btc": "-4842.665767309998",
+        "exchange_balance_btc": "1840579.55032357",
+        "mvrv": "3.8994793"
+      }
+    },
+    {
+      "dt": "2026-11-24",
+      "values": {
+        "price_usd": null,
+        "market_cap_usd": null,
+        "circulating_supply_btc": null,
+        "active_addresses": null,
+        "tx_count": null,
+        "block_count": null,
+        "hashrate_hs": null,
+        "issuance_btc": null,
+        "issuance_usd": null,
+        "total_fees_btc": null,
+        "exchange_inflow_btc": "25236.79896715",
+        "exchange_outflow_btc": "25269.84858177",
+        "exchange_netflow_btc": null,
+        "exchange_balance_btc": null,
+        "mvrv": null
+      }
+    }
+  ]
+}

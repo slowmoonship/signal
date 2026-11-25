@@ -1,0 +1,88 @@
+{
+  "version": "V0.2.0",
+  "datasets": [
+    {
+      "id": "dwd_btc_daily",
+      "status": "published",
+      "version": "V0.2.0",
+      "nameZh": "BTC 日频基础数据",
+      "nameEn": "BTC daily fundamentals",
+      "table": "dwd_btc_daily",
+      "summaryZh": "BTC 主网的 UTC 日频基础数据。下载后可以直接分析，不必再请求上游接口。",
+      "grainZh": "BTC 网络 × UTC 自然日",
+      "coverage": {
+        "start": "2009-01-03",
+        "end": "2026-11-24"
+      },
+      "rows": 6535,
+      "fields": 15,
+      "updatedAt": "2026-11-25T15:45:30.565Z",
+      "frequencyZh": "每日。计划时刻为北京时间 12:37，实际发布时间见 manifest 的 publishedAt。",
+      "bytes": {
+        "csv": 1292787,
+        "parquet": 749398,
+        "latestDelta": null
+      },
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "summaryZh": "非商业使用，必须署名 Coin Metrics。代码许可另计。"
+      },
+      "backfill": true,
+      "withheld": [],
+      "downloads": {
+        "csv": "btc/dwd_btc_daily/full.csv",
+        "parquet": "btc/dwd_btc_daily/full.parquet",
+        "dictionary": "btc/dwd_btc_daily/dictionary.md",
+        "quality": "btc/dwd_btc_daily/quality.json",
+        "license": "btc/dwd_btc_daily/LICENSE.md",
+        "schema": "btc/dwd_btc_daily/schema.json",
+        "manifest": "btc/dwd_btc_daily/manifest.json",
+        "latestDelta": null,
+        "deltas": []
+      }
+    },
+    {
+      "id": "V0.2.1",
+      "status": "planned",
+      "version": "V0.2.1",
+      "nameZh": "BTC 每日时点采样",
+      "summaryZh": "链尖区块和收盘时刻这一类时点读数。不和自然日汇总放在同一张表。"
+    },
+    {
+      "id": "V0.2.2",
+      "status": "planned",
+      "version": "V0.2.2",
+      "nameZh": "BTC 估值与周期指标",
+      "summaryZh": "彩虹图、均线和同类公式的输出。按它们自己的颗粒度发布。"
+    },
+    {
+      "id": "V0.2.3",
+      "status": "planned",
+      "version": "V0.2.3",
+      "nameZh": "BTC 市场分析特征",
+      "summaryZh": "供市场分析使用的特征，不进入这张基础日频表。"
+    },
+    {
+      "id": "V0.2.4",
+      "status": "planned",
+      "version": "V0.2.4",
+      "nameZh": "BTC 每日市场分析",
+      "summaryZh": "每日市场状态与场景说明。"
+    },
+    {
+      "id": "V0.2.5",
+      "status": "planned",
+      "version": "V0.2.5",
+      "nameZh": "BTC 每日指标判定",
+      "summaryZh": "各指标当日的位置判定。判定不是数据质量，也不是买卖建议。"
+    },
+    {
+      "id": "V0.2.6",
+      "status": "planned",
+      "version": "V0.2.6",
+      "nameZh": "BTC 定投回测统计",
+      "summaryZh": "定投等待期的历史统计。描述过去的等待，不构成买卖建议。"
+    }
+  ]
+}
