@@ -12,12 +12,19 @@ import { parquetWriteBuffer } from 'hyparquet-writer'
 export type Cell = string | null
 
 export type TableRow = Readonly<{
+  /** 联合主键。缺省时等于 dt。长表用它区分同一天的多行。 */
+  key?: string
   dt: string
   cells: Readonly<Record<string, Cell>>
 }>
 
+export function rowKey(row: Pick<TableRow, 'key' | 'dt'>): string {
+  return row.key ?? row.dt
+}
+
 export type DeltaRow = Readonly<{
   op: 'upsert' | 'delete'
+  key?: string
   dt: string
   cells: Readonly<Record<string, Cell>>
 }>
@@ -31,7 +38,7 @@ export function toCsv(columns: readonly string[], rows: readonly TableRow[]): st
   return `${lines.join('\n')}\n`
 }
 
-export function parseCsv(text: string): { columns: string[]; rows: TableRow[] } {
+export function parseCsv(text: string, keyColumns: readonly string[] = ['dt']): { columns: string[]; rows: TableRow[] } {
   const lines = text.replace(/\n$/, '').split('\n')
   const header = lines[0]?.split(',') ?? []
   if (header[0] !== 'dt') throw new Error('CSV 缺少 dt 列')
@@ -49,7 +56,8 @@ export function parseCsv(text: string): { columns: string[]; rows: TableRow[] } 
       const field = fields[i + 1] ?? ''
       cells[name] = field === '' ? null : field
     }
-    rows.push({ dt, cells })
+    const key = keyColumns.map((name) => (name === 'dt' ? dt : cells[name] ?? '')).join('|')
+    rows.push({ key, dt, cells })
   }
   return { columns, rows }
 }
@@ -63,7 +71,7 @@ export function toDeltaCsv(columns: readonly string[], rows: readonly DeltaRow[]
   return `${lines.join('\n')}\n`
 }
 
-export function parseDeltaCsv(text: string): { columns: string[]; rows: DeltaRow[] } {
+export function parseDeltaCsv(text: string, keyColumns: readonly string[] = ['dt']): { columns: string[]; rows: DeltaRow[] } {
   const lines = text.replace(/\n$/, '').split('\n')
   const header = lines[0]?.split(',') ?? []
   if (header[0] !== 'op' || header[1] !== 'dt') throw new Error('增量 CSV 必须以 op,dt 开头')
@@ -82,7 +90,8 @@ export function parseDeltaCsv(text: string): { columns: string[]; rows: DeltaRow
       const field = fields[i + 2] ?? ''
       cells[name] = field === '' ? null : field
     }
-    rows.push({ op, dt, cells })
+    const key = keyColumns.map((name) => (name === 'dt' ? dt : cells[name] ?? '')).join('|')
+    rows.push({ op, key, dt, cells })
   }
   return { columns, rows }
 }
@@ -90,28 +99,37 @@ export function parseDeltaCsv(text: string): { columns: string[]; rows: DeltaRow
 /** 按主键把增量应用到基线。upsert 替换整行，delete 删掉该日。 */
 export function applyDeltas(baseline: readonly TableRow[], deltas: readonly (readonly DeltaRow[])[]): TableRow[] {
   const byDay = new Map<string, TableRow>()
-  for (const row of baseline) byDay.set(row.dt, row)
+  for (const row of baseline) byDay.set(rowKey(row), row)
   for (const delta of deltas) {
     for (const row of delta) {
-      if (row.op === 'delete') byDay.delete(row.dt)
-      else byDay.set(row.dt, { dt: row.dt, cells: row.cells })
+      const key = row.key ?? row.dt
+      if (row.op === 'delete') byDay.delete(key)
+      else byDay.set(key, { key, dt: row.dt, cells: row.cells })
     }
   }
-  return [...byDay.values()].sort((a, b) => (a.dt < b.dt ? -1 : a.dt > b.dt ? 1 : 0))
+  return [...byDay.values()].sort((a, b) => (rowKey(a) < rowKey(b) ? -1 : rowKey(a) > rowKey(b) ? 1 : 0))
 }
 
-export function toParquet(columns: readonly string[], rows: readonly TableRow[]): Buffer {
+export function toParquet(
+  columns: readonly string[],
+  rows: readonly TableRow[],
+  storage: Readonly<Record<string, 'double' | 'string'>> = {},
+): Buffer {
   const columnData = [
     { name: 'dt', data: rows.map((row) => row.dt), type: 'STRING' as const, nullable: false },
-    ...columns.map((name) => ({
-      name,
-      data: rows.map((row) => {
-        const raw = row.cells[name] ?? null
-        return raw === null ? null : Number(raw)
-      }),
-      type: 'DOUBLE' as const,
-      nullable: true,
-    })),
+    ...columns.map((name) => {
+      const kind = storage[name] ?? 'double'
+      return {
+        name,
+        data: rows.map((row) => {
+          const raw = row.cells[name] ?? null
+          if (raw === null) return null
+          return kind === 'string' ? raw : Number(raw)
+        }),
+        type: kind === 'string' ? 'STRING' as const : 'DOUBLE' as const,
+        nullable: true as const,
+      }
+    }),
   ]
   const arrayBuffer = parquetWriteBuffer({
     columnData,

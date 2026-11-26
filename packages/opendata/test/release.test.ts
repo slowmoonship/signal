@@ -143,7 +143,7 @@ describe('dwd_btc_daily 发布协议', () => {
     expect(dates).toEqual([...dates].sort())
   })
 
-  it('新鲜快照会撤销消失的日期，stale 快照只保留，基线加增量能重建', () => {
+  it('窗口变短时保留旧日期，新鲜快照里的明确空值会撤销，基线加增量能重建', () => {
     root = mkdtempSync(join(tmpdir(), 'signal-opendata-'))
     const dataDir = join(root, 'data')
     const outRoot = join(root, 'datasets')
@@ -165,16 +165,17 @@ describe('dwd_btc_daily 发布协议', () => {
     })
     const second = release(dataDir, outRoot, '2026-11-26', '2026-11-26T04:37:00.000Z')
     expect(second.status).toBe('revised')
-    expect(second.rows).toBe(first.rows - 1)
+    expect(second.rows).toBe(first.rows)
+    expect(second.transition.deletedDates).toBe(0)
     expect(second.manifest.baseline.sha256.csv).toBe(first.manifest.baseline.sha256.csv)
     expect(readFileSync(baselineFile).equals(baselineCsv)).toBe(true)
     expect(second.manifest.deltas).toHaveLength(1)
     expect(second.manifest.deltas[0]?.batchId).toBe('2026-11-26.r1')
     const latest = readFileSync(join(outRoot, 'btc/dwd_btc_daily/full.csv'), 'utf8')
-    expect(latest.includes('2026-11-01')).toBe(false)
+    expect(latest.includes('2026-11-01')).toBe(true)
     const packed = unzip(readFileSync(join(outRoot, 'btc/dwd_btc_daily/daily/2026-11-26/delta.zip')))
     const delta = parseDeltaCsv(packed.get('rows.csv')?.toString('utf8') ?? '')
-    expect(delta.rows.some((row) => row.op === 'delete' && row.dt === '2026-11-01')).toBe(true)
+    expect(delta.rows.some((row) => row.op === 'delete')).toBe(false)
     const revisions = JSON.parse(packed.get('revisions.json')?.toString('utf8') ?? '[]') as { dt: string; fields: { name: string; old: string | null; new: string | null }[] }[]
     const priceChange = revisions.find((row) => row.dt === '2026-11-03')?.fields.find((field) => field.name === 'price_usd')
     expect(priceChange).toEqual({ name: 'price_usd', old: '0', new: '3' })
@@ -249,6 +250,22 @@ describe('dwd_btc_daily 发布协议', () => {
     expect(result.quality.netflow.filledFromParents).toBe(1)
     expect(result.quality.netflow.omittedDespiteParents).toBe(0)
     expect(result.manifest.baseline.publishedAt).toBeNull()
+  })
+
+  it('新鲜快照把已有时间戳改成 null 时撤销该格', () => {
+    root = mkdtempSync(join(tmpdir(), 'signal-opendata-'))
+    const dataDir = join(root, 'data')
+    const outRoot = join(root, 'datasets')
+    writeInputs(dataDir)
+    release(dataDir, outRoot, '2026-11-25', '2026-11-25T15:00:00.000Z')
+    writeInputs(dataDir, (name, points) => (
+      name === 'price_usd' ? points.map((point) => (point.ts === day(2) ? { ...point, value: null } : point)) : points
+    ))
+    const revised = release(dataDir, outRoot, '2026-11-26', '2026-11-26T04:37:00.000Z')
+    expect(revised.transition.revokedCells).toBeGreaterThan(0)
+    const row = parseCsv(readFileSync(join(outRoot, 'btc/dwd_btc_daily/full.csv'), 'utf8')).rows.find((item) => item.dt === '2026-11-03')
+    expect(row?.cells['price_usd'] ?? null).toBeNull()
+    expect(revised.rows).toBe(3)
   })
 
   it('首次正式发布时间只盖一次，导出失败不改已有文件', () => {

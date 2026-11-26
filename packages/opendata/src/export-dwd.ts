@@ -4,7 +4,8 @@
  * `baseline/` 是首次发布的全量，写入后字节不再改。
  * `full.csv` / `full.parquet` 是当前最新全量。
  * `daily/` 里的增量包一旦写好就不再覆盖。
- * 新鲜快照里明确消失的旧值会撤销。标记为 stale 的快照只表示暂时缺失，不撤销。
+ * 日期从文件里消失，或抓取窗口变短，都只当暂时缺失，保留上一行。
+ * 只有新鲜快照里仍然带着这个时间戳、并且值明确写成 null，才撤销该格。
  */
 
 import { cpSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
@@ -12,7 +13,7 @@ import { dirname, join } from 'node:path'
 
 import { registry, type MetricContract } from '@slowmoonship/metrics'
 
-import { DWD_COLUMNS, PLANNED_DATASETS, REDISTRIBUTABLE_LICENSES, type ColumnSpec } from './columns.js'
+import { DWD_COLUMNS, REDISTRIBUTABLE_LICENSES, type ColumnSpec } from './columns.js'
 import {
   BACKFILL_NOTE_EN,
   BACKFILL_NOTE_ZH,
@@ -39,6 +40,7 @@ import {
   type TableRow,
 } from './encode.js'
 import { pretty, sha256 } from './hash.js'
+import { mergedCatalogBody } from './publish.js'
 import { loadSeries, type LoadedSeries } from './read.js'
 
 export { applyDeltas, parseCsv, parseDeltaCsv, unzip }
@@ -320,15 +322,11 @@ function mergeRows(
     const prev = prevByDay.get(dt)
     const next = nextByDay.get(dt)
     if (!next && prev) {
-      const temporary = fields.some((field) => field.series.stale)
-      if (temporary) {
-        retainedDates += 1
-        const cells: Record<string, string | null> = {}
-        for (const name of columns) cells[name] = prev.cells[name] ?? null
-        rows.push({ dt, cells })
-      } else {
-        deleted.push(prev)
-      }
+      // 整行消失通常是窗口缩短、分页失败或文件被截断，不是权威删除。
+      retainedDates += 1
+      const cells: Record<string, string | null> = {}
+      for (const name of columns) cells[name] = prev.cells[name] ?? null
+      rows.push({ dt, cells })
       continue
     }
     if (!prev || !next) {
@@ -353,8 +351,17 @@ function mergeRows(
         cells[name] = incomingValue
         continue
       }
-      // 新鲜快照明确给出空值，或这个日期已经不在文件里。旧的有效值不能一直留着。
-      if (oldValue !== null && (point === undefined || point.raw === null)) revokedCells += 1
+      // 时间戳还在、值明确是 null：这是修订。时间戳本身消失：先留着。
+      if (oldValue !== null && point !== undefined && point.raw === null) {
+        revokedCells += 1
+        cells[name] = null
+        continue
+      }
+      if (oldValue !== null && point === undefined) {
+        cells[name] = oldValue
+        retainedCells += 1
+        continue
+      }
       cells[name] = null
     }
     rows.push({ dt, cells })
@@ -474,60 +481,48 @@ function replaceDatasetDir(
   }
 }
 
-function catalogDocument(manifest: DatasetManifest, quality: QualityReport, withheld: readonly WithheldColumn[]): string {
+function catalogDocument(outRoot: string, manifest: DatasetManifest, quality: QualityReport, withheld: readonly WithheldColumn[]): string {
   const latestDelta = manifest.deltas[manifest.deltas.length - 1] ?? null
   const csv = manifest.latest.files.csv
   const parquet = manifest.latest.files.parquet
   const starts = quality.fields.map((field) => field.firstDt).filter((dt): dt is string => dt !== null).sort()
   const ends = quality.fields.map((field) => field.lastDt).filter((dt): dt is string => dt !== null).sort()
-  return pretty({
+  return mergedCatalogBody(outRoot, {
+    id: DATASET,
+    status: 'published',
     version: 'V0.2.0',
-    datasets: [
-      {
-        id: DATASET,
-        status: 'published',
-        version: 'V0.2.0',
-        nameZh: 'BTC 日频基础数据',
-        nameEn: 'BTC daily fundamentals',
-        table: DATASET,
-        summaryZh: 'BTC 主网的 UTC 日频基础数据。下载后可以直接分析，不必再请求上游接口。',
-        grainZh: 'BTC 网络 × UTC 自然日',
-        coverage: { start: starts[0] ?? null, end: ends[ends.length - 1] ?? null },
-        rows: manifest.latest.rowCount,
-        columns: manifest.latest.columnCount,
-        businessFields: manifest.latest.businessFieldCount,
-        publishedAt: manifest.latest.publishedAt,
-        generatedAt: manifest.latest.generatedAt,
-        frequencyZh: '每日。计划时刻为北京时间 12:37。实际发布时间是 publishedAt；generatedAt 只是导出程序的本地时间。',
-        bytes: { csv: csv.bytes, parquet: parquet.bytes, latestDelta: latestDelta?.bytes ?? null },
-        license: { name: 'CC BY-NC 4.0', url: 'https://creativecommons.org/licenses/by-nc/4.0/', summaryZh: '非商业使用，必须署名 Coin Metrics。代码许可另计。' },
-        backfill: manifest.baseline.isBackfilled,
-        withheld: withheld.map((column) => column.name),
-        downloads: {
-          csv: `btc/${DATASET}/full.csv`,
-          parquet: `btc/${DATASET}/full.parquet`,
-          dictionary: `btc/${DATASET}/dictionary.md`,
-          quality: `btc/${DATASET}/quality.json`,
-          license: `btc/${DATASET}/LICENSE.md`,
-          schema: `btc/${DATASET}/schema.json`,
-          manifest: `btc/${DATASET}/manifest.json`,
-          latestDelta: latestDelta?.path ? `btc/${DATASET}/${latestDelta.path}` : null,
-          deltas: manifest.deltas.map((delta) => ({
-            releaseDate: delta.releaseDate,
-            revision: delta.revision,
-            batchId: delta.batchId,
-            path: `btc/${DATASET}/${delta.path}`,
-          })),
-        },
-      },
-      ...PLANNED_DATASETS.map((item) => ({
-        id: item.version,
-        status: 'planned',
-        version: item.version,
-        nameZh: item.nameZh,
-        summaryZh: item.summaryZh,
+    nameZh: 'BTC 日频基础数据',
+    nameEn: 'BTC daily fundamentals',
+    table: DATASET,
+    summaryZh: 'BTC 主网的 UTC 日频基础数据。下载后可以直接分析，不必再请求上游接口。',
+    grainZh: 'BTC 网络 × UTC 自然日',
+    coverage: { start: starts[0] ?? null, end: ends[ends.length - 1] ?? null },
+    rows: manifest.latest.rowCount,
+    columns: manifest.latest.columnCount,
+    businessFields: manifest.latest.businessFieldCount,
+    publishedAt: manifest.latest.publishedAt,
+    generatedAt: manifest.latest.generatedAt,
+    frequencyZh: '每日。计划时刻为北京时间 12:37。实际发布时间是 publishedAt；generatedAt 只是导出程序的本地时间。',
+    bytes: { csv: csv.bytes, parquet: parquet.bytes, latestDelta: latestDelta?.bytes ?? null },
+    license: { name: 'CC BY-NC 4.0', url: 'https://creativecommons.org/licenses/by-nc/4.0/', summaryZh: '非商业使用，必须署名 Coin Metrics。代码许可另计。' },
+    backfill: manifest.baseline.isBackfilled,
+    withheld: withheld.map((column) => column.name),
+    downloads: {
+      csv: `btc/${DATASET}/full.csv`,
+      parquet: `btc/${DATASET}/full.parquet`,
+      dictionary: `btc/${DATASET}/dictionary.md`,
+      quality: `btc/${DATASET}/quality.json`,
+      license: `btc/${DATASET}/LICENSE.md`,
+      schema: `btc/${DATASET}/schema.json`,
+      manifest: `btc/${DATASET}/manifest.json`,
+      latestDelta: latestDelta?.path ? `btc/${DATASET}/${latestDelta.path}` : null,
+      deltas: manifest.deltas.map((delta) => ({
+        releaseDate: delta.releaseDate,
+        revision: delta.revision,
+        batchId: delta.batchId,
+        path: `btc/${DATASET}/${delta.path}`,
       })),
-    ],
+    },
   })
 }
 
@@ -661,7 +656,7 @@ export function exportDwdBtcDaily(input: {
       writeFileSync(tmp, pretty(stamped))
       renameSync(tmp, manifestPath)
     }
-    writeCatalogFile(input.outRoot, catalogDocument(manifest, quality, withheld))
+    writeCatalogFile(input.outRoot, catalogDocument(input.outRoot, manifest, quality, withheld))
     return { status: stamped ? 'published' : 'unchanged', rows: rows.length, columns, withheld, manifest, quality, transition }
   }
 
@@ -804,7 +799,7 @@ export function exportDwdBtcDaily(input: {
   put('manifest.json', pretty(manifest))
   replaceDatasetDir(datasetDir, files, {
     path: join(input.outRoot, 'catalog.json'),
-    body: catalogDocument(manifest, quality, withheld),
+    body: catalogDocument(input.outRoot, manifest, quality, withheld),
   })
   return {
     status: previousManifest ? 'revised' : 'created',
