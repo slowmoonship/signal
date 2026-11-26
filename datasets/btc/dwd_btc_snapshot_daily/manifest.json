@@ -1,0 +1,81 @@
+{
+  "protocol": "signal-opendata-delta-v1",
+  "dataset": "dwd_btc_snapshot_daily",
+  "primaryKey": [
+    "dt"
+  ],
+  "merge": "upsert-full-row",
+  "baseline": {
+    "batchId": "baseline",
+    "releaseDate": "2026-11-26",
+    "generatedAt": "2026-11-26T11:19:37.336Z",
+    "publishedAt": null,
+    "revision": 1,
+    "isBackfilled": true,
+    "rowCount": 420,
+    "columnCount": 11,
+    "businessFieldCount": 10,
+    "files": {
+      "csv": {
+        "path": "baseline/full.csv",
+        "sha256": "70b788bfcec9297a0b31582a75e0b8c032146ccad49c9be31868c97ed7a029aa",
+        "bytes": 46578
+      },
+      "parquet": {
+        "path": "baseline/full.parquet",
+        "sha256": "9021422e7638f83bc8cd1b8a67f62483aee8d4ea1cd2e3d61580eb44904d7b3d",
+        "bytes": 41323
+      }
+    },
+    "sha256": {
+      "csv": "70b788bfcec9297a0b31582a75e0b8c032146ccad49c9be31868c97ed7a029aa",
+      "parquet": "9021422e7638f83bc8cd1b8a67f62483aee8d4ea1cd2e3d61580eb44904d7b3d"
+    },
+    "noteZh": "首次发布包含当时能对齐的全部链尖采样。不补造更早的每日增量包。",
+    "noteEn": "The first release contains the chain-tip samples that could be aligned. Earlier daily packages are not invented."
+  },
+  "latest": {
+    "batchId": "baseline",
+    "releaseDate": "2026-11-26",
+    "generatedAt": "2026-11-26T11:19:37.336Z",
+    "publishedAt": null,
+    "revision": 1,
+    "isBackfilled": true,
+    "rowCount": 420,
+    "columnCount": 11,
+    "businessFieldCount": 10,
+    "files": {
+      "csv": {
+        "path": "full.csv",
+        "sha256": "70b788bfcec9297a0b31582a75e0b8c032146ccad49c9be31868c97ed7a029aa",
+        "bytes": 46578
+      },
+      "parquet": {
+        "path": "full.parquet",
+        "sha256": "9021422e7638f83bc8cd1b8a67f62483aee8d4ea1cd2e3d61580eb44904d7b3d",
+        "bytes": 41323
+      },
+      "schema": {
+        "path": "schema.json",
+        "sha256": "a78dc7d1059f28c40b7e732d9a368d93c44505d5ecaa990d99db01974a4920c4",
+        "bytes": 10721
+      },
+      "dictionary": {
+        "path": "dictionary.md",
+        "sha256": "9e28ea16e576d6b160160ec423604bf8b3090d32c8f749982155929f83568855",
+        "bytes": 2897
+      },
+      "quality": {
+        "path": "quality.json",
+        "sha256": "7458b49e4b7adb817d50bd9b38e6fbb90723f2502bfe0b9e3682332f5ee76b10",
+        "bytes": 6392
+      },
+      "license": {
+        "path": "LICENSE.md",
+        "sha256": "70d21db63bd4bc168a73e831a8f3b42613d6400195a86ed4160c4403daa1c057",
+        "bytes": 469
+      }
+    }
+  },
+  "deltas": []
+}

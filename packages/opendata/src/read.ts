@@ -14,6 +14,7 @@ const TOKEN =
 
 export type LoadedPoint = Readonly<{
   dt: string
+  ts: number
   raw: string | null
   value: number | null
 }>
@@ -133,7 +134,7 @@ export function loadSeries(file: string, id: string): LoadedSeries {
     }
     const dt = utcDate(ts)
     if (byDay.has(dt)) throw new Error(`${file} 在 ${dt} 有多于一个点`)
-    byDay.set(dt, { dt, raw, value: raw === null ? null : value })
+    byDay.set(dt, { dt, ts, raw, value: raw === null ? null : value })
   }
   return {
     id,

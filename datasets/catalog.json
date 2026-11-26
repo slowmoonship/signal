@@ -45,11 +45,51 @@
       }
     },
     {
-      "id": "V0.2.1",
-      "status": "planned",
+      "id": "dwd_btc_snapshot_daily",
+      "status": "published",
       "version": "V0.2.1",
       "nameZh": "BTC 每日时点采样",
-      "summaryZh": "链尖区块和收盘时刻这一类时点读数。不和自然日汇总放在同一张表。"
+      "nameEn": "BTC daily chain tip",
+      "table": "dwd_btc_snapshot_daily",
+      "summaryZh": "每天计划采样时刻读到的链尖区块。计划时刻不是采集时间。费率和矿池集中度未开放。",
+      "grainZh": "BTC 主网 × 每日计划采样",
+      "coverage": {
+        "start": "2025-10-01",
+        "end": "2026-11-25"
+      },
+      "rows": 420,
+      "columns": 11,
+      "businessFields": 10,
+      "publishedAt": null,
+      "generatedAt": "2026-11-26T11:19:37.336Z",
+      "frequencyZh": "每日。计划时刻为 04:37 UTC。逐行采集时间未保存。",
+      "bytes": {
+        "csv": 46578,
+        "parquet": 41323,
+        "latestDelta": null
+      },
+      "license": {
+        "name": "Bitcoin public ledger",
+        "url": "https://bitcoin.org/en/bitcoin-paper",
+        "summaryZh": "区块头事实来自比特币公共账本。Blockstream 只是读取路径。不是 MIT，也不是 CC0。"
+      },
+      "backfill": true,
+      "withheld": [
+        "block_hash",
+        "recommended_hour_fee_sat_vb",
+        "mining_pool_hhi"
+      ],
+      "downloads": {
+        "csv": "btc/dwd_btc_snapshot_daily/full.csv",
+        "parquet": "btc/dwd_btc_snapshot_daily/full.parquet",
+        "dictionary": "btc/dwd_btc_snapshot_daily/dictionary.md",
+        "quality": "btc/dwd_btc_snapshot_daily/quality.json",
+        "license": "btc/dwd_btc_snapshot_daily/LICENSE.md",
+        "schema": "btc/dwd_btc_snapshot_daily/schema.json",
+        "manifest": "btc/dwd_btc_snapshot_daily/manifest.json",
+        "latestDelta": null,
+        "deltas": []
+      }
     },
     {
       "id": "V0.2.2",

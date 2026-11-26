@@ -1,0 +1,262 @@
+{
+  "dataset": "dwd_btc_snapshot_daily",
+  "primaryKey": [
+    "dt"
+  ],
+  "fields": [
+    {
+      "name": "scheduled_at",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": "point",
+      "window": "point",
+      "descriptionZh": "计划采样时刻。GitHub Actions 的 cron 是每天 04:37 UTC。历史回填用的也是这个理论时刻，它不是当天的真实采集时间。",
+      "noteZh": "计划采样时刻。GitHub Actions 的 cron 是每天 04:37 UTC。历史回填用的也是这个理论时刻，它不是当天的真实采集时间。",
+      "methodologyZh": "读取已经发布的 difficulty、block-weight、block-tx-count。计划时刻固定为当日 04:37:00Z。高度来自本地 data/backfill/blocks.json 的精确时间戳匹配。",
+      "license": {
+        "name": "Bitcoin public ledger",
+        "url": "https://bitcoin.org/en/bitcoin-paper"
+      },
+      "sources": [
+        {
+          "provider": "Bitcoin ledger",
+          "metric": "block header"
+        },
+        {
+          "provider": "Blockstream Esplora",
+          "metric": "scheduled_at"
+        }
+      ]
+    },
+    {
+      "name": "observed_at",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": "point",
+      "window": "point",
+      "descriptionZh": "逐行真实采集时间没有保存。历史回填不能把区块时间或计划时刻写成采集时间，所以这一列保持为空。序列级 ingestedAt 写在质量报告里。",
+      "noteZh": "逐行真实采集时间没有保存。历史回填不能把区块时间或计划时刻写成采集时间，所以这一列保持为空。序列级 ingestedAt 写在质量报告里。",
+      "methodologyZh": "读取已经发布的 difficulty、block-weight、block-tx-count。计划时刻固定为当日 04:37:00Z。高度来自本地 data/backfill/blocks.json 的精确时间戳匹配。",
+      "license": {
+        "name": "Bitcoin public ledger",
+        "url": "https://bitcoin.org/en/bitcoin-paper"
+      },
+      "sources": [
+        {
+          "provider": "Bitcoin ledger",
+          "metric": "block header"
+        },
+        {
+          "provider": "Blockstream Esplora",
+          "metric": "observed_at"
+        }
+      ]
+    },
+    {
+      "name": "block_timestamp",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": "point",
+      "window": "point",
+      "descriptionZh": "难度读数所在区块的时间。没有难度时用权重，再没有才用交易笔数。这是区块自己的时间，不是采集时间。",
+      "noteZh": "难度读数所在区块的时间。没有难度时用权重，再没有才用交易笔数。这是区块自己的时间，不是采集时间。",
+      "methodologyZh": "读取已经发布的 difficulty、block-weight、block-tx-count。计划时刻固定为当日 04:37:00Z。高度来自本地 data/backfill/blocks.json 的精确时间戳匹配。",
+      "license": {
+        "name": "Bitcoin public ledger",
+        "url": "https://bitcoin.org/en/bitcoin-paper"
+      },
+      "sources": [
+        {
+          "provider": "Bitcoin ledger",
+          "metric": "block header"
+        },
+        {
+          "provider": "Blockstream Esplora",
+          "metric": "block_timestamp"
+        }
+      ]
+    },
+    {
+      "name": "block_height",
+      "logicalType": "number",
+      "unit": "count",
+      "aggregation": "point",
+      "window": "point",
+      "descriptionZh": "只在回填缓存里存在与该区块时间戳完全相同、且没有第二个高度的记录时填写。对不上就空着，不推测。",
+      "noteZh": "只在回填缓存里存在与该区块时间戳完全相同、且没有第二个高度的记录时填写。对不上就空着，不推测。",
+      "methodologyZh": "读取已经发布的 difficulty、block-weight、block-tx-count。计划时刻固定为当日 04:37:00Z。高度来自本地 data/backfill/blocks.json 的精确时间戳匹配。",
+      "license": {
+        "name": "Bitcoin public ledger",
+        "url": "https://bitcoin.org/en/bitcoin-paper"
+      },
+      "sources": [
+        {
+          "provider": "Bitcoin ledger",
+          "metric": "block header"
+        },
+        {
+          "provider": "Blockstream Esplora",
+          "metric": "block_height"
+        }
+      ]
+    },
+    {
+      "name": "difficulty",
+      "logicalType": "number",
+      "unit": "difficulty",
+      "aggregation": "point",
+      "window": "point",
+      "descriptionZh": "该区块的挖矿难度，沿用 Blockstream 对 nBits 的读数。",
+      "noteZh": "该区块的挖矿难度，沿用 Blockstream 对 nBits 的读数。",
+      "methodologyZh": "读取已经发布的 difficulty、block-weight、block-tx-count。计划时刻固定为当日 04:37:00Z。高度来自本地 data/backfill/blocks.json 的精确时间戳匹配。",
+      "license": {
+        "name": "Bitcoin public ledger",
+        "url": "https://bitcoin.org/en/bitcoin-paper"
+      },
+      "sources": [
+        {
+          "provider": "Bitcoin ledger",
+          "metric": "block header"
+        },
+        {
+          "provider": "Blockstream Esplora",
+          "metric": "difficulty"
+        }
+      ]
+    },
+    {
+      "name": "block_weight_wu",
+      "logicalType": "number",
+      "unit": "wu",
+      "aggregation": "point",
+      "window": "point",
+      "descriptionZh": "该次采样读到的区块权重，单位是 weight unit。",
+      "noteZh": "该次采样读到的区块权重，单位是 weight unit。",
+      "methodologyZh": "读取已经发布的 difficulty、block-weight、block-tx-count。计划时刻固定为当日 04:37:00Z。高度来自本地 data/backfill/blocks.json 的精确时间戳匹配。",
+      "license": {
+        "name": "Bitcoin public ledger",
+        "url": "https://bitcoin.org/en/bitcoin-paper"
+      },
+      "sources": [
+        {
+          "provider": "Bitcoin ledger",
+          "metric": "block header"
+        },
+        {
+          "provider": "Blockstream Esplora",
+          "metric": "block_weight_wu"
+        }
+      ]
+    },
+    {
+      "name": "block_weight_timestamp",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": "point",
+      "window": "point",
+      "descriptionZh": "权重读数的区块时间。与 block_timestamp 相同则留空，避免用同一个时间假装两次读取是同一区块。",
+      "noteZh": "权重读数的区块时间。与 block_timestamp 相同则留空，避免用同一个时间假装两次读取是同一区块。",
+      "methodologyZh": "读取已经发布的 difficulty、block-weight、block-tx-count。计划时刻固定为当日 04:37:00Z。高度来自本地 data/backfill/blocks.json 的精确时间戳匹配。",
+      "license": {
+        "name": "Bitcoin public ledger",
+        "url": "https://bitcoin.org/en/bitcoin-paper"
+      },
+      "sources": [
+        {
+          "provider": "Bitcoin ledger",
+          "metric": "block header"
+        },
+        {
+          "provider": "Blockstream Esplora",
+          "metric": "block_weight_timestamp"
+        }
+      ]
+    },
+    {
+      "name": "block_tx_count",
+      "logicalType": "number",
+      "unit": "count",
+      "aggregation": "point",
+      "window": "point",
+      "descriptionZh": "该次采样读到的区块交易笔数。源文件没有这一天时留空。",
+      "noteZh": "该次采样读到的区块交易笔数。源文件没有这一天时留空。",
+      "methodologyZh": "读取已经发布的 difficulty、block-weight、block-tx-count。计划时刻固定为当日 04:37:00Z。高度来自本地 data/backfill/blocks.json 的精确时间戳匹配。",
+      "license": {
+        "name": "Bitcoin public ledger",
+        "url": "https://bitcoin.org/en/bitcoin-paper"
+      },
+      "sources": [
+        {
+          "provider": "Bitcoin ledger",
+          "metric": "block header"
+        },
+        {
+          "provider": "Blockstream Esplora",
+          "metric": "block_tx_count"
+        }
+      ]
+    },
+    {
+      "name": "block_tx_timestamp",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": "point",
+      "window": "point",
+      "descriptionZh": "交易笔数读数的区块时间。与 block_timestamp 相同，或当天没有交易笔数时留空。",
+      "noteZh": "交易笔数读数的区块时间。与 block_timestamp 相同，或当天没有交易笔数时留空。",
+      "methodologyZh": "读取已经发布的 difficulty、block-weight、block-tx-count。计划时刻固定为当日 04:37:00Z。高度来自本地 data/backfill/blocks.json 的精确时间戳匹配。",
+      "license": {
+        "name": "Bitcoin public ledger",
+        "url": "https://bitcoin.org/en/bitcoin-paper"
+      },
+      "sources": [
+        {
+          "provider": "Bitcoin ledger",
+          "metric": "block header"
+        },
+        {
+          "provider": "Blockstream Esplora",
+          "metric": "block_tx_timestamp"
+        }
+      ]
+    },
+    {
+      "name": "block_fields_aligned",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": "point",
+      "window": "point",
+      "descriptionZh": "aligned 表示难度、权重、交易笔数的已有时间戳相同。split 表示它们不是同一个区块。缺交易笔数本身不构成 split。",
+      "noteZh": "aligned 表示难度、权重、交易笔数的已有时间戳相同。split 表示它们不是同一个区块。缺交易笔数本身不构成 split。",
+      "methodologyZh": "读取已经发布的 difficulty、block-weight、block-tx-count。计划时刻固定为当日 04:37:00Z。高度来自本地 data/backfill/blocks.json 的精确时间戳匹配。",
+      "license": {
+        "name": "Bitcoin public ledger",
+        "url": "https://bitcoin.org/en/bitcoin-paper"
+      },
+      "sources": [
+        {
+          "provider": "Bitcoin ledger",
+          "metric": "block header"
+        },
+        {
+          "provider": "Blockstream Esplora",
+          "metric": "block_fields_aligned"
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "name": "block_hash",
+      "zh": "已发布的 JSON 和本地回填缓存都没有保存区块哈希。本轮不为了补哈希再请求 Blockstream。"
+    },
+    {
+      "name": "recommended_hour_fee_sat_vb",
+      "zh": "推荐费率来自 mempool.space，站点没有确认公开再分发许可。只存在真实采样，也不能用成交费率回填。因此整列不开放。"
+    },
+    {
+      "name": "mining_pool_hhi",
+      "zh": "矿池集中度使用 mempool.space 的矿池标签，标签是启发式，且没有确认再分发许可。滚动窗口、未知矿池的处理留在指标说明里，数值不开放。"
+    }
+  ]
+}

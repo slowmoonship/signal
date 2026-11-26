@@ -1,0 +1,50 @@
+{
+  "dataset": "dwd_btc_snapshot_daily",
+  "rows": [
+    {
+      "dt": "2025-10-01",
+      "values": {
+        "scheduled_at": "2025-10-01T04:37:00.000Z",
+        "observed_at": null,
+        "block_timestamp": "2025-10-01T04:33:47.000Z",
+        "block_height": "917176",
+        "difficulty": "142342602928674.94",
+        "block_weight_wu": "881177",
+        "block_weight_timestamp": null,
+        "block_tx_count": "823",
+        "block_tx_timestamp": null,
+        "block_fields_aligned": "aligned"
+      }
+    },
+    {
+      "dt": "2026-04-29",
+      "values": {
+        "scheduled_at": "2026-04-29T04:37:00.000Z",
+        "observed_at": null,
+        "block_timestamp": "2026-04-29T04:13:13.000Z",
+        "block_height": "947101",
+        "difficulty": "135594876535256.58",
+        "block_weight_wu": "3993867",
+        "block_weight_timestamp": null,
+        "block_tx_count": "3197",
+        "block_tx_timestamp": null,
+        "block_fields_aligned": "aligned"
+      }
+    },
+    {
+      "dt": "2026-11-25",
+      "values": {
+        "scheduled_at": "2026-11-25T04:37:00.000Z",
+        "observed_at": null,
+        "block_timestamp": "2026-11-25T14:49:41.000Z",
+        "block_height": null,
+        "difficulty": "134823837323272.66",
+        "block_weight_wu": "3994035",
+        "block_weight_timestamp": null,
+        "block_tx_count": "3378",
+        "block_tx_timestamp": null,
+        "block_fields_aligned": "aligned"
+      }
+    }
+  ]
+}
