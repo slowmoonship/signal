@@ -135,11 +135,50 @@
       }
     },
     {
-      "id": "V0.2.3",
-      "status": "planned",
+      "id": "dws_btc_market_features_daily",
+      "status": "published",
       "version": "V0.2.3",
       "nameZh": "BTC 市场分析特征",
-      "summaryZh": "供市场分析使用的特征，不进入这张基础日频表。"
+      "nameEn": "BTC market features",
+      "table": "dws_btc_market_features_daily",
+      "summaryZh": "按观察日截断后重算的市场特征长表。失败行保留为空。费率和矿池集中度的数值未开放。",
+      "grainZh": "UTC 观察日 × feature_id",
+      "coverage": {
+        "start": "2009-01-03",
+        "end": "2026-11-25"
+      },
+      "rows": 215688,
+      "columns": 17,
+      "businessFields": 16,
+      "publishedAt": null,
+      "generatedAt": "2026-11-26T11:19:37.336Z",
+      "frequencyZh": "每日。历史部分是事后重建，不是当时保存的特征快照。",
+      "bytes": {
+        "csv": 34816178,
+        "parquet": 9941096,
+        "latestDelta": null
+      },
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "summaryZh": "含 Coin Metrics 衍生特征，非商业使用并署名。账本类特征另见数据许可。"
+      },
+      "backfill": true,
+      "withheld": [
+        "fees.rate7",
+        "mining.pool30"
+      ],
+      "downloads": {
+        "csv": "btc/dws_btc_market_features_daily/full.csv",
+        "parquet": "btc/dws_btc_market_features_daily/full.parquet",
+        "dictionary": "btc/dws_btc_market_features_daily/dictionary.md",
+        "quality": "btc/dws_btc_market_features_daily/quality.json",
+        "license": "btc/dws_btc_market_features_daily/LICENSE.md",
+        "schema": "btc/dws_btc_market_features_daily/schema.json",
+        "manifest": "btc/dws_btc_market_features_daily/manifest.json",
+        "latestDelta": null,
+        "deltas": []
+      }
     },
     {
       "id": "V0.2.4",

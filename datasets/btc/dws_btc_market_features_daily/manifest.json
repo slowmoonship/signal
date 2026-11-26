@@ -1,0 +1,82 @@
+{
+  "protocol": "signal-opendata-delta-v1",
+  "dataset": "dws_btc_market_features_daily",
+  "primaryKey": [
+    "dt",
+    "feature_id"
+  ],
+  "merge": "upsert-full-row",
+  "baseline": {
+    "batchId": "baseline",
+    "releaseDate": "2026-11-26",
+    "generatedAt": "2026-11-26T11:19:37.336Z",
+    "publishedAt": null,
+    "revision": 1,
+    "isBackfilled": true,
+    "rowCount": 215688,
+    "columnCount": 17,
+    "businessFieldCount": 16,
+    "files": {
+      "csv": {
+        "path": "baseline/full.csv",
+        "sha256": "80e1d7a52e5898b3022c8c02cf64a0f525438653dd090cd92ef8f471848320b8",
+        "bytes": 34816178
+      },
+      "parquet": {
+        "path": "baseline/full.parquet",
+        "sha256": "98296972b7f0d035aada8bb9453e17f0583a042672ba11966ef77520d9ff95a1",
+        "bytes": 9941096
+      }
+    },
+    "sha256": {
+      "csv": "80e1d7a52e5898b3022c8c02cf64a0f525438653dd090cd92ef8f471848320b8",
+      "parquet": "98296972b7f0d035aada8bb9453e17f0583a042672ba11966ef77520d9ff95a1"
+    },
+    "noteZh": "首次发布是整段历史的事后重建。不补造更早的每日增量包，也没有 observed 快照。",
+    "noteEn": "The first release reconstructs history after the fact. Earlier daily packages and production feature snapshots are not invented."
+  },
+  "latest": {
+    "batchId": "baseline",
+    "releaseDate": "2026-11-26",
+    "generatedAt": "2026-11-26T11:19:37.336Z",
+    "publishedAt": null,
+    "revision": 1,
+    "isBackfilled": true,
+    "rowCount": 215688,
+    "columnCount": 17,
+    "businessFieldCount": 16,
+    "files": {
+      "csv": {
+        "path": "full.csv",
+        "sha256": "80e1d7a52e5898b3022c8c02cf64a0f525438653dd090cd92ef8f471848320b8",
+        "bytes": 34816178
+      },
+      "parquet": {
+        "path": "full.parquet",
+        "sha256": "98296972b7f0d035aada8bb9453e17f0583a042672ba11966ef77520d9ff95a1",
+        "bytes": 9941096
+      },
+      "schema": {
+        "path": "schema.json",
+        "sha256": "65e30487e38ca1773aa01a77f015f0432019eeb17f6006363983857e1bf84be7",
+        "bytes": 11943
+      },
+      "dictionary": {
+        "path": "dictionary.md",
+        "sha256": "1894638ebd1c3f6c21f9e3aa3f2ab56b7249b4f7e4cdf1ffb8934288729b378c",
+        "bytes": 2820
+      },
+      "quality": {
+        "path": "quality.json",
+        "sha256": "04f4ad185a6d41e67ef47c94dd78076f9ff1ed3793c429e3f00276c3c384dbbf",
+        "bytes": 8115
+      },
+      "license": {
+        "path": "LICENSE.md",
+        "sha256": "c7a3019bc957293ec75071b518b4be3e7ec1b78c57195c4e7001b59985052c53",
+        "bytes": 418
+      }
+    }
+  },
+  "deltas": []
+}

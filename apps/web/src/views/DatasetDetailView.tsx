@@ -69,8 +69,8 @@ export function DatasetDetailView({ detail }: { detail: DatasetDetail }) {
       <h2 className="mt-10 text-lg font-semibold">样本</h2>
       <p className="mt-2 text-sm text-ink-muted">空值写成 NULL。0 只在上游的值确实是 0 时出现。</p>
       <div className="mt-3 divide-y divide-rule border-y border-rule">
-        {detail.sample.map((row) => (
-          <div key={row.dt} className="py-4">
+        {detail.sample.map((row, index) => (
+          <div key={`${row.dt}-${index}`} className="py-4">
             <p className="font-mono text-sm">{row.dt}</p>
             <dl className="mt-2 grid grid-cols-1 gap-y-1">
               {detail.fields.map((field) => (

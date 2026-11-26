@@ -101,11 +101,26 @@ jobs:
         run: npm run data:verify
 
       # 开放数据用的是这一轮已经写好的 public/data，不再请求 BTC。
-      # 导出失败只跳过数据集提交，不让站点更新停下来，也不提交半份文件。
-      - name: 导出开放数据
-        id: opendata
+      # 四张表分开导出。一张失败不覆盖它自己的旧文件，也不挡住其他表和站点。
+      - name: 导出 dwd_btc_daily
+        id: opendata_dwd
         continue-on-error: true
-        run: npm run opendata:export -- --publish
+        run: npm run opendata:export -- --publish --dataset dwd_btc_daily
+
+      - name: 导出 dwd_btc_snapshot_daily
+        id: opendata_snapshot
+        continue-on-error: true
+        run: npm run opendata:export -- --publish --dataset dwd_btc_snapshot_daily
+
+      - name: 导出 dws_btc_indicators_daily
+        id: opendata_indicators
+        continue-on-error: true
+        run: npm run opendata:export -- --publish --dataset dws_btc_indicators_daily
+
+      - name: 导出 dws_btc_market_features_daily
+        id: opendata_features
+        continue-on-error: true
+        run: npm run opendata:export -- --publish --dataset dws_btc_market_features_daily
 
       - name: 指标定义校验
         run: npm run metrics:validate
@@ -137,10 +152,22 @@ jobs:
           if [ -n "$(git status --porcelain -- public/data)" ]; then
             DATA_CHANGED=1
           fi
-          # outcome 是 continue-on-error 生效前的结果。失败时工作区里即使有残留，也不入库。
-          if [ "${{ steps.opendata.outcome }}" = "success" ] && [ -n "$(git status --porcelain -- datasets)" ]; then
-            DATASET_CHANGED=1
-          fi
+          # 每张表各自看 outcome。失败的目录不入库；目录清单只在有成功的表时一起提交。
+          add_dataset() {
+            local outcome="$1"
+            local name="$2"
+            if [ "$outcome" != "success" ]; then
+              return 0
+            fi
+            if [ -n "$(git status --porcelain -- "datasets/btc/$name" datasets/catalog.json)" ]; then
+              git add "datasets/btc/$name" datasets/catalog.json
+              DATASET_CHANGED=1
+            fi
+          }
+          add_dataset "${{ steps.opendata_dwd.outcome }}" dwd_btc_daily
+          add_dataset "${{ steps.opendata_snapshot.outcome }}" dwd_btc_snapshot_daily
+          add_dataset "${{ steps.opendata_indicators.outcome }}" dws_btc_indicators_daily
+          add_dataset "${{ steps.opendata_features.outcome }}" dws_btc_market_features_daily
           if [ "$DATA_CHANGED" = 0 ] && [ "$DATASET_CHANGED" = 0 ]; then
             echo '数据无变化，跳过提交与推送。'
             echo 'changed=false' >> "$GITHUB_OUTPUT"
@@ -163,8 +190,7 @@ jobs:
             -m "共 ${TOTAL} 份，其中 ${STALE} 份标记为 stale（沿用上一份有效快照）"
           )
           if [ "$DATASET_CHANGED" = 1 ]; then
-            git add datasets
-            COMMIT_ARGS+=(-m "开放数据 dwd_btc_daily 已随同一批快照导出。")
+            COMMIT_ARGS+=(-m "开放数据已随同一批快照导出。失败的表没有覆盖，也没有入库。")
           fi
           git commit "${COMMIT_ARGS[@]}"
           echo 'changed=true' >> "$GITHUB_OUTPUT"
