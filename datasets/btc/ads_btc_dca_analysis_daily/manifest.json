@@ -10,7 +10,7 @@
     "batchId": "baseline",
     "releaseDate": "2026-11-30",
     "generatedAt": "2026-11-30T14:18:36.007Z",
-    "publishedAt": null,
+    "publishedAt": "2026-11-30T14:20:41Z",
     "revision": 1,
     "isBackfilled": true,
     "rowCount": 2331,
@@ -33,13 +33,14 @@
       "parquet": "9e2c702a645be047f6d5d6457447e65727cad2f68d48a98eb450a513d488a3a6"
     },
     "noteZh": "回填使用目前可得的历史。生产快照按实际运行追加。",
-    "noteEn": "History is reconstructed from current inputs. Production observations are appended per real run."
+    "noteEn": "History is reconstructed from current inputs. Production observations are appended per real run.",
+    "publicationEvidence": "https://github.com/slowmoonship/signal/actions/runs/46436179544/job/141914495120"
   },
   "latest": {
     "batchId": "baseline",
     "releaseDate": "2026-11-30",
     "generatedAt": "2026-11-30T14:18:36.007Z",
-    "publishedAt": null,
+    "publishedAt": "2026-11-30T14:20:41Z",
     "revision": 1,
     "isBackfilled": true,
     "rowCount": 2331,
@@ -76,7 +77,8 @@
         "sha256": "8f6da0f0aa7f3f849f9f9bbbae20c5ca79f06537459bbae99f7e0670ffe0fe82",
         "bytes": 300
       }
-    }
+    },
+    "publicationEvidence": "https://github.com/slowmoonship/signal/actions/runs/46436179544/job/141914495120"
   },
   "deltas": [],
   "storage": {
