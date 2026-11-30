@@ -69,3 +69,20 @@ rmSync(datasetTarget, { recursive: true, force: true })
 mkdirSync(datasetTarget, { recursive: true })
 cpSync(datasets, datasetTarget, { recursive: true, filter: (path) => !/\.(prev|staging|tmp)$/.test(path) })
 console.log('已同步开放数据 → apps/web/public/datasets/')
+
+
+// Only copy authored examples. The user's local verified data cache stays private.
+const examples = join(repoRoot, 'examples')
+const research = join(datasetTarget, 'research/files')
+if (existsSync(join(examples, 'README.md'))) {
+  mkdirSync(research, { recursive: true })
+  for (const file of ['README.md', 'requirements.txt']) cpSync(join(examples, file), join(research, file))
+  for (const [directory, extension] of [['notebooks', '.ipynb'], ['scripts', '.py'], ['sql', '.sql']]) {
+    const origin = join(examples, directory)
+    const destination = join(research, directory)
+    mkdirSync(destination, { recursive: true })
+    for (const file of readdirSync(origin)) {
+      if (file.endsWith(extension)) cpSync(join(origin, file), join(destination, file))
+    }
+  }
+}

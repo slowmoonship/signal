@@ -262,6 +262,7 @@ export function datasetSitemapPaths(): string[] {
   return [
     `${BASE_PATH}/datasets/`,
     `${BASE_PATH}/datasets/governance/`,
+    `${BASE_PATH}/datasets/research/`,
     ...catalog.filter((item) => item.status === 'published').map((item) => `${BASE_PATH}/datasets/${item.id}/`),
   ]
 }
