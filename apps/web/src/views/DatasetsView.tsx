@@ -1,6 +1,6 @@
 import Link from 'next/link'
 
-import { linksFor, type DatasetCard } from '@/data/open-data'
+import { linksFor, type DatasetCard, type PublishedDataset } from '@/data/open-data'
 import { getDictionary } from '@/i18n/dictionaries'
 import { formatUtcDateTime } from '@/lib/format-time'
 
@@ -18,14 +18,14 @@ export function DatasetsView({ catalog }: { catalog: readonly DatasetCard[] }) {
       <p className="mt-3 max-w-2xl text-sm leading-6 text-ink-muted">{t.datasetsIntro}</p>
       <div className="mt-8 divide-y divide-rule border-y border-rule">
         {catalog.map((item) =>
-          item.status === 'published' ? <PublishedRow key={item.id} item={item} /> : <PlannedRow key={item.id} item={item} />,
+          item.status !== 'planned' ? <PublishedRow key={item.id} item={item} /> : <PlannedRow key={item.id} item={item} />,
         )}
       </div>
     </div>
   )
 }
 
-function PublishedRow({ item }: { item: Extract<DatasetCard, { status: 'published' }> }) {
+function PublishedRow({ item }: { item: PublishedDataset }) {
   const links = linksFor(item)
   const coverage = item.coverage.start && item.coverage.end ? `${item.coverage.start} – ${item.coverage.end}` : '—'
   return (
@@ -43,10 +43,10 @@ function PublishedRow({ item }: { item: Extract<DatasetCard, { status: 'publishe
         <Fact label="颗粒度" value={item.grainZh} />
         <Fact label="历史覆盖" value={coverage} />
         <Fact label="记录数" value={item.rows.toLocaleString('zh-CN')} />
-        <Fact label="列数" value={`${item.columns} 列，含主键 dt 与 ${item.businessFields} 个业务字段`} />
+        <Fact label="列数" value={`${item.columns} 列，主键 ${item.primaryKey?.join(" + ") ?? "dt"}`} />
         <Fact
           label="实际发布时间"
-          value={item.publishedAt ? `${formatUtcDateTime(item.publishedAt)} UTC` : '尚未正式发布'}
+          value={item.publishedAt ? `${formatUtcDateTime(item.publishedAt)} UTC` : item.status === 'candidate' ? '候选发布 · 待确认' : '本批次等待公开确认'}
         />
         <Fact label="本地生成时间" value={`${formatUtcDateTime(item.generatedAt)} UTC`} />
         <Fact label="更新频率" value={item.frequencyZh} />

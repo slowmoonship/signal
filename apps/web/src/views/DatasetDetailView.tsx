@@ -18,7 +18,7 @@ export function DatasetDetailView({ detail }: { detail: DatasetDetail }) {
       <p className="mt-3 max-w-2xl text-sm leading-6 text-ink-muted">{card.summaryZh}</p>
       <dl className="mt-4 grid grid-cols-1 gap-y-1 font-mono text-xs text-ink-subtle">
         <div>
-          实际发布时间 {card.publishedAt ? `${formatUtcDateTime(card.publishedAt)} UTC` : '尚未正式发布'}
+          实际发布时间 {card.publishedAt ? `${formatUtcDateTime(card.publishedAt)} UTC` : card.status === 'candidate' ? '候选发布 · 待确认' : '本批次等待公开确认'}
         </div>
         <div>本地生成时间 {formatUtcDateTime(card.generatedAt)} UTC</div>
         <div>

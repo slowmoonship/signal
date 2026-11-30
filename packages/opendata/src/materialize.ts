@@ -24,6 +24,7 @@ type FileRef = Readonly<{ path: string; sha256: string; bytes?: number }>
 
 export type StoredManifest = {
   dataset?: string
+  parquetCodec?: 'SNAPPY'
   primaryKey?: readonly string[]
   baseline: {
     publishedAt?: string | null
@@ -102,7 +103,7 @@ export function reconstructTable(datasetDir: string, manifest: StoredManifest): 
   })
   const rows = applyDeltas(parsed.rows, deltas)
   const csv = toCsv(parsed.columns, rows)
-  const parquet = toParquet(parsed.columns, rows, storageFor(datasetDir, parsed.columns))
+  const parquet = toParquet(parsed.columns, rows, storageFor(datasetDir, parsed.columns), manifest.parquetCodec)
   return { csv, parquet, rows }
 }
 
@@ -198,14 +199,13 @@ export function inputBatchRecord(id: string | null | undefined): { id: string; n
   return { id, noteZh: INPUT_BATCH_NOTE }
 }
 
-/** 已经盖过 publishedAt 的基线冻结输入批次。未发布时，这一轮的 id 就是即将公开的批次。 */
+/** 基线输入批次随基线冻结，只有明确重建候选基线时更新。 */
 export function rootInputBatch(
-  previous: { baseline: { publishedAt?: string | null }; inputBatch?: { id: string; noteZh: string } | null } | null,
+  previous: { inputBatch?: { id: string; noteZh: string } | null } | null,
   nextId: string | null | undefined,
   establishBaseline: boolean,
 ): { id: string; noteZh: string } | null {
-  const published = previous?.baseline.publishedAt != null && previous.baseline.publishedAt !== ''
-  if (published && !establishBaseline) return previous?.inputBatch ?? null
+  if (previous && !establishBaseline) return previous.inputBatch ?? null
   return inputBatchRecord(nextId) ?? previous?.inputBatch ?? null
 }
 

@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url'
 import { exportDwdBtcDaily } from './export-dwd.js'
 import { exportBtcMarketFeaturesDaily } from './export-features.js'
 import { exportBtcIndicatorsDaily } from './export-indicators.js'
+import { exportBtcMarketAnalysis } from './export-market-analysis.js'
 import { exportBtcSnapshotDaily } from './export-snapshot.js'
 import { sha256 } from './hash.js'
 import { materializeTree } from './materialize.js'
@@ -78,6 +79,17 @@ if (command === 'confirm-publication') {
   process.exit(0)
 }
 
+const productionRunId = process.env['GITHUB_RUN_ID']
+const productionStartedAt = process.env['SIGNAL_PRODUCTION_SINCE']
+const production = process.env['GITHUB_ACTIONS'] === 'true'
+  && process.env['GITHUB_REPOSITORY'] === 'slowmoonship/signal'
+  && process.env['GITHUB_REF'] === 'refs/heads/main'
+  && ['--data', '--out', '--generated-at', '--release-date'].every((name) => flag(args, name) === undefined)
+  && productionRunId && /^\d+$/.test(productionRunId)
+  && productionStartedAt && Number.isFinite(Date.parse(productionStartedAt))
+  ? { id: productionRunId, startedAt: productionStartedAt }
+  : undefined
+
 const common = {
   dataDir,
   outRoot,
@@ -86,6 +98,7 @@ const common = {
   publishedAt: null,
   establishBaseline,
   inputBatchId: inputBatchId(dataDir),
+  production,
 }
 
 const jobs: readonly { id: string; run: () => { rows: number; columns: readonly string[] } }[] = [
@@ -108,6 +121,7 @@ const jobs: readonly { id: string; run: () => { rows: number; columns: readonly 
         },
       }),
   },
+  { id: 'ads_btc_market_analysis_daily', run: () => exportBtcMarketAnalysis(common) },
 ]
 
 let failed = 0

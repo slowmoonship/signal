@@ -1,9 +1,9 @@
 /**
  * 三张新表共用的 schema、字典、质量和样本。
- * 数值仍是 CSV 原文。字符串列不能含逗号，因为 CSV 不转义。
+ * 字段类型与下载文件和重建过程共享。
  */
 
-import type { TableRow } from './encode.js'
+import { rowKey, type TableRow } from './encode.js'
 import { pretty } from './hash.js'
 
 export type FieldDoc = Readonly<{
@@ -13,6 +13,7 @@ export type FieldDoc = Readonly<{
   aggregation: string | null
   window: string | null
   descriptionZh: string
+  descriptionEn?: string
   noteZh: string
   methodologyZh: string
   license: Readonly<{ name: string; url: string }>
@@ -28,10 +29,10 @@ export function storageOf(fields: readonly FieldDoc[]): Record<string, 'double' 
   return storage
 }
 
-export function schemaText(dataset: string, fields: readonly FieldDoc[], excluded: readonly ExcludedDoc[]): string {
+export function schemaText(dataset: string, fields: readonly FieldDoc[], excluded: readonly ExcludedDoc[], primaryKey?: readonly string[]): string {
   return pretty({
     dataset,
-    primaryKey: fields.some((field) => field.name === 'feature_id') ? ['dt', 'feature_id'] : ['dt'],
+    primaryKey: primaryKey ?? (fields.some((field) => field.name === 'feature_id') ? ['dt', 'feature_id'] : ['dt']),
     fields: fields.map((field) => ({
       name: field.name,
       logicalType: field.logicalType,
@@ -39,6 +40,7 @@ export function schemaText(dataset: string, fields: readonly FieldDoc[], exclude
       aggregation: field.aggregation,
       window: field.window,
       descriptionZh: field.descriptionZh,
+      descriptionEn: field.descriptionEn,
       noteZh: field.noteZh,
       methodologyZh: field.methodologyZh,
       license: field.license,
@@ -187,7 +189,7 @@ export function sampleText(dataset: string, rows: readonly TableRow[], fields: r
   )
   const seen = new Set<string>()
   const unique = picks.filter((row) => {
-    const key = `${row.dt}|${row.cells['feature_id'] ?? ''}`
+    const key = rowKey(row)
     if (seen.has(key)) return false
     seen.add(key)
     return true
@@ -220,7 +222,7 @@ export function dictionaryText(input: {
     '| --- | --- | --- | --- | --- |',
     ...input.fields.map(
       (field) =>
-        `| ${field.name} | ${field.logicalType} | ${field.unit ?? '—'} | ${field.window ?? '—'} | ${field.noteZh.replaceAll('|', '/')} |`,
+        `| ${field.name} | ${field.logicalType} | ${field.unit ?? '—'} | ${field.window ?? '—'} | ${field.noteZh.replaceAll('|', '/')} ${field.descriptionEn ?? ''} |`,
     ),
     '',
     '## 未开放',

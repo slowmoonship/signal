@@ -88,12 +88,16 @@ export type ReleaseManifest = {
     manifestPath: string
     sha256: string
     bytes: number
+    inputBatchId?: string | null
+    changes?: { start: string | null; end: string | null; inserts: number; updates: number }
     upserts: number
     deletes: number
     parquet?: { path: string; sha256: string; bytes: number } | null
   }[]
   storage?: typeof STORAGE_LAYOUT
   inputBatch?: { id: string; noteZh: string } | null
+  parquetCodec?: 'SNAPPY'
+  latestInputBatchId?: string | null
   dataCutoff?: { start: string | null; end: string | null; noteZh: string }
 }
 
@@ -196,6 +200,7 @@ const TABLE_ORDER = [
   'dwd_btc_snapshot_daily',
   'dws_btc_indicators_daily',
   'dws_btc_market_features_daily',
+  'ads_btc_market_analysis_daily',
 ]
 
 export function mergedCatalogBody(outRoot: string, card: Record<string, unknown>): string {
@@ -205,7 +210,7 @@ export function mergedCatalogBody(outRoot: string, card: Record<string, unknown>
     const parsed: unknown = JSON.parse(readFileSync(target, 'utf8'))
     if (isRecord(parsed) && Array.isArray(parsed['datasets'])) {
       for (const item of parsed['datasets']) {
-        if (isRecord(item) && item['status'] === 'published') previous.push(item)
+        if (isRecord(item) && (item['status'] === 'published' || item['status'] === 'candidate')) previous.push(item)
       }
     }
   }
@@ -231,7 +236,7 @@ function cardOf(manifest: ReleaseManifest, info: ReleaseCard): Record<string, un
   const latestDownload = latestDelta ? deltaDownload(latestDelta) : null
   return {
     id: info.id,
-    status: 'published',
+    status: info.id.startsWith('ads_') && manifest.baseline.publishedAt === null ? 'candidate' : 'published',
     version: info.version,
     nameZh: info.nameZh,
     nameEn: info.nameEn,
@@ -239,6 +244,8 @@ function cardOf(manifest: ReleaseManifest, info: ReleaseCard): Record<string, un
     summaryZh: info.summaryZh,
     grainZh: info.grainZh,
     coverage: info.coverage,
+    primaryKey: manifest.primaryKey,
+    baselinePublishedAt: manifest.baseline.publishedAt,
     rows: manifest.latest.rowCount,
     columns: manifest.latest.columnCount,
     businessFields: manifest.latest.businessFieldCount,
@@ -303,6 +310,7 @@ export function publishRelease(input: {
   confirmPublication?: boolean
   establishBaseline?: boolean
   inputBatchId?: string | null
+  parquetCodec?: 'SNAPPY'
   upstreamStale?: boolean
   pointInTimeZh?: string
   lineageNotes?: readonly string[]
@@ -365,7 +373,7 @@ export function publishRelease(input: {
     previousRows = parseCsv(previousCsv, previous.primaryKey).rows
   }
 
-  const parquet = toParquet(input.columns, input.rows, input.storage)
+  const parquet = toParquet(input.columns, input.rows, input.storage, input.parquetCodec)
   const parquetHash = sha256(parquet)
   const files = new Map<string, Buffer>()
   const put = (path: string, body: string | Buffer) => {
@@ -408,14 +416,17 @@ export function publishRelease(input: {
       throw new Error(`发布批次 ${batchId} 已经存在`)
     }
     const paths = deltaLocation(input.releaseDate, revision)
-    const deltaParquet = toDeltaParquet(input.columns, deltaRows, input.storage)
+    const deltaParquet = toDeltaParquet(input.columns, deltaRows, input.storage, input.parquetCodec)
     const payload = zip([
-      { name: 'rows.csv', data: Buffer.from(toDeltaCsv(input.columns, deltaRows)) },
+      { name: 'rows.csv', data: Buffer.from(toDeltaCsv(input.columns, deltaRows, input.primaryKey)) },
       {
         name: 'revisions.json',
         data: Buffer.from(pretty(deltaRows.map((row) => ({ op: row.op, dt: row.dt, key: row.key ?? row.dt })))),
       },
     ])
+    const cutoff = dataCutoffOf(deltaRows)
+    const updates = touched.filter((row) => prevByKey.has(rowKey(row))).length
+    const changes = { start: cutoff.start, end: cutoff.end, inserts: touched.length - updates, updates }
     put(paths.zipPath, payload)
     put(paths.manifestPath, pretty({
       dataset: input.dataset,
@@ -428,6 +439,8 @@ export function publishRelease(input: {
       isBackfilled: false,
       op: 'upsert-full-row',
       primaryKey: input.primaryKey,
+      inputBatchId: input.inputBatchId ?? null,
+      changes,
       upserts: touched.length,
       deletes: input.deleted.length,
       sha256: sha256(payload),
@@ -446,6 +459,8 @@ export function publishRelease(input: {
       manifestPath: paths.manifestPath,
       sha256: sha256(payload),
       bytes: payload.length,
+      inputBatchId: input.inputBatchId ?? null,
+      changes,
       upserts: touched.length,
       deletes: input.deleted.length,
       parquet: { path: paths.parquetPath, sha256: sha256(deltaParquet), bytes: deltaParquet.length },
@@ -500,6 +515,8 @@ export function publishRelease(input: {
     },
     deltas,
     storage: STORAGE_LAYOUT,
+    ...(input.parquetCodec ? { parquetCodec: input.parquetCodec } : {}),
+    latestInputBatchId: changed || !previous ? input.inputBatchId ?? null : previous.latestInputBatchId ?? null,
     inputBatch: rootInputBatch(previous, input.inputBatchId, replaceBaseline),
     dataCutoff: dataCutoffOf(input.rows),
   }

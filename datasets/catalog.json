@@ -217,11 +217,56 @@
       "baselinePublishedAt": "2026-11-30T09:32:10Z"
     },
     {
-      "id": "V0.2.4",
-      "status": "planned",
+      "id": "ads_btc_market_analysis_daily",
+      "status": "candidate",
       "version": "V0.2.4",
       "nameZh": "BTC 每日市场分析",
-      "summaryZh": "每日市场状态与场景说明。"
+      "nameEn": "BTC daily market analysis",
+      "table": "ads_btc_market_analysis_daily",
+      "summaryZh": "市场三态和场景由站内规则在获准公开的特征范围内重算。置信度描述当前证据，震荡也可表示方向分化。",
+      "grainZh": "UTC 观察日 × 分析身份",
+      "coverage": {
+        "start": "2010-07-18",
+        "end": "2026-11-29"
+      },
+      "primaryKey": [
+        "dt",
+        "analysis_id"
+      ],
+      "baselinePublishedAt": null,
+      "rows": 5979,
+      "columns": 35,
+      "businessFields": 34,
+      "publishedAt": null,
+      "generatedAt": "2026-11-30T10:27:42.989Z",
+      "frequencyZh": "每日，使用同一轮采集快照。",
+      "bytes": {
+        "csv": 12938128,
+        "parquet": 1688704,
+        "latestDelta": null
+      },
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "summaryZh": "非商业使用，必须署名 Coin Metrics。"
+      },
+      "backfill": true,
+      "withheld": [
+        "restricted-features",
+        "rainbow-fit"
+      ],
+      "downloads": {
+        "csv": "btc/ads_btc_market_analysis_daily/full.csv",
+        "parquet": "btc/ads_btc_market_analysis_daily/full.parquet",
+        "dictionary": "btc/ads_btc_market_analysis_daily/dictionary.md",
+        "quality": "btc/ads_btc_market_analysis_daily/quality.json",
+        "license": "btc/ads_btc_market_analysis_daily/LICENSE.md",
+        "schema": "btc/ads_btc_market_analysis_daily/schema.json",
+        "manifest": "btc/ads_btc_market_analysis_daily/manifest.json",
+        "lineage": "btc/ads_btc_market_analysis_daily/lineage.json",
+        "latestDelta": null,
+        "deltas": []
+      }
     },
     {
       "id": "V0.2.5",
