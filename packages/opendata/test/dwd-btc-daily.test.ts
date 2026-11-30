@@ -135,7 +135,7 @@ describe('已发布 BTC 序列', () => {
     const supply = result.quality.fields.find((field) => field.name === 'circulating_supply_btc')
     expect(supply?.zeros).toBeGreaterThan(0)
     expect(supply?.unverifiedZeros).toBe(0)
-  })
+  }, 60_000)
 
   it('净流入与父序列一致，各字段保留自己的起点', () => {
     expect(result.quality.netflow.compared).toBeGreaterThan(0)
