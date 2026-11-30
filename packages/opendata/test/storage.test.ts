@@ -12,6 +12,7 @@ import { afterAll, describe, expect, it } from 'vitest'
 
 import { exportBtcIndicatorsDaily } from '../src/export-indicators.js'
 import { exportBtcSnapshotDaily } from '../src/export-snapshot.js'
+import { sha256 } from '../src/hash.js'
 import { ensureGeneratedFull } from '../src/materialize.js'
 
 const REPO = fileURLToPath(new URL('../../../', import.meta.url))
@@ -40,16 +41,23 @@ describe('开放数据存储', () => {
     ).toThrow()
   })
 
-  it('四张表都能由基线重建出与清单一致的全量，重复执行不改字节', () => {
+  it('四张表都能由基线加增量重建出与清单一致的全量，重复执行不改字节', () => {
     for (const name of TABLES) {
       const dir = join(REPO, 'datasets/btc', name)
-      const manifest = JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8')) as { deltas: unknown[] }
-      expect(manifest.deltas).toEqual([])
+      const manifest = JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8')) as {
+        deltas: unknown[]
+        latest: { files: { csv: { sha256: string }; parquet: { sha256: string } } }
+      }
       ensureGeneratedFull(dir)
       const csv = readFileSync(join(dir, 'full.csv'))
       const parquet = readFileSync(join(dir, 'full.parquet'))
-      expect(csv.equals(readFileSync(join(dir, 'baseline/full.csv')))).toBe(true)
-      expect(parquet.equals(readFileSync(join(dir, 'baseline/full.parquet')))).toBe(true)
+      expect(sha256(csv)).toBe(manifest.latest.files.csv.sha256)
+      expect(sha256(parquet)).toBe(manifest.latest.files.parquet.sha256)
+      // 还没有增量时，全量必须就是基线。有了真实增量之后，全量是基线加上这些增量。
+      if (manifest.deltas.length === 0) {
+        expect(csv.equals(readFileSync(join(dir, 'baseline/full.csv')))).toBe(true)
+        expect(parquet.equals(readFileSync(join(dir, 'baseline/full.parquet')))).toBe(true)
+      }
       ensureGeneratedFull(dir)
       expect(readFileSync(join(dir, 'full.csv')).equals(csv)).toBe(true)
       expect(readFileSync(join(dir, 'full.parquet')).equals(parquet)).toBe(true)
