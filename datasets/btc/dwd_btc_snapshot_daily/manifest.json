@@ -1,0 +1,101 @@
+{
+  "protocol": "signal-opendata-delta-v1",
+  "dataset": "dwd_btc_snapshot_daily",
+  "primaryKey": [
+    "dt"
+  ],
+  "merge": "upsert-full-row",
+  "baseline": {
+    "batchId": "baseline",
+    "releaseDate": "2026-11-30",
+    "generatedAt": "2026-11-30T09:04:06.779Z",
+    "publishedAt": null,
+    "revision": 1,
+    "isBackfilled": true,
+    "rowCount": 425,
+    "columnCount": 11,
+    "businessFieldCount": 10,
+    "files": {
+      "csv": {
+        "path": "baseline/full.csv",
+        "sha256": "55f5e1a843c25b56fa8101cf52ca91204f77afeefc3c531a94ce372c583da816",
+        "bytes": 47103
+      },
+      "parquet": {
+        "path": "baseline/full.parquet",
+        "sha256": "3c0021b158693be5a029590ffa2dd2e1bda25ab317d277de9546c63e48820501",
+        "bytes": 41767
+      }
+    },
+    "sha256": {
+      "csv": "55f5e1a843c25b56fa8101cf52ca91204f77afeefc3c531a94ce372c583da816",
+      "parquet": "3c0021b158693be5a029590ffa2dd2e1bda25ab317d277de9546c63e48820501"
+    },
+    "noteZh": "首次发布包含当时能对齐的全部链尖采样。不补造更早的每日增量包。",
+    "noteEn": "The first release contains the chain-tip samples that could be aligned. Earlier daily packages are not invented."
+  },
+  "latest": {
+    "batchId": "baseline",
+    "releaseDate": "2026-11-30",
+    "generatedAt": "2026-11-30T09:04:06.779Z",
+    "publishedAt": null,
+    "revision": 1,
+    "isBackfilled": true,
+    "rowCount": 425,
+    "columnCount": 11,
+    "businessFieldCount": 10,
+    "files": {
+      "csv": {
+        "path": "full.csv",
+        "sha256": "55f5e1a843c25b56fa8101cf52ca91204f77afeefc3c531a94ce372c583da816",
+        "bytes": 47103
+      },
+      "parquet": {
+        "path": "full.parquet",
+        "sha256": "3c0021b158693be5a029590ffa2dd2e1bda25ab317d277de9546c63e48820501",
+        "bytes": 41767
+      },
+      "schema": {
+        "path": "schema.json",
+        "sha256": "cc6a1effec1106785b656dcb367021e93014994b364cc53eae737a5a80073f81",
+        "bytes": 11409
+      },
+      "dictionary": {
+        "path": "dictionary.md",
+        "sha256": "b0f147800cbef226d4329999408f2a4321bc3f31991f402ecda27831e8069863",
+        "bytes": 3289
+      },
+      "quality": {
+        "path": "quality.json",
+        "sha256": "eda96d7489ab253f583d3478011cc50c9da20c49340dffa9e600a8bae6ebbe2e",
+        "bytes": 6015
+      },
+      "license": {
+        "path": "LICENSE.md",
+        "sha256": "70d21db63bd4bc168a73e831a8f3b42613d6400195a86ed4160c4403daa1c057",
+        "bytes": 469
+      }
+    }
+  },
+  "deltas": [],
+  "storage": {
+    "baselineParquet": "baseline/full.parquet",
+    "baselineCsv": "baseline/full.csv",
+    "incrementalParquet": "daily/*/delta.parquet",
+    "incrementalZip": "daily/*/delta.zip",
+    "generated": [
+      "full.csv",
+      "full.parquet"
+    ],
+    "noteZh": "最新全量 CSV 与最新全量 Parquet 由构建生成，不提交进 Git。基线写入后不改。增量 ZIP 仍用来重建；增量 Parquet 是每日下载。"
+  },
+  "inputBatch": {
+    "id": "770183fe105c6af25a6e0127a0d8a893d4c3537bf74bf5f51169557e16c8b1a7",
+    "noteZh": "这个 id 是导出当时 public/data 里 JSON 字节的 SHA-256。四张表的 id 相同，才是同一次输入。"
+  },
+  "dataCutoff": {
+    "start": "2025-10-01",
+    "end": "2026-11-30",
+    "noteZh": "这是表内日期的最小和最大，不是发布日。各字段自己的最后观测在 quality.json。"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "protocol": "signal-opendata-delta-v1",
+  "dataset": "dwd_btc_daily",
+  "primaryKey": [
+    "dt"
+  ],
+  "merge": "upsert-full-row",
+  "baseline": {
+    "batchId": "baseline",
+    "releaseDate": "2026-11-30",
+    "generatedAt": "2026-11-30T09:04:06.779Z",
+    "publishedAt": null,
+    "revision": 1,
+    "isBackfilled": true,
+    "rowCount": 6540,
+    "columnCount": 16,
+    "businessFieldCount": 15,
+    "files": {
+      "csv": {
+        "path": "baseline/full.csv",
+        "sha256": "783139debd98b20ac3c922d78a7305febb40cc4fd1fc051f4d56ab4d5a15bcfc",
+        "bytes": 1294080
+      },
+      "parquet": {
+        "path": "baseline/full.parquet",
+        "sha256": "93bb139c3f57f7a254d5ea4741ac28e36e42b3537879b96441f2b404b09e3b0d",
+        "bytes": 750068
+      }
+    },
+    "sha256": {
+      "csv": "783139debd98b20ac3c922d78a7305febb40cc4fd1fc051f4d56ab4d5a15bcfc",
+      "parquet": "93bb139c3f57f7a254d5ea4741ac28e36e42b3537879b96441f2b404b09e3b0d"
+    },
+    "noteZh": "这份全量是 Signal Open Data 的历史回填基线，不是这些日期当天已经由 Signal 发布的增量。各字段只有整段序列的 sourceTime 与 ingestedAt；逐日的采集时间如果文件里没有，就保持为空，不补造。",
+    "noteEn": "This full file is a historical backfill baseline for Signal Open Data. It is not a set of daily releases Signal had already published on those dates. Each field has one sourceTime and one ingestedAt for the whole series. Per-day collection times that were not stored stay null."
+  },
+  "latest": {
+    "batchId": "baseline",
+    "releaseDate": "2026-11-30",
+    "generatedAt": "2026-11-30T09:04:06.779Z",
+    "publishedAt": null,
+    "revision": 1,
+    "isBackfilled": true,
+    "rowCount": 6540,
+    "columnCount": 16,
+    "businessFieldCount": 15,
+    "files": {
+      "csv": {
+        "path": "full.csv",
+        "sha256": "783139debd98b20ac3c922d78a7305febb40cc4fd1fc051f4d56ab4d5a15bcfc",
+        "bytes": 1294080
+      },
+      "parquet": {
+        "path": "full.parquet",
+        "sha256": "93bb139c3f57f7a254d5ea4741ac28e36e42b3537879b96441f2b404b09e3b0d",
+        "bytes": 750068
+      },
+      "schema": {
+        "path": "schema.json",
+        "sha256": "ae47d49e756c2bba9542c8304b89c2f7c06b07fa37f78683b74ceedd309ca6a8",
+        "bytes": 36638
+      },
+      "dictionary": {
+        "path": "dictionary.md",
+        "sha256": "091981f588146e0a7d373817846a028acf8f3c25312ed9e57d6fa887af99bc75",
+        "bytes": 20048
+      },
+      "quality": {
+        "path": "quality.json",
+        "sha256": "d33b90c6eb76dd8dd733e570b996a207be25c481d734aadc4c65cd0e051cc9e0",
+        "bytes": 13659
+      },
+      "license": {
+        "path": "LICENSE.md",
+        "sha256": "f9986f5de62e2ce181aa3bc9aa174c4d437ac3cce067b521cba99d3c98f48b85",
+        "bytes": 2631
+      }
+    }
+  },
+  "deltas": [],
+  "storage": {
+    "baselineParquet": "baseline/full.parquet",
+    "baselineCsv": "baseline/full.csv",
+    "incrementalParquet": "daily/*/delta.parquet",
+    "incrementalZip": "daily/*/delta.zip",
+    "generated": [
+      "full.csv",
+      "full.parquet"
+    ],
+    "noteZh": "最新全量 CSV 与最新全量 Parquet 由构建生成，不提交进 Git。基线写入后不改。增量 ZIP 仍用来重建；增量 Parquet 是每日下载。"
+  },
+  "inputBatch": {
+    "id": "770183fe105c6af25a6e0127a0d8a893d4c3537bf74bf5f51169557e16c8b1a7",
+    "noteZh": "这个 id 是导出当时 public/data 里 JSON 字节的 SHA-256。四张表的 id 相同，才是同一次输入。"
+  },
+  "dataCutoff": {
+    "start": "2009-01-03",
+    "end": "2026-11-29",
+    "noteZh": "这是表内日期的最小和最大，不是发布日。各字段自己的最后观测在 quality.json。"
+  }
+}

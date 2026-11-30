@@ -23,6 +23,7 @@ export default defineConfig({
     alias: {
       '@slowmoonship/metrics': resolvePath('./packages/metrics/src/index.ts'),
       '@slowmoonship/ingest': resolvePath('./packages/ingest/src/index.ts'),
+      '@slowmoonship/opendata': resolvePath('./packages/opendata/src/index.ts'),
       // Next 里的 '@/' 与 tsconfig/next 的配置保持一致，web 侧的测试才能直接 import 页面代码
       '@': resolvePath('./apps/web/src'),
     },

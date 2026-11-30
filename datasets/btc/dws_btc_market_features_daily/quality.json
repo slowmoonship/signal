@@ -1,0 +1,295 @@
+{
+  "dataset": "dws_btc_market_features_daily",
+  "completeness": "partial",
+  "summaryZh": "有字段还没覆盖整段日期，或中间有缺日。空的问题列表不表示这些字段已经完整。",
+  "fields": [
+    {
+      "name": "feature_id",
+      "observations": 215853,
+      "nulls": 0,
+      "zeros": 0,
+      "firstDt": "2009-01-03",
+      "lastDt": "2026-11-30",
+      "coverageDays": 0,
+      "internalMissing": 0,
+      "lagDays": 0,
+      "sourceTime": null,
+      "ingestedAt": null,
+      "stale": false
+    },
+    {
+      "name": "metric_id",
+      "observations": 215853,
+      "nulls": 0,
+      "zeros": 0,
+      "firstDt": "2009-01-03",
+      "lastDt": "2026-11-30",
+      "coverageDays": 0,
+      "internalMissing": 0,
+      "lagDays": 0,
+      "sourceTime": null,
+      "ingestedAt": null,
+      "stale": false
+    },
+    {
+      "name": "feature_kind",
+      "observations": 215853,
+      "nulls": 0,
+      "zeros": 0,
+      "firstDt": "2009-01-03",
+      "lastDt": "2026-11-30",
+      "coverageDays": 0,
+      "internalMissing": 0,
+      "lagDays": 0,
+      "sourceTime": null,
+      "ingestedAt": null,
+      "stale": false
+    },
+    {
+      "name": "window_days",
+      "observations": 215853,
+      "nulls": 0,
+      "zeros": 0,
+      "firstDt": "2009-01-03",
+      "lastDt": "2026-11-30",
+      "coverageDays": 0,
+      "internalMissing": 0,
+      "lagDays": 0,
+      "sourceTime": null,
+      "ingestedAt": null,
+      "stale": false
+    },
+    {
+      "name": "history_days",
+      "observations": 215853,
+      "nulls": 0,
+      "zeros": 0,
+      "firstDt": "2009-01-03",
+      "lastDt": "2026-11-30",
+      "coverageDays": 0,
+      "internalMissing": 0,
+      "lagDays": 0,
+      "sourceTime": null,
+      "ingestedAt": null,
+      "stale": false
+    },
+    {
+      "name": "observed_value",
+      "observations": 163843,
+      "nulls": 52010,
+      "zeros": 835,
+      "firstDt": "2010-01-03",
+      "lastDt": "2026-11-30",
+      "coverageDays": 365,
+      "internalMissing": 0,
+      "lagDays": 0,
+      "sourceTime": null,
+      "ingestedAt": null,
+      "stale": false
+    },
+    {
+      "name": "percentile",
+      "observations": 130658,
+      "nulls": 85195,
+      "zeros": 93,
+      "firstDt": "2010-01-03",
+      "lastDt": "2026-11-30",
+      "coverageDays": 365,
+      "internalMissing": 0,
+      "lagDays": 0,
+      "sourceTime": null,
+      "ingestedAt": null,
+      "stale": false
+    },
+    {
+      "name": "band",
+      "observations": 163843,
+      "nulls": 52010,
+      "zeros": 0,
+      "firstDt": "2010-01-03",
+      "lastDt": "2026-11-30",
+      "coverageDays": 365,
+      "internalMissing": 0,
+      "lagDays": 0,
+      "sourceTime": null,
+      "ingestedAt": null,
+      "stale": false
+    },
+    {
+      "name": "direction",
+      "observations": 16560,
+      "nulls": 199293,
+      "zeros": 0,
+      "firstDt": "2010-10-16",
+      "lastDt": "2026-11-30",
+      "coverageDays": 651,
+      "internalMissing": 0,
+      "lagDays": 0,
+      "sourceTime": null,
+      "ingestedAt": null,
+      "stale": false
+    },
+    {
+      "name": "previous_direction",
+      "observations": 10670,
+      "nulls": 205183,
+      "zeros": 0,
+      "firstDt": "2012-04-23",
+      "lastDt": "2026-11-30",
+      "coverageDays": 1206,
+      "internalMissing": 0,
+      "lagDays": 0,
+      "sourceTime": null,
+      "ingestedAt": null,
+      "stale": false
+    },
+    {
+      "name": "quality_status",
+      "observations": 215853,
+      "nulls": 0,
+      "zeros": 0,
+      "firstDt": "2009-01-03",
+      "lastDt": "2026-11-30",
+      "coverageDays": 0,
+      "internalMissing": 0,
+      "lagDays": 0,
+      "sourceTime": null,
+      "ingestedAt": null,
+      "stale": false
+    },
+    {
+      "name": "failure_reason",
+      "observations": 52010,
+      "nulls": 163843,
+      "zeros": 0,
+      "firstDt": "2009-01-03",
+      "lastDt": "2026-11-30",
+      "coverageDays": 0,
+      "internalMissing": 0,
+      "lagDays": 0,
+      "sourceTime": null,
+      "ingestedAt": null,
+      "stale": false
+    },
+    {
+      "name": "source_time",
+      "observations": 163843,
+      "nulls": 52010,
+      "zeros": 0,
+      "firstDt": "2010-01-03",
+      "lastDt": "2026-11-30",
+      "coverageDays": 365,
+      "internalMissing": 0,
+      "lagDays": 0,
+      "sourceTime": null,
+      "ingestedAt": null,
+      "stale": false
+    },
+    {
+      "name": "available_at",
+      "observations": 0,
+      "nulls": 215853,
+      "zeros": 0,
+      "firstDt": null,
+      "lastDt": null,
+      "coverageDays": 6541,
+      "internalMissing": 0,
+      "lagDays": 0,
+      "sourceTime": null,
+      "ingestedAt": null,
+      "stale": false
+    },
+    {
+      "name": "feature_version",
+      "observations": 215853,
+      "nulls": 0,
+      "zeros": 0,
+      "firstDt": "2009-01-03",
+      "lastDt": "2026-11-30",
+      "coverageDays": 0,
+      "internalMissing": 0,
+      "lagDays": 0,
+      "sourceTime": null,
+      "ingestedAt": null,
+      "stale": false
+    },
+    {
+      "name": "calculation_mode",
+      "observations": 215853,
+      "nulls": 0,
+      "zeros": 0,
+      "firstDt": "2009-01-03",
+      "lastDt": "2026-11-30",
+      "coverageDays": 0,
+      "internalMissing": 0,
+      "lagDays": 0,
+      "sourceTime": null,
+      "ingestedAt": null,
+      "stale": false
+    }
+  ],
+  "findings": [
+    {
+      "field": "observed_value",
+      "kind": "real-zero",
+      "noteZh": "observed_value 有 835 个真实零值。零是观测结果，不是缺失。"
+    },
+    {
+      "field": "percentile",
+      "kind": "real-zero",
+      "noteZh": "percentile 有 93 个真实零值。零是观测结果，不是缺失。"
+    },
+    {
+      "field": "observed_value",
+      "kind": "coverage",
+      "noteZh": "observed_value 从 2010-01-03 才有观测，之前 365 个日期为空。"
+    },
+    {
+      "field": "percentile",
+      "kind": "coverage",
+      "noteZh": "percentile 从 2010-01-03 才有观测，之前 365 个日期为空。"
+    },
+    {
+      "field": "band",
+      "kind": "coverage",
+      "noteZh": "band 从 2010-01-03 才有观测，之前 365 个日期为空。"
+    },
+    {
+      "field": "direction",
+      "kind": "coverage",
+      "noteZh": "direction 从 2010-10-16 才有观测，之前 651 个日期为空。"
+    },
+    {
+      "field": "previous_direction",
+      "kind": "coverage",
+      "noteZh": "previous_direction 从 2012-04-23 才有观测，之前 1206 个日期为空。"
+    },
+    {
+      "field": "source_time",
+      "kind": "coverage",
+      "noteZh": "source_time 从 2010-01-03 才有观测，之前 365 个日期为空。"
+    },
+    {
+      "field": "calculation_mode",
+      "kind": "source-anomaly",
+      "noteZh": "全部是 retrospective，不是 observed，也不能单独当成严格的 point-in-time 回测。available_at 整列为空，因为真实可得时间没有保存，不补造。"
+    },
+    {
+      "field": "observed_value",
+      "kind": "coverage",
+      "noteZh": "fees.rate7、mining.pool30 因许可未确认，观测量保持为空。"
+    }
+  ],
+  "issues": [
+    "observed_value 有 835 个真实零值。零是观测结果，不是缺失。",
+    "percentile 有 93 个真实零值。零是观测结果，不是缺失。",
+    "observed_value 从 2010-01-03 才有观测，之前 365 个日期为空。",
+    "percentile 从 2010-01-03 才有观测，之前 365 个日期为空。",
+    "band 从 2010-01-03 才有观测，之前 365 个日期为空。",
+    "direction 从 2010-10-16 才有观测，之前 651 个日期为空。",
+    "previous_direction 从 2012-04-23 才有观测，之前 1206 个日期为空。",
+    "source_time 从 2010-01-03 才有观测，之前 365 个日期为空。",
+    "全部是 retrospective，不是 observed，也不能单独当成严格的 point-in-time 回测。available_at 整列为空，因为真实可得时间没有保存，不补造。",
+    "fees.rate7、mining.pool30 因许可未确认，观测量保持为空。"
+  ]
+}

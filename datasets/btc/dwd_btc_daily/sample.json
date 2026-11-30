@@ -1,0 +1,64 @@
+{
+  "rows": [
+    {
+      "dt": "2009-01-03",
+      "values": {
+        "price_usd": null,
+        "market_cap_usd": null,
+        "circulating_supply_btc": "0",
+        "active_addresses": "0",
+        "tx_count": "0",
+        "block_count": "0",
+        "hashrate_hs": null,
+        "issuance_btc": null,
+        "issuance_usd": null,
+        "total_fees_btc": "0",
+        "exchange_inflow_btc": null,
+        "exchange_outflow_btc": null,
+        "exchange_netflow_btc": null,
+        "exchange_balance_btc": null,
+        "mvrv": null
+      }
+    },
+    {
+      "dt": "2017-12-17",
+      "values": {
+        "price_usd": "19250.467650789",
+        "market_cap_usd": "322413542662.87836",
+        "circulating_supply_btc": "16748348.58620507",
+        "active_addresses": "1175732",
+        "tx_count": "389211",
+        "block_count": "185",
+        "hashrate_hs": "14630524313285499000",
+        "issuance_btc": "2312.5",
+        "issuance_usd": "44516706.44244956",
+        "total_fees_btc": "532.369267059864",
+        "exchange_inflow_btc": "44646.30462231",
+        "exchange_outflow_btc": "35429.20783224",
+        "exchange_netflow_btc": "9217.096790070005",
+        "exchange_balance_btc": "1868967.60629332",
+        "mvrv": "4.25193445"
+      }
+    },
+    {
+      "dt": "2026-11-29",
+      "values": {
+        "price_usd": "59675.0793783752",
+        "market_cap_usd": "1200605225331.619",
+        "circulating_supply_btc": "20119038.59765437",
+        "active_addresses": "584410",
+        "tx_count": "601775",
+        "block_count": "129",
+        "hashrate_hs": "930400921549011700000",
+        "issuance_btc": "403.125",
+        "issuance_usd": "24056516.374407504",
+        "total_fees_btc": "2.96811662",
+        "exchange_inflow_btc": "8580.44184637",
+        "exchange_outflow_btc": "9925.6996121",
+        "exchange_netflow_btc": "-1345.257765729999",
+        "exchange_balance_btc": "2712043.33662333",
+        "mvrv": "1.1266823662500598"
+      }
+    }
+  ]
+}

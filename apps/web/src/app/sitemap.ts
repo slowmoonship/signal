@@ -17,6 +17,7 @@ import type { MetadataRoute } from 'next'
 import { registry } from '@slowmoonship/metrics'
 
 import { loadAll } from '@/data/load.js'
+import { datasetSitemapPaths } from '@/data/open-data.js'
 import { BASE_PATH } from '@/lib/base-path.js'
 import { siteUrl } from '@/lib/site-url.js'
 
@@ -47,6 +48,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'daily',
     priority: 0.8,
   })
+  for (const path of datasetSitemapPaths()) {
+    out.push({ url: abs(path), changeFrequency: 'daily', priority: 0.6 })
+  }
 
   for (const def of registry.all()) {
     const snapshot = data.get(def.id)

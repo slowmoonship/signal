@@ -16,6 +16,7 @@
     "db:init": "tsx src/cli.ts db:init",
     "db:reset": "tsx src/cli.ts db:reset",
     "sources": "tsx src/cli.ts sources",
+    "exchange-flows": "tsx src/cli.ts exchange-flows",
     "typecheck": "tsc --build",
     "verify:published": "tsx src/cli.ts verify:published"
   },

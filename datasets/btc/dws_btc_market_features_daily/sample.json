@@ -1,0 +1,68 @@
+{
+  "dataset": "dws_btc_market_features_daily",
+  "rows": [
+    {
+      "dt": "2009-01-03",
+      "values": {
+        "feature_id": "cycle.ma2y",
+        "metric_id": "ma-2y",
+        "feature_kind": "direct",
+        "window_days": "1",
+        "history_days": "365",
+        "observed_value": null,
+        "percentile": null,
+        "band": null,
+        "direction": null,
+        "previous_direction": null,
+        "quality_status": "missing",
+        "failure_reason": "指标 ma-2y 没有可用序列",
+        "source_time": null,
+        "available_at": null,
+        "feature_version": "signal-features-v1",
+        "calculation_mode": "retrospective"
+      }
+    },
+    {
+      "dt": "2017-12-17",
+      "values": {
+        "feature_id": "onchain.tx30",
+        "metric_id": "tx-count",
+        "feature_kind": "percentChange",
+        "window_days": "30",
+        "history_days": "365",
+        "observed_value": "27.432593926495862",
+        "percentile": "0.8397260273972603",
+        "band": "high",
+        "direction": null,
+        "previous_direction": null,
+        "quality_status": "ok",
+        "failure_reason": null,
+        "source_time": "2017-12-17T00:00:00.000Z",
+        "available_at": null,
+        "feature_version": "signal-features-v1",
+        "calculation_mode": "retrospective"
+      }
+    },
+    {
+      "dt": "2026-11-30",
+      "values": {
+        "feature_id": "valuation.rainbow",
+        "metric_id": "rainbow-zone",
+        "feature_kind": "direct",
+        "window_days": "1",
+        "history_days": "365",
+        "observed_value": "3",
+        "percentile": null,
+        "band": "low",
+        "direction": null,
+        "previous_direction": null,
+        "quality_status": "ok",
+        "failure_reason": null,
+        "source_time": "2026-11-29T00:00:00.000Z",
+        "available_at": null,
+        "feature_version": "signal-features-v1",
+        "calculation_mode": "retrospective"
+      }
+    }
+  ]
+}

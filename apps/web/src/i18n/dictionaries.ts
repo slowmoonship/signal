@@ -118,6 +118,9 @@ export type Dictionary = Readonly<{
   excludedCosts: string
   navOverview: string
   navCatalog: string
+  navDatasets: string
+  datasetsTitle: string
+  datasetsIntro: string
   /** 全站只有一个分享按钮，文案就这一句 */
   share: string
   /** 海报还在画的时候，按钮上的临时文字 */
@@ -265,6 +268,10 @@ const zh: Dictionary = {
   excludedCosts: '未计入手续费、滑点与税。',
   navOverview: '市场概览',
   navCatalog: '指标库',
+  navDatasets: '数据集下载',
+  datasetsTitle: 'Signal Open Data',
+  datasetsIntro:
+    '可下载的 BTC 日频数据。数值沿用站内已经发布的口径。数据许可与代码许可分开，当前这张表按 CC BY\u2011NC 4.0 再分发，供非商业使用。',
   share: '分享',
   shareBusy: '生成中…',
   shareSubtitle: '比特币市场与链上指标',

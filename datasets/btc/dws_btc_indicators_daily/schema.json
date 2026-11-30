@@ -1,0 +1,1029 @@
+{
+  "dataset": "dws_btc_indicators_daily",
+  "primaryKey": [
+    "dt"
+  ],
+  "fields": [
+    {
+      "name": "return_7d_pct",
+      "logicalType": "number",
+      "unit": "percent",
+      "aggregation": "last",
+      "window": "7 calendar days",
+      "descriptionZh": "价格相对 7 个 UTC 日前的百分比变化。价格本身已经是变化量的指标不会再被拿来算一次。",
+      "noteZh": "价格相对 7 个 UTC 日前的百分比变化。价格本身已经是变化量的指标不会再被拿来算一次。",
+      "methodologyZh": "percentChangeSeries(price, 7)。版本沿用价格变化口径。任一端缺失、或价格不是正数，则为 null。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "return_30d_pct",
+      "logicalType": "number",
+      "unit": "percent",
+      "aggregation": "last",
+      "window": "30 calendar days",
+      "descriptionZh": "价格相对 30 个 UTC 日前的百分比变化。",
+      "noteZh": "价格相对 30 个 UTC 日前的百分比变化。",
+      "methodologyZh": "percentChangeSeries(price, 30)。按日历日对齐，不按点数回退。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "return_90d_pct",
+      "logicalType": "number",
+      "unit": "percent",
+      "aggregation": "last",
+      "window": "90 calendar days",
+      "descriptionZh": "价格相对 90 个 UTC 日前的百分比变化。",
+      "noteZh": "价格相对 90 个 UTC 日前的百分比变化。",
+      "methodologyZh": "percentChangeSeries(price, 90)。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "drawdown_ath_pct",
+      "logicalType": "number",
+      "unit": "percent",
+      "aggregation": "last",
+      "window": "expanding",
+      "descriptionZh": "相对截至当日最高价的回撤，单位是百分比，0 或负数。",
+      "noteZh": "相对截至当日最高价的回撤，单位是百分比，0 或负数。",
+      "methodologyZh": "drawdown-ath-v1。最高价只含当日及以前的正价格。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "drawdown_90d_pct",
+      "logicalType": "number",
+      "unit": "percent",
+      "aggregation": "last",
+      "window": "90 days",
+      "descriptionZh": "相对近 90 日窗口内最高价的回撤。窗口外的高点不参与。",
+      "noteZh": "相对近 90 日窗口内最高价的回撤。窗口外的高点不参与。",
+      "methodologyZh": "drawdownSeries(price, 90)，与市场特征里的 90 日回撤同一函数。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "volatility_30d_ann_pct",
+      "logicalType": "number",
+      "unit": "percent",
+      "aggregation": "last",
+      "window": "30 returns",
+      "descriptionZh": "由相邻正价格的对数收益得到的 30 日样本标准差，再乘以 sqrt(365) 变成百分比。",
+      "noteZh": "由相邻正价格的对数收益得到的 30 日样本标准差，再乘以 sqrt(365) 变成百分比。",
+      "methodologyZh": "realizedVolSeries(price, 30)。少于 20 个对数收益时为 null。价格非正会断开这一对收益，不跨过去连接。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "ahr999",
+      "logicalType": "number",
+      "unit": "index",
+      "aggregation": "last",
+      "window": "200 days",
+      "descriptionZh": "九神 AHR999：(价格 / 200 日调和定投成本) × (价格 / 指数估值)。",
+      "noteZh": "九神 AHR999：(价格 / 200 日调和定投成本) × (价格 / 指数估值)。",
+      "methodologyZh": "jiushen-ahr999-v1。定投成本是调和平均，不是算术平均，也不是几何平均。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "ahr999_dca_cost_200d_usd",
+      "logicalType": "number",
+      "unit": "usd",
+      "aggregation": "last",
+      "window": "200 days",
+      "descriptionZh": "200 个 UTC 日、每日投入 1 单位的调和平均持仓成本。不是算术平均，也不是几何平均。",
+      "noteZh": "200 个 UTC 日、每日投入 1 单位的调和平均持仓成本。不是算术平均，也不是几何平均。",
+      "methodologyZh": "calendarHarmonic(price, 200)。窗口内任一天价格非正则为 null。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "ahr999_model_price_usd",
+      "logicalType": "number",
+      "unit": "usd",
+      "aggregation": "last",
+      "window": "age",
+      "descriptionZh": "九神公布的指数估值 10^(5.84·log10(币龄) − 17.01)。系数不在这里重新估计。",
+      "noteZh": "九神公布的指数估值 10^(5.84·log10(币龄) − 17.01)。系数不在这里重新估计。",
+      "methodologyZh": "jiushen-ahr999-v1。币龄从 2009-01-03 起算。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "rainbow_zone",
+      "logicalType": "number",
+      "unit": "zone",
+      "aggregation": "last",
+      "window": "frozen fit",
+      "descriptionZh": "Signal 自有彩虹图的区号，1 到 9。不是第三方彩虹图的区间名称，也不是价格预测。",
+      "noteZh": "Signal 自有彩虹图的区号，1 到 9。不是第三方彩虹图的区间名称，也不是价格预测。",
+      "methodologyZh": "signal-rainbow-loglog-v1。拟合窗口 2012-01-01 至 2017-12-31，之后冻结。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "rainbow_model_price_usd",
+      "logicalType": "number",
+      "unit": "usd",
+      "aggregation": "last",
+      "window": "frozen fit",
+      "descriptionZh": "彩虹拟合线的价格：10^(a + b·log10(币龄))。",
+      "noteZh": "彩虹拟合线的价格：10^(a + b·log10(币龄))。",
+      "methodologyZh": "signal-rainbow-loglog-v1。a、b 只由拟合窗口估计。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "rainbow_residual",
+      "logicalType": "number",
+      "unit": "log10",
+      "aggregation": "last",
+      "window": "frozen fit",
+      "descriptionZh": "log10(价格) 减去 log10(拟合价格)。单位是以 10 为底的对数，不是美元。",
+      "noteZh": "log10(价格) 减去 log10(拟合价格)。单位是以 10 为底的对数，不是美元。",
+      "methodologyZh": "signal-rainbow-loglog-v1。价格非正时为 null。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "rainbow_standardized_residual",
+      "logicalType": "number",
+      "unit": "sigma",
+      "aggregation": "last",
+      "window": "frozen fit",
+      "descriptionZh": "对数残差除以拟合窗口残差的样本标准差。区号由它和固定边界决定。",
+      "noteZh": "对数残差除以拟合窗口残差的样本标准差。区号由它和固定边界决定。",
+      "methodologyZh": "signal-rainbow-loglog-v1。边界为 -2, -1.5, -1, -0.5, 0.5, 1, 1.5, 2 倍标准差。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "rainbow_uses_later_prices",
+      "logicalType": "number",
+      "unit": "flag",
+      "aggregation": "last",
+      "window": "2017-12-31",
+      "descriptionZh": "1 表示这一天落在拟合窗口内，模型用到了不晚于 2017-12-31、但晚于当天的价格。不能把它当成当天已经知道的预测。0 表示拟合窗口已经全部落在当天之前。",
+      "noteZh": "1 表示这一天落在拟合窗口内，模型用到了不晚于 2017-12-31、但晚于当天的价格。不能把它当成当天已经知道的预测。0 表示拟合窗口已经全部落在当天之前。",
+      "methodologyZh": "signal-rainbow-loglog-v1。这是未来信息标记，不是模型输出。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "rainbow_boundary_neg2_usd",
+      "logicalType": "number",
+      "unit": "usd",
+      "aggregation": "last",
+      "window": "frozen fit",
+      "descriptionZh": "彩虹拟合线 -2 倍样本标准差处的价格，单位美元。",
+      "noteZh": "彩虹拟合线 -2 倍样本标准差处的价格，单位美元。",
+      "methodologyZh": "rainbowBoundaryPrice(age, model, -2)。signal-rainbow-loglog-v1。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "rainbow_boundary_neg1_5_usd",
+      "logicalType": "number",
+      "unit": "usd",
+      "aggregation": "last",
+      "window": "frozen fit",
+      "descriptionZh": "彩虹拟合线 -1.5 倍样本标准差处的价格，单位美元。",
+      "noteZh": "彩虹拟合线 -1.5 倍样本标准差处的价格，单位美元。",
+      "methodologyZh": "rainbowBoundaryPrice(age, model, -1.5)。signal-rainbow-loglog-v1。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "rainbow_boundary_neg1_usd",
+      "logicalType": "number",
+      "unit": "usd",
+      "aggregation": "last",
+      "window": "frozen fit",
+      "descriptionZh": "彩虹拟合线 -1 倍样本标准差处的价格，单位美元。",
+      "noteZh": "彩虹拟合线 -1 倍样本标准差处的价格，单位美元。",
+      "methodologyZh": "rainbowBoundaryPrice(age, model, -1)。signal-rainbow-loglog-v1。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "rainbow_boundary_neg0_5_usd",
+      "logicalType": "number",
+      "unit": "usd",
+      "aggregation": "last",
+      "window": "frozen fit",
+      "descriptionZh": "彩虹拟合线 -0.5 倍样本标准差处的价格，单位美元。",
+      "noteZh": "彩虹拟合线 -0.5 倍样本标准差处的价格，单位美元。",
+      "methodologyZh": "rainbowBoundaryPrice(age, model, -0.5)。signal-rainbow-loglog-v1。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "rainbow_boundary_0_5_usd",
+      "logicalType": "number",
+      "unit": "usd",
+      "aggregation": "last",
+      "window": "frozen fit",
+      "descriptionZh": "彩虹拟合线 0.5 倍样本标准差处的价格，单位美元。",
+      "noteZh": "彩虹拟合线 0.5 倍样本标准差处的价格，单位美元。",
+      "methodologyZh": "rainbowBoundaryPrice(age, model, 0.5)。signal-rainbow-loglog-v1。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "rainbow_boundary_1_usd",
+      "logicalType": "number",
+      "unit": "usd",
+      "aggregation": "last",
+      "window": "frozen fit",
+      "descriptionZh": "彩虹拟合线 1 倍样本标准差处的价格，单位美元。",
+      "noteZh": "彩虹拟合线 1 倍样本标准差处的价格，单位美元。",
+      "methodologyZh": "rainbowBoundaryPrice(age, model, 1)。signal-rainbow-loglog-v1。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "rainbow_boundary_1_5_usd",
+      "logicalType": "number",
+      "unit": "usd",
+      "aggregation": "last",
+      "window": "frozen fit",
+      "descriptionZh": "彩虹拟合线 1.5 倍样本标准差处的价格，单位美元。",
+      "noteZh": "彩虹拟合线 1.5 倍样本标准差处的价格，单位美元。",
+      "methodologyZh": "rainbowBoundaryPrice(age, model, 1.5)。signal-rainbow-loglog-v1。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "rainbow_boundary_2_usd",
+      "logicalType": "number",
+      "unit": "usd",
+      "aggregation": "last",
+      "window": "frozen fit",
+      "descriptionZh": "彩虹拟合线 2 倍样本标准差处的价格，单位美元。",
+      "noteZh": "彩虹拟合线 2 倍样本标准差处的价格，单位美元。",
+      "methodologyZh": "rainbowBoundaryPrice(age, model, 2)。signal-rainbow-loglog-v1。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "mvrv",
+      "logicalType": "number",
+      "unit": "index",
+      "aggregation": "last",
+      "window": "point",
+      "descriptionZh": "Coin Metrics CapMVRVCur。流通市值除以已实现市值。本列直接使用已发布指标，不再反推。",
+      "noteZh": "Coin Metrics CapMVRVCur。流通市值除以已实现市值。本列直接使用已发布指标，不再反推。",
+      "methodologyZh": "父指标 mvrv。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        }
+      ]
+    },
+    {
+      "name": "mvrv_zscore",
+      "logicalType": "number",
+      "unit": "z",
+      "aggregation": "last",
+      "window": "expanding",
+      "descriptionZh": "(市值 − 已实现市值) / 市值自第一条有效观测起的样本标准差。不是对 MVRV 比值做 z-score。",
+      "noteZh": "(市值 − 已实现市值) / 市值自第一条有效观测起的样本标准差。不是对 MVRV 比值做 z-score。",
+      "methodologyZh": "mvrv-z-expanding-v1。已实现市值 = 当日市值 / 当日 MVRV。少于 30 个市值观测时为 null。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "nupl",
+      "logicalType": "number",
+      "unit": "index",
+      "aggregation": "last",
+      "window": "point",
+      "descriptionZh": "1 − 1/MVRV。只在 MVRV 是市值 / 已实现市值时与这个定义相同。",
+      "noteZh": "1 − 1/MVRV。只在 MVRV 是市值 / 已实现市值时与这个定义相同。",
+      "methodologyZh": "nupl-from-capmvrvcur-v1。MVRV ≤ 0 时为 null。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        }
+      ]
+    },
+    {
+      "name": "realized_cap_derived_usd",
+      "logicalType": "number",
+      "unit": "usd",
+      "aggregation": "last",
+      "window": "point",
+      "descriptionZh": "由流通市值 / MVRV 得到的已实现市值。这是推导值，不是上游直接给出的 CapRealUSD。",
+      "noteZh": "由流通市值 / MVRV 得到的已实现市值。这是推导值，不是上游直接给出的 CapRealUSD。",
+      "methodologyZh": "realized-price-from-capmvrvcur-v1 的分子。市值或 MVRV 不是正数时为 null。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "realized_price_usd",
+      "logicalType": "number",
+      "unit": "usd",
+      "aggregation": "last",
+      "window": "point",
+      "descriptionZh": "已实现市值 / 流通量，也就是流通市值 / (MVRV × 流通量)。",
+      "noteZh": "已实现市值 / 流通量，也就是流通市值 / (MVRV × 流通量)。",
+      "methodologyZh": "realized-price-from-capmvrvcur-v1。三个父序列对不齐时为 null。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        }
+      ]
+    },
+    {
+      "name": "realized_premium_pct",
+      "logicalType": "number",
+      "unit": "percent",
+      "aggregation": "last",
+      "window": "point",
+      "descriptionZh": "(价格 / 已实现价格 − 1) × 100。",
+      "noteZh": "(价格 / 已实现价格 − 1) × 100。",
+      "methodologyZh": "realized-premium-v1。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "sma_200d_usd",
+      "logicalType": "number",
+      "unit": "usd",
+      "aggregation": "last",
+      "window": "200 days",
+      "descriptionZh": "含当日在内的 200 个 UTC 日价格算术平均。缺一天则整窗为 null。",
+      "noteZh": "含当日在内的 200 个 UTC 日价格算术平均。缺一天则整窗为 null。",
+      "methodologyZh": "mayer-v1 的分母。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "mayer_multiple",
+      "logicalType": "number",
+      "unit": "multiple",
+      "aggregation": "last",
+      "window": "200 days",
+      "descriptionZh": "价格 / 200 日算术平均。",
+      "noteZh": "价格 / 200 日算术平均。",
+      "methodologyZh": "mayer-v1。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "sma_111d_usd",
+      "logicalType": "number",
+      "unit": "usd",
+      "aggregation": "last",
+      "window": "111 days",
+      "descriptionZh": "111 日价格算术平均。Pi Cycle 的快线。",
+      "noteZh": "111 日价格算术平均。Pi Cycle 的快线。",
+      "methodologyZh": "pi-cycle-top-v1。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "sma_350d_usd",
+      "logicalType": "number",
+      "unit": "usd",
+      "aggregation": "last",
+      "window": "350 days",
+      "descriptionZh": "350 日价格算术平均。不是慢线本身。",
+      "noteZh": "350 日价格算术平均。不是慢线本身。",
+      "methodologyZh": "pi-cycle-top-v1。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "pi_cycle_slow_line_usd",
+      "logicalType": "number",
+      "unit": "usd",
+      "aggregation": "last",
+      "window": "350 days",
+      "descriptionZh": "350 日均线乘以 2。",
+      "noteZh": "350 日均线乘以 2。",
+      "methodologyZh": "pi-cycle-top-v1。倍数 2。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "pi_cycle_ratio",
+      "logicalType": "number",
+      "unit": "ratio",
+      "aggregation": "last",
+      "window": "111/350",
+      "descriptionZh": "111 日均线 / (2 × 350 日均线)。已发布的 pi-cycle-top 就是这个比值。",
+      "noteZh": "111 日均线 / (2 × 350 日均线)。已发布的 pi-cycle-top 就是这个比值。",
+      "methodologyZh": "pi-cycle-top-v1。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "pi_cycle_cross",
+      "logicalType": "number",
+      "unit": "flag",
+      "aggregation": "last",
+      "window": "previous UTC day",
+      "descriptionZh": "1 表示这一天向上穿过 1，0 表示前一个 UTC 日和当日都有值但没有上穿。缺日不是交叉。这不是买入信号。",
+      "noteZh": "1 表示这一天向上穿过 1，0 表示前一个 UTC 日和当日都有值但没有上穿。缺日不是交叉。这不是买入信号。",
+      "methodologyZh": "pi-cycle-top-v1。upwardCrosses，阈值 1。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "sma_200w_usd",
+      "logicalType": "number",
+      "unit": "usd",
+      "aggregation": "last",
+      "window": "200 ISO weeks",
+      "descriptionZh": "200 个已完成 ISO 周的周日价格算术平均。周中保持最近一个周日的值。不是 1400 日均线。",
+      "noteZh": "200 个已完成 ISO 周的周日价格算术平均。周中保持最近一个周日的值。不是 1400 日均线。",
+      "methodologyZh": "sma-200w-iso-v1。任一周日缺价格则该日为 null。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "sma_730d_usd",
+      "logicalType": "number",
+      "unit": "usd",
+      "aggregation": "last",
+      "window": "730 days",
+      "descriptionZh": "正好 730 个 UTC 日的算术平均。不按闰年改成 731，也不用 200 周均线代替。",
+      "noteZh": "正好 730 个 UTC 日的算术平均。不按闰年改成 731，也不用 200 周均线代替。",
+      "methodologyZh": "ma-2y-730d-v1。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "ma_2y_multiple",
+      "logicalType": "number",
+      "unit": "multiple",
+      "aggregation": "last",
+      "window": "730 days",
+      "descriptionZh": "价格 / 730 日均线。已发布的 ma-2y 就是这个倍数。",
+      "noteZh": "价格 / 730 日均线。已发布的 ma-2y 就是这个倍数。",
+      "methodologyZh": "ma-2y-730d-v1。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "ma_2y_upper_band_usd",
+      "logicalType": "number",
+      "unit": "usd",
+      "aggregation": "last",
+      "window": "730 days",
+      "descriptionZh": "730 日均线的 5 倍。",
+      "noteZh": "730 日均线的 5 倍。",
+      "methodologyZh": "ma-2y-730d-v1。上轨倍数 5。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "issuance_revenue_usd",
+      "logicalType": "number",
+      "unit": "usd",
+      "aggregation": "last",
+      "window": "calendar day",
+      "descriptionZh": "矿工发行收入的美元值。不包括手续费。直接使用已发布的 miner-revenue-usd。",
+      "noteZh": "矿工发行收入的美元值。不包括手续费。直接使用已发布的 miner-revenue-usd。",
+      "methodologyZh": "父指标 miner-revenue-usd，上游 IssTotUSD。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        }
+      ]
+    },
+    {
+      "name": "issuance_revenue_sma_365d_usd",
+      "logicalType": "number",
+      "unit": "usd",
+      "aggregation": "last",
+      "window": "365 days",
+      "descriptionZh": "含当日在内的 365 日发行收入算术平均。",
+      "noteZh": "含当日在内的 365 日发行收入算术平均。",
+      "methodologyZh": "puell-issuance-v1 的分母。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        }
+      ]
+    },
+    {
+      "name": "puell_multiple",
+      "logicalType": "number",
+      "unit": "multiple",
+      "aggregation": "last",
+      "window": "365 days",
+      "descriptionZh": "当日发行收入 / 365 日平均。",
+      "noteZh": "当日发行收入 / 365 日平均。",
+      "methodologyZh": "puell-issuance-v1。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        }
+      ]
+    },
+    {
+      "name": "hashrate_sma_30d_hs",
+      "logicalType": "number",
+      "unit": "H/s",
+      "aggregation": "last",
+      "window": "30 days",
+      "descriptionZh": "算力的 30 日算术平均，单位 H/s。",
+      "noteZh": "算力的 30 日算术平均，单位 H/s。",
+      "methodologyZh": "hash-ribbons-ma-v1。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        }
+      ]
+    },
+    {
+      "name": "hashrate_sma_60d_hs",
+      "logicalType": "number",
+      "unit": "H/s",
+      "aggregation": "last",
+      "window": "60 days",
+      "descriptionZh": "算力的 60 日算术平均，单位 H/s。",
+      "noteZh": "算力的 60 日算术平均，单位 H/s。",
+      "methodologyZh": "hash-ribbons-ma-v1。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        }
+      ]
+    },
+    {
+      "name": "hash_ribbons_ratio",
+      "logicalType": "number",
+      "unit": "ratio",
+      "aggregation": "last",
+      "window": "30/60",
+      "descriptionZh": "30 日算力均线 / 60 日算力均线。已发布的 hash-ribbons 就是这个比值。上穿不是买入信号。",
+      "noteZh": "30 日算力均线 / 60 日算力均线。已发布的 hash-ribbons 就是这个比值。上穿不是买入信号。",
+      "methodologyZh": "hash-ribbons-ma-v1。没有价格动量确认。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        }
+      ]
+    },
+    {
+      "name": "hash_ribbons_cross",
+      "logicalType": "number",
+      "unit": "flag",
+      "aggregation": "last",
+      "window": "previous UTC day",
+      "descriptionZh": "1 表示 30 日均线这一天向上穿过 60 日均线，0 表示前后两个 UTC 日都有值但没有上穿。缺日不是交叉。",
+      "noteZh": "1 表示 30 日均线这一天向上穿过 60 日均线，0 表示前后两个 UTC 日都有值但没有上穿。缺日不是交叉。",
+      "methodologyZh": "hash-ribbons-ma-v1。upwardCrosses，阈值 1。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        }
+      ]
+    },
+    {
+      "name": "exchange_netflow_7d_btc",
+      "logicalType": "number",
+      "unit": "btc",
+      "aggregation": "last",
+      "window": "7 days",
+      "descriptionZh": "含当日在内的 7 日交易所净流入合计，单位 BTC。保留符号，不再换成百分比。",
+      "noteZh": "含当日在内的 7 日交易所净流入合计，单位 BTC。保留符号，不再换成百分比。",
+      "methodologyZh": "signedSumSeries(exchange-netflow, 7)。有效点少于 4 个则为 null。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv-FlowOutExNtv"
+        }
+      ]
+    },
+    {
+      "name": "exchange_netflow_30d_btc",
+      "logicalType": "number",
+      "unit": "btc",
+      "aggregation": "last",
+      "window": "30 days",
+      "descriptionZh": "含当日在内的 30 日交易所净流入合计，单位 BTC。",
+      "noteZh": "含当日在内的 30 日交易所净流入合计，单位 BTC。",
+      "methodologyZh": "signedSumSeries(exchange-netflow, 30)。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv-FlowOutExNtv"
+        }
+      ]
+    },
+    {
+      "name": "exchange_balance_change_30d_pct",
+      "logicalType": "number",
+      "unit": "percent",
+      "aggregation": "last",
+      "window": "30 calendar days",
+      "descriptionZh": "交易所余额相对 30 个 UTC 日前的百分比变化。",
+      "noteZh": "交易所余额相对 30 个 UTC 日前的百分比变化。",
+      "methodologyZh": "percentChangeSeries(exchange-balance, 30)。标签是启发式集群，不是经审计的交易所名单。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        }
+      ]
+    },
+    {
+      "name": "active_addresses_change_30d_pct",
+      "logicalType": "number",
+      "unit": "percent",
+      "aggregation": "last",
+      "window": "30 calendar days",
+      "descriptionZh": "活跃地址数相对 30 个 UTC 日前的百分比变化。地址不是用户。",
+      "noteZh": "活跃地址数相对 30 个 UTC 日前的百分比变化。地址不是用户。",
+      "methodologyZh": "percentChangeSeries(active-addresses, 30)。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        }
+      ]
+    },
+    {
+      "name": "tx_count_change_30d_pct",
+      "logicalType": "number",
+      "unit": "percent",
+      "aggregation": "last",
+      "window": "30 calendar days",
+      "descriptionZh": "确认交易笔数相对 30 个 UTC 日前的百分比变化。",
+      "noteZh": "确认交易笔数相对 30 个 UTC 日前的百分比变化。",
+      "methodologyZh": "percentChangeSeries(tx-count, 30)。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        }
+      ]
+    }
+  ],
+  "excluded": []
+}

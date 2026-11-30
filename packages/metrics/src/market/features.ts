@@ -227,6 +227,9 @@ export type FeatureSpec = Readonly<{
  * 每个特征都写明"看哪个指标、多长的窗口"——规则表里不重复写这些，
  * 避免同一个指标在不同规则里用不同窗口（那是最难发现的分叉）。
  */
+/** 开放数据里的特征计算版本。改口径时递增，不拿它表示某一天的可得时间。 */
+export const FEATURE_DATASET_VERSION = 'signal-features-v1'
+
 export const FEATURE_SPECS: readonly FeatureSpec[] = [
   { id: 'price.7d', metricId: 'price-change-7d', kind: 'ownValue', windowDays: 7, historyDays: 365 },
   { id: 'price.30d', metricId: 'price', kind: 'percentChange', windowDays: 30, historyDays: 365 },
@@ -411,7 +414,7 @@ function signedSumEndingAt(
  * 必须和观测值用同一个口径：拿"7 日累计"去跟"每日流量"比分位，
  * 得到的分位几乎永远是"高"——那是量纲不同，不是市场状态。
  */
-function signedSumSeries(points: readonly SeriesPoint[], windowDays: number): SeriesPoint[] {
+export function signedSumSeries(points: readonly SeriesPoint[], windowDays: number): SeriesPoint[] {
   const sorted = asc(points)
   const out: SeriesPoint[] = []
   const need = Math.ceil(windowDays / 2)
@@ -458,7 +461,7 @@ function drawdown(points: readonly SeriesPoint[], windowDays: number): number | 
 }
 
 /** 逐日的 N 日回撤序列（用于构造回撤自己的历史分布）。 */
-function drawdownSeries(points: readonly SeriesPoint[], windowDays: number): SeriesPoint[] {
+export function drawdownSeries(points: readonly SeriesPoint[], windowDays: number): SeriesPoint[] {
   const sorted = asc(points)
   const out: SeriesPoint[] = []
   for (let i = 0; i < sorted.length; i += 1) {
@@ -499,7 +502,7 @@ function logReturns(points: readonly SeriesPoint[]): number[] {
 }
 
 /** 年化已实现波动率（%）。 */
-function realizedVol(points: readonly SeriesPoint[], windowDays: number): number | null {
+export function realizedVol(points: readonly SeriesPoint[], windowDays: number): number | null {
   const rets = logReturns(points)
   if (rets.length < 20) return null
   const slice = rets.slice(-windowDays)
@@ -507,6 +510,41 @@ function realizedVol(points: readonly SeriesPoint[], windowDays: number): number
   const mean = slice.reduce((a, b) => a + b, 0) / slice.length
   const variance = slice.reduce((a, b) => a + (b - mean) ** 2, 0) / (slice.length - 1)
   return Math.sqrt(variance) * Math.sqrt(365) * 100
+}
+
+/**
+ * 每个前缀上的年化波动率，与对同一前缀调用 `realizedVol` 相同。
+ * 对数收益只在相邻两点都为正时产生。缺日会断开这一对，不跨过去连。
+ */
+export function realizedVolSeries(points: readonly SeriesPoint[], windowDays: number): SeriesPoint[] {
+  const sorted = asc(points)
+  const returns: number[] = []
+  const out: SeriesPoint[] = []
+  for (let i = 0; i < sorted.length; i += 1) {
+    const cur = sorted[i]
+    const prev = i > 0 ? sorted[i - 1] : undefined
+    if (
+      cur &&
+      prev &&
+      prev.value !== null &&
+      cur.value !== null &&
+      prev.value > 0 &&
+      cur.value > 0
+    ) {
+      returns.push(Math.log(cur.value / prev.value))
+    }
+    if (!cur) continue
+    const slice = returns.slice(Math.max(0, returns.length - windowDays))
+    if (slice.length < 20) {
+      out.push({ ts: cur.ts, value: null })
+      continue
+    }
+    const mean = slice.reduce((sum, value) => sum + value, 0) / slice.length
+    const variance = slice.reduce((sum, value) => sum + (value - mean) ** 2, 0) / (slice.length - 1)
+    const value = Math.sqrt(variance) * Math.sqrt(365) * 100
+    out.push({ ts: cur.ts, value: Number.isFinite(value) ? value : null })
+  }
+  return out
 }
 
 /**

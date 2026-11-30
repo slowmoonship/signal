@@ -100,6 +100,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <Link href="/metrics" className="text-ink hover:underline">
                 {t.navCatalog}
               </Link>
+              <Link href="/datasets" className="text-ink hover:underline">
+                {t.navDatasets}
+              </Link>
               <a
                 href="https://github.com/slowmoonship/signal"
                 className="text-ink-muted hover:text-ink hover:underline"

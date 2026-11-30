@@ -19,6 +19,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      mode:
+        description: publish 重新采集；confirm-publication 只给已验收的批次写发布时间
+        required: false
+        default: publish
+        type: string
   schedule:
     # GitHub 的 schedule 一律按 UTC 解释，这里不写时区后缀。
     - cron: '37 4 * * *'
@@ -72,6 +78,7 @@ jobs:
       # 抓取只能拿到源当下能给的窗口，**跨运行的历史由 public/data/*.json 承担**
       # （发布时与磁盘上的上一份合并，见 packages/ingest/src/publish/merge.ts）。
       - name: 初始化数据库
+        if: github.event_name != 'workflow_dispatch' || github.event.inputs.mode != 'confirm-publication'
         run: npm run db:init
 
       # 单个源失败**不阻断**这一轮：其余指标照常更新，失败的那个指标
@@ -83,6 +90,7 @@ jobs:
       # 写成根目录的 `npm run ingest:btc` 会把 --live 当成 npm 自己的配置项，
       # 结果是命令"成功"地跑成了 dry-run，页面数据一天都不更新。
       - name: 采集 BTC 指标（落库并发布）
+        if: github.event_name != 'workflow_dispatch' || github.event.inputs.mode != 'confirm-publication'
         id: ingest
         continue-on-error: true
         run: npm run ingest:btc --workspace @slowmoonship/ingest -- --live
@@ -90,6 +98,7 @@ jobs:
       # 和 BTC 同一条发布作业。失败不覆盖已有 JSON；体检仍要求文件都在。
       # poppler 用来读公司简报 PDF。股价日线没有可再分发的免费源，简报地址写在采集里。
       - name: 采集 Strategy 披露与美股收盘时刻的 BTC
+        if: github.event_name != 'workflow_dispatch' || github.event.inputs.mode != 'confirm-publication'
         continue-on-error: true
         run: |
           sudo apt-get update
@@ -99,6 +108,36 @@ jobs:
       - name: 发布物体检（每个指标都有有效数据点）
         # 少了任何一个指标、或任何一个指标被清空，这一轮就不该上线。
         run: npm run data:verify
+
+      # 开放数据用的是这一轮已经写好的 public/data，不再请求 BTC。
+      # 四张表分开导出。一张失败不覆盖它自己的旧文件，也不挡住其他表和站点。
+      - name: 确认已验收批次的发布时间
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'confirm-publication'
+        run: npm run opendata:confirm
+
+      - name: 导出 dwd_btc_daily
+        if: github.event_name != 'workflow_dispatch' || github.event.inputs.mode != 'confirm-publication'
+        id: opendata_dwd
+        continue-on-error: true
+        run: npm run opendata:export -- --publish --dataset dwd_btc_daily
+
+      - name: 导出 dwd_btc_snapshot_daily
+        if: github.event_name != 'workflow_dispatch' || github.event.inputs.mode != 'confirm-publication'
+        id: opendata_snapshot
+        continue-on-error: true
+        run: npm run opendata:export -- --publish --dataset dwd_btc_snapshot_daily
+
+      - name: 导出 dws_btc_indicators_daily
+        if: github.event_name != 'workflow_dispatch' || github.event.inputs.mode != 'confirm-publication'
+        id: opendata_indicators
+        continue-on-error: true
+        run: npm run opendata:export -- --publish --dataset dws_btc_indicators_daily
+
+      - name: 导出 dws_btc_market_features_daily
+        if: github.event_name != 'workflow_dispatch' || github.event.inputs.mode != 'confirm-publication'
+        id: opendata_features
+        continue-on-error: true
+        run: npm run opendata:export -- --publish --dataset dws_btc_market_features_daily
 
       - name: 指标定义校验
         run: npm run metrics:validate
@@ -125,13 +164,42 @@ jobs:
           # Actions 不预置 git 身份，缺这两行 commit 会直接失败。
           git config --local user.name 'github-actions[bot]'
           git config --local user.email 'github-actions[bot]@users.noreply.github.com'
-          if [ -z "$(git status --porcelain -- public/data)" ]; then
+          DATA_CHANGED=0
+          DATASET_CHANGED=0
+          if [ -n "$(git status --porcelain -- public/data)" ]; then
+            DATA_CHANGED=1
+          fi
+          # 每张表各自看 outcome。失败的目录不入库；目录清单只在有成功的表时一起提交。
+          # full.csv 与 full.parquet 被 gitignore。这里提交的是基线、增量和元数据。
+          # --publish 不会给尚未确认的基线写 publishedAt。第一次盖章用 confirm-publication，并且要在下载核对之后。
+          add_dataset() {
+            local outcome="$1"
+            local name="$2"
+            if [ "$outcome" != "success" ]; then
+              return 0
+            fi
+            if [ -n "$(git status --porcelain -- "datasets/btc/$name" datasets/catalog.json)" ]; then
+              git add "datasets/btc/$name" datasets/catalog.json
+              DATASET_CHANGED=1
+            fi
+          }
+          add_dataset "${{ steps.opendata_dwd.outcome }}" dwd_btc_daily
+          add_dataset "${{ steps.opendata_snapshot.outcome }}" dwd_btc_snapshot_daily
+          add_dataset "${{ steps.opendata_indicators.outcome }}" dws_btc_indicators_daily
+          add_dataset "${{ steps.opendata_features.outcome }}" dws_btc_market_features_daily
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.mode }}" = "confirm-publication" ]; then
+            if [ -n "$(git status --porcelain -- datasets/catalog.json datasets/btc)" ]; then
+              git add datasets/catalog.json datasets/btc
+              DATASET_CHANGED=1
+            fi
+          fi
+          if [ "$DATA_CHANGED" = 0 ] && [ "$DATASET_CHANGED" = 0 ]; then
             echo '数据无变化，跳过提交与推送。'
             echo 'changed=false' >> "$GITHUB_OUTPUT"
             exit 0
           fi
           echo 'public/data 发生变化：'
-          git status --porcelain -- public/data
+          git status --porcelain -- public/data datasets
           INGESTED_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)
           TOTAL=$(ls public/data/*.json | wc -l)
           # `shell: bash` 带 -o pipefail：grep 一份都没匹配到时退出码是 1，
@@ -139,9 +207,22 @@ jobs:
           # 也就是说"今天没有任何指标变 stale"反而提交不了数据。
           # 这里的 || true 只吞掉 grep 的"没找到"，wc 的计数仍然是准的。
           STALE=$(grep -l '"stale": true' public/data/*.json 2>/dev/null | wc -l || true)
-          git add public/data
-          git commit -m "chore(data): 更新市场与 Strategy 快照（${INGESTED_AT}）" \
+          if [ "$DATA_CHANGED" = 1 ]; then
+            git add public/data
+          fi
+          COMMIT_ARGS=(
+            -m "chore(data): 更新市场与 Strategy 快照（${INGESTED_AT}）"
             -m "共 ${TOTAL} 份，其中 ${STALE} 份标记为 stale（沿用上一份有效快照）"
+          )
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.mode }}" = "confirm-publication" ]; then
+            COMMIT_ARGS=(
+              -m "chore(opendata): 记录开放数据首次发布时间（${INGESTED_AT}）"
+              -m "只改清单、目录和血缘里的 publishedAt。不重新采集，也不改基线字节。"
+            )
+          elif [ "$DATASET_CHANGED" = 1 ]; then
+            COMMIT_ARGS+=(-m "开放数据已随同一批快照导出。失败的表没有覆盖，也没有入库。")
+          fi
+          git commit "${COMMIT_ARGS[@]}"
           echo 'changed=true' >> "$GITHUB_OUTPUT"
 
       - name: 推送数据
