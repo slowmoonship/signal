@@ -269,11 +269,56 @@
       }
     },
     {
-      "id": "V0.2.5",
-      "status": "planned",
+      "id": "ads_btc_metric_status_daily",
+      "status": "candidate",
       "version": "V0.2.5",
       "nameZh": "BTC 每日指标判定",
-      "summaryZh": "各指标当日的位置判定。判定不是数据质量，也不是买卖建议。"
+      "nameEn": "BTC daily metric status",
+      "table": "ads_btc_metric_status_daily",
+      "summaryZh": "沿用指标详情页的状态词和判定依据。市场状态、数据质量和计算限制分别保存。状态词用于描述读数。",
+      "grainZh": "UTC 观察日 × BTC 指标 × 判定身份",
+      "coverage": {
+        "start": "2009-01-03",
+        "end": "2026-11-30"
+      },
+      "primaryKey": [
+        "dt",
+        "record_id"
+      ],
+      "baselinePublishedAt": null,
+      "rows": 202771,
+      "columns": 35,
+      "businessFields": 34,
+      "publishedAt": null,
+      "generatedAt": "2026-11-30T10:31:02.213Z",
+      "frequencyZh": "每日，使用同一轮采集快照。",
+      "bytes": {
+        "csv": 80012198,
+        "parquet": 6756063,
+        "latestDelta": null
+      },
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "summaryZh": "非商业使用，必须署名 Coin Metrics。"
+      },
+      "backfill": true,
+      "withheld": [
+        "restricted-metrics",
+        "rainbow-fit"
+      ],
+      "downloads": {
+        "csv": "btc/ads_btc_metric_status_daily/full.csv",
+        "parquet": "btc/ads_btc_metric_status_daily/full.parquet",
+        "dictionary": "btc/ads_btc_metric_status_daily/dictionary.md",
+        "quality": "btc/ads_btc_metric_status_daily/quality.json",
+        "license": "btc/ads_btc_metric_status_daily/LICENSE.md",
+        "schema": "btc/ads_btc_metric_status_daily/schema.json",
+        "manifest": "btc/ads_btc_metric_status_daily/manifest.json",
+        "lineage": "btc/ads_btc_metric_status_daily/lineage.json",
+        "latestDelta": null,
+        "deltas": []
+      }
     },
     {
       "id": "V0.2.6",

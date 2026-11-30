@@ -201,6 +201,7 @@ const TABLE_ORDER = [
   'dws_btc_indicators_daily',
   'dws_btc_market_features_daily',
   'ads_btc_market_analysis_daily',
+  'ads_btc_metric_status_daily',
 ]
 
 export function mergedCatalogBody(outRoot: string, card: Record<string, unknown>): string {
