@@ -119,6 +119,15 @@ describe('GitHub Actions 工作流文件', () => {
     expect(publish?.src).not.toContain('git add datasets\n')
   })
 
+  it('公开时间核对在 Pages 环境作业完成后运行', () => {
+    const workflow = files.find((file) => file.name === 'publish.yml')?.src ?? ''
+    const confirm = workflow.indexOf('  confirm:\n')
+    expect(confirm).toBeGreaterThan(workflow.indexOf('    environment:'))
+    expect(workflow.slice(confirm)).toContain('needs: [publish, deploy]')
+    expect(workflow.slice(confirm)).not.toContain('    environment:')
+    expect(workflow.indexOf('核对公开下载并持久化')).toBeGreaterThan(confirm)
+  })
+
   it('数据推送用默认 GITHUB_TOKEN（它不会再次触发工作流）', () => {
     const publish = files.find((f) => f.name === 'publish.yml')
     if (!publish) return
