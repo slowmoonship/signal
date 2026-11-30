@@ -9,7 +9,7 @@
     "batchId": "baseline",
     "releaseDate": "2026-11-30",
     "generatedAt": "2026-11-30T09:04:06.779Z",
-    "publishedAt": "2026-11-30T09:36:11.873Z",
+    "publishedAt": "2026-11-30T09:32:10Z",
     "revision": 1,
     "isBackfilled": true,
     "rowCount": 425,
@@ -32,13 +32,14 @@
       "parquet": "3c0021b158693be5a029590ffa2dd2e1bda25ab317d277de9546c63e48820501"
     },
     "noteZh": "首次发布包含当时能对齐的全部链尖采样。不补造更早的每日增量包。",
-    "noteEn": "The first release contains the chain-tip samples that could be aligned. Earlier daily packages are not invented."
+    "noteEn": "The first release contains the chain-tip samples that could be aligned. Earlier daily packages are not invented.",
+    "publicationEvidence": "https://github.com/slowmoonship/signal/actions/runs/46390517729/job/141754456600"
   },
   "latest": {
     "batchId": "2026-11-30.r1",
     "releaseDate": "2026-11-30",
     "generatedAt": "2026-11-30T09:29:06.249Z",
-    "publishedAt": "2026-11-30T09:36:11.873Z",
+    "publishedAt": "2026-11-30T09:32:10Z",
     "revision": 1,
     "isBackfilled": false,
     "rowCount": 425,
@@ -75,14 +76,15 @@
         "sha256": "70d21db63bd4bc168a73e831a8f3b42613d6400195a86ed4160c4403daa1c057",
         "bytes": 469
       }
-    }
+    },
+    "publicationEvidence": "https://github.com/slowmoonship/signal/actions/runs/46390517729/job/141754456600"
   },
   "deltas": [
     {
       "batchId": "2026-11-30.r1",
       "releaseDate": "2026-11-30",
       "generatedAt": "2026-11-30T09:29:06.249Z",
-      "publishedAt": null,
+      "publishedAt": "2026-11-30T09:32:10Z",
       "revision": 1,
       "isBackfilled": false,
       "path": "daily/2026-11-30/delta.zip",
@@ -95,7 +97,8 @@
         "path": "daily/2026-11-30/delta.parquet",
         "sha256": "edd35f8280e3570386f981e66e8f69e70c8bda5552af26ed124030911464eabf",
         "bytes": 1658
-      }
+      },
+      "publicationEvidence": "https://github.com/slowmoonship/signal/actions/runs/46390517729/job/141754456600"
     }
   ],
   "storage": {

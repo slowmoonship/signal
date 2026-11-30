@@ -138,7 +138,7 @@ export function replaceDatasetDir(
   dest: string,
   files: ReadonlyMap<string, Buffer>,
   catalog: { path: string; body: string } | null,
-  options?: { replaceBaseline?: boolean },
+  options?: { replaceBaseline?: boolean; metadataOnly?: boolean },
 ): void {
   const staging = `${dest}.staging`
   const prev = `${dest}.prev`
@@ -147,14 +147,17 @@ export function replaceDatasetDir(
   if (!existsSync(dest) && existsSync(prev)) renameSync(prev, dest)
   rmSync(staging, { recursive: true, force: true })
   try {
-    for (const keep of ['daily', 'baseline']) {
+    const retained = options?.metadataOnly ? ['.'] : ['daily', 'baseline']
+    for (const keep of retained) {
       if (existsSync(join(dest, keep))) cpSync(join(dest, keep), join(staging, keep), { recursive: true })
     }
     for (const [rel, body] of files) {
       if ((rel.startsWith('daily/') || rel.startsWith('baseline/')) && existsSync(join(dest, rel))) {
         const current = readFileSync(join(dest, rel))
         if (current.equals(body)) continue
-        if (rel.startsWith('baseline/') && options?.replaceBaseline === true) {
+        if (options?.metadataOnly === true && /^daily\/[\d/r-]+manifest\.json$/.test(rel)) {
+          // Deployment confirmation changes metadata without replacing a payload.
+        } else if (rel.startsWith('baseline/') && options?.replaceBaseline === true) {
           // 尚未公开、且没有增量的候选基线，允许整份换成正式首发基线。
         } else {
           throw new Error(`拒绝覆盖已发布的 ${rel}`)

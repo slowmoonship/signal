@@ -99,10 +99,10 @@ describe('GitHub Actions 工作流文件', () => {
 
   it('开放数据导出失败不挡住站点，也不把半份文件提交进去', () => {
     const publish = files.find((f) => f.name === 'publish.yml')
-    expect(publish?.src).toContain('npm run opendata:export -- --publish --dataset dwd_btc_daily')
-    expect(publish?.src).toContain('npm run opendata:export -- --publish --dataset dwd_btc_snapshot_daily')
-    expect(publish?.src).toContain('npm run opendata:export -- --publish --dataset dws_btc_indicators_daily')
-    expect(publish?.src).toContain('npm run opendata:export -- --publish --dataset dws_btc_market_features_daily')
+    expect(publish?.src).toContain('npm run opendata:export -- --dataset dwd_btc_daily')
+    expect(publish?.src).toContain('npm run opendata:export -- --dataset dwd_btc_snapshot_daily')
+    expect(publish?.src).toContain('npm run opendata:export -- --dataset dws_btc_indicators_daily')
+    expect(publish?.src).toContain('npm run opendata:export -- --dataset dws_btc_market_features_daily')
     expect(publish?.src).toMatch(/^\s{2}deploy:/m)
     expect(publish?.src).toMatch(/needs:\s*publish/)
     expect(publish?.src).toMatch(/id:\s*opendata_dwd[\s\S]*continue-on-error:\s*true/)

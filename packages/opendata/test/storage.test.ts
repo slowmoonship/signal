@@ -64,7 +64,7 @@ describe('开放数据存储', () => {
     }
   })
 
-  it('没有共同输入批次时拒绝写入 publishedAt', () => {
+  it('缺少部署证据时拒绝写入 publishedAt', () => {
     const root = mkdtempSync(join(tmpdir(), 'signal-open-confirm-'))
     roots.push(root)
     for (const name of TABLES) {
@@ -81,7 +81,7 @@ describe('开放数据存储', () => {
     } catch (error) {
       stderr = String((error as { stderr?: string }).stderr ?? '')
     }
-    expect(stderr).toContain('输入批次')
+    expect(stderr).toContain('UTC 发布时间')
   })
 
   it('一张表失败不改已经写好的另一张表', () => {

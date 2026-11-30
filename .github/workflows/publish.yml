@@ -21,9 +21,17 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: publish 重新采集；confirm-publication 只给已验收的批次写发布时间
+        description: publish 重新采集；confirm-publication 核对公开文件并写已核实的时间
         required: false
         default: publish
+        type: string
+      published_at:
+        description: 手动确认使用的已完成部署时间（UTC ISO）
+        required: false
+        type: string
+      publication_evidence:
+        description: 手动确认使用的已完成 Pages Actions 运行链接
+        required: false
         type: string
   schedule:
     # GitHub 的 schedule 一律按 UTC 解释，这里不写时区后缀。
@@ -35,11 +43,12 @@ concurrency:
   group: publish
   cancel-in-progress: false
 
-# 三项权限各有用处，一个都不能多给：
+# 权限各有用处，一个都不能多给：
 # - contents: write：把当天抓到的快照提交回仓库（历史就靠它留存）
 # - pages: write + id-token: write：Pages 部署所需的写入权与 OIDC 令牌
 permissions:
   contents: write
+  deployments: read
   pages: write
   id-token: write
 
@@ -113,31 +122,34 @@ jobs:
       # 四张表分开导出。一张失败不覆盖它自己的旧文件，也不挡住其他表和站点。
       - name: 确认已验收批次的发布时间
         if: github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'confirm-publication'
-        run: npm run opendata:confirm
+        env:
+          PUBLISHED_AT: ${{ inputs.published_at }}
+          PUBLICATION_EVIDENCE: ${{ inputs.publication_evidence }}
+        run: npm run opendata:confirm -- --published-at "$PUBLISHED_AT" --evidence "$PUBLICATION_EVIDENCE"
 
       - name: 导出 dwd_btc_daily
         if: github.event_name != 'workflow_dispatch' || github.event.inputs.mode != 'confirm-publication'
         id: opendata_dwd
         continue-on-error: true
-        run: npm run opendata:export -- --publish --dataset dwd_btc_daily
+        run: npm run opendata:export -- --dataset dwd_btc_daily
 
       - name: 导出 dwd_btc_snapshot_daily
         if: github.event_name != 'workflow_dispatch' || github.event.inputs.mode != 'confirm-publication'
         id: opendata_snapshot
         continue-on-error: true
-        run: npm run opendata:export -- --publish --dataset dwd_btc_snapshot_daily
+        run: npm run opendata:export -- --dataset dwd_btc_snapshot_daily
 
       - name: 导出 dws_btc_indicators_daily
         if: github.event_name != 'workflow_dispatch' || github.event.inputs.mode != 'confirm-publication'
         id: opendata_indicators
         continue-on-error: true
-        run: npm run opendata:export -- --publish --dataset dws_btc_indicators_daily
+        run: npm run opendata:export -- --dataset dws_btc_indicators_daily
 
       - name: 导出 dws_btc_market_features_daily
         if: github.event_name != 'workflow_dispatch' || github.event.inputs.mode != 'confirm-publication'
         id: opendata_features
         continue-on-error: true
-        run: npm run opendata:export -- --publish --dataset dws_btc_market_features_daily
+        run: npm run opendata:export -- --dataset dws_btc_market_features_daily
 
       - name: 指标定义校验
         run: npm run metrics:validate
@@ -171,7 +183,7 @@ jobs:
           fi
           # 每张表各自看 outcome。失败的目录不入库；目录清单只在有成功的表时一起提交。
           # full.csv 与 full.parquet 被 gitignore。这里提交的是基线、增量和元数据。
-          # --publish 不会给尚未确认的基线写 publishedAt。第一次盖章用 confirm-publication，并且要在下载核对之后。
+          # 只有部署成功且下载校验通过才写发布时间。
           add_dataset() {
             local outcome="$1"
             local name="$2"
@@ -267,3 +279,45 @@ jobs:
       - name: 部署到 GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: 检出已部署的数据提交
+        if: github.event_name != 'workflow_dispatch' || inputs.mode != 'confirm-publication'
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: 安装确认工具
+        if: github.event_name != 'workflow_dispatch' || inputs.mode != 'confirm-publication'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: 核对公开下载并持久化本次部署时间
+        if: github.event_name != 'workflow_dispatch' || inputs.mode != 'confirm-publication'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          # Pages 状态 API 记录的是部署成功时间。只采用本次运行的状态。
+          RUN_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          for deployment in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=5" --jq '.[].id'); do
+            RECORD=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$deployment/statuses" | jq -r --arg run "$RUN_URL" '.[] | select(.state == "success" and (.log_url | startswith($run + "/job/"))) | [.created_at,.log_url] | @tsv')
+            if [ -n "$RECORD" ]; then
+              break
+            fi
+          done
+          read -r PUBLISHED_AT PUBLICATION_EVIDENCE <<< "${RECORD:-}"
+          test -n "$PUBLISHED_AT" && test -n "$PUBLICATION_EVIDENCE"
+          npm ci
+          for attempt in 1 2 3; do
+            if npm run opendata:confirm -- --published-at "$PUBLISHED_AT" --evidence "$PUBLICATION_EVIDENCE"; then
+              break
+            fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            sleep 15
+          done
+          git add datasets/catalog.json datasets/btc
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='github-actions[bot]@users.noreply.github.com' commit -m "chore(opendata): 确认公开批次（$PUBLISHED_AT）"
+          git push origin HEAD:main

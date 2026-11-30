@@ -10,7 +10,7 @@
     "batchId": "baseline",
     "releaseDate": "2026-11-30",
     "generatedAt": "2026-11-30T09:04:06.779Z",
-    "publishedAt": "2026-11-30T09:36:11.873Z",
+    "publishedAt": "2026-11-30T09:32:10Z",
     "revision": 1,
     "isBackfilled": true,
     "rowCount": 215853,
@@ -33,13 +33,14 @@
       "parquet": "c83f6cb7db37068a3ed3d0bd3bcc01a3cda9b22aa8f41190313a54a21de147e1"
     },
     "noteZh": "首次发布是整段历史的事后重建。不补造更早的每日增量包，也没有 observed 快照。",
-    "noteEn": "The first release reconstructs history after the fact. Earlier daily packages and production feature snapshots are not invented."
+    "noteEn": "The first release reconstructs history after the fact. Earlier daily packages and production feature snapshots are not invented.",
+    "publicationEvidence": "https://github.com/slowmoonship/signal/actions/runs/46390517729/job/141754456600"
   },
   "latest": {
     "batchId": "2026-11-30.r1",
     "releaseDate": "2026-11-30",
     "generatedAt": "2026-11-30T09:29:08.583Z",
-    "publishedAt": "2026-11-30T09:36:11.873Z",
+    "publishedAt": "2026-11-30T09:32:10Z",
     "revision": 1,
     "isBackfilled": false,
     "rowCount": 215853,
@@ -76,14 +77,15 @@
         "sha256": "c7a3019bc957293ec75071b518b4be3e7ec1b78c57195c4e7001b59985052c53",
         "bytes": 418
       }
-    }
+    },
+    "publicationEvidence": "https://github.com/slowmoonship/signal/actions/runs/46390517729/job/141754456600"
   },
   "deltas": [
     {
       "batchId": "2026-11-30.r1",
       "releaseDate": "2026-11-30",
       "generatedAt": "2026-11-30T09:29:08.583Z",
-      "publishedAt": null,
+      "publishedAt": "2026-11-30T09:32:10Z",
       "revision": 1,
       "isBackfilled": false,
       "path": "daily/2026-11-30/delta.zip",
@@ -96,7 +98,8 @@
         "path": "daily/2026-11-30/delta.parquet",
         "sha256": "0a3928f704aa49c9bff887ebc89251bce83b8370d6e20d0756446d896cd51683",
         "bytes": 61284
-      }
+      },
+      "publicationEvidence": "https://github.com/slowmoonship/signal/actions/runs/46390517729/job/141754456600"
     }
   ],
   "storage": {
