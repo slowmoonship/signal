@@ -8,16 +8,12 @@
   "generatedAt": "2026-11-30T09:29:05.439Z",
   "publishedAt": "2026-11-30T09:32:10Z",
   "history": "incremental",
-  "inputBatch": "bcc6805ca058ad5e812e6fcc14c8c329ae6bdc6cb77b7c8c01725a5dcfff1c45",
+  "inputBatch": "770183fe105c6af25a6e0127a0d8a893d4c3537bf74bf5f51169557e16c8b1a7",
   "upstreamStale": false,
   "dependsOnDatasets": [],
   "pointInTimeZh": "这张表是历史回填。逐日采集时间没有保存过的保持为空。sourceTime 与 ingestedAt 是整段序列的，不是每一天的发布时间。",
   "notesZh": [
     "下游表不读这张表的文件。本表导出失败时，其他表不会被标成已更新。",
     "某份来源快照是 stale 时，对应字段保留上一份有效值，质量报告标待更新。"
-  ],
-  "baselinePublishedAt": "2026-11-30T09:32:10Z",
-  "publicationEvidence": "https://github.com/slowmoonship/signal/actions/runs/46390517729/job/141754456600",
-  "baselineInputBatch": "770183fe105c6af25a6e0127a0d8a893d4c3537bf74bf5f51169557e16c8b1a7",
-  "latestInputBatch": "bcc6805ca058ad5e812e6fcc14c8c329ae6bdc6cb77b7c8c01725a5dcfff1c45"
+  ]
 }

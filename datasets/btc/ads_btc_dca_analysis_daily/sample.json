@@ -27,10 +27,10 @@
         "quality_status": "ok",
         "calculation_mode": "retrospective",
         "reference_at": "2020-07-14T00:00:00.000Z",
-        "calculated_at": "2026-11-30T10:34:02.650Z",
+        "calculated_at": "2026-11-30T14:18:36.007Z",
         "available_at": null,
         "published_at": null,
-        "input_batch": "bcc6805ca058ad5e812e6fcc14c8c329ae6bdc6cb77b7c8c01725a5dcfff1c45",
+        "input_batch": "544f89b36ac2a5fcf5585d02f6ed10c4efd1e6751728c6eda6e4a042d903a7fc",
         "production_run_id": null,
         "revision": "1"
       }
@@ -61,10 +61,10 @@
         "quality_status": "ok",
         "calculation_mode": "retrospective",
         "reference_at": "2023-09-22T00:00:00.000Z",
-        "calculated_at": "2026-11-30T10:34:02.650Z",
+        "calculated_at": "2026-11-30T14:18:36.007Z",
         "available_at": null,
         "published_at": null,
-        "input_batch": "bcc6805ca058ad5e812e6fcc14c8c329ae6bdc6cb77b7c8c01725a5dcfff1c45",
+        "input_batch": "544f89b36ac2a5fcf5585d02f6ed10c4efd1e6751728c6eda6e4a042d903a7fc",
         "production_run_id": null,
         "revision": "1"
       }
@@ -72,7 +72,7 @@
     {
       "dt": "2026-11-29",
       "values": {
-        "record_id": "2026-11-29:retrospective:dca-max-wait-v1",
+        "record_id": "observed:46436179544",
         "lookback_days": "3650",
         "daily_investment_usd": "1",
         "target_return_pct": "5",
@@ -93,13 +93,13 @@
         "worst_passage_date": "2026-09-03",
         "formula_version": "dca-max-wait-v1",
         "quality_status": "ok",
-        "calculation_mode": "retrospective",
+        "calculation_mode": "observed",
         "reference_at": "2026-11-29T00:00:00.000Z",
-        "calculated_at": "2026-11-30T10:34:02.650Z",
-        "available_at": null,
+        "calculated_at": "2026-11-30T14:18:38.028Z",
+        "available_at": "2026-11-30T14:18:38.028Z",
         "published_at": null,
-        "input_batch": "bcc6805ca058ad5e812e6fcc14c8c329ae6bdc6cb77b7c8c01725a5dcfff1c45",
-        "production_run_id": null,
+        "input_batch": "544f89b36ac2a5fcf5585d02f6ed10c4efd1e6751728c6eda6e4a042d903a7fc",
+        "production_run_id": "46436179544",
         "revision": "1"
       }
     }
