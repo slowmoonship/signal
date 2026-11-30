@@ -1,0 +1,20 @@
+{
+  "dataset": "dws_btc_market_features_daily",
+  "dataCutoff": {
+    "start": "2009-01-03",
+    "end": "2026-11-25",
+    "noteZh": "这是表内日期的最小和最大，不是发布日。各字段自己的最后观测在 quality.json。"
+  },
+  "generatedAt": "2026-11-26T11:19:37.336Z",
+  "publishedAt": null,
+  "history": "backfill",
+  "inputBatch": null,
+  "upstreamStale": false,
+  "dependsOnDatasets": [],
+  "pointInTimeZh": "calculation_mode 全部是 retrospective。available_at 为空。不能把这张表当成当时已经保存的 point-in-time 特征。",
+  "notesZh": [
+    "本表不读其他开放数据表的文件。父表导出失败不会改写本表，也不会把它标成已更新。",
+    "fees.rate7 与 mining.pool30 的 observed_value、percentile、band、direction 都为空。不通过别的特征输出推荐费率或矿池集中度。",
+    "来源快照 stale 时，质量报告 upstreamStale 为 true。失败行的分档和数值保持为空。"
+  ]
+}

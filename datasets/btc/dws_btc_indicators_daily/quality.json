@@ -1013,6 +1013,11 @@
       "field": "tx_count_change_30d_pct",
       "kind": "upstream-missing",
       "noteZh": "tx_count_change_30d_pct 在首尾观测之间有 327 个日期没有值。"
+    },
+    {
+      "field": "rainbow_uses_later_prices",
+      "kind": "source-anomaly",
+      "noteZh": "2017-12-31 及之前，rainbow_uses_later_prices 为 1：彩虹拟合用了不晚于 2017-12-31、但晚于当天的价格。这些日期不能当成当时已经知道的结果。0 表示拟合窗口已经全部落在当天之前，这个 0 是标记，不是缺失后补的零。这不是价格预测。"
     }
   ],
   "issues": [
@@ -1074,6 +1079,7 @@
     "exchange_balance_change_30d_pct 从 2011-05-24 才有观测，之前 871 个日期为空。",
     "active_addresses_change_30d_pct 从 2009-02-08 才有观测，之前 36 个日期为空。",
     "tx_count_change_30d_pct 从 2009-02-11 才有观测，之前 39 个日期为空。",
-    "tx_count_change_30d_pct 在首尾观测之间有 327 个日期没有值。"
+    "tx_count_change_30d_pct 在首尾观测之间有 327 个日期没有值。",
+    "2017-12-31 及之前，rainbow_uses_later_prices 为 1：彩虹拟合用了不晚于 2017-12-31、但晚于当天的价格。这些日期不能当成当时已经知道的结果。0 表示拟合窗口已经全部落在当天之前，这个 0 是标记，不是缺失后补的零。这不是价格预测。"
   ]
 }

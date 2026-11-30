@@ -68,8 +68,8 @@
       },
       "quality": {
         "path": "quality.json",
-        "sha256": "04f4ad185a6d41e67ef47c94dd78076f9ff1ed3793c429e3f00276c3c384dbbf",
-        "bytes": 8115
+        "sha256": "d12ad58197bc1f28f5650cce9fa4f564f5f51fab2beedfa2f4526afa7076405c",
+        "bytes": 7978
       },
       "license": {
         "path": "LICENSE.md",
@@ -78,5 +78,22 @@
       }
     }
   },
-  "deltas": []
+  "deltas": [],
+  "storage": {
+    "baselineParquet": "baseline/full.parquet",
+    "baselineCsv": "baseline/full.csv",
+    "incrementalParquet": "daily/*/delta.parquet",
+    "incrementalZip": "daily/*/delta.zip",
+    "generated": [
+      "full.csv",
+      "full.parquet"
+    ],
+    "noteZh": "最新全量 CSV 与最新全量 Parquet 由构建生成，不提交进 Git。基线写入后不改。增量 ZIP 仍用来重建；增量 Parquet 是每日下载。"
+  },
+  "inputBatch": null,
+  "dataCutoff": {
+    "start": "2009-01-03",
+    "end": "2026-11-25",
+    "noteZh": "这是表内日期的最小和最大，不是发布日。各字段自己的最后观测在 quality.json。"
+  }
 }

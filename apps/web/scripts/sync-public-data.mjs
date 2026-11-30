@@ -15,6 +15,7 @@
  * 否则某天删掉一个指标之后，它的历史会永远留在导出产物里。
  */
 
+import { spawnSync } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -49,6 +50,12 @@ for (const name of files) {
 }
 
 console.log(`已同步 ${files.length} 份发布数据 → apps/web/public/data/`)
+
+const materialized = spawnSync('npm', ['run', 'opendata:materialize'], { cwd: repoRoot, stdio: 'inherit' })
+if (materialized.status !== 0) {
+  console.error('开放数据全量没有生成，拒绝构建一个下载链接会 404 的站点。')
+  process.exit(materialized.status ?? 1)
+}
 
 const datasets = join(repoRoot, 'datasets')
 const datasetTarget = join(repoRoot, 'apps/web/public/datasets')

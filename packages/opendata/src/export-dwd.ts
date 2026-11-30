@@ -29,10 +29,12 @@ import {
 } from './documents.js'
 import {
   applyDeltas,
+  deltaLocation,
   parseCsv,
   parseDeltaCsv,
   toCsv,
   toDeltaCsv,
+  toDeltaParquet,
   toParquet,
   unzip,
   zip,
@@ -40,6 +42,14 @@ import {
   type TableRow,
 } from './encode.js'
 import { pretty, sha256 } from './hash.js'
+import {
+  STORAGE_LAYOUT,
+  dataCutoffOf,
+  deltaDownload,
+  effectivePublishedAt,
+  ensureGeneratedFull,
+  lineageText,
+} from './materialize.js'
 import { mergedCatalogBody } from './publish.js'
 import { loadSeries, type LoadedSeries } from './read.js'
 
@@ -79,6 +89,7 @@ type DeltaRef = Readonly<{
   bytes: number
   upserts: number
   deletes: number
+  parquet?: { path: string; sha256: string; bytes: number } | null
 }>
 
 export type DatasetManifest = Readonly<{
@@ -107,6 +118,9 @@ export type DatasetManifest = Readonly<{
     }>
   }>
   deltas: readonly DeltaRef[]
+  storage?: typeof STORAGE_LAYOUT
+  inputBatch?: { id: string; noteZh: string } | null
+  dataCutoff?: { start: string | null; end: string | null; noteZh: string }
 }>
 
 export type ExportResult = Readonly<{
@@ -427,11 +441,6 @@ function sampleRows(rows: readonly TableRow[], columns: readonly string[]): Tabl
   return picked
 }
 
-function deltaPaths(releaseDate: string, revision: number): { zipPath: string; manifestPath: string } {
-  const dir = revision === 1 ? `daily/${releaseDate}` : `daily/${releaseDate}/r${revision}`
-  return { zipPath: `${dir}/delta.zip`, manifestPath: `${dir}/manifest.json` }
-}
-
 function replaceDatasetDir(
   dest: string,
   files: ReadonlyMap<string, Buffer>,
@@ -483,6 +492,7 @@ function replaceDatasetDir(
 
 function catalogDocument(outRoot: string, manifest: DatasetManifest, quality: QualityReport, withheld: readonly WithheldColumn[]): string {
   const latestDelta = manifest.deltas[manifest.deltas.length - 1] ?? null
+  const latestDownload = latestDelta ? deltaDownload(latestDelta) : null
   const csv = manifest.latest.files.csv
   const parquet = manifest.latest.files.parquet
   const starts = quality.fields.map((field) => field.firstDt).filter((dt): dt is string => dt !== null).sort()
@@ -503,7 +513,7 @@ function catalogDocument(outRoot: string, manifest: DatasetManifest, quality: Qu
     publishedAt: manifest.latest.publishedAt,
     generatedAt: manifest.latest.generatedAt,
     frequencyZh: '每日。计划时刻为北京时间 12:37。实际发布时间是 publishedAt；generatedAt 只是导出程序的本地时间。',
-    bytes: { csv: csv.bytes, parquet: parquet.bytes, latestDelta: latestDelta?.bytes ?? null },
+    bytes: { csv: csv.bytes, parquet: parquet.bytes, latestDelta: latestDownload?.bytes ?? null },
     license: { name: 'CC BY-NC 4.0', url: 'https://creativecommons.org/licenses/by-nc/4.0/', summaryZh: '非商业使用，必须署名 Coin Metrics。代码许可另计。' },
     backfill: manifest.baseline.isBackfilled,
     withheld: withheld.map((column) => column.name),
@@ -515,12 +525,13 @@ function catalogDocument(outRoot: string, manifest: DatasetManifest, quality: Qu
       license: `btc/${DATASET}/LICENSE.md`,
       schema: `btc/${DATASET}/schema.json`,
       manifest: `btc/${DATASET}/manifest.json`,
-      latestDelta: latestDelta?.path ? `btc/${DATASET}/${latestDelta.path}` : null,
+      lineage: `btc/${DATASET}/lineage.json`,
+      latestDelta: latestDownload ? `btc/${DATASET}/${latestDownload.path}` : null,
       deltas: manifest.deltas.map((delta) => ({
         releaseDate: delta.releaseDate,
         revision: delta.revision,
         batchId: delta.batchId,
-        path: `btc/${DATASET}/${delta.path}`,
+        path: `btc/${DATASET}/${deltaDownload(delta).path}`,
       })),
     },
   })
@@ -549,6 +560,8 @@ export function exportDwdBtcDaily(input: {
   releaseDate: string
   generatedAt: string
   publishedAt: string | null
+  confirmPublication?: boolean
+  inputBatchId?: string | null
 }): ExportResult {
   const opened = DWD_COLUMNS.map((spec) => openColumn(input.dataDir, spec))
   const fields = opened.flatMap((item) => ('field' in item ? [item.field] : []))
@@ -565,8 +578,8 @@ export function exportDwdBtcDaily(input: {
   let previousRows: TableRow[] | null = null
   let previousColumns: string[] | null = null
   if (previousManifest) {
+    ensureGeneratedFull(datasetDir)
     const csvPath = join(datasetDir, previousManifest.latest.files.csv.path)
-    if (!existsSync(csvPath)) throw new Error('清单指向的全量 CSV 不在，拒绝继续')
     const csvText = readFileSync(csvPath, 'utf8')
     if (sha256(csvText) !== previousManifest.latest.files.csv.sha256) {
       throw new Error('全量 CSV 与清单哈希不一致，拒绝在失真的基线上继续')
@@ -649,7 +662,7 @@ export function exportDwdBtcDaily(input: {
     existsSync(join(datasetDir, 'quality.json')) &&
     readFileSync(join(datasetDir, 'quality.json'), 'utf8') === qualityText
   ) {
-    const stamped = stampPublishedAt(previousManifest, input.publishedAt)
+    const stamped = input.confirmPublication === true ? stampPublishedAt(previousManifest, input.publishedAt) : null
     const manifest = stamped ?? previousManifest
     if (stamped) {
       const tmp = `${manifestPath}.${process.pid}.tmp`
@@ -699,7 +712,8 @@ export function exportDwdBtcDaily(input: {
     if (batchId === 'baseline' || deltas.some((delta) => delta.batchId === batchId)) {
       throw new Error(`发布批次 ${batchId} 已经存在`)
     }
-    const paths = deltaPaths(input.releaseDate, revision)
+    const paths = deltaLocation(input.releaseDate, revision)
+    const deltaParquet = toDeltaParquet(columns, deltaRows)
     const revisions = [
       ...revisionLog(previousRows, touched, columns),
       ...merged.deleted.map((row) => ({
@@ -720,7 +734,7 @@ export function exportDwdBtcDaily(input: {
       batchId,
       releaseDate: input.releaseDate,
       generatedAt: input.generatedAt,
-      publishedAt: input.publishedAt,
+      publishedAt: effectivePublishedAt(input.publishedAt, previousManifest.baseline.publishedAt != null, input.confirmPublication === true),
       revision,
       isBackfilled: false,
       op: 'upsert-full-row',
@@ -728,14 +742,17 @@ export function exportDwdBtcDaily(input: {
       upserts: touched.length,
       deletes: merged.deleted.length,
       sha256: sha256(payload),
+      parquetSha256: sha256(deltaParquet),
+      parquetBytes: deltaParquet.length,
     }
     put(paths.zipPath, payload)
+    put(paths.parquetPath, deltaParquet)
     put(paths.manifestPath, pretty(deltaManifest))
     deltas.push({
       batchId,
       releaseDate: input.releaseDate,
       generatedAt: input.generatedAt,
-      publishedAt: input.publishedAt,
+      publishedAt: deltaManifest.publishedAt,
       revision,
       isBackfilled: false,
       path: paths.zipPath,
@@ -744,16 +761,22 @@ export function exportDwdBtcDaily(input: {
       bytes: payload.length,
       upserts: touched.length,
       deletes: merged.deleted.length,
+      parquet: { path: paths.parquetPath, sha256: sha256(deltaParquet), bytes: deltaParquet.length },
     })
   }
 
+  const publishedAt = effectivePublishedAt(
+    input.publishedAt,
+    previousManifest?.baseline.publishedAt != null,
+    input.confirmPublication === true,
+  )
   const baseline: BaselineRef = previousManifest
-    ? { ...previousManifest.baseline, publishedAt: previousManifest.baseline.publishedAt ?? input.publishedAt }
+    ? { ...previousManifest.baseline, publishedAt: previousManifest.baseline.publishedAt ?? publishedAt }
     : {
         batchId: 'baseline',
         releaseDate: input.releaseDate,
         generatedAt: input.generatedAt,
-        publishedAt: input.publishedAt,
+        publishedAt,
         revision: 1,
         isBackfilled: true,
         rowCount: rows.length,
@@ -779,7 +802,7 @@ export function exportDwdBtcDaily(input: {
       batchId: latestBatch,
       releaseDate: previousManifest && !changed ? previousManifest.latest.releaseDate : input.releaseDate,
       generatedAt: previousManifest && !changed ? previousManifest.latest.generatedAt : input.generatedAt,
-      publishedAt: previousManifest && !changed ? (previousManifest.latest.publishedAt ?? input.publishedAt) : input.publishedAt,
+      publishedAt: previousManifest && !changed ? (previousManifest.latest.publishedAt ?? publishedAt) : publishedAt,
       revision: deltas.length === 0 ? 1 : (deltas[deltas.length - 1]?.revision ?? 1),
       isBackfilled: deltas.length === 0,
       rowCount: rows.length,
@@ -795,7 +818,26 @@ export function exportDwdBtcDaily(input: {
       },
     },
     deltas,
+    storage: STORAGE_LAYOUT,
+    inputBatch: input.inputBatchId
+      ? { id: input.inputBatchId, noteZh: '这个 id 是导出当时 public/data 里 JSON 字节的 SHA-256。四张表的 id 相同，才是同一次输入。' }
+      : (previousManifest?.inputBatch ?? null),
+    dataCutoff: dataCutoffOf(rows),
   }
+  put('lineage.json', lineageText({
+    dataset: DATASET,
+    generatedAt: manifest.latest.generatedAt,
+    publishedAt: manifest.latest.publishedAt,
+    isBackfill: manifest.latest.isBackfilled,
+    inputBatchId: manifest.inputBatch?.id ?? null,
+    dataCutoff: manifest.dataCutoff ?? dataCutoffOf(rows),
+    upstreamStale: qualities.some((field) => field.stale),
+    pointInTimeZh: '这张表是历史回填。逐日采集时间没有保存过的保持为空。sourceTime 与 ingestedAt 是整段序列的，不是每一天的发布时间。',
+    notesZh: [
+      '下游表不读这张表的文件。本表导出失败时，其他表不会被标成已更新。',
+      '某份来源快照是 stale 时，对应字段保留上一份有效值，质量报告标待更新。',
+    ],
+  }))
   put('manifest.json', pretty(manifest))
   replaceDatasetDir(datasetDir, files, {
     path: join(input.outRoot, 'catalog.json'),

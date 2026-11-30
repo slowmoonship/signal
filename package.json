@@ -30,6 +30,7 @@
     "preview": "npm run preview --workspace @slowmoonship/web",
     "data:verify": "npm run verify:published --workspace @slowmoonship/ingest",
     "opendata:export": "npm run export --workspace @slowmoonship/opendata --",
+    "opendata:materialize": "npm run materialize --workspace @slowmoonship/opendata --",
     "sources:exchange-flows": "npm run exchange-flows --workspace @slowmoonship/ingest"
   },
   "devDependencies": {

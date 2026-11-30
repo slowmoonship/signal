@@ -127,36 +127,40 @@ export function qualityText(input: {
   ingestedAt: string | null
   stale: boolean
   notes: readonly Readonly<{ field: string; kind: string; noteZh: string }>[]
+  /** 这些字段的空值有自己的含义，不生成“覆盖不足 / 滞后”那种自动结论。 */
+  omitStructural?: readonly string[]
 }): string {
   const fields = fieldStats(input.rows, input.fields, {
     sourceTime: input.sourceTime,
     ingestedAt: input.ingestedAt,
     stale: input.stale,
   })
-  const structural = fields.some((field) => field.coverageDays > 0 || field.internalMissing > 0 || field.lagDays > 0)
+  const omitted = new Set(input.omitStructural ?? [])
+  const structuralFields = fields.filter((field) => !omitted.has(field.name))
+  const structural = structuralFields.some((field) => field.coverageDays > 0 || field.internalMissing > 0 || field.lagDays > 0)
   const findings = [
-    ...fields
+    ...structuralFields
       .filter((field) => field.zeros > 0)
       .map((field) => ({
         field: field.name,
         kind: 'real-zero',
         noteZh: `${field.name} 有 ${field.zeros} 个真实零值。零是观测结果，不是缺失。`,
       })),
-    ...fields
+    ...structuralFields
       .filter((field) => field.coverageDays > 0)
       .map((field) => ({
         field: field.name,
         kind: 'coverage',
         noteZh: `${field.name} 从 ${field.firstDt ?? '—'} 才有观测，之前 ${field.coverageDays} 个日期为空。`,
       })),
-    ...fields
+    ...structuralFields
       .filter((field) => field.internalMissing > 0)
       .map((field) => ({
         field: field.name,
         kind: 'upstream-missing',
         noteZh: `${field.name} 在首尾观测之间有 ${field.internalMissing} 个日期没有值。`,
       })),
-    ...fields
+    ...structuralFields
       .filter((field) => field.lagDays > 0)
       .map((field) => ({
         field: field.name,

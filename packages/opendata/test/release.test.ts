@@ -16,6 +16,7 @@ import { registry } from '@slowmoonship/metrics'
 import { DWD_COLUMNS } from '../src/columns.js'
 import { applyDeltas, parseCsv, parseDeltaCsv, unzip } from '../src/encode.js'
 import { exportDwdBtcDaily } from '../src/export-dwd.js'
+import { ensureGeneratedFull } from '../src/materialize.js'
 
 const DAY = 86_400
 const BASE = Math.floor(Date.parse('2026-11-01T00:00:00Z') / 1000)
@@ -173,6 +174,7 @@ describe('dwd_btc_daily 发布协议', () => {
     expect(second.manifest.deltas[0]?.batchId).toBe('2026-11-26.r1')
     const latest = readFileSync(join(outRoot, 'btc/dwd_btc_daily/full.csv'), 'utf8')
     expect(latest.includes('2026-11-01')).toBe(true)
+    expect(existsSync(join(outRoot, 'btc/dwd_btc_daily/daily/2026-11-26/delta.parquet'))).toBe(true)
     const packed = unzip(readFileSync(join(outRoot, 'btc/dwd_btc_daily/daily/2026-11-26/delta.zip')))
     const delta = parseDeltaCsv(packed.get('rows.csv')?.toString('utf8') ?? '')
     expect(delta.rows.some((row) => row.op === 'delete')).toBe(false)
@@ -182,6 +184,14 @@ describe('dwd_btc_daily 发布协议', () => {
     const again = release(dataDir, outRoot, '2026-11-26', '2026-11-26T05:00:00.000Z')
     expect(again.status).toBe('unchanged')
     expect(again.manifest.deltas).toHaveLength(1)
+    const datasetDir = join(outRoot, 'btc/dwd_btc_daily')
+    const fullBefore = readFileSync(join(datasetDir, 'full.csv'))
+    const parquetBefore = readFileSync(join(datasetDir, 'full.parquet'))
+    rmSync(join(datasetDir, 'full.csv'))
+    rmSync(join(datasetDir, 'full.parquet'))
+    ensureGeneratedFull(datasetDir)
+    expect(readFileSync(join(datasetDir, 'full.csv')).equals(fullBefore)).toBe(true)
+    expect(readFileSync(join(datasetDir, 'full.parquet')).equals(parquetBefore)).toBe(true)
     const rebuilt = applyDeltas(parseCsv(baselineCsv.toString('utf8')).rows, [delta.rows])
     expect(rebuilt.map((row) => row.dt)).toEqual(parseCsv(latest).rows.map((row) => row.dt))
     expect(rebuilt.map((row) => row.cells['price_usd'])).toEqual(parseCsv(latest).rows.map((row) => row.cells['price_usd']))
@@ -277,12 +287,22 @@ describe('dwd_btc_daily 发布协议', () => {
     expect(draft.status).toBe('created')
     const baseline = readFileSync(join(outRoot, 'btc/dwd_btc_daily/baseline/full.csv'))
     const full = readFileSync(join(outRoot, 'btc/dwd_btc_daily/full.csv'))
+    const ignored = exportDwdBtcDaily({
+      dataDir,
+      outRoot,
+      releaseDate: '2026-11-25',
+      generatedAt: '2026-11-25T04:37:00.000Z',
+      publishedAt: '2026-11-25T04:37:00.000Z',
+    })
+    expect(ignored.status).toBe('unchanged')
+    expect(ignored.manifest.baseline.publishedAt).toBeNull()
     const stamped = exportDwdBtcDaily({
       dataDir,
       outRoot,
       releaseDate: '2026-11-25',
       generatedAt: '2026-11-25T04:37:00.000Z',
       publishedAt: '2026-11-25T04:37:00.000Z',
+      confirmPublication: true,
     })
     expect(stamped.status).toBe('published')
     expect(stamped.manifest.baseline.publishedAt).toBe('2026-11-25T04:37:00.000Z')

@@ -15,6 +15,7 @@ import {
 import { afterAll, describe, expect, it } from 'vitest'
 
 import { parseCsv } from '../src/encode.js'
+import { ensureGeneratedFull } from '../src/materialize.js'
 import { exportBtcMarketFeaturesDaily } from '../src/export-features.js'
 import { exportBtcIndicatorsDaily } from '../src/export-indicators.js'
 
@@ -78,11 +79,35 @@ describe('估值与周期', () => {
     const byDay = new Map(csv.rows.map((row) => [row.dt, row]))
     expect(byDay.get('2016-06-01')?.cells['rainbow_uses_later_prices']).toBe('1')
     expect(byDay.get('2018-06-01')?.cells['rainbow_uses_later_prices']).toBe('0')
+    const quality = JSON.parse(readFileSync(join(root, 'out/btc/dws_btc_indicators_daily/quality.json'), 'utf8')) as {
+      findings: { noteZh: string }[]
+    }
+    expect(quality.findings.some((item) => item.noteZh.includes('不能当成当时已经知道的结果'))).toBe(true)
     expect(byDay.get('2018-06-03')?.cells['pi_cycle_cross']).toBeNull()
     expect(byDay.get('2016-06-01')?.cells['ahr999']).toBeNull()
     expect(result.mismatches).toEqual([])
     expect(readFileSync(join(root, 'out/btc/dws_btc_indicators_daily/dictionary.md'), 'utf8')).toContain('调和平均')
     expect(readFileSync(join(root, 'out/btc/dws_btc_indicators_daily/LICENSE.md'), 'utf8')).not.toMatch(/许可：\s*MIT|License:\s*MIT/)
+  })
+
+  it('父序列标记为 stale 时，质量报告标待更新', () => {
+    const root = temp()
+    const data = join(root, 'data')
+    writeSeries(join(data, 'price.json'), [{ ts: Date.UTC(2018, 0, 1) / 1000, value: 100 }])
+    const price = JSON.parse(readFileSync(join(data, 'price.json'), 'utf8')) as { stale: boolean }
+    price.stale = true
+    writeFileSync(join(data, 'price.json'), JSON.stringify(price))
+    exportBtcIndicatorsDaily({
+      dataDir: data,
+      outRoot: join(root, 'out'),
+      releaseDate: '2026-11-25',
+      generatedAt: '2026-11-25T00:00:00.000Z',
+      publishedAt: null,
+    })
+    const quality = JSON.parse(readFileSync(join(root, 'out/btc/dws_btc_indicators_daily/quality.json'), 'utf8')) as {
+      fields: { stale: boolean }[]
+    }
+    expect(quality.fields.every((field) => field.stale)).toBe(true)
   })
 
   it('与已发布指标逐日对账，并经 DuckDB 比较 CSV 和 Parquet', () => {
@@ -189,12 +214,24 @@ describe('市场特征', () => {
   }, 180_000)
 
   it('已生成的长表主键唯一，最新日与特征函数一致，未授权数值为空', () => {
-    const file = join(REPO, 'datasets/btc/dws_btc_market_features_daily/full.csv')
+    const dataset = join(REPO, 'datasets/btc/dws_btc_market_features_daily')
+    ensureGeneratedFull(dataset)
+    const file = join(dataset, 'full.csv')
     const csv = parseCsv(readFileSync(file, 'utf8'), ['dt', 'feature_id'])
     const keys = new Set(csv.rows.map((row) => row.key))
     expect(keys.size).toBe(csv.rows.length)
-    expect(csv.rows.some((row) => row.cells['feature_id'] === 'fees.rate7' && row.cells['observed_value'] !== null)).toBe(false)
-    expect(csv.rows.some((row) => row.cells['feature_id'] === 'mining.pool30' && row.cells['observed_value'] !== null)).toBe(false)
+    for (const id of ['fees.rate7', 'mining.pool30']) {
+      const leaked = csv.rows.filter((row) => row.cells['feature_id'] === id && (
+        row.cells['observed_value'] !== null
+        || row.cells['percentile'] !== null
+        || row.cells['band'] !== null
+        || row.cells['direction'] !== null
+        || row.cells['previous_direction'] !== null
+      ))
+      expect(leaked).toHaveLength(0)
+    }
+    expect(csv.rows.some((row) => row.cells['available_at'] !== null)).toBe(false)
+    expect(csv.rows.every((row) => row.cells['calculation_mode'] === 'retrospective')).toBe(true)
     expect(csv.rows.some((row) => row.cells['quality_status'] !== 'ok' && row.cells['band'] !== null)).toBe(false)
     const lastDt = csv.rows.reduce((max, row) => (row.dt > max ? row.dt : max), '')
     const dataDir = join(REPO, 'public/data')

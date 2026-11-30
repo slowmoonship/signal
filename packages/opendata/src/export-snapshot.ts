@@ -9,7 +9,8 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-import { parseCsv, type TableRow } from './encode.js'
+import { type TableRow } from './encode.js'
+import { loadCurrentRows } from './materialize.js'
 import { publishRelease, type ReleaseStatus } from './publish.js'
 import { loadSeries, type LoadedSeries } from './read.js'
 import { dictionaryText, licenseText, qualityText, sampleText, schemaText, storageOf, type ExcludedDoc, type FieldDoc } from './table-docs.js'
@@ -44,7 +45,7 @@ const FIELDS: readonly FieldDoc[] = [
   field('block_weight_timestamp', 'string', '权重读数的区块时间。与 block_timestamp 相同则留空，避免用同一个时间假装两次读取是同一区块。', 'point'),
   field('block_tx_count', 'double', '该次采样读到的区块交易笔数。源文件没有这一天时留空。', 'point'),
   field('block_tx_timestamp', 'string', '交易笔数读数的区块时间。与 block_timestamp 相同，或当天没有交易笔数时留空。', 'point'),
-  field('block_fields_aligned', 'string', 'aligned 表示难度、权重、交易笔数的已有时间戳相同。split 表示它们不是同一个区块。缺交易笔数本身不构成 split。', 'point'),
+  field('block_fields_aligned', 'string', 'aligned 表示难度、权重、交易笔数里已经有的时间戳相同。split 表示它们不是同一个区块。block_timestamp 属于难度读数；没有难度时才改用权重，再没有才用交易笔数。block_weight_wu 在 block_weight_timestamp 为空时属于 block_timestamp 那一区块，否则属于 block_weight_timestamp。block_tx_count 同样：block_tx_timestamp 为空就属于 block_timestamp，否则属于它自己的时间。缺交易笔数本身不构成 split。', 'point'),
 ]
 
 function field(name: string, storage: 'double' | 'string', noteZh: string, window: string): FieldDoc {
@@ -92,9 +93,7 @@ function loadOptional(dataDir: string, id: string): LoadedSeries | null {
 }
 
 function previousRows(datasetDir: string): TableRow[] {
-  const file = join(datasetDir, 'full.csv')
-  if (!existsSync(file)) return []
-  return parseCsv(readFileSync(file, 'utf8'), ['dt']).rows
+  return loadCurrentRows(datasetDir, ['dt'])
 }
 
 export type SnapshotExport = Readonly<{
@@ -104,12 +103,63 @@ export type SnapshotExport = Readonly<{
   withheld: readonly string[]
 }>
 
+export function snapshotDocuments(
+  rows: readonly TableRow[],
+  meta: { sourceTime: string | null; ingestedAt: string | null; stale: boolean },
+): { schema: string; dictionary: string; quality: string } {
+  return {
+    schema: schemaText(DATASET, FIELDS, EXCLUDED),
+    dictionary: dictionaryText({
+      title: 'BTC 每日时点采样',
+      grainZh: 'BTC 主网 × 每日计划采样',
+      primaryKey: 'dt',
+      intro: [
+        '每一行是一天的计划采样，不是 UTC 自然日的汇总。',
+        'scheduled_at 永远是当天 04:37:00Z。它是采集计划，也是历史回填使用的理论时刻。',
+        'observed_at 保持为空：逐行采集时间没有保存，不能用区块时间代替。',
+        '难度、权重、交易笔数的时间戳不同，就在各自的时间列写明，并把 block_fields_aligned 标成 split。split 时不要把三列读成同一个区块。',
+        '推荐费率只在 Signal 开始采样后才有，且许可未确认，不进入本表。矿池集中度同样不进入。',
+      ],
+      fields: FIELDS,
+      excluded: EXCLUDED,
+    }),
+    quality: qualityText({
+      dataset: DATASET,
+      rows,
+      fields: FIELDS,
+      sourceTime: meta.sourceTime,
+      ingestedAt: meta.ingestedAt,
+      stale: meta.stale,
+      omitStructural: ['observed_at', 'block_weight_timestamp', 'block_tx_timestamp'],
+      notes: [
+        {
+          field: 'block_height',
+          kind: 'source-anomaly',
+          noteZh: '高度只来自本地回填缓存的精确时间戳。缓存没有、或同一时间戳对应两个高度时留空。之后的导出如果没有缓存，不会把已经写上的高度撤销。',
+        },
+        {
+          field: 'observed_at',
+          kind: 'source-anomaly',
+          noteZh: '逐行采集时间未被保存。计划时刻和区块时间都不是采集时间，所以这一列保持为空，不补造。',
+        },
+        {
+          field: 'block_fields_aligned',
+          kind: 'source-anomaly',
+          noteZh: 'block_weight_timestamp 或 block_tx_timestamp 有值，表示该读数不是 block_timestamp 的那个区块。空着表示与 block_timestamp 相同，不是缺测，也不是字段过期。难度值属于 block_timestamp；权重值属于权重时间列，空则与 block_timestamp 相同；交易笔数属于交易时间列，空则与 block_timestamp 相同。',
+        },
+      ],
+    }),
+  }
+}
+
 export function exportBtcSnapshotDaily(input: {
   dataDir: string
   outRoot: string
   releaseDate: string
   generatedAt: string
   publishedAt: string | null
+  confirmPublication?: boolean
+  inputBatchId?: string | null
   cachePath?: string
 }): SnapshotExport {
   const difficulty = loadOptional(input.dataDir, 'difficulty')
@@ -194,41 +244,14 @@ export function exportBtcSnapshotDaily(input: {
   })
 
   const starts = rows.map((row) => row.dt)
-  const schema = schemaText(DATASET, FIELDS, EXCLUDED)
-  const dictionary = dictionaryText({
-    title: 'BTC 每日时点采样',
-    grainZh: 'BTC 主网 × 每日计划采样',
-    primaryKey: 'dt',
-    intro: [
-      '每一行是一天的计划采样，不是 UTC 自然日的汇总。',
-      'scheduled_at 永远是当天 04:37:00Z。它是采集计划，也是历史回填使用的理论时刻。',
-      'observed_at 保持为空：逐行采集时间没有保存，不能用区块时间代替。',
-      '难度、权重、交易笔数的时间戳不同，就在各自的时间列写明，并把 block_fields_aligned 标成 split。',
-      '推荐费率只在 Signal 开始采样后才有，且许可未确认，不进入本表。矿池集中度同样不进入。',
-    ],
-    fields: FIELDS,
-    excluded: EXCLUDED,
-  })
-  const quality = qualityText({
-    dataset: DATASET,
-    rows,
-    fields: FIELDS,
+  const docs = snapshotDocuments(rows, {
     sourceTime: difficulty?.sourceTime ?? weight?.sourceTime ?? null,
     ingestedAt: difficulty?.ingestedAt ?? weight?.ingestedAt ?? null,
     stale: difficulty?.stale === true || weight?.stale === true || tx?.stale === true,
-    notes: [
-      {
-        field: 'block_height',
-        kind: 'source-anomaly',
-        noteZh: '高度只来自本地回填缓存的精确时间戳。缓存没有、或同一时间戳对应两个高度时留空。之后的导出如果没有缓存，不会把已经写上的高度撤销。',
-      },
-      {
-        field: 'observed_at',
-        kind: 'coverage',
-        noteZh: '逐行采集时间未被保存。计划时刻和区块时间都不是采集时间。',
-      },
-    ],
   })
+  const schema = docs.schema
+  const dictionary = docs.dictionary
+  const quality = docs.quality
   const license = licenseText({
     title: 'dwd_btc_snapshot_daily 数据许可',
     paragraphs: [
@@ -272,6 +295,14 @@ export function exportBtcSnapshotDaily(input: {
     releaseDate: input.releaseDate,
     generatedAt: input.generatedAt,
     publishedAt: input.publishedAt,
+    confirmPublication: input.confirmPublication === true,
+    inputBatchId: input.inputBatchId ?? null,
+    upstreamStale: difficulty?.stale === true || weight?.stale === true || tx?.stale === true,
+    pointInTimeZh: 'scheduled_at 是计划时刻 04:37:00Z，不是采集时间。observed_at 没有保存，保持为空。',
+    lineageNotes: [
+      '本表不读其他开放数据表。上游快照失败时，这张表保持上一份文件，不标成已更新。',
+      '推荐费率和矿池集中度不在列里，也不通过其他字段输出数值。',
+    ],
     noteZh: '首次发布包含当时能对齐的全部链尖采样。不补造更早的每日增量包。',
     noteEn: 'The first release contains the chain-tip samples that could be aligned. Earlier daily packages are not invented.',
   })

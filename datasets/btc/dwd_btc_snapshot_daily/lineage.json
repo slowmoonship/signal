@@ -1,0 +1,19 @@
+{
+  "dataset": "dwd_btc_snapshot_daily",
+  "dataCutoff": {
+    "start": "2025-10-01",
+    "end": "2026-11-25",
+    "noteZh": "这是表内日期的最小和最大，不是发布日。各字段自己的最后观测在 quality.json。"
+  },
+  "generatedAt": "2026-11-26T11:19:37.336Z",
+  "publishedAt": null,
+  "history": "backfill",
+  "inputBatch": null,
+  "upstreamStale": false,
+  "dependsOnDatasets": [],
+  "pointInTimeZh": "scheduled_at 是计划时刻 04:37:00Z，不是采集时间。observed_at 没有保存，保持为空。",
+  "notesZh": [
+    "本表不读其他开放数据表。上游快照失败时，这张表保持上一份文件，不标成已更新。",
+    "推荐费率和矿池集中度不在列里，也不通过其他字段输出数值。"
+  ]
+}

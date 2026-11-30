@@ -57,18 +57,18 @@
       },
       "schema": {
         "path": "schema.json",
-        "sha256": "a78dc7d1059f28c40b7e732d9a368d93c44505d5ecaa990d99db01974a4920c4",
-        "bytes": 10721
+        "sha256": "cc6a1effec1106785b656dcb367021e93014994b364cc53eae737a5a80073f81",
+        "bytes": 11409
       },
       "dictionary": {
         "path": "dictionary.md",
-        "sha256": "9e28ea16e576d6b160160ec423604bf8b3090d32c8f749982155929f83568855",
-        "bytes": 2897
+        "sha256": "b0f147800cbef226d4329999408f2a4321bc3f31991f402ecda27831e8069863",
+        "bytes": 3289
       },
       "quality": {
         "path": "quality.json",
-        "sha256": "7458b49e4b7adb817d50bd9b38e6fbb90723f2502bfe0b9e3682332f5ee76b10",
-        "bytes": 6392
+        "sha256": "efd8b2dac0e7397ff2f7b5bce48a35504b6d9a4fd156b3961dc3bf65575a825d",
+        "bytes": 6015
       },
       "license": {
         "path": "LICENSE.md",
@@ -77,5 +77,22 @@
       }
     }
   },
-  "deltas": []
+  "deltas": [],
+  "storage": {
+    "baselineParquet": "baseline/full.parquet",
+    "baselineCsv": "baseline/full.csv",
+    "incrementalParquet": "daily/*/delta.parquet",
+    "incrementalZip": "daily/*/delta.zip",
+    "generated": [
+      "full.csv",
+      "full.parquet"
+    ],
+    "noteZh": "最新全量 CSV 与最新全量 Parquet 由构建生成，不提交进 Git。基线写入后不改。增量 ZIP 仍用来重建；增量 Parquet 是每日下载。"
+  },
+  "inputBatch": null,
+  "dataCutoff": {
+    "start": "2025-10-01",
+    "end": "2026-11-25",
+    "noteZh": "这是表内日期的最小和最大，不是发布日。各字段自己的最后观测在 quality.json。"
+  }
 }

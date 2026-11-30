@@ -110,6 +110,53 @@ export function applyDeltas(baseline: readonly TableRow[], deltas: readonly (rea
   return [...byDay.values()].sort((a, b) => (rowKey(a) < rowKey(b) ? -1 : rowKey(a) > rowKey(b) ? 1 : 0))
 }
 
+/** 每日增量。op 与 key 是字符串；数值列与全量 Parquet 使用同一种存储。 */
+export function toDeltaParquet(
+  columns: readonly string[],
+  rows: readonly DeltaRow[],
+  storage: Readonly<Record<string, 'double' | 'string'>> = {},
+): Buffer {
+  const columnData = [
+    { name: 'op', data: rows.map((row) => row.op), type: 'STRING' as const, nullable: false },
+    { name: 'key', data: rows.map((row) => row.key ?? row.dt), type: 'STRING' as const, nullable: false },
+    { name: 'dt', data: rows.map((row) => row.dt), type: 'STRING' as const, nullable: false },
+    ...columns.map((name) => {
+      const kind = storage[name] ?? 'double'
+      return {
+        name,
+        data: rows.map((row) => {
+          if (row.op === 'delete') return null
+          const raw = row.cells[name] ?? null
+          if (raw === null) return null
+          return kind === 'string' ? raw : Number(raw)
+        }),
+        type: kind === 'string' ? 'STRING' as const : 'DOUBLE' as const,
+        nullable: true as const,
+      }
+    }),
+  ]
+  const arrayBuffer = parquetWriteBuffer({
+    columnData,
+    codec: 'UNCOMPRESSED',
+    rowGroupSize: 1_000_000,
+    createdBy: 'signal-opendata',
+  })
+  return Buffer.from(arrayBuffer)
+}
+
+export function deltaLocation(releaseDate: string, revision: number): {
+  zipPath: string
+  parquetPath: string
+  manifestPath: string
+} {
+  const dir = revision === 1 ? `daily/${releaseDate}` : `daily/${releaseDate}/r${revision}`
+  return {
+    zipPath: `${dir}/delta.zip`,
+    parquetPath: `${dir}/delta.parquet`,
+    manifestPath: `${dir}/manifest.json`,
+  }
+}
+
 export function toParquet(
   columns: readonly string[],
   rows: readonly TableRow[],

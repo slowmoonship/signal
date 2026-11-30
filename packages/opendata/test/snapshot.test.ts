@@ -77,6 +77,7 @@ describe('每日时点采样', () => {
     expect(aligned?.cells['block_height']).toBe('800000')
     expect(aligned?.cells['block_weight_timestamp']).toBeNull()
     expect(aligned?.cells['scheduled_at']).toBe('2026-10-22T04:37:00.000Z')
+    expect(readFileSync(join(out, 'btc/dwd_btc_snapshot_daily/dictionary.md'), 'utf8')).toContain('不要把三列读成同一个区块')
     expect(aligned?.cells['observed_at']).toBeNull()
   })
 

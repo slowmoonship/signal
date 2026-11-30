@@ -270,14 +270,9 @@
       "noteZh": "source_time 从 2010-01-03 才有观测，之前 365 个日期为空。"
     },
     {
-      "field": "available_at",
-      "kind": "coverage",
-      "noteZh": "available_at 从 — 才有观测，之前 6536 个日期为空。"
-    },
-    {
       "field": "calculation_mode",
       "kind": "source-anomaly",
-      "noteZh": "全部是事后重建。历史行的 available_at 为空，不表示这些特征在当天已经被生产系统算出来并保存。"
+      "noteZh": "全部是 retrospective，不是 observed，也不能单独当成严格的 point-in-time 回测。available_at 整列为空，因为真实可得时间没有保存，不补造。"
     },
     {
       "field": "observed_value",
@@ -294,8 +289,7 @@
     "direction 从 2010-10-16 才有观测，之前 651 个日期为空。",
     "previous_direction 从 2012-04-23 才有观测，之前 1206 个日期为空。",
     "source_time 从 2010-01-03 才有观测，之前 365 个日期为空。",
-    "available_at 从 — 才有观测，之前 6536 个日期为空。",
-    "全部是事后重建。历史行的 available_at 为空，不表示这些特征在当天已经被生产系统算出来并保存。",
+    "全部是 retrospective，不是 observed，也不能单独当成严格的 point-in-time 回测。available_at 整列为空，因为真实可得时间没有保存，不补造。",
     "fees.rate7、mining.pool30 因许可未确认，观测量保持为空。"
   ]
 }

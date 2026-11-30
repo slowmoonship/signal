@@ -17,6 +17,9 @@ out/
 /apps/web/public/data/
 # 开放数据同样只在仓库根留一份。构建时镜像到这里，供静态导出复制。
 /apps/web/public/datasets/
+# 最新全量由基线与增量在构建时生成。基线在 baseline/ 下，不匹配这两条。
+/datasets/btc/*/full.csv
+/datasets/btc/*/full.parquet
 
 # fixture 由 `npm run fixtures:btc` 确定性生成，不入库：
 # 生成器是事实，产物只是缓存，入库只会让每次重生成都变成一次无意义 diff。

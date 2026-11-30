@@ -153,6 +153,8 @@ jobs:
             DATA_CHANGED=1
           fi
           # 每张表各自看 outcome。失败的目录不入库；目录清单只在有成功的表时一起提交。
+          # full.csv 与 full.parquet 被 gitignore。这里提交的是基线、增量和元数据。
+          # --publish 不会给尚未确认的基线写 publishedAt。第一次盖章用 confirm-publication，并且要在下载核对之后。
           add_dataset() {
             local outcome="$1"
             local name="$2"

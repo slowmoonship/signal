@@ -3,7 +3,7 @@
 每一行是一天的计划采样，不是 UTC 自然日的汇总。
 scheduled_at 永远是当天 04:37:00Z。它是采集计划，也是历史回填使用的理论时刻。
 observed_at 保持为空：逐行采集时间没有保存，不能用区块时间代替。
-难度、权重、交易笔数的时间戳不同，就在各自的时间列写明，并把 block_fields_aligned 标成 split。
+难度、权重、交易笔数的时间戳不同，就在各自的时间列写明，并把 block_fields_aligned 标成 split。split 时不要把三列读成同一个区块。
 推荐费率只在 Signal 开始采样后才有，且许可未确认，不进入本表。矿池集中度同样不进入。
 
 颗粒度：BTC 主网 × 每日计划采样。主键：dt。
@@ -19,7 +19,7 @@ observed_at 保持为空：逐行采集时间没有保存，不能用区块时�
 | block_weight_timestamp | text | — | point | 权重读数的区块时间。与 block_timestamp 相同则留空，避免用同一个时间假装两次读取是同一区块。 |
 | block_tx_count | number | count | point | 该次采样读到的区块交易笔数。源文件没有这一天时留空。 |
 | block_tx_timestamp | text | — | point | 交易笔数读数的区块时间。与 block_timestamp 相同，或当天没有交易笔数时留空。 |
-| block_fields_aligned | text | — | point | aligned 表示难度、权重、交易笔数的已有时间戳相同。split 表示它们不是同一个区块。缺交易笔数本身不构成 split。 |
+| block_fields_aligned | text | — | point | aligned 表示难度、权重、交易笔数里已经有的时间戳相同。split 表示它们不是同一个区块。block_timestamp 属于难度读数；没有难度时才改用权重，再没有才用交易笔数。block_weight_wu 在 block_weight_timestamp 为空时属于 block_timestamp 那一区块，否则属于 block_weight_timestamp。block_tx_count 同样：block_tx_timestamp 为空就属于 block_timestamp，否则属于它自己的时间。缺交易笔数本身不构成 split。 |
 
 ## 未开放
 

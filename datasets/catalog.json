@@ -41,7 +41,8 @@
         "schema": "btc/dwd_btc_daily/schema.json",
         "manifest": "btc/dwd_btc_daily/manifest.json",
         "latestDelta": null,
-        "deltas": []
+        "deltas": [],
+        "lineage": "btc/dwd_btc_daily/lineage.json"
       }
     },
     {
@@ -88,7 +89,8 @@
         "schema": "btc/dwd_btc_snapshot_daily/schema.json",
         "manifest": "btc/dwd_btc_snapshot_daily/manifest.json",
         "latestDelta": null,
-        "deltas": []
+        "deltas": [],
+        "lineage": "btc/dwd_btc_snapshot_daily/lineage.json"
       }
     },
     {
@@ -131,7 +133,8 @@
         "schema": "btc/dws_btc_indicators_daily/schema.json",
         "manifest": "btc/dws_btc_indicators_daily/manifest.json",
         "latestDelta": null,
-        "deltas": []
+        "deltas": [],
+        "lineage": "btc/dws_btc_indicators_daily/lineage.json"
       }
     },
     {
@@ -177,7 +180,8 @@
         "schema": "btc/dws_btc_market_features_daily/schema.json",
         "manifest": "btc/dws_btc_market_features_daily/manifest.json",
         "latestDelta": null,
-        "deltas": []
+        "deltas": [],
+        "lineage": "btc/dws_btc_market_features_daily/lineage.json"
       }
     },
     {

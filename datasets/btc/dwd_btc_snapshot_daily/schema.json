@@ -226,8 +226,8 @@
       "unit": null,
       "aggregation": "point",
       "window": "point",
-      "descriptionZh": "aligned 表示难度、权重、交易笔数的已有时间戳相同。split 表示它们不是同一个区块。缺交易笔数本身不构成 split。",
-      "noteZh": "aligned 表示难度、权重、交易笔数的已有时间戳相同。split 表示它们不是同一个区块。缺交易笔数本身不构成 split。",
+      "descriptionZh": "aligned 表示难度、权重、交易笔数里已经有的时间戳相同。split 表示它们不是同一个区块。block_timestamp 属于难度读数；没有难度时才改用权重，再没有才用交易笔数。block_weight_wu 在 block_weight_timestamp 为空时属于 block_timestamp 那一区块，否则属于 block_weight_timestamp。block_tx_count 同样：block_tx_timestamp 为空就属于 block_timestamp，否则属于它自己的时间。缺交易笔数本身不构成 split。",
+      "noteZh": "aligned 表示难度、权重、交易笔数里已经有的时间戳相同。split 表示它们不是同一个区块。block_timestamp 属于难度读数；没有难度时才改用权重，再没有才用交易笔数。block_weight_wu 在 block_weight_timestamp 为空时属于 block_timestamp 那一区块，否则属于 block_weight_timestamp。block_tx_count 同样：block_tx_timestamp 为空就属于 block_timestamp，否则属于它自己的时间。缺交易笔数本身不构成 split。",
       "methodologyZh": "读取已经发布的 difficulty、block-weight、block-tx-count。计划时刻固定为当日 04:37:00Z。高度来自本地 data/backfill/blocks.json 的精确时间戳匹配。",
       "license": {
         "name": "Bitcoin public ledger",

@@ -6,7 +6,7 @@
  * 彩虹图的拟合窗口含观察日之后的价格时，用 rainbow_uses_later_prices 标出。
  */
 
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 
 import {
@@ -66,7 +66,8 @@ import {
   type SeriesPoint,
 } from '@slowmoonship/metrics'
 
-import { parseCsv, type TableRow } from './encode.js'
+import { type TableRow } from './encode.js'
+import { loadCurrentRows } from './materialize.js'
 import { publishRelease, type ReleaseStatus } from './publish.js'
 import { loadSeries, utcDate, type LoadedSeries } from './read.js'
 import {
@@ -250,12 +251,49 @@ export type IndicatorExport = Readonly<{
   mismatches: readonly Mismatch[]
 }>
 
+export function indicatorQualityDocument(
+  rows: readonly TableRow[],
+  meta: { sourceTime: string | null; ingestedAt: string | null; stale: boolean },
+  mismatches: readonly Mismatch[] = [],
+): string {
+  return qualityText({
+    dataset: DATASET,
+    rows,
+    fields: FIELDS,
+    sourceTime: meta.sourceTime,
+    ingestedAt: meta.ingestedAt,
+    stale: meta.stale,
+    notes: [
+      {
+        field: 'rainbow_uses_later_prices',
+        kind: 'source-anomaly',
+        noteZh:
+          '2017-12-31 及之前，rainbow_uses_later_prices 为 1：彩虹拟合用了不晚于 2017-12-31、但晚于当天的价格。这些日期不能当成当时已经知道的结果。0 表示拟合窗口已经全部落在当天之前，这个 0 是标记，不是缺失后补的零。这不是价格预测。',
+      },
+      ...(mismatches.length === 0
+        ? []
+        : [
+            {
+              field: mismatches[0]?.column ?? 'return_7d_pct',
+              kind: 'source-anomaly',
+              noteZh: `有 ${mismatches.length} 个格子与已发布指标不一致。示例：${mismatches
+                .slice(0, 3)
+                .map((item) => `${item.column} ${item.dt} 已发布 ${item.published} 现算 ${item.computed ?? 'null'}`)
+                .join('；')}`,
+            },
+          ]),
+    ],
+  })
+}
+
 export function exportBtcIndicatorsDaily(input: {
   dataDir: string
   outRoot: string
   releaseDate: string
   generatedAt: string
   publishedAt: string | null
+  confirmPublication?: boolean
+  inputBatchId?: string | null
 }): IndicatorExport {
   const price = loadOptional(input.dataDir, 'price')
   if (!price) throw new Error('price.json 不在，拒绝发布估值与周期表')
@@ -410,8 +448,7 @@ export function exportBtcIndicatorsDaily(input: {
     }
     return { key: dt, dt, cells }
   })
-  const previousPath = join(input.outRoot, 'btc', DATASET, 'full.csv')
-  const previous = existsSync(previousPath) ? parseCsv(readFileSync(previousPath, 'utf8'), ['dt']).rows : []
+  const previous = loadCurrentRows(join(input.outRoot, 'btc', DATASET), ['dt'])
   const byDay = new Map(computedRows.map((row) => [row.dt, row]))
   for (const row of previous) {
     if (!byDay.has(row.dt)) byDay.set(row.dt, row)
@@ -437,27 +474,14 @@ export function exportBtcIndicatorsDaily(input: {
     fields: FIELDS,
     excluded: [],
   })
-  const quality = qualityText({
-    dataset: DATASET,
+  const upstreamStale = [price, marketCap, mvrv, supply, revenue, hashrate, addresses, txCount, netflow, balance, ...Object.values(published)].some(
+    (series) => series?.stale === true,
+  )
+  const quality = indicatorQualityDocument(
     rows,
-    fields: FIELDS,
-    sourceTime: price.sourceTime,
-    ingestedAt: price.ingestedAt,
-    stale: price.stale,
-    notes:
-      mismatches.length === 0
-        ? []
-        : [
-            {
-              field: mismatches[0]?.column ?? 'return_7d_pct',
-              kind: 'source-anomaly',
-              noteZh: `有 ${mismatches.length} 个格子与已发布指标不一致。示例：${mismatches
-                .slice(0, 3)
-                .map((item) => `${item.column} ${item.dt} 已发布 ${item.published} 现算 ${item.computed ?? 'null'}`)
-                .join('；')}`,
-            },
-          ],
-  })
+    { sourceTime: price.sourceTime, ingestedAt: price.ingestedAt, stale: upstreamStale },
+    mismatches,
+  )
   const license = licenseText({
     title: 'dws_btc_indicators_daily 数据许可',
     paragraphs: [
@@ -498,6 +522,14 @@ export function exportBtcIndicatorsDaily(input: {
     releaseDate: input.releaseDate,
     generatedAt: input.generatedAt,
     publishedAt: input.publishedAt,
+    confirmPublication: input.confirmPublication === true,
+    inputBatchId: input.inputBatchId ?? null,
+    upstreamStale,
+    pointInTimeZh: '彩虹图在拟合窗口内使用了更晚的价格，行上的 rainbow_uses_later_prices 为 1。其余公式只用窗口内当时看得到的历史。这张表不是逐日保存下来的 point-in-time 快照。',
+    lineageNotes: [
+      '本表不读 dwd_btc_daily 的文件，只读 public/data。日频表导出失败时，本表不会因此被标成失败或已更新。',
+      '任一父序列标记为 stale 时，质量报告的 stale 为 true，已有日期保留。',
+    ],
     noteZh: '首次发布按当时的父序列整段重算。不补造更早的每日增量包。',
     noteEn: 'The first release recomputes the whole history from the parent series then available. Earlier daily packages are not invented.',
   })

@@ -1,0 +1,19 @@
+{
+  "dataset": "dws_btc_indicators_daily",
+  "dataCutoff": {
+    "start": "2009-01-03",
+    "end": "2026-11-24",
+    "noteZh": "这是表内日期的最小和最大，不是发布日。各字段自己的最后观测在 quality.json。"
+  },
+  "generatedAt": "2026-11-26T11:19:37.336Z",
+  "publishedAt": null,
+  "history": "backfill",
+  "inputBatch": null,
+  "upstreamStale": false,
+  "dependsOnDatasets": [],
+  "pointInTimeZh": "彩虹图在拟合窗口内使用了更晚的价格，行上的 rainbow_uses_later_prices 为 1。其余公式只用窗口内当时看得到的历史。这张表不是逐日保存下来的 point-in-time 快照。",
+  "notesZh": [
+    "本表不读 dwd_btc_daily 的文件，只读 public/data。日频表导出失败时，本表不会因此被标成失败或已更新。",
+    "任一父序列标记为 stale 时，质量报告的 stale 为 true，已有日期保留。"
+  ]
+}

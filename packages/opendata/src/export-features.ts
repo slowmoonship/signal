@@ -22,7 +22,8 @@ import {
   type SeriesPoint,
 } from '@slowmoonship/metrics'
 
-import { parseCsv, type TableRow } from './encode.js'
+import { type TableRow } from './encode.js'
+import { loadCurrentRows } from './materialize.js'
 import { publishRelease, type ReleaseStatus } from './publish.js'
 import { utcDate } from './read.js'
 import {
@@ -191,12 +192,42 @@ export type FeatureExport = Readonly<{
   elapsedMs: number
 }>
 
+export function featuresQualityDocument(
+  rows: readonly TableRow[],
+  meta: { stale: boolean },
+  withheld: readonly string[],
+): string {
+  return qualityText({
+    dataset: DATASET,
+    rows,
+    fields: FIELDS,
+    sourceTime: null,
+    ingestedAt: null,
+    stale: meta.stale,
+    omitStructural: ['available_at'],
+    notes: [
+      {
+        field: 'calculation_mode',
+        kind: 'source-anomaly',
+        noteZh: '全部是 retrospective，不是 observed，也不能单独当成严格的 point-in-time 回测。available_at 整列为空，因为真实可得时间没有保存，不补造。',
+      },
+      {
+        field: 'observed_value',
+        kind: 'coverage',
+        noteZh: `${withheld.join('、')} 因许可未确认，观测量保持为空。`,
+      },
+    ],
+  })
+}
+
 export function exportBtcMarketFeaturesDaily(input: {
   dataDir: string
   outRoot: string
   releaseDate: string
   generatedAt: string
   publishedAt: string | null
+  confirmPublication?: boolean
+  inputBatchId?: string | null
   onProgress?: (done: number, total: number) => void
 }): FeatureExport {
   const started = Date.now()
@@ -238,8 +269,7 @@ export function exportBtcMarketFeaturesDaily(input: {
   })
   input.onProgress?.(days.length, days.length)
 
-  const previousPath = join(input.outRoot, 'btc', DATASET, 'full.csv')
-  const previous = existsSync(previousPath) ? parseCsv(readFileSync(previousPath, 'utf8'), ['dt', 'feature_id']).rows : []
+  const previous = loadCurrentRows(join(input.outRoot, 'btc', DATASET), ['dt', 'feature_id'])
   const byKey = new Map(computed.map((row) => [row.key ?? row.dt, row]))
   for (const row of previous) {
     const key = row.key ?? row.dt
@@ -285,26 +315,7 @@ export function exportBtcMarketFeaturesDaily(input: {
         { name: 'mining.pool30', zh: '矿池集中度未确认再分发许可，标签也是启发式。' },
       ],
     }),
-    qualityText: qualityText({
-      dataset: DATASET,
-      rows,
-      fields: FIELDS,
-      sourceTime: null,
-      ingestedAt: null,
-      stale: [...metrics.values()].some((item) => item.stale),
-      notes: [
-        {
-          field: 'calculation_mode',
-          kind: 'source-anomaly',
-          noteZh: '全部是事后重建。历史行的 available_at 为空，不表示这些特征在当天已经被生产系统算出来并保存。',
-        },
-        {
-          field: 'observed_value',
-          kind: 'coverage',
-          noteZh: `${withheld.join('、')} 因许可未确认，观测量保持为空。`,
-        },
-      ],
-    }),
+    qualityText: featuresQualityDocument(rows, { stale: [...metrics.values()].some((item) => item.stale) }, withheld),
     licenseText: licenseText({
       title: 'dws_btc_market_features_daily 数据许可',
       paragraphs: [
@@ -334,6 +345,15 @@ export function exportBtcMarketFeaturesDaily(input: {
     releaseDate: input.releaseDate,
     generatedAt: input.generatedAt,
     publishedAt: input.publishedAt,
+    confirmPublication: input.confirmPublication === true,
+    inputBatchId: input.inputBatchId ?? null,
+    upstreamStale: [...metrics.values()].some((item) => item.stale),
+    pointInTimeZh: 'calculation_mode 全部是 retrospective。available_at 为空。不能把这张表当成当时已经保存的 point-in-time 特征。',
+    lineageNotes: [
+      '本表不读其他开放数据表的文件。父表导出失败不会改写本表，也不会把它标成已更新。',
+      'fees.rate7 与 mining.pool30 的 observed_value、percentile、band、direction 都为空。不通过别的特征输出推荐费率或矿池集中度。',
+      '来源快照 stale 时，质量报告 upstreamStale 为 true。失败行的分档和数值保持为空。',
+    ],
     noteZh: '首次发布是整段历史的事后重建。不补造更早的每日增量包，也没有 observed 快照。',
     noteEn: 'The first release reconstructs history after the fact. Earlier daily packages and production feature snapshots are not invented.',
   })

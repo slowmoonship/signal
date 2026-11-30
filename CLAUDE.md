@@ -55,7 +55,9 @@ apps/web ──→ packages/metrics ←── packages/ingest
    没有 middleware，没有 API 路由。`public/data/*.json` 在**构建期**被读进 HTML，
    运行时不再有任何数据请求。
 7. `public/data/sources/` 是采集时留下的父序列，不是注册指标。`data:verify` 只检查顶层 JSON。
-8. `datasets/` 是开放数据的唯一入库副本。构建时镜像到 `apps/web/public/datasets/`，那份不入库。
+8. `datasets/` 是开放数据的唯一入库副本：基线、增量、schema、清单和质量元数据。
+   最新全量 `full.csv` / `full.parquet` 在构建时由基线与增量生成，不入库。
+   构建再把整棵 `datasets/`（含刚生成的全量）镜像到 `apps/web/public/datasets/`，那份也不入库。
 
 ## 开发纪律
 

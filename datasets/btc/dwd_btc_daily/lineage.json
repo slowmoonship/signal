@@ -1,0 +1,19 @@
+{
+  "dataset": "dwd_btc_daily",
+  "dataCutoff": {
+    "start": "2009-01-03",
+    "end": "2026-11-24",
+    "noteZh": "这是表内日期的最小和最大，不是发布日。各字段自己的最后观测在 quality.json。"
+  },
+  "generatedAt": "2026-11-25T16:12:08.407Z",
+  "publishedAt": null,
+  "history": "backfill",
+  "inputBatch": null,
+  "upstreamStale": false,
+  "dependsOnDatasets": [],
+  "pointInTimeZh": "这张表是历史回填。逐日采集时间没有保存过的保持为空。sourceTime 与 ingestedAt 是整段序列的，不是每一天的发布时间。",
+  "notesZh": [
+    "下游表不读这张表的文件。本表导出失败时，其他表不会被标成已更新。",
+    "某份来源快照是 stale 时，对应字段保留上一份有效值，质量报告标待更新。"
+  ]
+}

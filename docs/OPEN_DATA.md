@@ -33,37 +33,40 @@
 
 ## 文件
 
-唯一入库副本：
+入库的是基线、增量和元数据。最新全量在构建时生成，不提交：
 
 ```
 datasets/catalog.json
-datasets/btc/dwd_btc_daily/
-  full.csv
-  full.parquet
+datasets/btc/<表>/
   schema.json
   dictionary.md
   quality.json
   LICENSE.md
   sample.json
   manifest.json
-  baseline/full.csv                   首次发布基线，之后不覆盖
-  baseline/full.parquet
-  daily/YYYY-MM-DD/delta.zip          上线之后才会出现
+  lineage.json
+  baseline/full.csv                   首次基线，写入后不覆盖。重建时用它保住原始文本
+  baseline/full.parquet               同一份基线的 Parquet，写入后不覆盖
+  daily/YYYY-MM-DD/delta.zip          上线之后才会出现。重建协议仍读这个 ZIP
+  daily/YYYY-MM-DD/delta.parquet      同一份增量的下载文件
+  full.csv                            构建生成，gitignore
+  full.parquet                        构建生成，gitignore
 ```
 
-站点构建时把 `datasets/` 镜像到 `apps/web/public/datasets/`。镜像不入库。
-下载地址挂在 `/signal/datasets/btc/dwd_btc_daily/`。目录页是 `/signal/datasets/`。
+四张表现在都是这个结构。站点构建先按基线和增量写出 `full.csv` / `full.parquet`，再把 `datasets/` 镜像到 `apps/web/public/datasets/`。镜像不入库。
+下载地址挂在 `/signal/datasets/btc/<表>/`。目录页是 `/signal/datasets/`。
+全量 CSV、全量 Parquet、每日增量和历史增量列表都还在。全量不入库，不是取消下载。
 
 ## 增量
 
 协议名 `signal-opendata-delta-v1`。
 
-- 工作区里的 `full.csv` / `full.parquet` 是当前全量。
-- `baseline/full.csv` 与 `baseline/full.parquet` 是首次发布基线，字节不再改写。后续 full 更新不会覆盖它们。
+- 工作区里的 `full.csv` / `full.parquet` 是当前全量，由基线 CSV 加上全部增量 ZIP 在构建时生成。Git 不保存这两份重复文件。
+- `baseline/full.csv` 与 `baseline/full.parquet` 是首次基线，字节不再改写。没有增量时，全量直接复制基线，不重新编码 Parquet。
 - 每个发布批次有唯一 `batchId`。基线是 `baseline`。增量是 `YYYY-MM-DD.rN`。
-- 增量包一旦写好就不覆盖。同一天再次发布写到 `daily/YYYY-MM-DD/rN/`。
+- 增量 ZIP 与增量 Parquet 一旦写好就不覆盖。同一天再次发布写到 `daily/YYYY-MM-DD/rN/`。ZIP 用来重建，Parquet 用来下载。
 - 增量是整行替换，也可以带删除。基线加上全部增量可以重建最新全量。
-- `generatedAt` 是导出程序的本地时间。`publishedAt` 是正式发布时间，只在带 `--publish` 时写入，并且只盖一次。本地预览不把生成时间当成发布时间。
+- `generatedAt` 是导出程序写出这批文件的时间。`publishedAt` 在公共下载核对之前保持为空。日更里的 `--publish` 不会给尚未确认的基线盖章。四张表记下同一份输入批次之后，再用 `confirm-publication` 只给清单和目录补这个时间，不改基线和增量字节，也不补造过去的每日包。已经确认过的表，之后的增量才带着这次的发布时间。
 - 来源快照标记为 stale 时，消失的日期和变成空的格子保留上一份有效值。这是暂时缺失，不是向前填充。
 - 来源快照是新鲜的，且同一个时间戳仍在、值明确变成 null，才按撤销处理。日期从序列里消失、窗口变短、分页失败或临时缺文件，都先保留上一份有效行，不生成删除。只有另有明确修订证据时才删除。
 - 两个交易所父序列都有效、净流入却为空时，按流入减流出补上。不从净流入反推流入或流出。

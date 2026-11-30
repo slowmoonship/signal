@@ -95,6 +95,7 @@ type DownloadPaths = Readonly<{
   schema: string
   manifest: string
   latestDelta: string | null
+  lineage: string | null
   deltas: readonly { releaseDate: string; revision: number; path: string }[]
 }>
 
@@ -139,7 +140,7 @@ function optionalString(value: unknown): string | null {
   return value
 }
 
-const LABELS: readonly { key: keyof Omit<DownloadPaths, 'deltas' | 'latestDelta'>; label: string }[] = [
+const LABELS: readonly { key: keyof Omit<DownloadPaths, 'deltas' | 'latestDelta' | 'lineage'>; label: string }[] = [
   { key: 'csv', label: '全量 CSV' },
   { key: 'parquet', label: '全量 Parquet' },
   { key: 'dictionary', label: '数据字典' },
@@ -176,6 +177,7 @@ function publishedCard(row: Record<string, unknown>): PublishedDataset {
     schema: requiredString(downloads, 'schema'),
     manifest: requiredString(downloads, 'manifest'),
     latestDelta: downloads['latestDelta'] === null ? null : requiredString(downloads, 'latestDelta'),
+    lineage: typeof downloads['lineage'] === 'string' ? downloads['lineage'] : null,
     deltas: Array.isArray(downloads['deltas'])
       ? downloads['deltas'].map((item) => {
           if (!isRecord(item)) throw new Error('增量清单无效')
@@ -189,6 +191,7 @@ function publishedCard(row: Record<string, unknown>): PublishedDataset {
   }
   const fileLinks: DatasetDownload[] = LABELS.map((item) => ({ label: item.label, href: hrefFor(paths[item.key]) }))
   if (paths.latestDelta) fileLinks.splice(2, 0, { label: '最新每日增量', href: hrefFor(paths.latestDelta) })
+  if (paths.lineage) fileLinks.push({ label: '血缘与截止', href: hrefFor(paths.lineage) })
   const deltaLinks = paths.deltas
     .filter((delta) => delta.path !== paths.latestDelta)
     .map((delta) => ({

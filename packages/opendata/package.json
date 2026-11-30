@@ -10,6 +10,7 @@
   },
   "scripts": {
     "export": "tsx src/cli.ts export",
+    "materialize": "tsx src/cli.ts materialize",
     "typecheck": "tsc --build"
   },
   "dependencies": {
