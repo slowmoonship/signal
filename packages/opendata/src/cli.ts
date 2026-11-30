@@ -16,6 +16,7 @@ import { exportBtcDcaAnalysis } from './export-dca.js'
 import { exportBtcMetricStatus } from './export-metric-status.js'
 import { exportBtcMarketAnalysis } from './export-market-analysis.js'
 import { exportBtcSnapshotDaily } from './export-snapshot.js'
+import { writeGovernance } from './governance.js'
 import { sha256 } from './hash.js'
 import { materializeTree } from './materialize.js'
 import { confirmPublication } from './confirm.js'
@@ -49,7 +50,9 @@ if (command !== 'export' && command !== 'materialize' && command !== 'confirm-pu
 }
 
 if (command === 'materialize') {
-  const count = materializeTree(flag(args, '--out') ?? join(root, 'datasets'))
+  const output = flag(args, '--out') ?? join(root, 'datasets')
+  const count = materializeTree(output)
+  writeGovernance(output)
   console.log(`已生成 ${count} 张表的全量 CSV 与 Parquet`)
   process.exit(0)
 }

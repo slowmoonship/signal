@@ -31,6 +31,7 @@ import {
   ensureGeneratedFull,
   lineageText,
   patchLineage,
+  recoverDatasetDir,
   rootInputBatch,
 } from './materialize.js'
 
@@ -320,6 +321,7 @@ export function publishRelease(input: {
   noteEn: string
 }): { status: ReleaseStatus; manifest: ReleaseManifest } {
   const datasetDir = join(input.outRoot, 'btc', input.dataset)
+  recoverDatasetDir(datasetDir)
   const manifestPath = join(datasetDir, 'manifest.json')
   const previous = readManifest(manifestPath)
   if (
@@ -336,6 +338,9 @@ export function publishRelease(input: {
     previous &&
     !replaceBaseline &&
     previous.latest.files.csv.sha256 === csvHash &&
+    previous.latest.files.schema.sha256 === sha256(input.schemaText) &&
+    previous.latest.files.dictionary.sha256 === sha256(input.dictionaryText) &&
+    previous.latest.files.license.sha256 === sha256(input.licenseText) &&
     existsSync(join(datasetDir, 'quality.json')) &&
     readFileSync(join(datasetDir, 'quality.json'), 'utf8') === input.qualityText
   ) {
@@ -361,6 +366,7 @@ export function publishRelease(input: {
   }
 
   let previousRows: TableRow[] = []
+  let previousColumns: string[] = []
   if (previous && !replaceBaseline) {
     ensureGeneratedFull(datasetDir)
     const csvPath = join(datasetDir, previous.latest.files.csv.path)
@@ -372,7 +378,9 @@ export function publishRelease(input: {
     if (!existsSync(baselinePath) || sha256(readFileSync(baselinePath, 'utf8')) !== previous.baseline.sha256.csv) {
       throw new Error('基线 CSV 与清单不一致，拒绝继续')
     }
-    previousRows = parseCsv(previousCsv, previous.primaryKey).rows
+    const parsed = parseCsv(previousCsv, previous.primaryKey)
+    previousRows = parsed.rows
+    previousColumns = parsed.columns
   }
 
   const parquet = toParquet(input.columns, input.rows, input.storage, input.parquetCodec)
@@ -394,10 +402,11 @@ export function publishRelease(input: {
   }
 
   const prevByKey = new Map(previousRows.map((row) => [rowKey(row), row]))
+  const columnsChanged = previousColumns.join(',') !== input.columns.join(',')
   const touched = previous
     ? input.rows.filter((row) => {
         const prev = prevByKey.get(rowKey(row))
-        if (!prev) return true
+        if (!prev || columnsChanged) return true
         return input.columns.some((name) => (prev.cells[name] ?? null) !== (row.cells[name] ?? null))
       })
     : []

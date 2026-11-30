@@ -183,6 +183,13 @@ jobs:
       - name: 测试
         run: npm run test
 
+      - name: 静态导出
+        env:
+          # 站点根 URL。canonical / sitemap / robots 里的绝对地址都由它推导，
+          # 没有它就会退化成 http://localhost:3000（构建日志里那两条警告的来源）。
+          SIGNAL_SITE_URL: https://slowmoonship.github.io
+        run: npm run build
+
       # 提交与推送都发生在**部署之前**：
       # 部署失败时数据已经进了仓库，下一轮不必重新抓一遍；
       # 而部署用的就是当前工作区里的这份数据，两边不会不一致。
@@ -270,13 +277,6 @@ jobs:
         # （GitHub 的既定行为：由 GITHUB_TOKEN 产生的推送不触发新的 workflow run）。
         # 这一点是这条链路能闭环的关键——否则"推送数据"会触发新一轮采集，
         # 新一轮又推送数据，无限循环。
-
-      - name: 静态导出
-        env:
-          # 站点根 URL。canonical / sitemap / robots 里的绝对地址都由它推导，
-          # 没有它就会退化成 http://localhost:3000（构建日志里那两条警告的来源）。
-          SIGNAL_SITE_URL: https://slowmoonship.github.io
-        run: npm run build
 
       - name: 配置 Pages
         uses: actions/configure-pages@v5

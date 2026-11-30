@@ -67,5 +67,5 @@ if (!existsSync(catalog)) {
 }
 rmSync(datasetTarget, { recursive: true, force: true })
 mkdirSync(datasetTarget, { recursive: true })
-cpSync(datasets, datasetTarget, { recursive: true })
+cpSync(datasets, datasetTarget, { recursive: true, filter: (path) => !/\.(prev|staging|tmp)$/.test(path) })
 console.log('已同步开放数据 → apps/web/public/datasets/')

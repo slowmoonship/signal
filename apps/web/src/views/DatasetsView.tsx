@@ -16,6 +16,7 @@ export function DatasetsView({ catalog }: { catalog: readonly DatasetCard[] }) {
     <div>
       <h1 className="text-2xl font-semibold tracking-tight">{t.datasetsTitle}</h1>
       <p className="mt-3 max-w-2xl text-sm leading-6 text-ink-muted">{t.datasetsIntro}</p>
+      <p className="mt-4 text-sm"><Link href="/datasets/governance/" className="underline">数据质量与血缘</Link></p>
       <div className="mt-8 divide-y divide-rule border-y border-rule">
         {catalog.map((item) =>
           item.status !== 'planned' ? <PublishedRow key={item.id} item={item} /> : <PlannedRow key={item.id} item={item} />,

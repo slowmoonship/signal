@@ -51,6 +51,7 @@ import {
   lineageText,
   patchLineage,
   rootInputBatch,
+  recoverDatasetDir,
 } from './materialize.js'
 import { mergedCatalogBody } from './publish.js'
 import { loadSeries, type LoadedSeries } from './read.js'
@@ -89,6 +90,8 @@ type DeltaRef = Readonly<{
   manifestPath: string
   sha256: string
   bytes: number
+  inputBatchId?: string | null
+  changes?: { start: string | null; end: string | null; inserts: number; updates: number }
   upserts: number
   deletes: number
   parquet?: { path: string; sha256: string; bytes: number } | null
@@ -122,6 +125,7 @@ export type DatasetManifest = Readonly<{
   deltas: readonly DeltaRef[]
   storage?: typeof STORAGE_LAYOUT
   inputBatch?: { id: string; noteZh: string } | null
+  latestInputBatchId?: string | null
   dataCutoff?: { start: string | null; end: string | null; noteZh: string }
 }>
 
@@ -514,6 +518,8 @@ function catalogDocument(outRoot: string, manifest: DatasetManifest, quality: Qu
     summaryZh: 'BTC 主网的 UTC 日频基础数据。下载后可以直接分析，不必再请求上游接口。',
     grainZh: 'BTC 网络 × UTC 自然日',
     coverage: { start: starts[0] ?? null, end: ends[ends.length - 1] ?? null },
+    primaryKey: manifest.primaryKey,
+    baselinePublishedAt: manifest.baseline.publishedAt,
     rows: manifest.latest.rowCount,
     columns: manifest.latest.columnCount,
     businessFields: manifest.latest.businessFieldCount,
@@ -581,6 +587,7 @@ export function exportDwdBtcDaily(input: {
   if (built.rows.length === 0) throw new Error('开放字段没有任何日期，拒绝发布')
 
   const datasetDir = join(input.outRoot, 'btc', DATASET)
+  recoverDatasetDir(datasetDir)
   const manifestPath = join(datasetDir, 'manifest.json')
   const previousManifest = readManifest(manifestPath)
   if (
@@ -752,6 +759,10 @@ export function exportDwdBtcDaily(input: {
       { name: 'rows.csv', data: Buffer.from(toDeltaCsv(columns, deltaRows)) },
       { name: 'revisions.json', data: Buffer.from(pretty(revisions)) },
     ])
+    const prevDays = new Set(previousRows?.map((row) => row.dt) ?? [])
+    const updates = touched.filter((row) => prevDays.has(row.dt)).length
+    const cutoff = dataCutoffOf(deltaRows)
+    const changes = { start: cutoff.start, end: cutoff.end, inserts: touched.length - updates, updates }
     const deltaManifest = {
       dataset: DATASET,
       protocol: PROTOCOL,
@@ -763,6 +774,8 @@ export function exportDwdBtcDaily(input: {
       isBackfilled: false,
       op: 'upsert-full-row',
       primaryKey: ['dt'],
+      inputBatchId: input.inputBatchId ?? null,
+      changes,
       upserts: touched.length,
       deletes: merged.deleted.length,
       sha256: sha256(payload),
@@ -783,6 +796,8 @@ export function exportDwdBtcDaily(input: {
       manifestPath: paths.manifestPath,
       sha256: sha256(payload),
       bytes: payload.length,
+      inputBatchId: input.inputBatchId ?? null,
+      changes,
       upserts: touched.length,
       deletes: merged.deleted.length,
       parquet: { path: paths.parquetPath, sha256: sha256(deltaParquet), bytes: deltaParquet.length },
@@ -843,6 +858,7 @@ export function exportDwdBtcDaily(input: {
     },
     deltas,
     storage: STORAGE_LAYOUT,
+    latestInputBatchId: changed || !previousManifest ? input.inputBatchId ?? null : previousManifest.latestInputBatchId ?? null,
     inputBatch: rootInputBatch(previousManifest, input.inputBatchId, replaceBaseline),
     dataCutoff: dataCutoffOf(rows),
   }

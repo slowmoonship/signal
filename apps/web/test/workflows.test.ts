@@ -108,6 +108,13 @@ describe('GitHub Actions 工作流文件', () => {
     expect(publish?.src).toMatch(/id:\s*opendata_dwd[\s\S]*continue-on-error:\s*true/)
     expect(publish?.src).toContain('steps.opendata_dwd.outcome')
     expect(publish?.src).toContain('steps.opendata_features.outcome')
+    expect(publish?.src).toContain('steps.opendata_market.outcome')
+    expect(publish?.src).toContain('steps.opendata_status.outcome')
+    expect(publish?.src).toContain('steps.opendata_dca.outcome')
+    const workflow = publish?.src ?? ''
+    expect(workflow.indexOf('run: npm run build')).toBeLessThan(workflow.indexOf('git commit "${COMMIT_ARGS[@]}"'))
+    expect(workflow.indexOf('actions/deploy-pages@')).toBeLessThan(workflow.indexOf('核对公开下载并持久化'))
+
     expect(publish?.src).toContain('git add "datasets/btc/$name"')
     expect(publish?.src).not.toContain('git add datasets\n')
   })

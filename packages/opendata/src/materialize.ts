@@ -35,10 +35,16 @@ export type StoredManifest = {
     publishedAt?: string | null
     files: { csv: FileRef; parquet: FileRef }
   }
-  deltas: readonly { path: string; parquet?: { path: string; bytes: number } | null; bytes?: number }[]
+  deltas: readonly { path: string; sha256?: string; parquet?: { path: string; bytes: number } | null; bytes?: number }[]
+}
+
+export function recoverDatasetDir(datasetDir: string): void {
+  const backup = `${datasetDir}.prev`
+  if (!existsSync(datasetDir) && existsSync(join(backup, 'manifest.json'))) renameSync(backup, datasetDir)
 }
 
 export function readStoredManifest(datasetDir: string): StoredManifest | null {
+  recoverDatasetDir(datasetDir)
   const file = join(datasetDir, 'manifest.json')
   if (!existsSync(file)) return null
   const parsed: unknown = JSON.parse(readFileSync(file, 'utf8'))
@@ -96,18 +102,33 @@ export function reconstructTable(datasetDir: string, manifest: StoredManifest): 
   const parsed = parseCsv(baselineCsv.toString('utf8'), primaryKey)
   const deltas = manifest.deltas.map((delta) => {
     if (!delta.path.endsWith('.zip')) throw new Error(`重建协议只读取增量 ZIP：${delta.path}`)
-    const packed = unzip(readFileSync(join(datasetDir, delta.path)))
+    const bytes = readFileSync(join(datasetDir, delta.path))
+    if (delta.sha256 && sha256(bytes) !== delta.sha256) throw new Error(`${delta.path} 校验失败`)
+    const packed = unzip(bytes)
     const text = packed.get('rows.csv')?.toString('utf8')
     if (text === undefined) throw new Error(`${delta.path} 缺少 rows.csv`)
-    return parseDeltaCsv(text, primaryKey).rows
+    const change = parseDeltaCsv(text, primaryKey)
+    const revisions = packed.get('revisions.json')?.toString('utf8')
+    const keys = revisions ? JSON.parse(revisions) as { key?: string; dt?: string; op?: string }[] : []
+    const hasKeys = keys.some((entry) => entry.key !== undefined)
+    if (!hasKeys) return change
+    if (keys.length !== change.rows.length) throw new Error(`${delta.path} 增量与主键记录数量不一致`)
+    const rows = change.rows.map((row, index) => {
+      const operation = keys[index]
+      if (!operation?.key || operation.dt !== row.dt || operation.op !== row.op
+        || (row.op === 'upsert' && row.key !== operation.key)) throw new Error(`${delta.path} 增量操作记录无效`)
+      return { ...row, key: operation.key }
+    })
+    return { ...change, rows }
   })
-  const rows = applyDeltas(parsed.rows, deltas)
-  const csv = toCsv(parsed.columns, rows)
-  const parquet = toParquet(parsed.columns, rows, storageFor(datasetDir, parsed.columns), manifest.parquetCodec)
+  const rows = applyDeltas(parsed.rows, deltas.map((delta) => delta.rows))
+  const columns = deltas.at(-1)?.columns ?? parsed.columns
+  const csv = toCsv(columns, rows)
+  const parquet = toParquet(columns, rows, storageFor(datasetDir, columns), manifest.parquetCodec)
   return { csv, parquet, rows }
 }
 
-/** 缺了全量就按清单重建。已经在、且哈希对得上，则不动。哈希对不上就拒绝覆盖。 */
+/** 全量是缓存。先验证不可变输入与重建哈希，再修复缺失或损坏的缓存。 */
 export function ensureGeneratedFull(datasetDir: string): void {
   const manifest = readStoredManifest(datasetDir)
   if (!manifest) throw new Error(`${datasetDir} 没有清单，无法生成全量`)
@@ -116,28 +137,18 @@ export function ensureGeneratedFull(datasetDir: string): void {
   const csvOk = existsSync(csvTarget) && sha256(readFileSync(csvTarget)) === manifest.latest.files.csv.sha256
   const parquetOk = existsSync(parquetTarget) && sha256(readFileSync(parquetTarget)) === manifest.latest.files.parquet.sha256
   if (csvOk && parquetOk) return
-  if (existsSync(csvTarget) && !csvOk) throw new Error('全量 CSV 与清单哈希不一致，拒绝覆盖失真文件')
-  if (existsSync(parquetTarget) && !parquetOk) throw new Error('全量 Parquet 与清单哈希不一致，拒绝覆盖失真文件')
   const built = reconstructTable(datasetDir, manifest)
-  if (!csvOk) {
-    if (sha256(built.csv) !== manifest.latest.files.csv.sha256) {
-      throw new Error('基线与增量重建出的 CSV 与清单哈希不一致')
-    }
-    writeAtomic(csvTarget, built.csv)
+  if (sha256(built.csv) !== manifest.latest.files.csv.sha256 || sha256(built.parquet) !== manifest.latest.files.parquet.sha256) {
+    throw new Error('基线与增量重建的全量与清单哈希不一致')
   }
-  if (!parquetOk) {
-    if (sha256(built.parquet) !== manifest.latest.files.parquet.sha256) {
-      throw new Error('基线与增量重建出的 Parquet 与清单哈希不一致')
-    }
-    writeAtomic(parquetTarget, built.parquet)
-  }
+  if (!csvOk) writeAtomic(csvTarget, built.csv)
+  if (!parquetOk) writeAtomic(parquetTarget, built.parquet)
 }
 
 export function loadCurrentRows(datasetDir: string, primaryKey: readonly string[]): TableRow[] {
-  if (!existsSync(join(datasetDir, 'manifest.json'))) return []
-  ensureGeneratedFull(datasetDir)
   const manifest = readStoredManifest(datasetDir)
   if (!manifest) return []
+  ensureGeneratedFull(datasetDir)
   return parseCsv(readFileSync(join(datasetDir, manifest.latest.files.csv.path), 'utf8'), primaryKey).rows
 }
 
@@ -145,9 +156,10 @@ export function materializeTree(outRoot: string): number {
   const btc = join(outRoot, 'btc')
   if (!existsSync(btc)) return 0
   let count = 0
-  for (const name of readdirSync(btc)) {
+  const names = new Set(readdirSync(btc).filter((name) => /^[a-z0-9_]+(?:\.prev)?$/.test(name)).map((name) => name.replace(/\.prev$/, '')))
+  for (const name of names) {
     const dir = join(btc, name)
-    if (!existsSync(join(dir, 'manifest.json'))) continue
+    if (!readStoredManifest(dir)) continue
     ensureGeneratedFull(dir)
     count += 1
   }

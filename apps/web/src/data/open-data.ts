@@ -261,6 +261,7 @@ export function datasetSitemapPaths(): string[] {
   if (!catalog) return []
   return [
     `${BASE_PATH}/datasets/`,
+    `${BASE_PATH}/datasets/governance/`,
     ...catalog.filter((item) => item.status === 'published').map((item) => `${BASE_PATH}/datasets/${item.id}/`),
   ]
 }
@@ -359,4 +360,41 @@ export function loadDatasetDetail(id: string): DatasetDetail | null {
     ? schema['excluded'].flatMap((item) => (isRecord(item) && typeof item['zh'] === 'string' ? [item['zh']] : []))
     : []
   return { card, fields, quality: qualityMap, excluded, sample: parsedSample }
+}
+
+export type DatasetGovernance = Readonly<{
+  datasets: readonly Readonly<{
+    id: string
+    nameZh: string
+    status: 'candidate' | 'published'
+    rows: number
+    columns: number
+    coverage: { start: string | null; end: string | null }
+    generatedAt: string
+    lastConfirmedAt: string | null
+    latestPublishedAt: string | null
+    latestBatch: string
+    hasHistoricalChanges: boolean
+    completeness: string
+    issueCount: number
+    stale: boolean
+    restrictions: readonly string[]
+    modeCounts: Readonly<Record<string, number>>
+    pointInTimeZh?: string
+    deltas: readonly Readonly<{
+      batchId: string
+      manifestPath: string
+      publishedAt: string | null
+      upserts: number
+      deletes: number
+    }>[]
+  }>[]
+}>
+
+export function loadDatasetGovernance(): DatasetGovernance | null {
+  const path = join(repoRoot(), 'datasets/governance.json')
+  if (!existsSync(path)) return null
+  const parsed = readJson(path)
+  if (!isRecord(parsed) || !Array.isArray(parsed['datasets'])) throw new Error('数据治理清单无法读取')
+  return parsed as DatasetGovernance
 }

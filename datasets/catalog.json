@@ -51,7 +51,10 @@
           }
         ]
       },
-      "baselinePublishedAt": "2026-11-30T09:32:10Z"
+      "baselinePublishedAt": "2026-11-30T09:32:10Z",
+      "primaryKey": [
+        "dt"
+      ]
     },
     {
       "id": "dwd_btc_snapshot_daily",
@@ -107,7 +110,10 @@
           }
         ]
       },
-      "baselinePublishedAt": "2026-11-30T09:32:10Z"
+      "baselinePublishedAt": "2026-11-30T09:32:10Z",
+      "primaryKey": [
+        "dt"
+      ]
     },
     {
       "id": "dws_btc_indicators_daily",
@@ -159,7 +165,10 @@
           }
         ]
       },
-      "baselinePublishedAt": "2026-11-30T09:32:10Z"
+      "baselinePublishedAt": "2026-11-30T09:32:10Z",
+      "primaryKey": [
+        "dt"
+      ]
     },
     {
       "id": "dws_btc_market_features_daily",
@@ -214,7 +223,11 @@
           }
         ]
       },
-      "baselinePublishedAt": "2026-11-30T09:32:10Z"
+      "baselinePublishedAt": "2026-11-30T09:32:10Z",
+      "primaryKey": [
+        "dt",
+        "feature_id"
+      ]
     },
     {
       "id": "ads_btc_market_analysis_daily",
