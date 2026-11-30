@@ -348,35 +348,45 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
+  confirm:
+    name: 核对公开下载与发布时间
+    needs: [publish, deploy]
+    if: needs.publish.outputs.first_ads_release != 'true' && (github.event_name != 'workflow_dispatch' || inputs.mode != 'confirm-publication')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
       - name: 检出已部署的数据提交
-        if: needs.publish.outputs.first_ads_release != 'true' && (github.event_name != 'workflow_dispatch' || inputs.mode != 'confirm-publication')
         uses: actions/checkout@v4
         with:
           ref: ${{ needs.publish.outputs.data_sha }}
 
       - name: 安装确认工具
-        if: needs.publish.outputs.first_ads_release != 'true' && (github.event_name != 'workflow_dispatch' || inputs.mode != 'confirm-publication')
         uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
 
       - name: 核对公开下载并持久化本次部署时间
-        if: needs.publish.outputs.first_ads_release != 'true' && (github.event_name != 'workflow_dispatch' || inputs.mode != 'confirm-publication')
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          # Pages 状态 API 记录的是部署成功时间。只采用本次运行的状态。
+          # github-pages 环境在部署作业结束后才记录 success。
           RUN_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          for deployment in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=5" --jq '.[].id'); do
-            RECORD=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$deployment/statuses" | jq -r --arg run "$RUN_URL" '.[] | select(.state == "success" and (.log_url | startswith($run + "/job/"))) | [.created_at,.log_url] | @tsv')
-            if [ -n "$RECORD" ]; then
-              break
-            fi
+          RECORD=''
+          for attempt in 1 2 3; do
+            for deployment in $(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=5" --jq '.[].id'); do
+              RECORD=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$deployment/statuses" |
+                jq -r --arg run "$RUN_URL" 'first(.[] | select(.state == "success" and ((.log_url // "") | startswith($run + "/job/"))) | [.created_at,.log_url] | @tsv)')
+              if [ -n "$RECORD" ]; then break 2; fi
+            done
+            if [ "$attempt" != 3 ]; then sleep 10; fi
           done
-          read -r PUBLISHED_AT PUBLICATION_EVIDENCE <<< "${RECORD:-}"
-          test -n "$PUBLISHED_AT" && test -n "$PUBLICATION_EVIDENCE"
+          read -r PUBLISHED_AT PUBLICATION_EVIDENCE <<< "$RECORD"
+          if [ -z "$PUBLISHED_AT" ] || [ -z "$PUBLICATION_EVIDENCE" ]; then
+            echo '未找到本次 Pages 部署的成功记录。' >&2
+            exit 1
+          fi
           npm ci
           for attempt in 1 2 3; do
             if npm run opendata:confirm -- --published-at "$PUBLISHED_AT" --evidence "$PUBLICATION_EVIDENCE"; then
