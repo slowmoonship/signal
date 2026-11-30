@@ -13,7 +13,7 @@
 
 import { describe, expect, it } from 'vitest'
 
-import { maxDcaWait, maxDcaWaitSeries, type SeriesPoint } from '../src/index.js'
+import { dcaWaitHistory, maxDcaWait, maxDcaWaitSeries, type SeriesPoint } from '../src/index.js'
 
 const DAY = 86_400
 
@@ -221,4 +221,24 @@ describe('maxDcaWaitSeries', () => {
     expect(worstCase?.days).toBe(last?.value)
     expect(worstCase?.passageTs).toBe((worstCase?.startTs as number) + (worstCase?.days as number) * DAY)
   })
+})
+
+it('缓存逐日起点的首次终止状态与每个观察日独立重算相同', () => {
+  const first = Date.parse('2024-01-01') / 1000
+  const points = [100, 105, 85, null, 110, 80, 122, 122, 0, 110, 200, 220, 190]
+    .flatMap((value, i) => i === 6 ? [] : [{ ts: first + i * DAY, value }])
+  for (const window of [1, 2, 4, 9]) {
+    for (const target of [-5, 0, 5, 10]) {
+      const history = [...dcaWaitHistory(points, target, window)]
+      expect(history).toHaveLength(14 - window)
+      for (const { ts, result } of history) {
+        const prefix = points.filter((point) => point.ts <= ts)
+        if (prefix.at(-1)?.ts !== ts) prefix.push({ ts, value: null })
+        expect(result).toEqual(maxDcaWait(prefix, target, window))
+        expect(result.included + result.censored + result.invalidated).toBe(window)
+        if (result.firstPassageTs !== null) expect(result.firstPassageTs).toBeLessThanOrEqual(ts)
+        expect(result.distribution?.count ?? 0).toBe(result.included)
+      }
+    }
+  }
 })

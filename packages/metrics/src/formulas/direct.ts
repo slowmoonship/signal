@@ -41,22 +41,23 @@ function valueOn(points: readonly SeriesPoint[] | undefined, day: number): numbe
  * 比值已经 ≥ 1 时，只有真的看见过一次上穿才叫已触发。
  * 序列从第一天起就在线上方、中间没有 < 1 的日子，不能倒推"曾经上穿过"。
  */
-function sawUpwardCross(series: readonly SeriesPoint[], level = 1): boolean {
+export function piCrossDay(series: readonly SeriesPoint[]): number | null {
+  const level = 1
   const map = byUtcDay(series)
   const last = lastKnown(series)
-  if (!last || last.value === null || last.value < level) return false
+  if (!last || last.value === null || last.value < level) return null
   let day = dayOf(last.ts) - 1
   // 沿日历往回走。缺日就停：缺的那天可能是下穿再上穿，不能当成一直在线上方。
   for (let guard = 0; guard < 20000; guard += 1) {
     const value = map.get(day)
-    if (value === undefined || value === null) return false
+    if (value === undefined || value === null) return null
     if (value < level) {
       const next = map.get(day + 1)
-      return next !== undefined && next !== null && next >= level
+      return next !== undefined && next !== null && next >= level ? day + 1 : null
     }
     day -= 1
   }
-  return false
+  return null
 }
 
 function piReading(series: readonly SeriesPoint[]): DirectReading | null {
@@ -71,7 +72,7 @@ function piReading(series: readonly SeriesPoint[]): DirectReading | null {
       note: { zh: `尚未上穿 差${pct}%`, en: `${pct}% short of a cross` },
     }
   }
-  if (!sawUpwardCross(series, 1)) {
+  if (piCrossDay(series) === null) {
     return {
       observed: ratio,
       band: 'mid',

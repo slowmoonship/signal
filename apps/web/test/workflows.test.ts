@@ -99,15 +99,22 @@ describe('GitHub Actions 工作流文件', () => {
 
   it('开放数据导出失败不挡住站点，也不把半份文件提交进去', () => {
     const publish = files.find((f) => f.name === 'publish.yml')
-    expect(publish?.src).toContain('npm run opendata:export -- --publish --dataset dwd_btc_daily')
-    expect(publish?.src).toContain('npm run opendata:export -- --publish --dataset dwd_btc_snapshot_daily')
-    expect(publish?.src).toContain('npm run opendata:export -- --publish --dataset dws_btc_indicators_daily')
-    expect(publish?.src).toContain('npm run opendata:export -- --publish --dataset dws_btc_market_features_daily')
+    expect(publish?.src).toContain('npm run opendata:export -- --dataset dwd_btc_daily')
+    expect(publish?.src).toContain('npm run opendata:export -- --dataset dwd_btc_snapshot_daily')
+    expect(publish?.src).toContain('npm run opendata:export -- --dataset dws_btc_indicators_daily')
+    expect(publish?.src).toContain('npm run opendata:export -- --dataset dws_btc_market_features_daily')
     expect(publish?.src).toMatch(/^\s{2}deploy:/m)
     expect(publish?.src).toMatch(/needs:\s*publish/)
     expect(publish?.src).toMatch(/id:\s*opendata_dwd[\s\S]*continue-on-error:\s*true/)
     expect(publish?.src).toContain('steps.opendata_dwd.outcome')
     expect(publish?.src).toContain('steps.opendata_features.outcome')
+    expect(publish?.src).toContain('steps.opendata_market.outcome')
+    expect(publish?.src).toContain('steps.opendata_status.outcome')
+    expect(publish?.src).toContain('steps.opendata_dca.outcome')
+    const workflow = publish?.src ?? ''
+    expect(workflow.indexOf('run: npm run build')).toBeLessThan(workflow.indexOf('git commit "${COMMIT_ARGS[@]}"'))
+    expect(workflow.indexOf('actions/deploy-pages@')).toBeLessThan(workflow.indexOf('核对公开下载并持久化'))
+
     expect(publish?.src).toContain('git add "datasets/btc/$name"')
     expect(publish?.src).not.toContain('git add datasets\n')
   })

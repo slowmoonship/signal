@@ -1,0 +1,18 @@
+{
+  "dataset": "ads_btc_market_analysis_daily",
+  "dataCutoff": {
+    "start": "2010-07-18",
+    "end": "2026-11-29",
+    "noteZh": "这是表内日期的最小和最大，不是发布日。各字段自己的最后观测在 quality.json。"
+  },
+  "generatedAt": "2026-11-30T10:27:42.989Z",
+  "publishedAt": null,
+  "history": "backfill",
+  "inputBatch": "bcc6805ca058ad5e812e6fcc14c8c329ae6bdc6cb77b7c8c01725a5dcfff1c45",
+  "upstreamStale": false,
+  "dependsOnDatasets": [],
+  "pointInTimeZh": "历史回填按日截断，仍会看到事后修订。observed 来自实际生产采集。",
+  "notesZh": [
+    "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。"
+  ]
+}

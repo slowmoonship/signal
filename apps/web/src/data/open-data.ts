@@ -16,12 +16,13 @@ export type DatasetDownload = Readonly<{
 }>
 
 export type PublishedDataset = Readonly<{
-  status: 'published'
+  status: 'published' | 'candidate'
   id: string
   version: string
   nameZh: string
   nameEn: string
   table: string
+  primaryKey?: readonly string[] | undefined
   summaryZh: string
   grainZh: string
   coverage: Readonly<{ start: string | null; end: string | null }>
@@ -156,7 +157,7 @@ function hrefFor(path: string): string {
 
 /** 规划中的表没有下载地址。已发布的表只返回清单里真实存在的路径。 */
 export function linksFor(card: DatasetCard): readonly DatasetDownload[] {
-  if (card.status !== 'published') return []
+  if (card.status === 'planned') return []
   return card.downloads
 }
 
@@ -199,12 +200,13 @@ function publishedCard(row: Record<string, unknown>): PublishedDataset {
       href: hrefFor(delta.path),
     }))
   return {
-    status: 'published',
+    status: row['status'] === 'candidate' ? 'candidate' : 'published',
     id: requiredString(row, 'id'),
     version: requiredString(row, 'version'),
     nameZh: requiredString(row, 'nameZh'),
     nameEn: requiredString(row, 'nameEn'),
     table: requiredString(row, 'table'),
+    primaryKey: Array.isArray(row['primaryKey']) ? row['primaryKey'].filter((key): key is string => typeof key === 'string') : undefined,
     summaryZh: requiredString(row, 'summaryZh'),
     grainZh: requiredString(row, 'grainZh'),
     coverage: { start: optionalString(coverage['start']), end: optionalString(coverage['end']) },
@@ -248,7 +250,7 @@ export function loadDatasetCatalog(): DatasetCard[] | null {
   if (!isRecord(parsed) || !Array.isArray(parsed['datasets'])) throw new Error('datasets/catalog.json 无法读取')
   return parsed['datasets'].map((item) => {
     if (!isRecord(item)) throw new Error('数据集条目无效')
-    if (item['status'] === 'published') return publishedCard(item)
+    if (item['status'] === 'published' || item['status'] === 'candidate') return publishedCard(item)
     if (item['status'] === 'planned') return plannedCard(item)
     throw new Error('数据集状态无效')
   })
@@ -259,6 +261,8 @@ export function datasetSitemapPaths(): string[] {
   if (!catalog) return []
   return [
     `${BASE_PATH}/datasets/`,
+    `${BASE_PATH}/datasets/governance/`,
+    `${BASE_PATH}/datasets/research/`,
     ...catalog.filter((item) => item.status === 'published').map((item) => `${BASE_PATH}/datasets/${item.id}/`),
   ]
 }
@@ -277,8 +281,8 @@ function readJson(file: string): unknown {
 export function loadDatasetDetail(id: string): DatasetDetail | null {
   if (!/^[a-z0-9_]+$/.test(id)) return null
   const catalog = loadDatasetCatalog()
-  const card = catalog?.find((item) => item.status === 'published' && item.id === id)
-  if (!card || card.status !== 'published') return null
+  const card = catalog?.find((item) => item.status !== 'planned' && item.id === id)
+  if (!card || card.status === 'planned') return null
   const dir = datasetDirectory(card)
   const schema = readJson(join(dir, 'schema.json'))
   const quality = readJson(join(dir, 'quality.json'))
@@ -357,4 +361,41 @@ export function loadDatasetDetail(id: string): DatasetDetail | null {
     ? schema['excluded'].flatMap((item) => (isRecord(item) && typeof item['zh'] === 'string' ? [item['zh']] : []))
     : []
   return { card, fields, quality: qualityMap, excluded, sample: parsedSample }
+}
+
+export type DatasetGovernance = Readonly<{
+  datasets: readonly Readonly<{
+    id: string
+    nameZh: string
+    status: 'candidate' | 'published'
+    rows: number
+    columns: number
+    coverage: { start: string | null; end: string | null }
+    generatedAt: string
+    lastConfirmedAt: string | null
+    latestPublishedAt: string | null
+    latestBatch: string
+    hasHistoricalChanges: boolean
+    completeness: string
+    issueCount: number
+    stale: boolean
+    restrictions: readonly string[]
+    modeCounts: Readonly<Record<string, number>>
+    pointInTimeZh?: string
+    deltas: readonly Readonly<{
+      batchId: string
+      manifestPath: string
+      publishedAt: string | null
+      upserts: number
+      deletes: number
+    }>[]
+  }>[]
+}>
+
+export function loadDatasetGovernance(): DatasetGovernance | null {
+  const path = join(repoRoot(), 'datasets/governance.json')
+  if (!existsSync(path)) return null
+  const parsed = readJson(path)
+  if (!isRecord(parsed) || !Array.isArray(parsed['datasets'])) throw new Error('数据治理清单无法读取')
+  return parsed as DatasetGovernance
 }

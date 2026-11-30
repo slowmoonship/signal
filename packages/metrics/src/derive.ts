@@ -175,7 +175,7 @@ type Passage =
   /** 路径完整，但整个窗口内始终没达标 */
   | Readonly<{ kind: 'censored' }>
   /** 路径上有缺失日，定投无法定价 */
-  | Readonly<{ kind: 'invalidated' }>
+  | Readonly<{ kind: 'invalidated'; missingDay: number }>
 
 /**
  * 单个起点日的定投首次达标情况。
@@ -204,7 +204,7 @@ function firstPassage(
   for (let day = startDay; day <= endDay; day += 1) {
     const p = priceByDay.get(day)
     // 缺失日不做插值、不沿用前值：这一天的定投无法定价，该起点就此作废
-    if (p === null || p === undefined || p <= 0) return { kind: 'invalidated' }
+    if (p === null || p === undefined || p <= 0) return { kind: 'invalidated', missingDay: day }
     shares += 1 / p
     cost += 1
     const ret = (shares * p) / cost - 1
@@ -256,7 +256,7 @@ const EMPTY_DCA: DcaWaitResult = {
  *
  * **窗口按日历日定义**：as-of 日往前 `windowDays` 个日历日（含 as-of 当天），
  * 窗口里的每一天都是一个候选起点。缺价的那一天自身作废（无法起投），
- * 缺价**之后**的起点也会因路径不完整而作废——两者都计入 invalidated。
+ * 缺价之前尚未达标且路径跨过该日的起点也会作废——两者都计入 invalidated。
  *
  * @param points        价格序列（日频，需已按 ts 升序）
  * @param thresholdPercent 收益率阈值，`5` = +5%
@@ -295,6 +295,7 @@ function runDca(
   fromDay: number,
   toDay: number,
   thresholdRatio: number,
+  passageFor = (start: number) => firstPassage(priceByDay, start, toDay, thresholdRatio),
 ): DcaWaitResult {
   let maxDays: number | null = null
   let worstStartTs: number | null = null
@@ -315,7 +316,7 @@ function runDca(
       invalidated += 1
       continue
     }
-    const passage = firstPassage(priceByDay, start, toDay, thresholdRatio)
+    const passage = passageFor(start)
     if (passage.kind === 'invalidated') {
       invalidated += 1
       continue
@@ -364,10 +365,41 @@ function summarizeWaits(waits: readonly number[]): DcaDistribution | null {
   return {
     count: sorted.length,
     min: sorted[0] as number,
+    mean: sorted.reduce((sum, wait) => sum + wait, 0) / sorted.length,
+    p25: at(0.25),
     p50: at(0.5),
+    p75: at(0.75),
     p90: at(0.9),
+    p95: at(0.95),
     p99: at(0.99),
     max: sorted[sorted.length - 1] as number,
+  }
+}
+
+/** Evaluate each cohort path once. Its terminal event is visible only at or after
+ * its own date. Until then the cohort is right-censored at the requested horizon. */
+export function* dcaWaitHistory(
+  points: readonly SeriesPoint[],
+  thresholdPercent: number,
+  windowDays: number,
+): Generator<{ ts: number; result: DcaWaitResult }> {
+  if (thresholdDaysInvalid(thresholdPercent) || !Number.isInteger(windowDays) || windowDays < 1) return
+  const { firstDay, lastDay, priceByDay } = toDayTable(points)
+  const passages = new Map<number, Passage>()
+  const ratio = thresholdPercent / 100
+  for (let day = firstDay + windowDays - 1; day <= lastDay; day += 1) {
+    const result = runDca(priceByDay, day - windowDays + 1, day, ratio, (start) => {
+      let passage = passages.get(start)
+      if (passage === undefined) {
+        passage = firstPassage(priceByDay, start, Math.min(lastDay, start + windowDays - 1), ratio)
+        passages.set(start, passage)
+      }
+      const visible = passage.kind === 'reached' ? passage.passageDay <= day
+        : passage.kind === 'invalidated' ? passage.missingDay <= day : true
+      return visible ? passage : { kind: 'censored' }
+    })
+    passages.delete(day - windowDays + 1)
+    yield { ts: day * DAY_SECONDS, result }
   }
 }
 
@@ -397,16 +429,11 @@ export function maxDcaWaitSeries(
     distribution: null,
   }
   if (thresholdDaysInvalid(thresholdPercent) || windowDays < 1) return empty
-  const { firstDay, lastDay, priceByDay } = toDayTable(points)
-  if (lastDay < firstDay) return empty
-  const thresholdRatio = thresholdPercent / 100
-
   const series: SeriesPoint[] = []
   let lastCoverage = { included: 0, censored: 0, invalidated: 0 }
   let lastResult: DcaWaitResult | null = null
 
-  for (let t = Math.max(firstDay + windowDays - 1, firstDay); t <= lastDay; t += 1) {
-    const result = runDca(priceByDay, t - windowDays + 1, t, thresholdRatio)
+  for (const { ts, result } of dcaWaitHistory(points, thresholdPercent, windowDays)) {
     lastCoverage = {
       included: result.included,
       censored: result.censored,
@@ -414,7 +441,7 @@ export function maxDcaWaitSeries(
     }
     lastResult = result
     // 没有任何起点在窗口内达标时如实写 null，不写 0——"还没有答案"不是"答案是零"
-    series.push({ ts: t * DAY_SECONDS, value: result.maxDays })
+    series.push({ ts, value: result.maxDays })
   }
 
   const worstCase =

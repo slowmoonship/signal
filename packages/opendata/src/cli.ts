@@ -5,17 +5,21 @@
  * 只读已经发布的 JSON，不再请求上游。父序列若还没有文件，对应列会记为未开放。
  */
 
-import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { exportDwdBtcDaily } from './export-dwd.js'
 import { exportBtcMarketFeaturesDaily } from './export-features.js'
 import { exportBtcIndicatorsDaily } from './export-indicators.js'
+import { exportBtcDcaAnalysis } from './export-dca.js'
+import { exportBtcMetricStatus } from './export-metric-status.js'
+import { exportBtcMarketAnalysis } from './export-market-analysis.js'
 import { exportBtcSnapshotDaily } from './export-snapshot.js'
+import { writeGovernance } from './governance.js'
 import { sha256 } from './hash.js'
-import { ensureGeneratedFull, materializeTree, patchLineage } from './materialize.js'
-import { pretty } from './hash.js'
+import { materializeTree } from './materialize.js'
+import { confirmPublication } from './confirm.js'
 
 function repoRoot(): string {
   let dir = dirname(fileURLToPath(import.meta.url))
@@ -41,22 +45,22 @@ const root = repoRoot()
 const args = process.argv.slice(2)
 const command = args[0] ?? 'export'
 if (command !== 'export' && command !== 'materialize' && command !== 'confirm-publication') {
-  console.error('用法：tsx src/cli.ts export|materialize|confirm-publication [--dataset 表名] [--release-date YYYY-MM-DD] [--generated-at ISO] [--publish] [--confirm-publication] [--published-at ISO]')
+  console.error('用法：tsx src/cli.ts export|materialize|confirm-publication [--dataset 表名] [--release-date YYYY-MM-DD] [--generated-at ISO] [--published-at ISO --evidence ACTIONS_URL]')
   process.exit(1)
 }
 
 if (command === 'materialize') {
-  const count = materializeTree(flag(args, '--out') ?? join(root, 'datasets'))
+  const output = flag(args, '--out') ?? join(root, 'datasets')
+  const count = materializeTree(output)
+  writeGovernance(output)
   console.log(`已生成 ${count} 张表的全量 CSV 与 Parquet`)
   process.exit(0)
 }
 
 const generatedAt = flag(args, '--generated-at') ?? new Date().toISOString()
 const explicitPublishedAt = flag(args, '--published-at')
-const confirmPublication = args.includes('--confirm-publication')
 const establishBaseline = args.includes('--establish-baseline')
-const publishedAt = args.includes('--publish') || explicitPublishedAt !== undefined || confirmPublication ? (explicitPublishedAt ?? generatedAt) : null
-const releaseDate = flag(args, '--release-date') ?? (publishedAt ?? generatedAt).slice(0, 10)
+const releaseDate = flag(args, '--release-date') ?? generatedAt.slice(0, 10)
 const dataDir = flag(args, '--data') ?? join(root, 'public/data')
 const outRoot = flag(args, '--out') ?? join(root, 'datasets')
 const only = flag(args, '--dataset')
@@ -75,58 +79,31 @@ function inputBatchId(dir: string): string {
 }
 
 if (command === 'confirm-publication') {
-  const when = explicitPublishedAt ?? new Date().toISOString()
-  const names = ['dwd_btc_daily', 'dwd_btc_snapshot_daily', 'dws_btc_indicators_daily', 'dws_btc_market_features_daily']
-  const rawIds = names.map((name) => {
-    const file = join(outRoot, 'btc', name, 'manifest.json')
-    const parsed = JSON.parse(readFileSync(file, 'utf8')) as { inputBatch?: { id?: string } | null; baseline?: { publishedAt?: string | null } }
-    return { name, id: parsed.inputBatch?.id ?? null, publishedAt: parsed.baseline?.publishedAt ?? null }
-  })
-  const distinct = new Set(rawIds.map((item) => item.id))
-  if (rawIds.some((item) => item.id === null) || distinct.size !== 1) {
-    console.error('四张表还没有同一个可核验的输入批次，拒绝写入 publishedAt。')
-    for (const item of rawIds) console.error(`${item.name} inputBatch=${item.id ?? '空'}`)
-    process.exit(1)
-  }
-  let changed = 0
-  for (const item of rawIds) {
-    const dir = join(outRoot, 'btc', item.name)
-    ensureGeneratedFull(dir)
-    if (item.publishedAt !== null) continue
-    const file = join(dir, 'manifest.json')
-    const parsed = JSON.parse(readFileSync(file, 'utf8')) as {
-      baseline: { publishedAt: string | null }
-      latest: { publishedAt: string | null }
-    }
-    parsed.baseline.publishedAt = when
-    parsed.latest.publishedAt = parsed.latest.publishedAt ?? when
-    const tmp = `${file}.${process.pid}.tmp`
-    writeFileSync(tmp, pretty(parsed))
-    renameSync(tmp, file)
-    patchLineage(dir, { publishedAt: parsed.latest.publishedAt })
-    changed += 1
-  }
-  const catalogPath = join(outRoot, 'catalog.json')
-  const catalog = JSON.parse(readFileSync(catalogPath, 'utf8')) as { datasets?: { id?: string; publishedAt?: string | null }[] }
-  for (const item of catalog.datasets ?? []) {
-    if (typeof item.id === 'string' && names.includes(item.id) && item.publishedAt == null) item.publishedAt = when
-  }
-  const catalogTmp = `${catalogPath}.${process.pid}.tmp`
-  writeFileSync(catalogTmp, pretty(catalog))
-  renameSync(catalogTmp, catalogPath)
-  console.log(changed === 0 ? 'publishedAt 已经写过，没有改基线字节' : `已记录 publishedAt ${when}`)
+  const changed = await confirmPublication(outRoot, explicitPublishedAt ?? '', flag(args, '--evidence') ?? '', only)
+  console.log(`已确认 ${changed} 张表的公开批次`)
   process.exit(0)
 }
+
+const productionRunId = process.env['GITHUB_RUN_ID']
+const productionStartedAt = process.env['SIGNAL_PRODUCTION_SINCE']
+const production = process.env['GITHUB_ACTIONS'] === 'true'
+  && process.env['GITHUB_REPOSITORY'] === 'slowmoonship/signal'
+  && process.env['GITHUB_REF'] === 'refs/heads/main'
+  && ['--data', '--out', '--generated-at', '--release-date'].every((name) => flag(args, name) === undefined)
+  && productionRunId && /^\d+$/.test(productionRunId)
+  && productionStartedAt && Number.isFinite(Date.parse(productionStartedAt))
+  ? { id: productionRunId, startedAt: productionStartedAt }
+  : undefined
 
 const common = {
   dataDir,
   outRoot,
   releaseDate,
   generatedAt,
-  publishedAt,
-  confirmPublication,
+  publishedAt: null,
   establishBaseline,
   inputBatchId: inputBatchId(dataDir),
+  production,
 }
 
 const jobs: readonly { id: string; run: () => { rows: number; columns: readonly string[] } }[] = [
@@ -149,6 +126,9 @@ const jobs: readonly { id: string; run: () => { rows: number; columns: readonly 
         },
       }),
   },
+  { id: 'ads_btc_market_analysis_daily', run: () => exportBtcMarketAnalysis(common) },
+  { id: 'ads_btc_metric_status_daily', run: () => exportBtcMetricStatus(common) },
+  { id: 'ads_btc_dca_analysis_daily', run: () => exportBtcDcaAnalysis(common) },
 ]
 
 let failed = 0
@@ -164,7 +144,7 @@ for (const job of jobs) {
     console.error(error instanceof Error ? error.message : '未知错误')
   }
 }
-console.log(confirmPublication ? `confirm publishedAt ${publishedAt}` : '未确认发布。尚未盖章的基线保持 publishedAt 为空；已经确认过的表才会给新增量写 publishedAt。')
+console.log('本次生成的批次等待公开确认。')
 console.log(`generatedAt ${generatedAt}`)
 if (only !== undefined && !jobs.some((job) => job.id === only)) {
   console.error(`未知数据集 ${only}`)

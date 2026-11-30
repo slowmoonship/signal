@@ -31,6 +31,7 @@ import {
   ensureGeneratedFull,
   lineageText,
   patchLineage,
+  recoverDatasetDir,
   rootInputBatch,
 } from './materialize.js'
 
@@ -88,12 +89,16 @@ export type ReleaseManifest = {
     manifestPath: string
     sha256: string
     bytes: number
+    inputBatchId?: string | null
+    changes?: { start: string | null; end: string | null; inserts: number; updates: number }
     upserts: number
     deletes: number
     parquet?: { path: string; sha256: string; bytes: number } | null
   }[]
   storage?: typeof STORAGE_LAYOUT
   inputBatch?: { id: string; noteZh: string } | null
+  parquetCodec?: 'SNAPPY'
+  latestInputBatchId?: string | null
   dataCutoff?: { start: string | null; end: string | null; noteZh: string }
 }
 
@@ -120,7 +125,7 @@ function fileOf(path: string, body: Buffer | string): FileRef {
   return { path, sha256: sha256(body), bytes: Buffer.byteLength(body) }
 }
 
-function readManifest(file: string): ReleaseManifest | null {
+export function readManifest(file: string): ReleaseManifest | null {
   if (!existsSync(file)) return null
   const parsed: unknown = JSON.parse(readFileSync(file, 'utf8'))
   if (!isRecord(parsed) || parsed['protocol'] !== PROTOCOL || !isRecord(parsed['baseline']) || !isRecord(parsed['latest'])) {
@@ -138,7 +143,7 @@ export function replaceDatasetDir(
   dest: string,
   files: ReadonlyMap<string, Buffer>,
   catalog: { path: string; body: string } | null,
-  options?: { replaceBaseline?: boolean },
+  options?: { replaceBaseline?: boolean; metadataOnly?: boolean },
 ): void {
   const staging = `${dest}.staging`
   const prev = `${dest}.prev`
@@ -147,14 +152,17 @@ export function replaceDatasetDir(
   if (!existsSync(dest) && existsSync(prev)) renameSync(prev, dest)
   rmSync(staging, { recursive: true, force: true })
   try {
-    for (const keep of ['daily', 'baseline']) {
+    const retained = options?.metadataOnly ? ['.'] : ['daily', 'baseline']
+    for (const keep of retained) {
       if (existsSync(join(dest, keep))) cpSync(join(dest, keep), join(staging, keep), { recursive: true })
     }
     for (const [rel, body] of files) {
       if ((rel.startsWith('daily/') || rel.startsWith('baseline/')) && existsSync(join(dest, rel))) {
         const current = readFileSync(join(dest, rel))
         if (current.equals(body)) continue
-        if (rel.startsWith('baseline/') && options?.replaceBaseline === true) {
+        if (options?.metadataOnly === true && /^daily\/[\d/r-]+manifest\.json$/.test(rel)) {
+          // Deployment confirmation changes metadata without replacing a payload.
+        } else if (rel.startsWith('baseline/') && options?.replaceBaseline === true) {
           // 尚未公开、且没有增量的候选基线，允许整份换成正式首发基线。
         } else {
           throw new Error(`拒绝覆盖已发布的 ${rel}`)
@@ -193,6 +201,9 @@ const TABLE_ORDER = [
   'dwd_btc_snapshot_daily',
   'dws_btc_indicators_daily',
   'dws_btc_market_features_daily',
+  'ads_btc_market_analysis_daily',
+  'ads_btc_metric_status_daily',
+  'ads_btc_dca_analysis_daily',
 ]
 
 export function mergedCatalogBody(outRoot: string, card: Record<string, unknown>): string {
@@ -202,7 +213,7 @@ export function mergedCatalogBody(outRoot: string, card: Record<string, unknown>
     const parsed: unknown = JSON.parse(readFileSync(target, 'utf8'))
     if (isRecord(parsed) && Array.isArray(parsed['datasets'])) {
       for (const item of parsed['datasets']) {
-        if (isRecord(item) && item['status'] === 'published') previous.push(item)
+        if (isRecord(item) && (item['status'] === 'published' || item['status'] === 'candidate')) previous.push(item)
       }
     }
   }
@@ -228,7 +239,7 @@ function cardOf(manifest: ReleaseManifest, info: ReleaseCard): Record<string, un
   const latestDownload = latestDelta ? deltaDownload(latestDelta) : null
   return {
     id: info.id,
-    status: 'published',
+    status: info.id.startsWith('ads_') && manifest.baseline.publishedAt === null ? 'candidate' : 'published',
     version: info.version,
     nameZh: info.nameZh,
     nameEn: info.nameEn,
@@ -236,6 +247,8 @@ function cardOf(manifest: ReleaseManifest, info: ReleaseCard): Record<string, un
     summaryZh: info.summaryZh,
     grainZh: info.grainZh,
     coverage: info.coverage,
+    primaryKey: manifest.primaryKey,
+    baselinePublishedAt: manifest.baseline.publishedAt,
     rows: manifest.latest.rowCount,
     columns: manifest.latest.columnCount,
     businessFields: manifest.latest.businessFieldCount,
@@ -300,6 +313,7 @@ export function publishRelease(input: {
   confirmPublication?: boolean
   establishBaseline?: boolean
   inputBatchId?: string | null
+  parquetCodec?: 'SNAPPY'
   upstreamStale?: boolean
   pointInTimeZh?: string
   lineageNotes?: readonly string[]
@@ -307,6 +321,7 @@ export function publishRelease(input: {
   noteEn: string
 }): { status: ReleaseStatus; manifest: ReleaseManifest } {
   const datasetDir = join(input.outRoot, 'btc', input.dataset)
+  recoverDatasetDir(datasetDir)
   const manifestPath = join(datasetDir, 'manifest.json')
   const previous = readManifest(manifestPath)
   if (
@@ -323,6 +338,9 @@ export function publishRelease(input: {
     previous &&
     !replaceBaseline &&
     previous.latest.files.csv.sha256 === csvHash &&
+    previous.latest.files.schema.sha256 === sha256(input.schemaText) &&
+    previous.latest.files.dictionary.sha256 === sha256(input.dictionaryText) &&
+    previous.latest.files.license.sha256 === sha256(input.licenseText) &&
     existsSync(join(datasetDir, 'quality.json')) &&
     readFileSync(join(datasetDir, 'quality.json'), 'utf8') === input.qualityText
   ) {
@@ -348,6 +366,7 @@ export function publishRelease(input: {
   }
 
   let previousRows: TableRow[] = []
+  let previousColumns: string[] = []
   if (previous && !replaceBaseline) {
     ensureGeneratedFull(datasetDir)
     const csvPath = join(datasetDir, previous.latest.files.csv.path)
@@ -359,10 +378,12 @@ export function publishRelease(input: {
     if (!existsSync(baselinePath) || sha256(readFileSync(baselinePath, 'utf8')) !== previous.baseline.sha256.csv) {
       throw new Error('基线 CSV 与清单不一致，拒绝继续')
     }
-    previousRows = parseCsv(previousCsv, previous.primaryKey).rows
+    const parsed = parseCsv(previousCsv, previous.primaryKey)
+    previousRows = parsed.rows
+    previousColumns = parsed.columns
   }
 
-  const parquet = toParquet(input.columns, input.rows, input.storage)
+  const parquet = toParquet(input.columns, input.rows, input.storage, input.parquetCodec)
   const parquetHash = sha256(parquet)
   const files = new Map<string, Buffer>()
   const put = (path: string, body: string | Buffer) => {
@@ -381,10 +402,11 @@ export function publishRelease(input: {
   }
 
   const prevByKey = new Map(previousRows.map((row) => [rowKey(row), row]))
+  const columnsChanged = previousColumns.join(',') !== input.columns.join(',')
   const touched = previous
     ? input.rows.filter((row) => {
         const prev = prevByKey.get(rowKey(row))
-        if (!prev) return true
+        if (!prev || columnsChanged) return true
         return input.columns.some((name) => (prev.cells[name] ?? null) !== (row.cells[name] ?? null))
       })
     : []
@@ -405,14 +427,17 @@ export function publishRelease(input: {
       throw new Error(`发布批次 ${batchId} 已经存在`)
     }
     const paths = deltaLocation(input.releaseDate, revision)
-    const deltaParquet = toDeltaParquet(input.columns, deltaRows, input.storage)
+    const deltaParquet = toDeltaParquet(input.columns, deltaRows, input.storage, input.parquetCodec)
     const payload = zip([
-      { name: 'rows.csv', data: Buffer.from(toDeltaCsv(input.columns, deltaRows)) },
+      { name: 'rows.csv', data: Buffer.from(toDeltaCsv(input.columns, deltaRows, input.primaryKey)) },
       {
         name: 'revisions.json',
         data: Buffer.from(pretty(deltaRows.map((row) => ({ op: row.op, dt: row.dt, key: row.key ?? row.dt })))),
       },
     ])
+    const cutoff = dataCutoffOf(deltaRows)
+    const updates = touched.filter((row) => prevByKey.has(rowKey(row))).length
+    const changes = { start: cutoff.start, end: cutoff.end, inserts: touched.length - updates, updates }
     put(paths.zipPath, payload)
     put(paths.manifestPath, pretty({
       dataset: input.dataset,
@@ -425,6 +450,8 @@ export function publishRelease(input: {
       isBackfilled: false,
       op: 'upsert-full-row',
       primaryKey: input.primaryKey,
+      inputBatchId: input.inputBatchId ?? null,
+      changes,
       upserts: touched.length,
       deletes: input.deleted.length,
       sha256: sha256(payload),
@@ -443,6 +470,8 @@ export function publishRelease(input: {
       manifestPath: paths.manifestPath,
       sha256: sha256(payload),
       bytes: payload.length,
+      inputBatchId: input.inputBatchId ?? null,
+      changes,
       upserts: touched.length,
       deletes: input.deleted.length,
       parquet: { path: paths.parquetPath, sha256: sha256(deltaParquet), bytes: deltaParquet.length },
@@ -497,6 +526,8 @@ export function publishRelease(input: {
     },
     deltas,
     storage: STORAGE_LAYOUT,
+    ...(input.parquetCodec ? { parquetCodec: input.parquetCodec } : {}),
+    latestInputBatchId: changed || !previous ? input.inputBatchId ?? null : previous.latestInputBatchId ?? null,
     inputBatch: rootInputBatch(previous, input.inputBatchId, replaceBaseline),
     dataCutoff: dataCutoffOf(input.rows),
   }

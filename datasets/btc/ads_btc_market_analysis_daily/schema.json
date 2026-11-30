@@ -1,0 +1,2637 @@
+{
+  "dataset": "ads_btc_market_analysis_daily",
+  "primaryKey": [
+    "dt",
+    "analysis_id"
+  ],
+  "fields": [
+    {
+      "name": "analysis_id",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "UTC 日期及规则范围，或真实生产运行的稳定身份。",
+      "descriptionEn": "Stable daily rule identity or production run identity.",
+      "noteZh": "UTC 日期及规则范围，或真实生产运行的稳定身份。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "rule_version",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "公开特征范围、三态、场景及特征规则版本。",
+      "descriptionEn": "Public scope, regime, scenario and feature rule versions.",
+      "noteZh": "公开特征范围、三态、场景及特征规则版本。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "market_regime",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "牛市 bull、熊市 bear、震荡 range，未知时为空。",
+      "descriptionEn": "Bull, bear, range, or null when unknown.",
+      "noteZh": "牛市 bull、熊市 bear、震荡 range，未知时为空。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "regime_status",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "三态规则可判定性。",
+      "descriptionEn": "Regime rule availability.",
+      "noteZh": "三态规则可判定性。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "confidence",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "规则的证据等级。",
+      "descriptionEn": "Evidence confidence grade.",
+      "noteZh": "规则的证据等级。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "regime_rule_id",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "三态判定规则 ID。",
+      "descriptionEn": "Regime rule ID.",
+      "noteZh": "三态判定规则 ID。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "scenario_rule_id",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "公开输入的场景规则 ID。",
+      "descriptionEn": "Scenario rule ID for public inputs.",
+      "noteZh": "公开输入的场景规则 ID。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "scenario_status",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "场景判断可用性。",
+      "descriptionEn": "Scenario availability.",
+      "noteZh": "场景判断可用性。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "price_direction",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "多窗口价格方向。",
+      "descriptionEn": "Multi-window price direction.",
+      "noteZh": "多窗口价格方向。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "onchain_direction",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "链上活跃度变化的方向。",
+      "descriptionEn": "Direction of on-chain activity change.",
+      "noteZh": "链上活跃度变化的方向。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "price_change_7d_pct",
+      "logicalType": "number",
+      "unit": "percent",
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "7 日价格涨跌幅。",
+      "descriptionEn": "Seven-day price change.",
+      "noteZh": "7 日价格涨跌幅。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "price_change_30d_pct",
+      "logicalType": "number",
+      "unit": "percent",
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "30 日价格涨跌幅。",
+      "descriptionEn": "Thirty-day price change.",
+      "noteZh": "30 日价格涨跌幅。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "price_change_90d_pct",
+      "logicalType": "number",
+      "unit": "percent",
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "90 日价格涨跌幅。",
+      "descriptionEn": "Ninety-day price change.",
+      "noteZh": "90 日价格涨跌幅。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "active_addresses_change_30d_pct",
+      "logicalType": "number",
+      "unit": "percent",
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "活跃地址数 30 日变化。",
+      "descriptionEn": "Thirty-day active address change.",
+      "noteZh": "活跃地址数 30 日变化。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "active_addresses_percentile",
+      "logicalType": "number",
+      "unit": "fraction",
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "活跃地址变化在截至该观察日的历史分布中的分位。",
+      "descriptionEn": "Percentile of activity change in its trailing distribution.",
+      "noteZh": "活跃地址变化在截至该观察日的历史分布中的分位。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "active_addresses_band",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "活跃度变化分位档。",
+      "descriptionEn": "Percentile band of activity change.",
+      "noteZh": "活跃度变化分位档。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "valid_feature_count",
+      "logicalType": "number",
+      "unit": "count",
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "可用且获准发布的特征数。",
+      "descriptionEn": "Number of available public features.",
+      "noteZh": "可用且获准发布的特征数。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "missing_feature_count",
+      "logicalType": "number",
+      "unit": "count",
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "缺失、历史不足、时点限制或许可限制的现有特征数。",
+      "descriptionEn": "Number of unavailable, time-restricted or withheld features.",
+      "noteZh": "缺失、历史不足、时点限制或许可限制的现有特征数。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "analysis_zh",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "场景句，中文。",
+      "descriptionEn": "Chinese scenario text.",
+      "noteZh": "场景句，中文。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "analysis_en",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "场景句，英文。",
+      "descriptionEn": "English scenario text.",
+      "noteZh": "场景句，英文。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "basis_zh",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "三态判定依据，中文。",
+      "descriptionEn": "Chinese regime basis.",
+      "noteZh": "三态判定依据，中文。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "basis_en",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "三态判定依据，英文。",
+      "descriptionEn": "English regime basis.",
+      "noteZh": "三态判定依据，英文。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "also_matched_rule_ids",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "场景解释器返回的其他命中规则，JSON 数组。",
+      "descriptionEn": "JSON array of other scenario rules matched.",
+      "noteZh": "场景解释器返回的其他命中规则，JSON 数组。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "evidence_json",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "三态证据及场景参与特征，JSON 对象。",
+      "descriptionEn": "JSON object with regime and scenario evidence.",
+      "noteZh": "三态证据及场景参与特征，JSON 对象。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "data_issues_json",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "失败特征 ID 到原因的 JSON 对象。",
+      "descriptionEn": "JSON object mapping unavailable features to their reasons.",
+      "noteZh": "失败特征 ID 到原因的 JSON 对象。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "quality_status",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "ok、partial 或 unknown。",
+      "descriptionEn": "OK, partial, or unknown.",
+      "noteZh": "ok、partial 或 unknown。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "calculation_mode",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "retrospective 回填，observed 实际生产存档。",
+      "descriptionEn": "Retrospective reconstruction or archived production observation.",
+      "noteZh": "retrospective 回填，observed 实际生产存档。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "reference_at",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "UTC 计算参考时刻。",
+      "descriptionEn": "UTC analysis reference time.",
+      "noteZh": "UTC 计算参考时刻。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "calculated_at",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "这一修订首次计算的 UTC 时间。",
+      "descriptionEn": "UTC calculation time of this revision.",
+      "noteZh": "这一修订首次计算的 UTC 时间。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "available_at",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "生产运行完成计算时的 UTC 时间。历史可得时刻未知，留空。",
+      "descriptionEn": "Time the production result became available. Null when historical availability is unknown.",
+      "noteZh": "生产运行完成计算时的 UTC 时间。历史可得时刻未知，留空。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "published_at",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "行文件不可变。公开时间查对应 Manifest；行内留空。",
+      "descriptionEn": "See the batch manifest for public release time. Immutable rows leave this field null.",
+      "noteZh": "行文件不可变。公开时间查对应 Manifest；行内留空。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "input_batch",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "输入文件内容批次的 SHA-256。",
+      "descriptionEn": "Input file batch SHA-256.",
+      "noteZh": "输入文件内容批次的 SHA-256。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "production_run_id",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "GitHub Actions 生产运行 ID。",
+      "descriptionEn": "GitHub Actions production run ID.",
+      "noteZh": "GitHub Actions 生产运行 ID。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    },
+    {
+      "name": "revision",
+      "logicalType": "number",
+      "unit": "count",
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "相同身份的修订次数，从 1 开始。",
+      "descriptionEn": "Revision of this identity, starting at 1.",
+      "noteZh": "相同身份的修订次数，从 1 开始。",
+      "methodologyZh": "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "AdrActCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "TxCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "BlkCnt"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowInExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FlowOutExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "SplyExNtv"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "FeeTotNtv"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.BlockWeight"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "HashRate"
+        },
+        {
+          "provider": "Blockstream",
+          "metric": "blockstream.Difficulty"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "IssTotUSD"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMVRVCur"
+        },
+        {
+          "provider": "Coin Metrics",
+          "metric": "CapMrktCurUSD"
+        }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "name": "restricted-features",
+      "zh": "推荐费率和矿池集中度及其间接场景证据排除。缺失或许可未经确认的其他来源也被排除。"
+    },
+    {
+      "name": "rainbow-fit",
+      "zh": "彩虹区号在拟合窗结束前排除。回填的真实数据到达时间未知。"
+    }
+  ]
+}

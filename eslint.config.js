@@ -21,27 +21,7 @@ export default tseslint.config(
     languageOptions: {
       parserOptions: {
         projectService: {
-          // 测试文件与根/工具配置文件不属于任何 package 的 tsconfig include，
-          // 需要显式允许，否则 project service 拒绝解析它们。
-          // 注意：allowDefaultProject 不支持 `**`，新增嵌套测试目录时要在此补一行。
-          allowDefaultProject: [
-            'vitest.config.ts',
-            'eslint.config.js',
-            'packages/*/test/*.ts',
-            'apps/web/test/*.ts',
-            'apps/web/*.config.ts',
-            'apps/web/*.config.mjs',
-            // 构建与预览脚本（纯 node 脚本，不参与类型检查）
-            'apps/web/scripts/*.mjs',
-          ],
-          // 默认工程的匹配数上限只有 8，超过就直接解析失败。
-          // 测试文件一多就会撞上（这些文件本来就都不在任何 build 产物里，
-          // 提高上限不会拖慢常规检查）。
-          // 图表路径和首页解释各加了一个测试文件，33 个默认工程文件超过了 32。
-          // MSTR 的 50 日均线再加了一个测试文件，41 个超过了 40。
-          // 分享卡测试再加一个，42 个超过了 41。
-          // 开放数据又加了协议测试、真实数据对照和目录页测试。
-          maximumDefaultProjectFileMatchCount_THIS_WILL_SLOW_DOWN_LINTING: 48,
+          allowDefaultProject: ['eslint.config.js', 'apps/web/*.config.ts', 'apps/web/*.config.mjs', 'apps/web/scripts/*.mjs'],
         },
         tsconfigRootDir: import.meta.dirname,
       },
@@ -58,6 +38,13 @@ export default tseslint.config(
       ],
       eqeqeq: ['error', 'smart'],
       'no-console': 'off',
+    },
+  },
+  {
+    // Use the existing test project instead of creating a default TS program per test file.
+    files: ['**/test/**/*.ts', 'vitest.config.ts'],
+    languageOptions: {
+      parserOptions: { projectService: false, project: './tsconfig.test.json' },
     },
   },
   {

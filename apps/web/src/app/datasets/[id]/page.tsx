@@ -8,7 +8,7 @@ import { DatasetDetailView } from '@/views/DatasetDetailView'
 
 export function generateStaticParams(): { id: string }[] {
   return (loadDatasetCatalog() ?? [])
-    .filter((item) => item.status === 'published')
+    .filter((item) => item.status !== 'planned')
     .map((item) => ({ id: item.id }))
 }
 

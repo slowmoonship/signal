@@ -47,3 +47,14 @@ out/
 
 # 历史回填的区块缓存：可再生成的中间产物，不入库（见 packages/ingest/src/backfill/）
 /data/backfill/
+
+# 数据治理总览由下载文件和清单在构建时生成。
+/datasets/governance.json
+
+# 研究示例只跟踪说明和源文件，数据缓存不入库。
+/examples/data/*
+!/examples/data/README.md
+/examples/**/__pycache__/
+/examples/**/.ipynb_checkpoints/
+
+/.venv-research/

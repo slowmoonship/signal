@@ -29,24 +29,52 @@ export type DeltaRow = Readonly<{
   cells: Readonly<Record<string, Cell>>
 }>
 
+function escapeCell(value: Cell): string {
+  if (value === null) return ''
+  return /[",\r\n]/.test(value) ? `"${value.replaceAll('"', '""')}"` : value
+}
+
+function* csvRecords(text: string): Generator<string[]> {
+  if (!text.includes('"')) {
+    for (const line of text.split(/\r?\n/)) if (line) yield line.split(',')
+    return
+  }
+  const field = /(?:"((?:""|[^"])*)"|([^",\r\n]*))([,\r\n]|$)/y
+  let record: string[] = []
+  let offset = 0
+  while (offset < text.length) {
+    field.lastIndex = offset
+    const match = field.exec(text)
+    if (!match || field.lastIndex === offset) throw new Error('CSV 字段转义不正确')
+    record.push(match[1]?.replaceAll('""', '"') ?? match[2] ?? '')
+    const delimiter = match[3]
+    offset = field.lastIndex
+    if (delimiter === ',') continue
+    if (delimiter === '\r' && text[offset] === '\n') offset += 1
+    yield record
+    record = []
+  }
+  if (record.length) yield [...record, '']
+}
+
 export function toCsv(columns: readonly string[], rows: readonly TableRow[]): string {
   const header = ['dt', ...columns].join(',')
   const lines = [header]
   for (const row of rows) {
-    lines.push([row.dt, ...columns.map((name) => row.cells[name] ?? '')].join(','))
+    lines.push([row.dt, ...columns.map((name) => escapeCell(row.cells[name] ?? null))].join(','))
   }
   return `${lines.join('\n')}\n`
 }
 
 export function parseCsv(text: string, keyColumns: readonly string[] = ['dt']): { columns: string[]; rows: TableRow[] } {
-  const lines = text.replace(/\n$/, '').split('\n')
-  const header = lines[0]?.split(',') ?? []
+  const records = csvRecords(text)
+  const first = records.next()
+  const header = first.done ? [] : first.value
   if (header[0] !== 'dt') throw new Error('CSV 缺少 dt 列')
   const columns = header.slice(1)
   const rows: TableRow[] = []
-  for (const line of lines.slice(1)) {
-    if (line.length === 0) continue
-    const fields = line.split(',')
+  for (const fields of records) {
+    if (fields.length !== header.length) throw new Error('CSV 列数与表头不一致')
     const dt = fields[0]
     if (!dt) throw new Error('CSV 有空的日期')
     const cells: Record<string, Cell> = {}
@@ -62,27 +90,27 @@ export function parseCsv(text: string, keyColumns: readonly string[] = ['dt']): 
   return { columns, rows }
 }
 
-export function toDeltaCsv(columns: readonly string[], rows: readonly DeltaRow[]): string {
+export function toDeltaCsv(columns: readonly string[], rows: readonly DeltaRow[], primaryKey: readonly string[] = ['dt']): string {
   const lines = [['op', 'dt', ...columns].join(',')]
   for (const row of rows) {
-    const values = row.op === 'delete' ? columns.map(() => '') : columns.map((name) => row.cells[name] ?? '')
+    const values = columns.map((name) => escapeCell(row.op === 'delete' && !primaryKey.includes(name) ? null : row.cells[name] ?? null))
     lines.push([row.op, row.dt, ...values].join(','))
   }
   return `${lines.join('\n')}\n`
 }
 
 export function parseDeltaCsv(text: string, keyColumns: readonly string[] = ['dt']): { columns: string[]; rows: DeltaRow[] } {
-  const lines = text.replace(/\n$/, '').split('\n')
-  const header = lines[0]?.split(',') ?? []
+  const records = csvRecords(text)
+  const first = records.next()
+  const header = first.done ? [] : first.value
   if (header[0] !== 'op' || header[1] !== 'dt') throw new Error('增量 CSV 必须以 op,dt 开头')
   const columns = header.slice(2)
   const rows: DeltaRow[] = []
-  for (const line of lines.slice(1)) {
-    if (line.length === 0) continue
-    const fields = line.split(',')
+  for (const fields of records) {
+    if (fields.length !== header.length) throw new Error('CSV 列数与表头不一致')
     const op = fields[0]
     const dt = fields[1]
-    if ((op !== 'upsert' && op !== 'delete') || !dt) throw new Error(`无法识别的增量行：${line}`)
+    if ((op !== 'upsert' && op !== 'delete') || !dt) throw new Error(`无法识别的增量行：${fields.join(",")}`)
     const cells: Record<string, Cell> = {}
     for (let i = 0; i < columns.length; i += 1) {
       const name = columns[i]
@@ -115,6 +143,7 @@ export function toDeltaParquet(
   columns: readonly string[],
   rows: readonly DeltaRow[],
   storage: Readonly<Record<string, 'double' | 'string'>> = {},
+  codec: 'UNCOMPRESSED' | 'SNAPPY' = 'UNCOMPRESSED',
 ): Buffer {
   const columnData = [
     { name: 'op', data: rows.map((row) => row.op), type: 'STRING' as const, nullable: false },
@@ -137,7 +166,7 @@ export function toDeltaParquet(
   ]
   const arrayBuffer = parquetWriteBuffer({
     columnData,
-    codec: 'UNCOMPRESSED',
+    codec,
     rowGroupSize: 1_000_000,
     createdBy: 'signal-opendata',
   })
@@ -161,6 +190,7 @@ export function toParquet(
   columns: readonly string[],
   rows: readonly TableRow[],
   storage: Readonly<Record<string, 'double' | 'string'>> = {},
+  codec: 'UNCOMPRESSED' | 'SNAPPY' = 'UNCOMPRESSED',
 ): Buffer {
   const columnData = [
     { name: 'dt', data: rows.map((row) => row.dt), type: 'STRING' as const, nullable: false },
@@ -180,7 +210,7 @@ export function toParquet(
   ]
   const arrayBuffer = parquetWriteBuffer({
     columnData,
-    codec: 'UNCOMPRESSED',
+    codec,
     // 第一版行数是几千，一个行组就够。默认的 1000 行前缀会把同一张表拆成两截。
     rowGroupSize: 1_000_000,
     createdBy: 'signal-opendata',

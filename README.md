@@ -7,8 +7,7 @@
 
 ## 状态
 
-**当前版本 V0.2.3**（<https://slowmoonship.github.io/signal/>）。
-上一版站点发布仍是 V0.15.0，这个标签保留，不覆盖。
+**开放数据发布 V0.2.8**（<https://slowmoonship.github.io/signal/>）。
 GitHub Actions 每天 04:37 UTC（北京时间 12:37）自动采集、计算、校验、导出并部署。
 发布物是注册表里的全部指标快照，历史写在 `public/data/*.json` 里，不靠 runner 上的临时数据库。
 披露类指标按披露频率更新，不要求每个自然日都有新观测。
@@ -50,7 +49,8 @@ GitHub Actions 每天 04:37 UTC（北京时间 12:37）自动采集、计算、�
   `dws_btc_indicators_daily`（V0.2.2）、`dws_btc_market_features_daily`（V0.2.3）。
   下载目录在 `/datasets/`。全量 CSV 与 Parquet 由基线加增量在构建时生成。
   正式首发没有补造开发期间的每日增量。`publishedAt` 在公共下载核对之后才写入。
-  字段、许可和增量协议见 `docs/OPEN_DATA.md`。
+  字段、许可和增量协议见 [开放数据说明](docs/OPEN_DATA.md)。
+- V0.2.8 汇总 V0.2.4 至 V0.2.8，交付每日市场分析、每日指标判定和定投回测三张 ADS 表、七表治理总览与 [研究工具包](examples/README.md)。
 
 ## 环境变量
 

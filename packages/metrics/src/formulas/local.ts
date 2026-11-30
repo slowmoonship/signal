@@ -619,6 +619,23 @@ export function hashRibbonLines(hashrate: readonly SeriesPoint[]): {
 
 // ── 调度 ────────────────────────────────────────────────
 
+export const LOCAL_FORMULA_VERSIONS: Readonly<Record<LocalFormulaId, string>> = {
+  'drawdown-ath': DRAWDOWN_ATH_VERSION,
+  ahr999: AHR999_VERSION,
+  'rainbow-zone': RAINBOW_VERSION,
+  'pi-cycle-top': PI_CYCLE_VERSION,
+  'puell-multiple': PUELL_VERSION,
+  'mayer-multiple': MAYER_VERSION,
+  nupl: NUPL_VERSION,
+  'mvrv-zscore': MVRV_Z_VERSION,
+  'sma-200w': SMA200W_VERSION,
+  'ma-2y': MA2Y_VERSION,
+  'hash-ribbons': HASH_RIBBON_VERSION,
+  'btc-realized-price': REALIZED_PRICE_VERSION,
+  'btc-realized-premium': REALIZED_PREMIUM_VERSION,
+  'mstr-btc-beta-90d': BETA_VERSION,
+}
+
 export type LocalResult = Readonly<{
   points: readonly SeriesPoint[]
   warnings: readonly string[]

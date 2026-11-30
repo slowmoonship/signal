@@ -17,7 +17,7 @@
       "rows": 6540,
       "columns": 16,
       "businessFields": 15,
-      "publishedAt": "2026-11-30T09:36:11.873Z",
+      "publishedAt": "2026-11-30T09:32:10Z",
       "generatedAt": "2026-11-30T09:29:05.439Z",
       "frequencyZh": "每日。计划时刻为北京时间 12:37。实际发布时间是 publishedAt；generatedAt 只是导出程序的本地时间。",
       "bytes": {
@@ -50,7 +50,11 @@
             "path": "btc/dwd_btc_daily/daily/2026-11-30/delta.parquet"
           }
         ]
-      }
+      },
+      "baselinePublishedAt": "2026-11-30T09:32:10Z",
+      "primaryKey": [
+        "dt"
+      ]
     },
     {
       "id": "dwd_btc_snapshot_daily",
@@ -68,7 +72,7 @@
       "rows": 425,
       "columns": 11,
       "businessFields": 10,
-      "publishedAt": "2026-11-30T09:36:11.873Z",
+      "publishedAt": "2026-11-30T09:32:10Z",
       "generatedAt": "2026-11-30T09:29:06.249Z",
       "frequencyZh": "每日。计划时刻为 04:37 UTC。逐行采集时间未保存。",
       "bytes": {
@@ -105,7 +109,11 @@
             "path": "btc/dwd_btc_snapshot_daily/daily/2026-11-30/delta.parquet"
           }
         ]
-      }
+      },
+      "baselinePublishedAt": "2026-11-30T09:32:10Z",
+      "primaryKey": [
+        "dt"
+      ]
     },
     {
       "id": "dws_btc_indicators_daily",
@@ -123,7 +131,7 @@
       "rows": 6540,
       "columns": 52,
       "businessFields": 51,
-      "publishedAt": "2026-11-30T09:36:11.873Z",
+      "publishedAt": "2026-11-30T09:32:10Z",
       "generatedAt": "2026-11-30T09:29:06.719Z",
       "frequencyZh": "每日。与父指标同一批 UTC 日频快照。",
       "bytes": {
@@ -156,7 +164,11 @@
             "path": "btc/dws_btc_indicators_daily/daily/2026-11-30/delta.parquet"
           }
         ]
-      }
+      },
+      "baselinePublishedAt": "2026-11-30T09:32:10Z",
+      "primaryKey": [
+        "dt"
+      ]
     },
     {
       "id": "dws_btc_market_features_daily",
@@ -174,7 +186,7 @@
       "rows": 215853,
       "columns": 17,
       "businessFields": 16,
-      "publishedAt": "2026-11-30T09:36:11.873Z",
+      "publishedAt": "2026-11-30T09:32:10Z",
       "generatedAt": "2026-11-30T09:29:08.583Z",
       "frequencyZh": "每日。历史部分是事后重建，不是当时保存的特征快照。",
       "bytes": {
@@ -210,28 +222,165 @@
             "path": "btc/dws_btc_market_features_daily/daily/2026-11-30/delta.parquet"
           }
         ]
+      },
+      "baselinePublishedAt": "2026-11-30T09:32:10Z",
+      "primaryKey": [
+        "dt",
+        "feature_id"
+      ]
+    },
+    {
+      "id": "ads_btc_market_analysis_daily",
+      "status": "candidate",
+      "version": "V0.2.4",
+      "nameZh": "BTC 每日市场分析",
+      "nameEn": "BTC daily market analysis",
+      "table": "ads_btc_market_analysis_daily",
+      "summaryZh": "市场三态和场景由站内规则在获准公开的特征范围内重算。置信度描述当前证据，震荡也可表示方向分化。",
+      "grainZh": "UTC 观察日 × 分析身份",
+      "coverage": {
+        "start": "2010-07-18",
+        "end": "2026-11-29"
+      },
+      "primaryKey": [
+        "dt",
+        "analysis_id"
+      ],
+      "baselinePublishedAt": null,
+      "rows": 5979,
+      "columns": 35,
+      "businessFields": 34,
+      "publishedAt": null,
+      "generatedAt": "2026-11-30T10:27:42.989Z",
+      "frequencyZh": "每日，使用同一轮采集快照。",
+      "bytes": {
+        "csv": 12938128,
+        "parquet": 1688704,
+        "latestDelta": null
+      },
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "summaryZh": "非商业使用，必须署名 Coin Metrics。"
+      },
+      "backfill": true,
+      "withheld": [
+        "restricted-features",
+        "rainbow-fit"
+      ],
+      "downloads": {
+        "csv": "btc/ads_btc_market_analysis_daily/full.csv",
+        "parquet": "btc/ads_btc_market_analysis_daily/full.parquet",
+        "dictionary": "btc/ads_btc_market_analysis_daily/dictionary.md",
+        "quality": "btc/ads_btc_market_analysis_daily/quality.json",
+        "license": "btc/ads_btc_market_analysis_daily/LICENSE.md",
+        "schema": "btc/ads_btc_market_analysis_daily/schema.json",
+        "manifest": "btc/ads_btc_market_analysis_daily/manifest.json",
+        "lineage": "btc/ads_btc_market_analysis_daily/lineage.json",
+        "latestDelta": null,
+        "deltas": []
       }
     },
     {
-      "id": "V0.2.4",
-      "status": "planned",
-      "version": "V0.2.4",
-      "nameZh": "BTC 每日市场分析",
-      "summaryZh": "每日市场状态与场景说明。"
-    },
-    {
-      "id": "V0.2.5",
-      "status": "planned",
+      "id": "ads_btc_metric_status_daily",
+      "status": "candidate",
       "version": "V0.2.5",
       "nameZh": "BTC 每日指标判定",
-      "summaryZh": "各指标当日的位置判定。判定不是数据质量，也不是买卖建议。"
+      "nameEn": "BTC daily metric status",
+      "table": "ads_btc_metric_status_daily",
+      "summaryZh": "沿用指标详情页的状态词和判定依据。市场状态、数据质量和计算限制分别保存。状态词用于描述读数。",
+      "grainZh": "UTC 观察日 × BTC 指标 × 判定身份",
+      "coverage": {
+        "start": "2009-01-03",
+        "end": "2026-11-30"
+      },
+      "primaryKey": [
+        "dt",
+        "record_id"
+      ],
+      "baselinePublishedAt": null,
+      "rows": 202771,
+      "columns": 35,
+      "businessFields": 34,
+      "publishedAt": null,
+      "generatedAt": "2026-11-30T10:31:02.213Z",
+      "frequencyZh": "每日，使用同一轮采集快照。",
+      "bytes": {
+        "csv": 80012198,
+        "parquet": 6756063,
+        "latestDelta": null
+      },
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "summaryZh": "非商业使用，必须署名 Coin Metrics。"
+      },
+      "backfill": true,
+      "withheld": [
+        "restricted-metrics",
+        "rainbow-fit"
+      ],
+      "downloads": {
+        "csv": "btc/ads_btc_metric_status_daily/full.csv",
+        "parquet": "btc/ads_btc_metric_status_daily/full.parquet",
+        "dictionary": "btc/ads_btc_metric_status_daily/dictionary.md",
+        "quality": "btc/ads_btc_metric_status_daily/quality.json",
+        "license": "btc/ads_btc_metric_status_daily/LICENSE.md",
+        "schema": "btc/ads_btc_metric_status_daily/schema.json",
+        "manifest": "btc/ads_btc_metric_status_daily/manifest.json",
+        "lineage": "btc/ads_btc_metric_status_daily/lineage.json",
+        "latestDelta": null,
+        "deltas": []
+      }
     },
     {
-      "id": "V0.2.6",
-      "status": "planned",
+      "id": "ads_btc_dca_analysis_daily",
+      "status": "candidate",
       "version": "V0.2.6",
       "nameZh": "BTC 定投回测统计",
-      "summaryZh": "定投等待期的历史统计。描述过去的等待，不构成买卖建议。"
+      "nameEn": "BTC DCA research statistics",
+      "table": "ads_btc_dca_analysis_daily",
+      "summaryZh": "定投等待时间按完整起点窗口逐日回算。均值和分位只统计已达标样本。未达标样本为右删失，缺价样本另计。未计手续费、滑点及税。",
+      "grainZh": "UTC 观察日 × 定投研究身份",
+      "coverage": {
+        "start": "2020-07-14",
+        "end": "2026-11-29"
+      },
+      "primaryKey": [
+        "dt",
+        "record_id"
+      ],
+      "baselinePublishedAt": null,
+      "rows": 2330,
+      "columns": 30,
+      "businessFields": 29,
+      "publishedAt": null,
+      "generatedAt": "2026-11-30T10:34:02.650Z",
+      "frequencyZh": "每日，使用同一轮采集快照。",
+      "bytes": {
+        "csv": 720663,
+        "parquet": 60636,
+        "latestDelta": null
+      },
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "summaryZh": "非商业使用，必须署名 Coin Metrics。"
+      },
+      "backfill": true,
+      "withheld": [],
+      "downloads": {
+        "csv": "btc/ads_btc_dca_analysis_daily/full.csv",
+        "parquet": "btc/ads_btc_dca_analysis_daily/full.parquet",
+        "dictionary": "btc/ads_btc_dca_analysis_daily/dictionary.md",
+        "quality": "btc/ads_btc_dca_analysis_daily/quality.json",
+        "license": "btc/ads_btc_dca_analysis_daily/LICENSE.md",
+        "schema": "btc/ads_btc_dca_analysis_daily/schema.json",
+        "manifest": "btc/ads_btc_dca_analysis_daily/manifest.json",
+        "lineage": "btc/ads_btc_dca_analysis_daily/lineage.json",
+        "latestDelta": null,
+        "deltas": []
+      }
     }
   ]
 }
