@@ -5,10 +5,10 @@
     "end": "2026-11-30",
     "noteZh": "这是表内日期的最小和最大，不是发布日。各字段自己的最后观测在 quality.json。"
   },
-  "generatedAt": "2026-11-30T09:04:06.779Z",
+  "generatedAt": "2026-11-30T09:29:06.249Z",
   "publishedAt": null,
-  "history": "backfill",
-  "inputBatch": "770183fe105c6af25a6e0127a0d8a893d4c3537bf74bf5f51169557e16c8b1a7",
+  "history": "incremental",
+  "inputBatch": "bcc6805ca058ad5e812e6fcc14c8c329ae6bdc6cb77b7c8c01725a5dcfff1c45",
   "upstreamStale": false,
   "dependsOnDatasets": [],
   "pointInTimeZh": "scheduled_at 是计划时刻 04:37:00Z，不是采集时间。observed_at 没有保存，保持为空。",

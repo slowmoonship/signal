@@ -35,24 +35,24 @@
     "noteEn": "The first release recomputes the whole history from the parent series then available. Earlier daily packages are not invented."
   },
   "latest": {
-    "batchId": "baseline",
+    "batchId": "2026-11-30.r1",
     "releaseDate": "2026-11-30",
-    "generatedAt": "2026-11-30T09:04:06.779Z",
+    "generatedAt": "2026-11-30T09:29:06.719Z",
     "publishedAt": null,
     "revision": 1,
-    "isBackfilled": true,
+    "isBackfilled": false,
     "rowCount": 6540,
     "columnCount": 52,
     "businessFieldCount": 51,
     "files": {
       "csv": {
         "path": "full.csv",
-        "sha256": "95602e7ad3a070d78efa8efeb72d329f6bd80b15c76cd3d7a6a3d9147fbffe73",
-        "bytes": 5270449
+        "sha256": "a14d5d71bbbf2bd892f33c7db53e5596495b5dfd0a8d4564c65b4163936d26bc",
+        "bytes": 5270365
       },
       "parquet": {
         "path": "full.parquet",
-        "sha256": "ce8894c18020d22c7b2c8d287c87056be8f34dff50f311d3a76ace936922b671",
+        "sha256": "eb8509614bc168ec95e9e1f058732894c3699a79c764c499d2667850e0992eff",
         "bytes": 2308083
       },
       "schema": {
@@ -67,8 +67,8 @@
       },
       "quality": {
         "path": "quality.json",
-        "sha256": "55754d15f7417426f2cc5edae63b0fcc0a92146a4552bb2f6f89c0c284bbe0b2",
-        "bytes": 35832
+        "sha256": "778de8766eaf0d5123d802315c677d1cbedb5079a70bb18796ba8fd321f2d44e",
+        "bytes": 35294
       },
       "license": {
         "path": "LICENSE.md",
@@ -77,7 +77,27 @@
       }
     }
   },
-  "deltas": [],
+  "deltas": [
+    {
+      "batchId": "2026-11-30.r1",
+      "releaseDate": "2026-11-30",
+      "generatedAt": "2026-11-30T09:29:06.719Z",
+      "publishedAt": null,
+      "revision": 1,
+      "isBackfilled": false,
+      "path": "daily/2026-11-30/delta.zip",
+      "manifestPath": "daily/2026-11-30/manifest.json",
+      "sha256": "5662937872034d9d593fff37b6784f510147544c720502f6a7ddb72aec08d8ee",
+      "bytes": 1645487,
+      "upserts": 3948,
+      "deletes": 0,
+      "parquet": {
+        "path": "daily/2026-11-30/delta.parquet",
+        "sha256": "b729ca38373bb00a7527d8b42f505c8b833bdc5289986d171e299e5aa1b4099e",
+        "bytes": 1552126
+      }
+    }
+  ],
   "storage": {
     "baselineParquet": "baseline/full.parquet",
     "baselineCsv": "baseline/full.csv",
@@ -90,7 +110,7 @@
     "noteZh": "最新全量 CSV 与最新全量 Parquet 由构建生成，不提交进 Git。基线写入后不改。增量 ZIP 仍用来重建；增量 Parquet 是每日下载。"
   },
   "inputBatch": {
-    "id": "770183fe105c6af25a6e0127a0d8a893d4c3537bf74bf5f51169557e16c8b1a7",
+    "id": "bcc6805ca058ad5e812e6fcc14c8c329ae6bdc6cb77b7c8c01725a5dcfff1c45",
     "noteZh": "这个 id 是导出当时 public/data 里 JSON 字节的 SHA-256。四张表的 id 相同，才是同一次输入。"
   },
   "dataCutoff": {

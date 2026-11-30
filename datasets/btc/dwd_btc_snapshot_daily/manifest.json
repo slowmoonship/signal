@@ -35,24 +35,24 @@
     "noteEn": "The first release contains the chain-tip samples that could be aligned. Earlier daily packages are not invented."
   },
   "latest": {
-    "batchId": "baseline",
+    "batchId": "2026-11-30.r1",
     "releaseDate": "2026-11-30",
-    "generatedAt": "2026-11-30T09:04:06.779Z",
+    "generatedAt": "2026-11-30T09:29:06.249Z",
     "publishedAt": null,
     "revision": 1,
-    "isBackfilled": true,
+    "isBackfilled": false,
     "rowCount": 425,
     "columnCount": 11,
     "businessFieldCount": 10,
     "files": {
       "csv": {
         "path": "full.csv",
-        "sha256": "55f5e1a843c25b56fa8101cf52ca91204f77afeefc3c531a94ce372c583da816",
+        "sha256": "eb1b2762599decb9210fb8ea81038b3acdf15ba9abaef3b6767fdbdf06a11007",
         "bytes": 47103
       },
       "parquet": {
         "path": "full.parquet",
-        "sha256": "3c0021b158693be5a029590ffa2dd2e1bda25ab317d277de9546c63e48820501",
+        "sha256": "cc28a4dc10fe7a0e212975f9b41eafcfec93906d704dfaa57b6d20a8ce99d2eb",
         "bytes": 41767
       },
       "schema": {
@@ -67,7 +67,7 @@
       },
       "quality": {
         "path": "quality.json",
-        "sha256": "eda96d7489ab253f583d3478011cc50c9da20c49340dffa9e600a8bae6ebbe2e",
+        "sha256": "d0b9d27759fb6a0b35732018f01377a0af9db1ad6a13200293755645f9b5e6cc",
         "bytes": 6015
       },
       "license": {
@@ -77,7 +77,27 @@
       }
     }
   },
-  "deltas": [],
+  "deltas": [
+    {
+      "batchId": "2026-11-30.r1",
+      "releaseDate": "2026-11-30",
+      "generatedAt": "2026-11-30T09:29:06.249Z",
+      "publishedAt": null,
+      "revision": 1,
+      "isBackfilled": false,
+      "path": "daily/2026-11-30/delta.zip",
+      "manifestPath": "daily/2026-11-30/manifest.json",
+      "sha256": "dd86ec2707fb5b2b89859c20e837e124910e768db79cc153bf556cb3bd320477",
+      "bytes": 434,
+      "upserts": 1,
+      "deletes": 0,
+      "parquet": {
+        "path": "daily/2026-11-30/delta.parquet",
+        "sha256": "edd35f8280e3570386f981e66e8f69e70c8bda5552af26ed124030911464eabf",
+        "bytes": 1658
+      }
+    }
+  ],
   "storage": {
     "baselineParquet": "baseline/full.parquet",
     "baselineCsv": "baseline/full.csv",
@@ -90,7 +110,7 @@
     "noteZh": "最新全量 CSV 与最新全量 Parquet 由构建生成，不提交进 Git。基线写入后不改。增量 ZIP 仍用来重建；增量 Parquet 是每日下载。"
   },
   "inputBatch": {
-    "id": "770183fe105c6af25a6e0127a0d8a893d4c3537bf74bf5f51169557e16c8b1a7",
+    "id": "bcc6805ca058ad5e812e6fcc14c8c329ae6bdc6cb77b7c8c01725a5dcfff1c45",
     "noteZh": "这个 id 是导出当时 public/data 里 JSON 字节的 SHA-256。四张表的 id 相同，才是同一次输入。"
   },
   "dataCutoff": {

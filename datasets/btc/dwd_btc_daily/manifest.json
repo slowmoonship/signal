@@ -35,24 +35,24 @@
     "noteEn": "This full file is a historical backfill baseline for Signal Open Data. It is not a set of daily releases Signal had already published on those dates. Each field has one sourceTime and one ingestedAt for the whole series. Per-day collection times that were not stored stay null."
   },
   "latest": {
-    "batchId": "baseline",
+    "batchId": "2026-11-30.r1",
     "releaseDate": "2026-11-30",
-    "generatedAt": "2026-11-30T09:04:06.779Z",
+    "generatedAt": "2026-11-30T09:29:05.439Z",
     "publishedAt": null,
     "revision": 1,
-    "isBackfilled": true,
+    "isBackfilled": false,
     "rowCount": 6540,
     "columnCount": 16,
     "businessFieldCount": 15,
     "files": {
       "csv": {
         "path": "full.csv",
-        "sha256": "783139debd98b20ac3c922d78a7305febb40cc4fd1fc051f4d56ab4d5a15bcfc",
-        "bytes": 1294080
+        "sha256": "2ad9d3048217acdd0a3181e2d516fddc75705814eb0048e79e11b5459194585a",
+        "bytes": 1294084
       },
       "parquet": {
         "path": "full.parquet",
-        "sha256": "93bb139c3f57f7a254d5ea4741ac28e36e42b3537879b96441f2b404b09e3b0d",
+        "sha256": "2a7dcac74e83af19b8eee0da00a3f91e9bae69cc71b7daaa026a35ade14f84c0",
         "bytes": 750068
       },
       "schema": {
@@ -67,8 +67,8 @@
       },
       "quality": {
         "path": "quality.json",
-        "sha256": "d33b90c6eb76dd8dd733e570b996a207be25c481d734aadc4c65cd0e051cc9e0",
-        "bytes": 13659
+        "sha256": "7fc2442c8770398293519e927c1a95a6b3c0dce30a94baf390fbad7ab285729e",
+        "bytes": 13660
       },
       "license": {
         "path": "LICENSE.md",
@@ -77,7 +77,27 @@
       }
     }
   },
-  "deltas": [],
+  "deltas": [
+    {
+      "batchId": "2026-11-30.r1",
+      "releaseDate": "2026-11-30",
+      "generatedAt": "2026-11-30T09:29:05.439Z",
+      "publishedAt": null,
+      "revision": 1,
+      "isBackfilled": false,
+      "path": "daily/2026-11-30/delta.zip",
+      "manifestPath": "daily/2026-11-30/manifest.json",
+      "sha256": "b71d3dfed4ecd592260e68bae5e5bfa2d80030539f80e5b194081d38be520956",
+      "bytes": 1650,
+      "upserts": 8,
+      "deletes": 0,
+      "parquet": {
+        "path": "daily/2026-11-30/delta.parquet",
+        "sha256": "e70e43c94e41012e1c2051702cdc5dc5504be6f532dcc584ca5ede34eea61aaf",
+        "bytes": 3456
+      }
+    }
+  ],
   "storage": {
     "baselineParquet": "baseline/full.parquet",
     "baselineCsv": "baseline/full.csv",
@@ -90,7 +110,7 @@
     "noteZh": "最新全量 CSV 与最新全量 Parquet 由构建生成，不提交进 Git。基线写入后不改。增量 ZIP 仍用来重建；增量 Parquet 是每日下载。"
   },
   "inputBatch": {
-    "id": "770183fe105c6af25a6e0127a0d8a893d4c3537bf74bf5f51169557e16c8b1a7",
+    "id": "bcc6805ca058ad5e812e6fcc14c8c329ae6bdc6cb77b7c8c01725a5dcfff1c45",
     "noteZh": "这个 id 是导出当时 public/data 里 JSON 字节的 SHA-256。四张表的 id 相同，才是同一次输入。"
   },
   "dataCutoff": {
