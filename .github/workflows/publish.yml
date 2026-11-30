@@ -33,6 +33,10 @@ on:
         description: 手动确认使用的已完成 Pages Actions 运行链接
         required: false
         type: string
+      expected_sha:
+        description: 线上验收对应的数据提交 SHA（ADS 首次确认必填）
+        required: false
+        type: string
   schedule:
     # GitHub 的 schedule 一律按 UTC 解释，这里不写时区后缀。
     - cron: '37 4 * * *'
@@ -59,6 +63,9 @@ jobs:
     # 31 个指标串行抓取。本地公式排在父序列之后，同一轮用本轮库里的父数据重算。
     # 45 分钟是留给网络重试、定投回测与构建的余量，不是留给机器的。
     timeout-minutes: 45
+    outputs:
+      data_sha: ${{ steps.batch.outputs.sha }}
+      first_ads_release: ${{ steps.first_release.outputs.pending }}
     steps:
       - name: 检出代码
         uses: actions/checkout@v4
@@ -78,6 +85,13 @@ jobs:
 
       - name: 按锁文件安装
         run: npm ci
+
+      - name: 检查 ADS 首发状态
+        id: first_release
+        shell: bash
+        run: |
+          pending=$(jq -s 'any(.[]; .baseline.publishedAt == null)' datasets/btc/ads_*/manifest.json)
+          echo "pending=$pending" >> "$GITHUB_OUTPUT"
 
       # 幂等：SnapshotStore 的建表语句全是 CREATE TABLE IF NOT EXISTS，
       # 对已存在的库重复执行是安全的空操作（db:init 只开库再关库，不删任何东西）。
@@ -121,13 +135,20 @@ jobs:
         run: npm run data:verify
 
       # 开放数据用的是这一轮已经写好的 public/data，不再请求 BTC。
-      # 四张表分开导出。一张失败不覆盖它自己的旧文件，也不挡住其他表和站点。
+      # 日更允许沿用上一份有效表。七表首发必须完整导出。
       - name: 确认已验收批次的发布时间
         if: github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'confirm-publication'
         env:
           PUBLISHED_AT: ${{ inputs.published_at }}
           PUBLICATION_EVIDENCE: ${{ inputs.publication_evidence }}
-        run: npm run opendata:confirm -- --published-at "$PUBLISHED_AT" --evidence "$PUBLICATION_EVIDENCE"
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          FIRST_ADS_RELEASE: ${{ steps.first_release.outputs.pending }}
+        run: |
+          if [ "$FIRST_ADS_RELEASE" = true ] || [ -n "$EXPECTED_SHA" ]; then
+            test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+            test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$EXPECTED_SHA"
+          fi
+          npm run opendata:confirm -- --published-at "$PUBLISHED_AT" --evidence "$PUBLICATION_EVIDENCE"
 
       - name: 导出 dwd_btc_daily
         if: github.event_name != 'workflow_dispatch' || github.event.inputs.mode != 'confirm-publication'
@@ -171,6 +192,12 @@ jobs:
         continue-on-error: true
         run: npm run opendata:export -- --dataset ads_btc_dca_analysis_daily
 
+      - name: 核对首发七表导出结果
+        if: steps.first_release.outputs.pending == 'true' && (github.event_name != 'workflow_dispatch' || inputs.mode != 'confirm-publication')
+        env:
+          EXPORT_OUTCOMES: ${{ steps.opendata_dwd.outcome }} ${{ steps.opendata_snapshot.outcome }} ${{ steps.opendata_indicators.outcome }} ${{ steps.opendata_features.outcome }} ${{ steps.opendata_market.outcome }} ${{ steps.opendata_status.outcome }} ${{ steps.opendata_dca.outcome }}
+        run: test "$EXPORT_OUTCOMES" = 'success success success success success success success'
+
       - name: 指标定义校验
         run: npm run metrics:validate
 
@@ -189,6 +216,14 @@ jobs:
           # 没有它就会退化成 http://localhost:3000（构建日志里那两条警告的来源）。
           SIGNAL_SITE_URL: https://slowmoonship.github.io
         run: npm run build
+
+      - name: 核对 Pages 产物容量
+        shell: bash
+        run: |
+          bytes=$(find apps/web/out -type f -printf '%s\n' | awk '{sum += $1} END {printf "%.0f", sum}')
+          echo "Pages 产物大小：$bytes B"
+          echo "Pages 产物大小：$bytes B" >> "$GITHUB_STEP_SUMMARY"
+          test "$bytes" -lt 1000000000
 
       # 提交与推送都发生在**部署之前**：
       # 部署失败时数据已经进了仓库，下一轮不必重新抓一遍；
@@ -265,6 +300,9 @@ jobs:
             COMMIT_ARGS+=(-m "开放数据已随同一批快照导出。失败的表没有覆盖，也没有入库。")
           fi
           git commit "${COMMIT_ARGS[@]}"
+          git rev-list --objects HEAD ^HEAD^ |
+            git cat-file --batch-check='%(objecttype) %(objectsize) %(rest)' |
+            awk '$1 == "blob" && $2 > 52428800 {print; if ($2 > 104857600) oversized=1} END {exit oversized}'
           echo 'changed=true' >> "$GITHUB_OUTPUT"
 
       - name: 推送数据
@@ -277,6 +315,13 @@ jobs:
         # （GitHub 的既定行为：由 GITHUB_TOKEN 产生的推送不触发新的 workflow run）。
         # 这一点是这条链路能闭环的关键——否则"推送数据"会触发新一轮采集，
         # 新一轮又推送数据，无限循环。
+
+      - name: 记录构建和部署的数据提交
+        id: batch
+        run: |
+          sha=$(git rev-parse HEAD)
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "部署数据提交：$sha"
 
       - name: 配置 Pages
         uses: actions/configure-pages@v5
@@ -304,20 +349,20 @@ jobs:
         uses: actions/deploy-pages@v4
 
       - name: 检出已部署的数据提交
-        if: github.event_name != 'workflow_dispatch' || inputs.mode != 'confirm-publication'
+        if: needs.publish.outputs.first_ads_release != 'true' && (github.event_name != 'workflow_dispatch' || inputs.mode != 'confirm-publication')
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ needs.publish.outputs.data_sha }}
 
       - name: 安装确认工具
-        if: github.event_name != 'workflow_dispatch' || inputs.mode != 'confirm-publication'
+        if: needs.publish.outputs.first_ads_release != 'true' && (github.event_name != 'workflow_dispatch' || inputs.mode != 'confirm-publication')
         uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
 
       - name: 核对公开下载并持久化本次部署时间
-        if: github.event_name != 'workflow_dispatch' || inputs.mode != 'confirm-publication'
+        if: needs.publish.outputs.first_ads_release != 'true' && (github.event_name != 'workflow_dispatch' || inputs.mode != 'confirm-publication')
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash

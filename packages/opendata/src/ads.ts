@@ -5,7 +5,7 @@ import { computeAllFeatures, FEATURE_SPECS, RAINBOW_FIT_UNTIL, registry, type Se
 
 import { rowKey, type Cell, type TableRow } from './encode.js'
 import { loadCurrentRows } from './materialize.js'
-import { publishRelease } from './publish.js'
+import { publishRelease, readManifest } from './publish.js'
 import { loadSeries, utcDate, type LoadedSeries } from './read.js'
 import { dictionaryText, licenseText, qualityText, sampleText, schemaText, storageOf, type ExcludedDoc, type FieldDoc } from './table-docs.js'
 
@@ -172,15 +172,30 @@ export function publishAds(input: AdsInput, def: AdsDefinition, incoming: readon
     storage: unit ? 'double' : 'string', license: CC, sources,
   }))
   const columns = fields.map(({ name }) => name)
-  const previous = loadCurrentRows(join(input.outRoot, 'btc', def.id), primaryKey)
-  const rows = mergeAdsRows(previous, incoming, def.idField)
+  const dir = join(input.outRoot, 'btc', def.id)
+  const previous = loadCurrentRows(dir, primaryKey)
+  const manifest = input.production ? readManifest(join(dir, 'manifest.json')) : null
+  // Only replace an unpublished, retrospective-only candidate. A deployed
+  // baseline can be awaiting confirmation and already contain observations.
+  const establishBaseline = manifest?.baseline.publishedAt === null && manifest.deltas.length === 0
+    && previous.every((row) => row.cells['calculation_mode'] === 'retrospective')
+  if (establishBaseline || (input.production && !manifest)) {
+    if (!incoming.some((row) => row.cells['calculation_mode'] === 'observed')) {
+      throw new Error(`${def.id} 首次生产基线缺少本轮真实观测`)
+    }
+  }
+  const incomingKeys = establishBaseline ? new Set(incoming.map(rowKey)) : undefined
+  if (incomingKeys && previous.some((row) => !incomingKeys.has(rowKey(row)))) {
+    throw new Error(`${def.id} 首次生产输入缺少候选基线中的历史主键`)
+  }
+  const rows = mergeAdsRows(establishBaseline ? [] : previous, incoming, def.idField)
   if (!rows.length) throw new Error(`${def.id} 没有有效日期`)
   const quality = qualityText({ dataset: def.id, fields, rows, stale, sourceTime: null, ingestedAt: null,
     notes: excluded.map((item) => ({ field: item.name, kind: 'coverage', noteZh: item.zh })),
     omitStructural: ['published_at', 'available_at', 'production_run_id'],
   })
   const result = publishRelease({
-    outRoot: input.outRoot, dataset: def.id, primaryKey, columns, rows, deleted: [],
+    outRoot: input.outRoot, dataset: def.id, primaryKey, columns, rows, deleted: [], establishBaseline,
     storage: storageOf(fields), parquetCodec: 'SNAPPY',
     columnCount: columns.length + 1, businessFieldCount: columns.length,
     schemaText: schemaText(def.id, fields, excluded, primaryKey),

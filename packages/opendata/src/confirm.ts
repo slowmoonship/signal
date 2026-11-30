@@ -40,7 +40,9 @@ export async function confirmPublication(outRoot: string, when: string, evidence
     const publicManifest = await fetch(new URL(`btc/${card.id}/manifest.json`, PUBLIC_ROOT), { signal: AbortSignal.timeout(30_000) })
     if (!publicManifest.ok) throw new Error(`${card.id}：线上 Manifest 无法读取`)
     const online = await publicManifest.json() as ReleaseManifest
-    if (online.latest.batchId !== manifest.latest.batchId || online.latest.files.csv.sha256 !== manifest.latest.files.csv.sha256) {
+    if (online.latest.batchId !== manifest.latest.batchId
+      || online.latest.files.csv.sha256 !== manifest.latest.files.csv.sha256
+      || online.latest.files.parquet.sha256 !== manifest.latest.files.parquet.sha256) {
       throw new Error(`${card.id}：线上全量与待确认批次不同`)
     }
     // Serial per table bounds memory when checking large text and Parquet files.

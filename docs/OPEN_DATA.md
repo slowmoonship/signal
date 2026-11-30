@@ -6,7 +6,7 @@ V0.15.0 仍是上一版站点发布，标签保留，不覆盖。
 
 ## 这一版交付什么
 
-四张可以下载的表：`dwd_btc_daily`、`dwd_btc_snapshot_daily`、`dws_btc_indicators_daily`、`dws_btc_market_features_daily`。
+V0.2.8 提供原有四张基础与派生表和三张 ADS 表，并上线治理总览与研究工具包。表名和主键见下文路线图与各表 Schema。
 
 颗粒度是 BTC 网络 × UTC 自然日。每个日期最多一行，主键是 `dt`。
 数值来自站内已经发布的快照，不另写口径。
@@ -55,7 +55,7 @@ datasets/btc/<表>/
   full.parquet                        构建生成，gitignore
 ```
 
-四张表现在都是这个结构。站点构建先按基线和增量写出 `full.csv` / `full.parquet`，再把 `datasets/` 镜像到 `apps/web/public/datasets/`。镜像不入库。
+七张表均采用这个结构。站点构建先按基线和增量物化 `full.csv` / `full.parquet`，再把 `datasets/` 镜像到 `apps/web/public/datasets/`。镜像不入库。
 下载地址挂在 `/signal/datasets/btc/<表>/`。目录页是 `/signal/datasets/`。
 全量 CSV、全量 Parquet、每日增量和历史增量列表都还在。全量不入库，不是取消下载。
 
@@ -95,11 +95,11 @@ mempool.space 没有公开许可。某列的已发布来源一旦落在它上面
 采集和体检之后，用同一批 `public/data` 导出四张基础与派生表及三张 ADS 表。导出只读这些快照。
 每张表单独成功或失败。失败的表不覆盖自己的旧文件，也不进入当次提交。下游表不读另一张表的产物，只读 `public/data`。
 
-发布时间确认记录随下一次静态部署对外可见。
+首发先部署供线上下载验收，再以验收的数据提交运行 `confirm-publication`，只更新已有批次的确认元数据。日更的确认记录随下一次静态部署对外可见。
 
 ## 路线图
 
-V0.2.0 至 V0.2.3 已公开。后续开发在本地目录显示为候选发布，有独立的下载与元数据链接。
+V0.2.0 至 V0.2.3 随 V0.2.3 首次公开，V0.2.4 至 V0.2.8 随 V0.2.8 集中发布。
 
 | 版本 | 内容 | 状态 |
 |---|---|---|
@@ -107,17 +107,17 @@ V0.2.0 至 V0.2.3 已公开。后续开发在本地目录显示为候选发布�
 | V0.2.1 | 每日时点采样 `dwd_btc_snapshot_daily`。计划时刻是 04:37 UTC，不是采集时间。哈希、推荐费率、矿池集中度未开放 | 随 V0.2.3 首次公开 |
 | V0.2.2 | 估值与周期 `dws_btc_indicators_daily`。公式沿用站内实现。彩虹拟合窗内标有未来信息 | 随 V0.2.3 首次公开 |
 | V0.2.3 | 市场特征长表 `dws_btc_market_features_daily`。按观察日截断重算。费率和矿池集中度的数值未开放 | 随 V0.2.3 首次公开 |
-| V0.2.4 | 每日市场分析 `ads_btc_market_analysis_daily` | 本地候选 |
-| V0.2.5 | 每日指标判定 `ads_btc_metric_status_daily` | 本地候选 |
-| V0.2.6 | 定投回测统计 `ads_btc_dca_analysis_daily` | 本地候选 |
-| V0.2.7 | 质量与血缘 | 本地候选 |
-| V0.2.8 | Python、DuckDB、Jupyter 示例 | 本地候选 |
+| V0.2.4 | 每日市场分析 `ads_btc_market_analysis_daily` | V0.2.8 交付 |
+| V0.2.5 | 每日指标判定 `ads_btc_metric_status_daily` | V0.2.8 交付 |
+| V0.2.6 | 定投回测统计 `ads_btc_dca_analysis_daily` | V0.2.8 交付 |
+| V0.2.7 | 质量与血缘 | V0.2.8 交付 |
+| V0.2.8 | Python、DuckDB、Jupyter 示例 | V0.2.8 交付 |
 | V0.3.0 | Strategy 候选表 | 候选，未做 |
 
 
 ## 市场分析的观察身份
 
-`ads_btc_market_analysis_daily` 采用 `dt + analysis_id`。回填身份包含规则版本，同一版本发生实质输入修订时递增 revision。实际运行的身份来自 GitHub Actions 的运行 ID，首次写入后冻结。价格成功在该轮采集后才生成 observed。候选基线只有 retrospective，历史可得时间未知。行内公开时间留空，公开时间以对应批次的 Manifest 为准。
+`ads_btc_market_analysis_daily` 采用 `dt + analysis_id`。回填身份包含规则版本，同一版本发生实质输入修订时递增 revision。实际运行的身份来自 GitHub Actions 的运行 ID，首次写入后冻结。价格成功在该轮采集后才生成 observed。ADS 首发基线由当轮真实输入生成，同时保留 retrospective 与首轮 observed 各自的标签。历史可得时间未知。行内公开时间留空，公开时间以对应批次的 Manifest 为准。
 
 公开分析使用站内三态及场景引擎，输入先通过许可检查。费率及矿池标签不能贡献场景、文字、置信度或证据。拟合窗结束前排除彩虹区号。数据说明中的回放日期约束应用于目前留存的输入，原始上游修订历史仍可能缺失。没有关键价格输入时，三态结果为空。
 
@@ -143,4 +143,4 @@ V0.2.0 至 V0.2.3 已公开。后续开发在本地目录显示为候选发布�
 
 ## 研究示例
 
-本地目录下的 `/datasets/research/` 提供 Notebook、依赖、Python 下载和重建工具。所有说明与复现命令见 [研究工具包](../examples/README.md)。默认访问正式公共目录。研究候选 ADS 时使用本地静态预览地址。
+`/datasets/research/` 提供 Notebook、依赖、Python 下载和重建工具。所有说明与复现命令见 [研究工具包](../examples/README.md)。默认访问正式公共目录。

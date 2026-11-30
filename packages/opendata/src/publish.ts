@@ -125,7 +125,7 @@ function fileOf(path: string, body: Buffer | string): FileRef {
   return { path, sha256: sha256(body), bytes: Buffer.byteLength(body) }
 }
 
-function readManifest(file: string): ReleaseManifest | null {
+export function readManifest(file: string): ReleaseManifest | null {
   if (!existsSync(file)) return null
   const parsed: unknown = JSON.parse(readFileSync(file, 'utf8'))
   if (!isRecord(parsed) || parsed['protocol'] !== PROTOCOL || !isRecord(parsed['baseline']) || !isRecord(parsed['latest'])) {

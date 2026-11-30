@@ -34,8 +34,16 @@ it('回放缺价、许可隔离、引号重建与生产快照幂等', () => {
   expect(baseline[140]?.cells['market_regime']).toBeNull()
   expect(baseline.at(-1)?.cells['data_issues_json']).toContain('"fees.rate7":"withheld-license-or-source"')
   expect(baseline.every((row) => row.cells['available_at'] === null)).toBe(true)
-  const observed = { ...base, production: { id: '900', startedAt: '2026-11-30T11:30:00Z' } }
+  const observed = { ...base, inputBatchId: 'first-production', production: { id: '900', startedAt: '2026-11-30T11:30:00Z' } }
+  expect(() => exportBtcMarketAnalysis({ ...observed, production: { ...observed.production, startedAt: generatedAt } }))
+    .toThrow('缺少本轮真实观测')
   exportBtcMarketAnalysis(observed)
+  const manifest = JSON.parse(readFileSync(join(dataset, 'manifest.json'), 'utf8'))
+  expect(manifest.deltas).toEqual([])
+  expect(manifest.baseline.publishedAt).toBeNull()
+  expect(manifest.inputBatch.id).toBe('first-production')
+  expect(read().every((row) => row.cells['input_batch'] === 'first-production')).toBe(true)
+  const firstBaseline = readFileSync(join(dataset, 'baseline/full.csv'))
   const first = read().find((row) => row.cells['calculation_mode'] === 'observed')
   expect(first?.cells['production_run_id']).toBe('900')
   expect(first?.cells['published_at']).toBeNull()
@@ -46,6 +54,7 @@ it('回放缺价、许可隔离、引号重建与生产快照幂等', () => {
     sources: [source], ingestedAt: '2026-11-30T11:31:00Z',
   })
   exportBtcMarketAnalysis({ ...observed, inputBatchId: 'different-on-retry' })
+  expect(readFileSync(join(dataset, 'baseline/full.csv'))).toEqual(firstBaseline)
   const cached = readFileSync(full)
   rmSync(full)
   rmSync(join(dataset, 'full.parquet'))

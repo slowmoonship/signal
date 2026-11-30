@@ -23,7 +23,7 @@ export default function Page() {
     <div className="max-w-3xl">
       <Link href="/datasets/" className="text-sm text-ink-muted hover:underline">数据集目录</Link>
       <h1 className="mt-3 text-2xl font-semibold tracking-tight">研究示例</h1>
-      <p className="mt-3 text-sm leading-6 text-ink-muted">在本地用 Python 读取并校验下载文件，用 DuckDB 查询数据，或打开已执行的 Notebook。候选 ADS 教程使用本地预览数据。</p>
+      <p className="mt-3 text-sm leading-6 text-ink-muted">用 Python 下载并校验 BTC 数据，用 DuckDB 查询，或运行 Notebook 复现分析。</p>
       <h2 className="mt-7 text-lg font-semibold">Python 与 DuckDB</h2>
       <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
         <li><a href={`${ROOT}/README.md`} className="underline" download>环境准备与运行指南</a></li>

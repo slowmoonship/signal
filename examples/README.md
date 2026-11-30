@@ -1,6 +1,6 @@
 # Signal Open Data 研究工具包
 
-用已下载的 BTC 数据练习 Python、DuckDB 和按时间可得性筛选。默认目录是 Signal 的正式公共站。三个 ADS 候选表仍须从本地预览读取。Notebook 中保存的示例输出来自本轮静态预览，每张输入表的批次和 Parquet SHA-256 都可以在输出中核对。
+用已下载的七张 BTC 数据表练习 Python、DuckDB 和按时间可得性筛选。默认目录是 Signal 的正式站。Notebook 保存了本地验收时使用真实数据生成的示例输出，输入批次和 Parquet SHA-256 随输出记录。重新运行会下载当前批次。
 
 ## 准备环境
 
