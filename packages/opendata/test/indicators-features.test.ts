@@ -119,7 +119,19 @@ describe('估值与周期', () => {
       generatedAt: '2026-11-25T00:00:00.000Z',
       publishedAt: null,
     })
-    expect(result.mismatches).toEqual([])
+    // 已发布的 7 日变化来自另一次 PriceUSD 拉取。和价格文件差一截时保留价格公式，并写进质量报告。
+    // 末位相同的格子仍用已发布原文。这里只接受远小于一个百分点的差额。
+    for (const mismatch of result.mismatches) {
+      expect(mismatch.column).toBe('return_7d_pct')
+      const published = Number(mismatch.published)
+      const computed = Number(mismatch.computed)
+      expect(Number.isFinite(published) && Number.isFinite(computed)).toBe(true)
+      expect(Math.abs(published - computed)).toBeLessThan(0.01)
+    }
+    if (result.mismatches.length > 0) {
+      const quality = readFileSync(join(root, 'out/btc/dws_btc_indicators_daily/quality.json'), 'utf8')
+      expect(quality).toContain('与已发布指标不一致')
+    }
     const dataset = join(root, 'out/btc/dws_btc_indicators_daily')
     const csv = parseCsv(readFileSync(join(dataset, 'full.csv'), 'utf8'))
     const byDay = new Map(csv.rows.map((row) => [row.dt, row]))

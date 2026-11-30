@@ -159,6 +159,7 @@ export function exportBtcSnapshotDaily(input: {
   generatedAt: string
   publishedAt: string | null
   confirmPublication?: boolean
+  establishBaseline?: boolean
   inputBatchId?: string | null
   cachePath?: string
 }): SnapshotExport {
@@ -296,6 +297,7 @@ export function exportBtcSnapshotDaily(input: {
     generatedAt: input.generatedAt,
     publishedAt: input.publishedAt,
     confirmPublication: input.confirmPublication === true,
+    establishBaseline: input.establishBaseline === true,
     inputBatchId: input.inputBatchId ?? null,
     upstreamStale: difficulty?.stale === true || weight?.stale === true || tx?.stale === true,
     pointInTimeZh: 'scheduled_at 是计划时刻 04:37:00Z，不是采集时间。observed_at 没有保存，保持为空。',

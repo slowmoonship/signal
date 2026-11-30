@@ -16,6 +16,15 @@ export function DatasetDetailView({ detail }: { detail: DatasetDetail }) {
       <h1 className="mt-3 text-2xl font-semibold tracking-tight">{card.nameZh}</h1>
       <p className="mt-1 font-mono text-xs text-ink-subtle">{card.table}</p>
       <p className="mt-3 max-w-2xl text-sm leading-6 text-ink-muted">{card.summaryZh}</p>
+      <dl className="mt-4 grid grid-cols-1 gap-y-1 font-mono text-xs text-ink-subtle">
+        <div>
+          实际发布时间 {card.publishedAt ? `${formatUtcDateTime(card.publishedAt)} UTC` : '尚未正式发布'}
+        </div>
+        <div>本地生成时间 {formatUtcDateTime(card.generatedAt)} UTC</div>
+        <div>
+          历史覆盖 {card.coverage.start && card.coverage.end ? `${card.coverage.start} – ${card.coverage.end}` : '—'}
+        </div>
+      </dl>
       <ul className="mt-4 flex flex-col gap-1 text-sm">
         {links.map((link) => (
           <li key={link.href}>

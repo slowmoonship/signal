@@ -11,6 +11,7 @@
   "scripts": {
     "export": "tsx src/cli.ts export",
     "materialize": "tsx src/cli.ts materialize",
+    "confirm": "tsx src/cli.ts confirm-publication",
     "typecheck": "tsc --build"
   },
   "dependencies": {

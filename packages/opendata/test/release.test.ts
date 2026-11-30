@@ -217,6 +217,45 @@ describe('dwd_btc_daily 发布协议', () => {
     expect(existsSync(join(outRoot, 'btc/dwd_btc_daily/daily/2026-11-26/r2/delta.zip'))).toBe(true)
   })
 
+  it('未公开且没有增量的候选基线可以整份换成正式基线，已有增量则拒绝', () => {
+    root = mkdtempSync(join(tmpdir(), 'signal-opendata-'))
+    const dataDir = join(root, 'data')
+    const outRoot = join(root, 'datasets')
+    writeInputs(dataDir)
+    release(dataDir, outRoot, '2026-11-25', null)
+    writeInputs(dataDir, (name, points) => (
+      name === 'price_usd' ? points.map((point) => (point.ts === day(2) ? { ...point, value: 9 } : point)) : points
+    ))
+    const established = exportDwdBtcDaily({
+      dataDir,
+      outRoot,
+      releaseDate: '2026-11-30',
+      generatedAt: '2026-11-30T00:00:00.000Z',
+      publishedAt: null,
+      establishBaseline: true,
+      inputBatchId: 'batch-one',
+    })
+    expect(established.manifest.deltas).toEqual([])
+    expect(established.manifest.baseline.publishedAt).toBeNull()
+    expect(established.manifest.inputBatch?.id).toBe('batch-one')
+    expect(established.manifest.baseline.sha256.csv).toBe(established.manifest.latest.files.csv.sha256)
+    expect(readFileSync(join(outRoot, 'btc/dwd_btc_daily/baseline/full.csv'), 'utf8')).toContain('9')
+    writeInputs(dataDir, (name, points) => (
+      name === 'price_usd' ? points.map((point) => (point.ts === day(2) ? { ...point, value: 11 } : point)) : points
+    ))
+    const revised = release(dataDir, outRoot, '2026-11-30', null)
+    expect(revised.manifest.deltas).toHaveLength(1)
+    expect(() => exportDwdBtcDaily({
+      dataDir,
+      outRoot,
+      releaseDate: '2026-11-30',
+      generatedAt: '2026-11-30T01:00:00.000Z',
+      publishedAt: null,
+      establishBaseline: true,
+      inputBatchId: 'batch-two',
+    })).toThrow(/不能重做/)
+  })
+
   it('删除标记会从重建结果里拿掉该日', () => {
     const baseline = [{ dt: '2026-11-01', cells: { price_usd: '1' } }, { dt: '2026-11-02', cells: { price_usd: '2' } }]
     const next = applyDeltas(baseline, [[{ op: 'delete', dt: '2026-11-01', cells: { price_usd: null } }]])

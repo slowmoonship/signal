@@ -57,9 +57,16 @@ describe('开放数据存储', () => {
   })
 
   it('没有共同输入批次时拒绝写入 publishedAt', () => {
+    const root = mkdtempSync(join(tmpdir(), 'signal-open-confirm-'))
+    roots.push(root)
+    for (const name of TABLES) {
+      const dir = join(root, 'btc', name)
+      mkdirSync(dir, { recursive: true })
+      writeFileSync(join(dir, 'manifest.json'), JSON.stringify({ inputBatch: null, baseline: { publishedAt: null } }))
+    }
     let stderr = ''
     try {
-      execFileSync('npx', ['tsx', 'packages/opendata/src/cli.ts', 'confirm-publication'], {
+      execFileSync('npx', ['tsx', 'packages/opendata/src/cli.ts', 'confirm-publication', '--out', root], {
         cwd: REPO,
         encoding: 'utf8',
       })

@@ -14,7 +14,7 @@ import { exportBtcMarketFeaturesDaily } from './export-features.js'
 import { exportBtcIndicatorsDaily } from './export-indicators.js'
 import { exportBtcSnapshotDaily } from './export-snapshot.js'
 import { sha256 } from './hash.js'
-import { ensureGeneratedFull, materializeTree } from './materialize.js'
+import { ensureGeneratedFull, materializeTree, patchLineage } from './materialize.js'
 import { pretty } from './hash.js'
 
 function repoRoot(): string {
@@ -54,6 +54,7 @@ if (command === 'materialize') {
 const generatedAt = flag(args, '--generated-at') ?? new Date().toISOString()
 const explicitPublishedAt = flag(args, '--published-at')
 const confirmPublication = args.includes('--confirm-publication')
+const establishBaseline = args.includes('--establish-baseline')
 const publishedAt = args.includes('--publish') || explicitPublishedAt !== undefined || confirmPublication ? (explicitPublishedAt ?? generatedAt) : null
 const releaseDate = flag(args, '--release-date') ?? (publishedAt ?? generatedAt).slice(0, 10)
 const dataDir = flag(args, '--data') ?? join(root, 'public/data')
@@ -102,6 +103,7 @@ if (command === 'confirm-publication') {
     const tmp = `${file}.${process.pid}.tmp`
     writeFileSync(tmp, pretty(parsed))
     renameSync(tmp, file)
+    patchLineage(dir, { publishedAt: parsed.latest.publishedAt })
     changed += 1
   }
   const catalogPath = join(outRoot, 'catalog.json')
@@ -123,6 +125,7 @@ const common = {
   generatedAt,
   publishedAt,
   confirmPublication,
+  establishBaseline,
   inputBatchId: inputBatchId(dataDir),
 }
 

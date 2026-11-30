@@ -30,6 +30,8 @@ import {
   effectivePublishedAt,
   ensureGeneratedFull,
   lineageText,
+  patchLineage,
+  rootInputBatch,
 } from './materialize.js'
 
 const PROTOCOL = 'signal-opendata-delta-v1'
@@ -136,6 +138,7 @@ export function replaceDatasetDir(
   dest: string,
   files: ReadonlyMap<string, Buffer>,
   catalog: { path: string; body: string } | null,
+  options?: { replaceBaseline?: boolean },
 ): void {
   const staging = `${dest}.staging`
   const prev = `${dest}.prev`
@@ -150,8 +153,12 @@ export function replaceDatasetDir(
     for (const [rel, body] of files) {
       if ((rel.startsWith('daily/') || rel.startsWith('baseline/')) && existsSync(join(dest, rel))) {
         const current = readFileSync(join(dest, rel))
-        if (!current.equals(body)) throw new Error(`拒绝覆盖已发布的 ${rel}`)
-        continue
+        if (current.equals(body)) continue
+        if (rel.startsWith('baseline/') && options?.replaceBaseline === true) {
+          // 尚未公开、且没有增量的候选基线，允许整份换成正式首发基线。
+        } else {
+          throw new Error(`拒绝覆盖已发布的 ${rel}`)
+        }
       }
       const target = join(staging, rel)
       mkdirSync(dirname(target), { recursive: true })
@@ -213,7 +220,7 @@ export function mergedCatalogBody(outRoot: string, card: Record<string, unknown>
     nameZh: item.nameZh,
     summaryZh: item.summaryZh,
   }))
-  return pretty({ version: 'V0.2.0', datasets: [...published, ...planned] })
+  return pretty({ version: 'V0.2.3', datasets: [...published, ...planned] })
 }
 
 function cardOf(manifest: ReleaseManifest, info: ReleaseCard): Record<string, unknown> {
@@ -291,6 +298,7 @@ export function publishRelease(input: {
   generatedAt: string
   publishedAt: string | null
   confirmPublication?: boolean
+  establishBaseline?: boolean
   inputBatchId?: string | null
   upstreamStale?: boolean
   pointInTimeZh?: string
@@ -301,33 +309,46 @@ export function publishRelease(input: {
   const datasetDir = join(input.outRoot, 'btc', input.dataset)
   const manifestPath = join(datasetDir, 'manifest.json')
   const previous = readManifest(manifestPath)
+  if (
+    input.establishBaseline &&
+    previous &&
+    ((previous.baseline.publishedAt != null && previous.baseline.publishedAt !== '') || previous.deltas.length > 0)
+  ) {
+    throw new Error('已发布或已有增量的基线不能重做。之后只追加增量。')
+  }
+  const replaceBaseline = input.establishBaseline === true && previous != null
   const csvText = toCsv(input.columns, input.rows)
   const csvHash = sha256(csvText)
   if (
     previous &&
+    !replaceBaseline &&
     previous.latest.files.csv.sha256 === csvHash &&
     existsSync(join(datasetDir, 'quality.json')) &&
     readFileSync(join(datasetDir, 'quality.json'), 'utf8') === input.qualityText
   ) {
     const stamp = input.confirmPublication === true && input.publishedAt !== null && previous.baseline.publishedAt === null
-    const manifest: ReleaseManifest = stamp
-      ? {
-          ...previous,
-          baseline: { ...previous.baseline, publishedAt: input.publishedAt },
-          latest: { ...previous.latest, publishedAt: previous.latest.publishedAt ?? input.publishedAt },
-        }
-      : previous
-    if (stamp) {
+    const inputBatch = rootInputBatch(previous, input.inputBatchId, false)
+    const batchChanged = (previous.inputBatch?.id ?? null) !== (inputBatch?.id ?? null)
+    const manifest: ReleaseManifest = {
+      ...previous,
+      baseline: stamp ? { ...previous.baseline, publishedAt: input.publishedAt } : previous.baseline,
+      latest: stamp
+        ? { ...previous.latest, publishedAt: previous.latest.publishedAt ?? input.publishedAt }
+        : previous.latest,
+      inputBatch,
+    }
+    if (stamp || batchChanged) {
       const tmp = `${manifestPath}.${process.pid}.tmp`
       writeFileSync(tmp, pretty(manifest))
       renameSync(tmp, manifestPath)
+      patchLineage(datasetDir, { publishedAt: manifest.latest.publishedAt, inputBatch: manifest.inputBatch?.id ?? null })
     }
     writeCatalog(input.outRoot, mergedCatalogBody(input.outRoot, cardOf(manifest, input.card)))
-    return { status: stamp ? 'published' : 'unchanged', manifest }
+    return { status: stamp ? 'published' : batchChanged ? 'revised' : 'unchanged', manifest }
   }
 
   let previousRows: TableRow[] = []
-  if (previous) {
+  if (previous && !replaceBaseline) {
     ensureGeneratedFull(datasetDir)
     const csvPath = join(datasetDir, previous.latest.files.csv.path)
     const previousCsv = readFileSync(csvPath, 'utf8')
@@ -354,7 +375,7 @@ export function publishRelease(input: {
   put('quality.json', input.qualityText)
   put('LICENSE.md', input.licenseText)
   put('sample.json', input.sampleText)
-  if (!previous) {
+  if (!previous || replaceBaseline) {
     put('baseline/full.csv', csvText)
     put('baseline/full.parquet', parquet)
   }
@@ -367,7 +388,7 @@ export function publishRelease(input: {
         return input.columns.some((name) => (prev.cells[name] ?? null) !== (row.cells[name] ?? null))
       })
     : []
-  const deltas = [...(previous?.deltas ?? [])]
+  const deltas = replaceBaseline ? [] : [...(previous?.deltas ?? [])]
   const deltaRows: DeltaRow[] = [
     ...input.deleted.map((row) => ({ op: 'delete' as const, key: rowKey(row), dt: row.dt, cells: row.cells })),
     ...touched.map((row) => ({ op: 'upsert' as const, key: rowKey(row), dt: row.dt, cells: row.cells })),
@@ -377,7 +398,7 @@ export function publishRelease(input: {
     previous?.baseline.publishedAt != null && previous.baseline.publishedAt !== '',
     input.confirmPublication === true,
   )
-  if (previous && deltaRows.length > 0) {
+  if (previous && !replaceBaseline && deltaRows.length > 0) {
     const revision = deltas.filter((delta) => delta.releaseDate === input.releaseDate).reduce((max, delta) => Math.max(max, delta.revision), 0) + 1
     const batchId = `${input.releaseDate}.r${revision}`
     if (batchId === 'baseline' || deltas.some((delta) => delta.batchId === batchId)) {
@@ -428,7 +449,7 @@ export function publishRelease(input: {
     })
   }
 
-  const baseline = previous
+  const baseline = previous && !replaceBaseline
     ? { ...previous.baseline, publishedAt: previous.baseline.publishedAt ?? publishedAt }
     : {
         batchId: 'baseline' as const,
@@ -476,9 +497,7 @@ export function publishRelease(input: {
     },
     deltas,
     storage: STORAGE_LAYOUT,
-    inputBatch: input.inputBatchId
-      ? { id: input.inputBatchId, noteZh: '这个 id 是导出当时 public/data 里 JSON 字节的 SHA-256。四张表的 id 相同，才是同一次输入。' }
-      : (previous?.inputBatch ?? null),
+    inputBatch: rootInputBatch(previous, input.inputBatchId, replaceBaseline),
     dataCutoff: dataCutoffOf(input.rows),
   }
   put('lineage.json', lineageText({
@@ -496,6 +515,6 @@ export function publishRelease(input: {
   replaceDatasetDir(datasetDir, files, {
     path: join(input.outRoot, 'catalog.json'),
     body: mergedCatalogBody(input.outRoot, cardOf(manifest, input.card)),
-  })
+  }, { replaceBaseline })
   return { status: previous ? 'revised' : 'created', manifest }
 }

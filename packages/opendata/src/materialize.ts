@@ -190,6 +190,36 @@ export const STORAGE_LAYOUT = {
   noteZh: '最新全量 CSV 与最新全量 Parquet 由构建生成，不提交进 Git。基线写入后不改。增量 ZIP 仍用来重建；增量 Parquet 是每日下载。',
 } as const
 
+export const INPUT_BATCH_NOTE =
+  '这个 id 是导出当时 public/data 里 JSON 字节的 SHA-256。四张表的 id 相同，才是同一次输入。'
+
+export function inputBatchRecord(id: string | null | undefined): { id: string; noteZh: string } | null {
+  if (!id) return null
+  return { id, noteZh: INPUT_BATCH_NOTE }
+}
+
+/** 已经盖过 publishedAt 的基线冻结输入批次。未发布时，这一轮的 id 就是即将公开的批次。 */
+export function rootInputBatch(
+  previous: { baseline: { publishedAt?: string | null }; inputBatch?: { id: string; noteZh: string } | null } | null,
+  nextId: string | null | undefined,
+  establishBaseline: boolean,
+): { id: string; noteZh: string } | null {
+  const published = previous?.baseline.publishedAt != null && previous.baseline.publishedAt !== ''
+  if (published && !establishBaseline) return previous?.inputBatch ?? null
+  return inputBatchRecord(nextId) ?? previous?.inputBatch ?? null
+}
+
+export function patchLineage(datasetDir: string, patch: { publishedAt?: string | null; inputBatch?: string | null }): void {
+  const file = join(datasetDir, 'lineage.json')
+  if (!existsSync(file)) return
+  const parsed: unknown = JSON.parse(readFileSync(file, 'utf8'))
+  if (typeof parsed !== 'object' || parsed === null) return
+  const row = parsed as { publishedAt?: string | null; inputBatch?: string | null }
+  if ('publishedAt' in patch) row.publishedAt = patch.publishedAt ?? null
+  if ('inputBatch' in patch) row.inputBatch = patch.inputBatch ?? null
+  writeAtomic(file, pretty(row))
+}
+
 export function lineageText(input: {
   dataset: string
   generatedAt: string

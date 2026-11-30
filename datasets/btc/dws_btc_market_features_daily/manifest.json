@@ -8,53 +8,53 @@
   "merge": "upsert-full-row",
   "baseline": {
     "batchId": "baseline",
-    "releaseDate": "2026-11-26",
-    "generatedAt": "2026-11-26T11:19:37.336Z",
+    "releaseDate": "2026-11-30",
+    "generatedAt": "2026-11-30T09:04:06.779Z",
     "publishedAt": null,
     "revision": 1,
     "isBackfilled": true,
-    "rowCount": 215688,
+    "rowCount": 215853,
     "columnCount": 17,
     "businessFieldCount": 16,
     "files": {
       "csv": {
         "path": "baseline/full.csv",
-        "sha256": "80e1d7a52e5898b3022c8c02cf64a0f525438653dd090cd92ef8f471848320b8",
-        "bytes": 34816178
+        "sha256": "de9fe1054e03896a77911ea96edf571588e0656c8a5c3b82ba71575da54da486",
+        "bytes": 34843122
       },
       "parquet": {
         "path": "baseline/full.parquet",
-        "sha256": "98296972b7f0d035aada8bb9453e17f0583a042672ba11966ef77520d9ff95a1",
-        "bytes": 9941096
+        "sha256": "c83f6cb7db37068a3ed3d0bd3bcc01a3cda9b22aa8f41190313a54a21de147e1",
+        "bytes": 9949835
       }
     },
     "sha256": {
-      "csv": "80e1d7a52e5898b3022c8c02cf64a0f525438653dd090cd92ef8f471848320b8",
-      "parquet": "98296972b7f0d035aada8bb9453e17f0583a042672ba11966ef77520d9ff95a1"
+      "csv": "de9fe1054e03896a77911ea96edf571588e0656c8a5c3b82ba71575da54da486",
+      "parquet": "c83f6cb7db37068a3ed3d0bd3bcc01a3cda9b22aa8f41190313a54a21de147e1"
     },
     "noteZh": "首次发布是整段历史的事后重建。不补造更早的每日增量包，也没有 observed 快照。",
     "noteEn": "The first release reconstructs history after the fact. Earlier daily packages and production feature snapshots are not invented."
   },
   "latest": {
     "batchId": "baseline",
-    "releaseDate": "2026-11-26",
-    "generatedAt": "2026-11-26T11:19:37.336Z",
+    "releaseDate": "2026-11-30",
+    "generatedAt": "2026-11-30T09:04:06.779Z",
     "publishedAt": null,
     "revision": 1,
     "isBackfilled": true,
-    "rowCount": 215688,
+    "rowCount": 215853,
     "columnCount": 17,
     "businessFieldCount": 16,
     "files": {
       "csv": {
         "path": "full.csv",
-        "sha256": "80e1d7a52e5898b3022c8c02cf64a0f525438653dd090cd92ef8f471848320b8",
-        "bytes": 34816178
+        "sha256": "de9fe1054e03896a77911ea96edf571588e0656c8a5c3b82ba71575da54da486",
+        "bytes": 34843122
       },
       "parquet": {
         "path": "full.parquet",
-        "sha256": "98296972b7f0d035aada8bb9453e17f0583a042672ba11966ef77520d9ff95a1",
-        "bytes": 9941096
+        "sha256": "c83f6cb7db37068a3ed3d0bd3bcc01a3cda9b22aa8f41190313a54a21de147e1",
+        "bytes": 9949835
       },
       "schema": {
         "path": "schema.json",
@@ -68,7 +68,7 @@
       },
       "quality": {
         "path": "quality.json",
-        "sha256": "d12ad58197bc1f28f5650cce9fa4f564f5f51fab2beedfa2f4526afa7076405c",
+        "sha256": "d69618412c975e86a3316a4b48eac687b5b1d8c97c76d07e1c85cea88b8a6578",
         "bytes": 7978
       },
       "license": {
@@ -90,10 +90,13 @@
     ],
     "noteZh": "最新全量 CSV 与最新全量 Parquet 由构建生成，不提交进 Git。基线写入后不改。增量 ZIP 仍用来重建；增量 Parquet 是每日下载。"
   },
-  "inputBatch": null,
+  "inputBatch": {
+    "id": "770183fe105c6af25a6e0127a0d8a893d4c3537bf74bf5f51169557e16c8b1a7",
+    "noteZh": "这个 id 是导出当时 public/data 里 JSON 字节的 SHA-256。四张表的 id 相同，才是同一次输入。"
+  },
   "dataCutoff": {
     "start": "2009-01-03",
-    "end": "2026-11-25",
+    "end": "2026-11-30",
     "noteZh": "这是表内日期的最小和最大，不是发布日。各字段自己的最后观测在 quality.json。"
   }
 }

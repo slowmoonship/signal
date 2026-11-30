@@ -49,6 +49,8 @@ import {
   effectivePublishedAt,
   ensureGeneratedFull,
   lineageText,
+  patchLineage,
+  rootInputBatch,
 } from './materialize.js'
 import { mergedCatalogBody } from './publish.js'
 import { loadSeries, type LoadedSeries } from './read.js'
@@ -445,6 +447,7 @@ function replaceDatasetDir(
   dest: string,
   files: ReadonlyMap<string, Buffer>,
   catalog: { path: string; body: string } | null,
+  options?: { replaceBaseline?: boolean },
 ): void {
   const staging = `${dest}.staging`
   const prev = `${dest}.prev`
@@ -459,8 +462,12 @@ function replaceDatasetDir(
     for (const [rel, body] of files) {
       if ((rel.startsWith('daily/') || rel.startsWith('baseline/')) && existsSync(join(dest, rel))) {
         const current = readFileSync(join(dest, rel))
-        if (!current.equals(body)) throw new Error(`拒绝覆盖已发布的 ${rel}`)
-        continue
+        if (current.equals(body)) continue
+        if (rel.startsWith('baseline/') && options?.replaceBaseline === true) {
+          // 尚未公开、且没有增量的候选基线，允许整份换成正式首发基线。
+        } else {
+          throw new Error(`拒绝覆盖已发布的 ${rel}`)
+        }
       }
       const target = join(staging, rel)
       mkdirSync(dirname(target), { recursive: true })
@@ -561,6 +568,7 @@ export function exportDwdBtcDaily(input: {
   generatedAt: string
   publishedAt: string | null
   confirmPublication?: boolean
+  establishBaseline?: boolean
   inputBatchId?: string | null
 }): ExportResult {
   const opened = DWD_COLUMNS.map((spec) => openColumn(input.dataDir, spec))
@@ -575,9 +583,17 @@ export function exportDwdBtcDaily(input: {
   const datasetDir = join(input.outRoot, 'btc', DATASET)
   const manifestPath = join(datasetDir, 'manifest.json')
   const previousManifest = readManifest(manifestPath)
+  if (
+    input.establishBaseline &&
+    previousManifest &&
+    ((previousManifest.baseline.publishedAt != null && previousManifest.baseline.publishedAt !== '') || previousManifest.deltas.length > 0)
+  ) {
+    throw new Error('已发布或已有增量的基线不能重做。之后只追加增量。')
+  }
+  const replaceBaseline = input.establishBaseline === true && previousManifest != null
   let previousRows: TableRow[] | null = null
   let previousColumns: string[] | null = null
-  if (previousManifest) {
+  if (previousManifest && !replaceBaseline) {
     ensureGeneratedFull(datasetDir)
     const csvPath = join(datasetDir, previousManifest.latest.files.csv.path)
     const csvText = readFileSync(csvPath, 'utf8')
@@ -602,6 +618,7 @@ export function exportDwdBtcDaily(input: {
   // 还没有任何增量、这一轮也没有改行时，最新全量仍是那份回填基线。
   const latestIsBackfill =
     previousManifest === null ||
+    replaceBaseline ||
     (previousManifest.deltas.length === 0 && merged.deleted.length === 0 && rowChanges.length === 0 && !shapeChanged)
   const qualities = fields.map((field) => fieldQuality(field, rows))
   const checked = netflowCheck(rows)
@@ -658,19 +675,26 @@ export function exportDwdBtcDaily(input: {
   const csvHash = sha256(csvText)
   if (
     previousManifest &&
+    !replaceBaseline &&
     previousManifest.latest.files.csv.sha256 === csvHash &&
     existsSync(join(datasetDir, 'quality.json')) &&
     readFileSync(join(datasetDir, 'quality.json'), 'utf8') === qualityText
   ) {
     const stamped = input.confirmPublication === true ? stampPublishedAt(previousManifest, input.publishedAt) : null
-    const manifest = stamped ?? previousManifest
-    if (stamped) {
+    const inputBatch = rootInputBatch(previousManifest, input.inputBatchId, false)
+    const batchChanged = (previousManifest.inputBatch?.id ?? null) !== (inputBatch?.id ?? null)
+    const manifest = {
+      ...(stamped ?? previousManifest),
+      inputBatch,
+    }
+    if (stamped || batchChanged) {
       const tmp = `${manifestPath}.${process.pid}.tmp`
-      writeFileSync(tmp, pretty(stamped))
+      writeFileSync(tmp, pretty(manifest))
       renameSync(tmp, manifestPath)
+      patchLineage(datasetDir, { publishedAt: manifest.latest.publishedAt, inputBatch: manifest.inputBatch?.id ?? null })
     }
     writeCatalogFile(input.outRoot, catalogDocument(input.outRoot, manifest, quality, withheld))
-    return { status: stamped ? 'published' : 'unchanged', rows: rows.length, columns, withheld, manifest, quality, transition }
+    return { status: stamped ? 'published' : batchChanged ? 'revised' : 'unchanged', rows: rows.length, columns, withheld, manifest, quality, transition }
   }
 
   const parquet = toParquet(columns, rows)
@@ -695,18 +719,18 @@ export function exportDwdBtcDaily(input: {
   put('quality.json', qualityText)
   put('LICENSE.md', licenseText)
   put('sample.json', pretty(sample))
-  if (!previousManifest) {
+  if (!previousManifest || replaceBaseline) {
     put('baseline/full.csv', csvText)
     put('baseline/full.parquet', parquet)
   }
 
   const touched = rowChanges
-  const deltas = [...(previousManifest?.deltas ?? [])]
+  const deltas = replaceBaseline ? [] : [...(previousManifest?.deltas ?? [])]
   const deltaRows: DeltaRow[] = [
     ...merged.deleted.map((row) => ({ op: 'delete' as const, dt: row.dt, cells: row.cells })),
     ...touched.map((row) => ({ op: 'upsert' as const, dt: row.dt, cells: row.cells })),
   ]
-  if (previousManifest && deltaRows.length > 0) {
+  if (previousManifest && !replaceBaseline && deltaRows.length > 0) {
     const revision = deltas.filter((delta) => delta.releaseDate === input.releaseDate).reduce((max, delta) => Math.max(max, delta.revision), 0) + 1
     const batchId = `${input.releaseDate}.r${revision}`
     if (batchId === 'baseline' || deltas.some((delta) => delta.batchId === batchId)) {
@@ -770,7 +794,7 @@ export function exportDwdBtcDaily(input: {
     previousManifest?.baseline.publishedAt != null,
     input.confirmPublication === true,
   )
-  const baseline: BaselineRef = previousManifest
+  const baseline: BaselineRef = previousManifest && !replaceBaseline
     ? { ...previousManifest.baseline, publishedAt: previousManifest.baseline.publishedAt ?? publishedAt }
     : {
         batchId: 'baseline',
@@ -819,9 +843,7 @@ export function exportDwdBtcDaily(input: {
     },
     deltas,
     storage: STORAGE_LAYOUT,
-    inputBatch: input.inputBatchId
-      ? { id: input.inputBatchId, noteZh: '这个 id 是导出当时 public/data 里 JSON 字节的 SHA-256。四张表的 id 相同，才是同一次输入。' }
-      : (previousManifest?.inputBatch ?? null),
+    inputBatch: rootInputBatch(previousManifest, input.inputBatchId, replaceBaseline),
     dataCutoff: dataCutoffOf(rows),
   }
   put('lineage.json', lineageText({
@@ -842,7 +864,7 @@ export function exportDwdBtcDaily(input: {
   replaceDatasetDir(datasetDir, files, {
     path: join(input.outRoot, 'catalog.json'),
     body: catalogDocument(input.outRoot, manifest, quality, withheld),
-  })
+  }, { replaceBaseline })
   return {
     status: previousManifest ? 'revised' : 'created',
     rows: rows.length,

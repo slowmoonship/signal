@@ -293,6 +293,7 @@ export function exportBtcIndicatorsDaily(input: {
   generatedAt: string
   publishedAt: string | null
   confirmPublication?: boolean
+  establishBaseline?: boolean
   inputBatchId?: string | null
 }): IndicatorExport {
   const price = loadOptional(input.dataDir, 'price')
@@ -523,6 +524,7 @@ export function exportBtcIndicatorsDaily(input: {
     generatedAt: input.generatedAt,
     publishedAt: input.publishedAt,
     confirmPublication: input.confirmPublication === true,
+    establishBaseline: input.establishBaseline === true,
     inputBatchId: input.inputBatchId ?? null,
     upstreamStale,
     pointInTimeZh: '彩虹图在拟合窗口内使用了更晚的价格，行上的 rainbow_uses_later_prices 为 1。其余公式只用窗口内当时看得到的历史。这张表不是逐日保存下来的 point-in-time 快照。',

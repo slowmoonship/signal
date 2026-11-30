@@ -227,6 +227,7 @@ export function exportBtcMarketFeaturesDaily(input: {
   generatedAt: string
   publishedAt: string | null
   confirmPublication?: boolean
+  establishBaseline?: boolean
   inputBatchId?: string | null
   onProgress?: (done: number, total: number) => void
 }): FeatureExport {
@@ -346,6 +347,7 @@ export function exportBtcMarketFeaturesDaily(input: {
     generatedAt: input.generatedAt,
     publishedAt: input.publishedAt,
     confirmPublication: input.confirmPublication === true,
+    establishBaseline: input.establishBaseline === true,
     inputBatchId: input.inputBatchId ?? null,
     upstreamStale: [...metrics.values()].some((item) => item.stale),
     pointInTimeZh: 'calculation_mode 全部是 retrospective。available_at 为空。不能把这张表当成当时已经保存的 point-in-time 特征。',
