@@ -82,7 +82,7 @@
     {
       "dt": "2026-11-29",
       "values": {
-        "analysis_id": "observed:46436179544",
+        "analysis_id": "observed:46457450928",
         "rule_version": "public-input-v1/regime-v1/scenario-v1/signal-features-v1",
         "market_regime": "bear",
         "regime_status": "known",
@@ -110,11 +110,11 @@
         "quality_status": "partial",
         "calculation_mode": "observed",
         "reference_at": "2026-11-29T13:38:11.000Z",
-        "calculated_at": "2026-11-30T14:17:08.217Z",
-        "available_at": "2026-11-30T14:17:08.217Z",
+        "calculated_at": "2026-11-30T16:09:10.076Z",
+        "available_at": "2026-11-30T16:09:10.076Z",
         "published_at": null,
-        "input_batch": "544f89b36ac2a5fcf5585d02f6ed10c4efd1e6751728c6eda6e4a042d903a7fc",
-        "production_run_id": "46436179544",
+        "input_batch": "97edddd2535d895934db5b3f5932bed911a06bc5f54683ae79628df8642f06b5",
+        "production_run_id": "46457450928",
         "revision": "1"
       }
     }
