@@ -224,10 +224,7 @@ export function dictionaryText(input: {
       (field) =>
         `| ${field.name} | ${field.logicalType} | ${field.unit ?? '—'} | ${field.window ?? '—'} | ${field.noteZh.replaceAll('|', '/')} ${field.descriptionEn ?? ''} |`,
     ),
-    '',
-    '## 未开放',
-    '',
-    ...input.excluded.map((item) => `- ${item.name}：${item.zh}`),
+    ...(input.excluded.length ? ['', '## 未开放', '', ...input.excluded.map((item) => `- ${item.name}：${item.zh}`)] : []),
     '',
   ]
   return lines.join('\n')

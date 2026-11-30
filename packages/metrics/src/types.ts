@@ -443,10 +443,14 @@ export type DcaDistribution = Readonly<{
   count: number
   /** 最短等待天数 */
   min: number
+  mean?: number
+  p25?: number
   /** 中位数 */
   p50: number
+  p75?: number
   /** 90 分位 */
   p90: number
+  p95?: number
   /** 99 分位 */
   p99: number
   /** 最长等待天数（与头条数字一致） */

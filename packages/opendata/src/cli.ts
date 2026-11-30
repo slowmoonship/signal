@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url'
 import { exportDwdBtcDaily } from './export-dwd.js'
 import { exportBtcMarketFeaturesDaily } from './export-features.js'
 import { exportBtcIndicatorsDaily } from './export-indicators.js'
+import { exportBtcDcaAnalysis } from './export-dca.js'
 import { exportBtcMetricStatus } from './export-metric-status.js'
 import { exportBtcMarketAnalysis } from './export-market-analysis.js'
 import { exportBtcSnapshotDaily } from './export-snapshot.js'
@@ -124,6 +125,7 @@ const jobs: readonly { id: string; run: () => { rows: number; columns: readonly 
   },
   { id: 'ads_btc_market_analysis_daily', run: () => exportBtcMarketAnalysis(common) },
   { id: 'ads_btc_metric_status_daily', run: () => exportBtcMetricStatus(common) },
+  { id: 'ads_btc_dca_analysis_daily', run: () => exportBtcDcaAnalysis(common) },
 ]
 
 let failed = 0

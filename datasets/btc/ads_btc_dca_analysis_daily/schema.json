@@ -1,0 +1,619 @@
+{
+  "dataset": "ads_btc_dca_analysis_daily",
+  "primaryKey": [
+    "dt",
+    "record_id"
+  ],
+  "fields": [
+    {
+      "name": "record_id",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "观察日及公式版本，或稳定的生产运行身份。",
+      "descriptionEn": "Stable day and formula identity or production run identity.",
+      "noteZh": "观察日及公式版本，或稳定的生产运行身份。",
+      "methodologyZh": "同站内 dcaMaxWait，按日均参考价每日投入 1 美元，首次严格超过目标收益率的日历等待时间。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "lookback_days",
+      "logicalType": "number",
+      "unit": "days",
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "候选起点日历窗口。",
+      "descriptionEn": "Calendar start-date window.",
+      "noteZh": "候选起点日历窗口。",
+      "methodologyZh": "同站内 dcaMaxWait，按日均参考价每日投入 1 美元，首次严格超过目标收益率的日历等待时间。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "daily_investment_usd",
+      "logicalType": "number",
+      "unit": "usd",
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "每日投入美元。",
+      "descriptionEn": "Daily investment in USD.",
+      "noteZh": "每日投入美元。",
+      "methodologyZh": "同站内 dcaMaxWait，按日均参考价每日投入 1 美元，首次严格超过目标收益率的日历等待时间。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "target_return_pct",
+      "logicalType": "number",
+      "unit": "percent",
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "首次严格超过的收益率目标。",
+      "descriptionEn": "Return target to exceed strictly.",
+      "noteZh": "首次严格超过的收益率目标。",
+      "methodologyZh": "同站内 dcaMaxWait，按日均参考价每日投入 1 美元，首次严格超过目标收益率的日历等待时间。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "total_cohorts",
+      "logicalType": "number",
+      "unit": "count",
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "窗口内全部起点日。",
+      "descriptionEn": "All candidate start dates in the window.",
+      "noteZh": "窗口内全部起点日。",
+      "methodologyZh": "同站内 dcaMaxWait，按日均参考价每日投入 1 美元，首次严格超过目标收益率的日历等待时间。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "completed_cohorts",
+      "logicalType": "number",
+      "unit": "count",
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "截至观察日已首次超过目标的起点。",
+      "descriptionEn": "Cohorts reaching the target as of the observation date.",
+      "noteZh": "截至观察日已首次超过目标的起点。",
+      "methodologyZh": "同站内 dcaMaxWait，按日均参考价每日投入 1 美元，首次严格超过目标收益率的日历等待时间。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "censored_cohorts",
+      "logicalType": "number",
+      "unit": "count",
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "路径有效且尚未超过目标的起点。",
+      "descriptionEn": "Valid paths that have not attained the return target.",
+      "noteZh": "路径有效且尚未超过目标的起点。",
+      "methodologyZh": "同站内 dcaMaxWait，按日均参考价每日投入 1 美元，首次严格超过目标收益率的日历等待时间。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "invalid_cohorts",
+      "logicalType": "number",
+      "unit": "count",
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "达标前遇到缺价或非正价格的起点。",
+      "descriptionEn": "Cohorts encountering a missing or nonpositive price before attainment.",
+      "noteZh": "达标前遇到缺价或非正价格的起点。",
+      "methodologyZh": "同站内 dcaMaxWait，按日均参考价每日投入 1 美元，首次严格超过目标收益率的日历等待时间。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "completed_ratio",
+      "logicalType": "number",
+      "unit": "fraction",
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "已达标 / 全部起点，含作废起点在分母。",
+      "descriptionEn": "Reached cohorts divided by all start dates, including invalid starts.",
+      "noteZh": "已达标 / 全部起点，含作废起点在分母。",
+      "methodologyZh": "同站内 dcaMaxWait，按日均参考价每日投入 1 美元，首次严格超过目标收益率的日历等待时间。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "max_wait_days",
+      "logicalType": "number",
+      "unit": "days",
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "已达标样本的最长等待天数。",
+      "descriptionEn": "Maximum wait in completed cohorts.",
+      "noteZh": "已达标样本的最长等待天数。",
+      "methodologyZh": "同站内 dcaMaxWait，按日均参考价每日投入 1 美元，首次严格超过目标收益率的日历等待时间。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "min_wait_days",
+      "logicalType": "number",
+      "unit": "days",
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "已达标样本的最短等待天数。",
+      "descriptionEn": "Minimum wait in completed cohorts.",
+      "noteZh": "已达标样本的最短等待天数。",
+      "methodologyZh": "同站内 dcaMaxWait，按日均参考价每日投入 1 美元，首次严格超过目标收益率的日历等待时间。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "mean_wait_days",
+      "logicalType": "number",
+      "unit": "days",
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "已达标样本等待天数的算术平均。",
+      "descriptionEn": "Arithmetic mean wait in completed cohorts.",
+      "noteZh": "已达标样本等待天数的算术平均。",
+      "methodologyZh": "同站内 dcaMaxWait，按日均参考价每日投入 1 美元，首次严格超过目标收益率的日历等待时间。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "median_wait_days",
+      "logicalType": "number",
+      "unit": "days",
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "已达标样本等待天数的最近秩中位数。",
+      "descriptionEn": "Nearest-rank median wait in completed cohorts.",
+      "noteZh": "已达标样本等待天数的最近秩中位数。",
+      "methodologyZh": "同站内 dcaMaxWait，按日均参考价每日投入 1 美元，首次严格超过目标收益率的日历等待时间。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "p25_wait_days",
+      "logicalType": "number",
+      "unit": "days",
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "已达标样本等待天数的最近秩 P25。",
+      "descriptionEn": "Nearest-rank P25 wait in completed cohorts.",
+      "noteZh": "已达标样本等待天数的最近秩 P25。",
+      "methodologyZh": "同站内 dcaMaxWait，按日均参考价每日投入 1 美元，首次严格超过目标收益率的日历等待时间。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "p75_wait_days",
+      "logicalType": "number",
+      "unit": "days",
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "已达标样本等待天数的最近秩 P75。",
+      "descriptionEn": "Nearest-rank P75 wait in completed cohorts.",
+      "noteZh": "已达标样本等待天数的最近秩 P75。",
+      "methodologyZh": "同站内 dcaMaxWait，按日均参考价每日投入 1 美元，首次严格超过目标收益率的日历等待时间。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "p90_wait_days",
+      "logicalType": "number",
+      "unit": "days",
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "已达标样本等待天数的最近秩 P90。",
+      "descriptionEn": "Nearest-rank P90 wait in completed cohorts.",
+      "noteZh": "已达标样本等待天数的最近秩 P90。",
+      "methodologyZh": "同站内 dcaMaxWait，按日均参考价每日投入 1 美元，首次严格超过目标收益率的日历等待时间。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "p95_wait_days",
+      "logicalType": "number",
+      "unit": "days",
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "已达标样本等待天数的最近秩 P95。",
+      "descriptionEn": "Nearest-rank P95 wait in completed cohorts.",
+      "noteZh": "已达标样本等待天数的最近秩 P95。",
+      "methodologyZh": "同站内 dcaMaxWait，按日均参考价每日投入 1 美元，首次严格超过目标收益率的日历等待时间。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "worst_start_date",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "最长已达标等待的起点，同值时取最早起点。",
+      "descriptionEn": "Start of the longest completed wait. Ties use the earliest start.",
+      "noteZh": "最长已达标等待的起点，同值时取最早起点。",
+      "methodologyZh": "同站内 dcaMaxWait，按日均参考价每日投入 1 美元，首次严格超过目标收益率的日历等待时间。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "worst_passage_date",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "最长等待起点的首次达标日。",
+      "descriptionEn": "First attainment day for the longest completed wait.",
+      "noteZh": "最长等待起点的首次达标日。",
+      "methodologyZh": "同站内 dcaMaxWait，按日均参考价每日投入 1 美元，首次严格超过目标收益率的日历等待时间。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "formula_version",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "定投计算规则版本。",
+      "descriptionEn": "DCA computation rule version.",
+      "noteZh": "定投计算规则版本。",
+      "methodologyZh": "同站内 dcaMaxWait，按日均参考价每日投入 1 美元，首次严格超过目标收益率的日历等待时间。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "quality_status",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "ok、partial（有作废起点）或 no-completion（尚无达标样本）。",
+      "descriptionEn": "OK, partial with invalid cohorts, or no completion.",
+      "noteZh": "ok、partial（有作废起点）或 no-completion（尚无达标样本）。",
+      "methodologyZh": "同站内 dcaMaxWait，按日均参考价每日投入 1 美元，首次严格超过目标收益率的日历等待时间。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "calculation_mode",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "retrospective 回填，observed 实际生产存档。",
+      "descriptionEn": "Retrospective reconstruction or archived production observation.",
+      "noteZh": "retrospective 回填，observed 实际生产存档。",
+      "methodologyZh": "同站内 dcaMaxWait，按日均参考价每日投入 1 美元，首次严格超过目标收益率的日历等待时间。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "reference_at",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "UTC 计算参考时刻。",
+      "descriptionEn": "UTC analysis reference time.",
+      "noteZh": "UTC 计算参考时刻。",
+      "methodologyZh": "同站内 dcaMaxWait，按日均参考价每日投入 1 美元，首次严格超过目标收益率的日历等待时间。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "calculated_at",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "这一修订首次计算的 UTC 时间。",
+      "descriptionEn": "UTC calculation time of this revision.",
+      "noteZh": "这一修订首次计算的 UTC 时间。",
+      "methodologyZh": "同站内 dcaMaxWait，按日均参考价每日投入 1 美元，首次严格超过目标收益率的日历等待时间。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "available_at",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "生产运行完成计算时的 UTC 时间。历史可得时刻未知，留空。",
+      "descriptionEn": "Time the production result became available. Null when historical availability is unknown.",
+      "noteZh": "生产运行完成计算时的 UTC 时间。历史可得时刻未知，留空。",
+      "methodologyZh": "同站内 dcaMaxWait，按日均参考价每日投入 1 美元，首次严格超过目标收益率的日历等待时间。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "published_at",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "行文件不可变。公开时间查对应 Manifest；行内留空。",
+      "descriptionEn": "See the batch manifest for public release time. Immutable rows leave this field null.",
+      "noteZh": "行文件不可变。公开时间查对应 Manifest；行内留空。",
+      "methodologyZh": "同站内 dcaMaxWait，按日均参考价每日投入 1 美元，首次严格超过目标收益率的日历等待时间。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "input_batch",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "输入文件内容批次的 SHA-256。",
+      "descriptionEn": "Input file batch SHA-256.",
+      "noteZh": "输入文件内容批次的 SHA-256。",
+      "methodologyZh": "同站内 dcaMaxWait，按日均参考价每日投入 1 美元，首次严格超过目标收益率的日历等待时间。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "production_run_id",
+      "logicalType": "text",
+      "unit": null,
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "GitHub Actions 生产运行 ID。",
+      "descriptionEn": "GitHub Actions production run ID.",
+      "noteZh": "GitHub Actions 生产运行 ID。",
+      "methodologyZh": "同站内 dcaMaxWait，按日均参考价每日投入 1 美元，首次严格超过目标收益率的日历等待时间。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    },
+    {
+      "name": "revision",
+      "logicalType": "number",
+      "unit": "count",
+      "aggregation": null,
+      "window": null,
+      "descriptionZh": "相同身份的修订次数，从 1 开始。",
+      "descriptionEn": "Revision of this identity, starting at 1.",
+      "noteZh": "相同身份的修订次数，从 1 开始。",
+      "methodologyZh": "同站内 dcaMaxWait，按日均参考价每日投入 1 美元，首次严格超过目标收益率的日历等待时间。",
+      "license": {
+        "name": "CC BY-NC 4.0",
+        "url": "https://creativecommons.org/licenses/by-nc/4.0/"
+      },
+      "sources": [
+        {
+          "provider": "Coin Metrics",
+          "metric": "PriceUSD"
+        }
+      ]
+    }
+  ],
+  "excluded": []
+}
