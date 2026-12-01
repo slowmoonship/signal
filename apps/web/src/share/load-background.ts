@@ -21,11 +21,13 @@ declare global {
 
 let previousId: string | null = null
 
-export async function loadShareBackground(random: () => number = Math.random): Promise<ShareBackdrop | null> {
-  const records = await fetchCatalog()
-  const order = backgroundAttempts(records, random, preferredBackgroundId(), previousId)
+export async function loadShareBackground(signal: AbortSignal, current?: string | null): Promise<ShareBackdrop | null> {
+  const records = await fetchCatalog(signal)
+  const first = current === undefined
+  const order = backgroundAttempts(records, Math.random, first ? preferredBackgroundId() : null, current ?? previousId)
   for (const record of order) {
-    const image = await loadBitmap(shareAssetUrl(record.file))
+    const image = await loadBitmap(shareAssetUrl(record.file), signal)
+    if (signal.aborted) return null
     if (!image) continue
     previousId = record.id
     return { id: record.id, credit: record.credit, image }
@@ -38,9 +40,9 @@ function preferredBackgroundId(): string | null {
   return typeof value === 'string' && value.length > 0 ? value : null
 }
 
-async function fetchCatalog(): Promise<BackgroundRecord[]> {
+async function fetchCatalog(signal: AbortSignal): Promise<BackgroundRecord[]> {
   try {
-    const response = await fetch(shareAssetUrl('/share/backgrounds.json'))
+    const response = await fetch(shareAssetUrl('/share/backgrounds.json'), { signal })
     if (!response.ok) return []
     const body: unknown = await response.json()
     return validateCatalog(body).records
@@ -49,18 +51,30 @@ async function fetchCatalog(): Promise<BackgroundRecord[]> {
   }
 }
 
-function loadBitmap(url: string): Promise<ShareBitmap | null> {
+function loadBitmap(url: string, signal: AbortSignal): Promise<ShareBitmap | null> {
+  if (signal.aborted) return Promise.resolve(null)
   return new Promise((resolve) => {
     const image = new Image()
+    const finish = (result: ShareBitmap | null): void => {
+      image.onload = null
+      image.onerror = null
+      signal.removeEventListener('abort', cancel)
+      resolve(result)
+    }
+    const cancel = (): void => {
+      finish(null)
+      image.removeAttribute('src')
+    }
     image.onload = () => {
-      resolve({
+      finish({
         width: image.naturalWidth,
         height: image.naturalHeight,
         source: image,
         luminance: sampleLuminance(image),
       })
     }
-    image.onerror = () => resolve(null)
+    image.onerror = () => finish(null)
+    signal.addEventListener('abort', cancel, { once: true })
     image.src = url
   })
 }

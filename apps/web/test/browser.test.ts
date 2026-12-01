@@ -20,6 +20,7 @@
  * 而那段代码本来就是在浏览器里跑的，字符串反而更贴近它的运行环境。
  */
 
+import { createHash } from 'node:crypto'
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -89,6 +90,8 @@ type Locator = {
   innerText: () => Promise<string>
   count: () => Promise<number>
   boundingBox: () => Promise<Box | null>
+  waitFor: (opts?: { state?: 'visible' | 'hidden'; timeout?: number }) => Promise<void>
+  getAttribute: (name: string) => Promise<string | null>
   click: (opts?: { timeout?: number; clickCount?: number }) => Promise<void>
 }
 
@@ -109,10 +112,14 @@ type Page = {
     (event: 'response', handler: (res: ResponseLike) => void): void
     (event: 'console', handler: (msg: ConsoleMessage) => void): void
     (event: 'pageerror', handler: (err: Error) => void): void
+    (event: 'download', handler: () => void): void
   }
   route: (url: string, handler: (route: { abort: () => Promise<void> }) => unknown) => Promise<void>
   waitForEvent: (event: 'download', opts?: { timeout?: number }) => Promise<Download>
   waitForTimeout: (ms: number) => Promise<void>
+  waitForFunction: (expression: string, arg?: unknown, opts?: { timeout?: number }) => Promise<unknown>
+  setViewportSize: (size: { width: number; height: number }) => Promise<void>
+  keyboard: { press: (key: string) => Promise<void> }
   goto: (
     url: string,
     opts?: { waitUntil?: string; timeout?: number },
@@ -170,6 +177,28 @@ function pngSize(file: string): { width: number; height: number } {
   return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) }
 }
 
+const PREVIEW = 'dialog[data-share-preview][open]'
+const POSTER = `${PREVIEW} [data-share-png]`
+const OPEN_SHARE = 'button[data-share-kind="home"]'
+const CLOSE_SHARE = `${PREVIEW} button[aria-label="关闭分享预览"]`
+const SAVE_SHARE = `${PREVIEW} a[download][href]`
+
+async function openPreview(page: Page, selector = OPEN_SHARE, click?: { clickCount?: number }): Promise<void> {
+  await page.locator(selector).click({ timeout: TIMEOUT, ...click })
+  await page.locator(POSTER).waitFor({ timeout: TIMEOUT })
+  await page.waitForFunction(`document.querySelector('${POSTER}')?.naturalWidth === 1920`, null, { timeout: TIMEOUT })
+}
+
+async function downloadPoster(page: Page, filename: string, dest: string): Promise<string> {
+  const pending = page.waitForEvent('download', { timeout: TIMEOUT })
+  await page.locator(SAVE_SHARE).click({ timeout: TIMEOUT })
+  const download = await pending
+  expect(download.suggestedFilename()).toBe(filename)
+  await download.saveAs(dest)
+  expect(pngSize(dest)).toEqual({ width: 1920, height: 1080 })
+  return createHash('sha256').update(readFileSync(dest)).digest('hex')
+}
+
 async function saveShare(
   page: Page,
   selector: string,
@@ -177,51 +206,97 @@ async function saveShare(
   dest: string,
   click?: { clickCount?: number },
 ): Promise<string> {
-  const pending = page.waitForEvent('download', { timeout: TIMEOUT })
-  await page.locator(selector).click({ timeout: TIMEOUT, ...click })
-  const download = await pending
-  expect(download.suggestedFilename()).toBe(filename)
-  await download.saveAs(dest)
-  expect(pngSize(dest)).toEqual({ width: 1920, height: 1080 })
-  return dest
+  await openPreview(page, selector, click)
+  const hash = await downloadPoster(page, filename, dest)
+  await page.locator(CLOSE_SHARE).click()
+  return hash
 }
 
-async function stubShare(page: Page, mode: 'ok' | 'abort' | 'refuse'): Promise<void> {
-  const body =
-    mode === 'ok'
-      ? 'Promise.resolve()'
-      : mode === 'abort'
-        ? `Promise.reject(new DOMException('cancelled', 'AbortError'))`
-        : `Promise.reject(new DOMException('blocked', 'NotAllowedError'))`
+async function observeShare(page: Page): Promise<void> {
   await page.evaluate(`
-    const share = () => ${body}
-    Object.defineProperty(navigator, 'share', { configurable: true, value: share })
-    Object.defineProperty(navigator, 'canShare', { configurable: true, value: () => true })
+    window.__signalShareMode = 'ok'
+    window.__signalShareCalls = []
+    window.__signalClipboardCalls = []
+    window.__signalCopiedLinks = []
+    window.__signalPosterDraws = []
+    window.__signalPosterUrls = []
+    window.__signalRevokedUrls = []
+    const originalCreate = URL.createObjectURL
+    URL.createObjectURL = function (file) {
+      const url = originalCreate.call(this, file)
+      window.__signalPosterUrls.push({ url, file })
+      return url
+    }
+    const originalRevoke = URL.revokeObjectURL
+    URL.revokeObjectURL = function (url) {
+      window.__signalRevokedUrls.push(url)
+      return originalRevoke.call(this, url)
+    }
+    const texts = []
+    const fill = CanvasRenderingContext2D.prototype.fillText
+    CanvasRenderingContext2D.prototype.fillText = function (text, ...args) {
+      if (this.canvas.width === 1920 && this.canvas.height === 1080) texts.push(text)
+      return fill.call(this, text, ...args)
+    }
+    const originalBlob = HTMLCanvasElement.prototype.toBlob
+    HTMLCanvasElement.prototype.toBlob = function (...args) {
+      window.__signalPosterDraws.push(texts.splice(0))
+      return originalBlob.apply(this, args)
+    }
+    Object.defineProperty(navigator, 'canShare', {
+      configurable: true,
+      value: ({ files }) => window.__signalShareMode !== 'unsupported' && files?.[0]?.type === 'image/png',
+    })
+    Object.defineProperty(navigator, 'share', {
+      configurable: true,
+      value: ({ files }) => {
+        window.__signalShareCalls.push({ file: files[0], active: navigator.userActivation.isActive })
+        if (window.__signalShareMode === 'abort') return Promise.reject(new DOMException('cancelled', 'AbortError'))
+        if (window.__signalShareMode === 'refuse') return Promise.reject(new DOMException('blocked', 'NotAllowedError'))
+        return Promise.resolve()
+      },
+    })
+    Object.defineProperty(window, 'ClipboardItem', { configurable: true, value: class {
+      static supports(type) { return type === 'image/png' && !window.__signalNoPng }
+      constructor(items) { this.items = items }
+    } })
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
+      write(items) {
+        if (window.__signalCopyRefuse) return Promise.reject(new DOMException('blocked', 'NotAllowedError'))
+        window.__signalClipboardCalls.push({ file: items[0].items['image/png'], active: navigator.userActivation.isActive })
+        return Promise.resolve()
+      },
+      writeText(text) {
+        if (window.__signalCopyRefuse) return Promise.reject(new DOMException('blocked', 'NotAllowedError'))
+        window.__signalCopiedLinks.push(text)
+        return Promise.resolve()
+      },
+    } })
   `)
 }
 
-async function expectNoDownload(page: Page): Promise<void> {
-  let downloaded = false
-  page
-    .waitForEvent('download', { timeout: 20_000 })
-    .then(() => {
-      downloaded = true
-    })
-    .catch(() => undefined)
-  await page.locator('button[data-share-kind="home"]').click({ timeout: TIMEOUT })
-  let sawBusy = false
-  const started = Date.now()
-  while (Date.now() - started < 20_000) {
-    const busy = (await page.evaluate(
-      `document.querySelector('button[data-share-kind="home"]')?.getAttribute('aria-busy')`,
-    )) as string | null
-    if (busy === 'true') sawBusy = true
-    if (sawBusy && busy === 'false') break
-    await page.waitForTimeout(40)
-  }
-  await page.waitForTimeout(300)
-  expect(sawBusy).toBe(true)
-  expect(downloaded).toBe(false)
+async function verifyExports(page: Page, dest: string, ordinal: number): Promise<string> {
+  const blobUrl = await page.locator(POSTER).getAttribute('src')
+  expect(await page.locator(SAVE_SHARE).getAttribute('href')).toBe(blobUrl)
+  await page.locator(`${PREVIEW} button:text-is("复制图片")`).click()
+  await page.locator(`${PREVIEW} button:text-is("更多分享")`).click()
+  const result = await page.evaluate(`
+    (async () => {
+      const current = window.__signalPosterUrls[${ordinal}];
+      const share = window.__signalShareCalls[${ordinal}];
+      const copy = window.__signalClipboardCalls[${ordinal}];
+      const bytes = await fetch(current.url).then(response => response.arrayBuffer());
+      const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))]
+        .map(byte => byte.toString(16).padStart(2, '0')).join('');
+      return { hash, sameFile: current.file === copy?.file && current.file === share?.file,
+        shareActivation: share?.active, copyActivation: copy?.active,
+        width: document.querySelector('${POSTER}').naturalWidth,
+        height: document.querySelector('${POSTER}').naturalHeight };
+    })()
+  `) as { hash: string; sameFile: boolean; shareActivation: boolean; copyActivation: boolean; width: number; height: number }
+  expect(result).toMatchObject({ sameFile: true, shareActivation: true, copyActivation: true, width: 1920, height: 1080 })
+  expect(await downloadPoster(page, 'signal-home.png', dest)).toBe(result.hash)
+  return result.hash
 }
 
 async function clickAndWait(page: Page, selector: string, expected: string): Promise<void> {
@@ -793,40 +868,180 @@ describe.skipIf(!available)('真实浏览器：静态导出', () => {
     }
   }, 180_000)
 
-  it('能分享时不下载，取消时不下载，拒绝或图片失败时仍下载', async () => {
+  it('预览、保存、复制与系统分享复用同一个文件，换背景保留冻结的数据', async () => {
+    const browser = await launch()
+    const dir = mkdtempSync(join(tmpdir(), 'signal-share-preview-'))
+    try {
+      const page = await openHome(browser, 375)
+      await observeShare(page)
+      let downloads = 0
+      page.on('download', () => { downloads += 1 })
+      await openPreview(page)
+      expect(downloads).toBe(0)
+      expect(await page.evaluate('window.__signalShareCalls.length')).toBe(0)
+      expect(await page.evaluate('window.__signalClipboardCalls.length')).toBe(0)
+      const first = await verifyExports(page, join(dir, 'first.png'), 0)
+      const firstUrl = await page.locator(POSTER).getAttribute('src')
+      await page.locator(`${PREVIEW} button:text-is("换一张背景")`).click()
+      await page.waitForFunction(
+        `document.querySelector('${POSTER}')?.src !== ${JSON.stringify(firstUrl)} && document.querySelector('${SAVE_SHARE}')`,
+        null, { timeout: TIMEOUT },
+      )
+      const second = await verifyExports(page, join(dir, 'second.png'), 1)
+      expect(first).not.toBe(second)
+      const draws = await page.evaluate('window.__signalPosterDraws') as string[][]
+      const normalize = (row: string[]) => row.map((line) => line.replace(/(?: · )?图片 (?!生成).*$/, '')).filter(Boolean)
+      expect(draws).toHaveLength(2)
+      expect(draws[0]).not.toEqual(draws[1])
+      expect(draws[0] && normalize(draws[0])).toEqual(draws[1] && normalize(draws[1]))
+      expect(draws[0]?.some((line) => line.includes('slowmoonship') && line.includes('Website:'))).toBe(true)
+      await page.keyboard.press('Escape')
+      expect(await page.evaluate('window.__signalRevokedUrls')).toEqual(await page.evaluate('window.__signalPosterUrls.map(item => item.url)'))
+      expect(await page.evaluate(`document.activeElement?.matches('${OPEN_SHARE}')`)).toBe(true)
+      expect(downloads).toBe(2)
+    } finally {
+      await browser.close()
+      rmSync(dir, { recursive: true, force: true })
+    }
+  }, TIMEOUT)
+
+  it('系统分享取消、不支持、拒绝及剪贴板异常保留预览和可下载的 PNG', async () => {
+    const browser = await launch()
+    const dir = mkdtempSync(join(tmpdir(), 'signal-share-actions-'))
+    try {
+      const page = await openHome(browser)
+      await observeShare(page)
+      let downloads = 0
+      page.on('download', () => { downloads += 1 })
+      await openPreview(page)
+      const url = await page.locator(POSTER).getAttribute('src')
+      await page.evaluate(`window.__signalShareMode = 'abort'`)
+      await page.locator(`${PREVIEW} button:text-is("更多分享")`).click()
+      expect(await page.evaluate('window.__signalShareCalls.length')).toBe(1)
+      expect(await page.locator(`${PREVIEW} [role="status"]`).count()).toBe(0)
+      await page.evaluate(`window.__signalShareMode = 'unsupported'`)
+      await page.locator(`${PREVIEW} button:has-text("微信")`).click()
+      expect(await page.locator(`${PREVIEW} [role="status"]`).innerText()).toContain('再到微信发送')
+      expect(await page.evaluate('window.__signalShareCalls.length')).toBe(1)
+      await page.evaluate(`window.__signalShareMode = 'refuse'`)
+      await page.locator(`${PREVIEW} button:text-is("更多分享")`).click()
+      expect(await page.locator(`${PREVIEW} [role="status"]`).innerText()).toContain('系统分享未完成')
+
+      await page.evaluate('window.__signalNoPng = true')
+      await page.locator(`${PREVIEW} button:text-is("复制图片")`).click()
+      expect(await page.locator(`${PREVIEW} [role="status"]`).innerText()).toContain('保存图片')
+      await page.evaluate('window.__signalNoPng = false; window.__signalCopyRefuse = true')
+      await page.locator(`${PREVIEW} button:text-is("复制图片")`).click()
+      expect(await page.locator(`${PREVIEW} [role="status"]`).innerText()).toContain('保存图片')
+      await page.locator(`${PREVIEW} button:text-is("复制链接")`).click()
+      expect(await page.locator(`${PREVIEW} input[readonly]`).count()).toBe(1)
+      await page.evaluate('window.__signalCopyRefuse = false')
+      await page.locator(`${PREVIEW} button:text-is("复制链接")`).click()
+      expect(await page.locator(`${PREVIEW} input[readonly]`).count()).toBe(0)
+      const links = await page.evaluate(`
+        [...document.querySelectorAll('${PREVIEW} [aria-label="社交平台"] a')].map(link => ({
+          host: new URL(link.href).host,
+          url: new URL(link.href).searchParams.get('url') || new URL(link.href).searchParams.get('text').split('\\n').at(-1),
+          label: link.innerText,
+          target: link.target,
+        }))
+      `) as { host: string; url: string; label: string; target: string }[]
+      expect(links.map((link) => link.host)).toEqual(['twitter.com', 't.me', 'wa.me'])
+      expect(links.every((link) => link.label.includes('链接分享') && link.target === '_blank')).toBe(true)
+      expect(await page.evaluate('window.__signalCopiedLinks')).toEqual(links.slice(0, 1).map((link) => link.url))
+      expect(links.every((link) => link.url === links[0]?.url)).toBe(true)
+      expect(await page.locator(POSTER).getAttribute('src')).toBe(url)
+      expect(downloads).toBe(0)
+      await downloadPoster(page, 'signal-home.png', join(dir, 'manual.png'))
+      expect(downloads).toBe(1)
+
+      const brokenBackground = await openHome(browser)
+      await brokenBackground.route('**/*share/backgrounds/*.webp', (route) => route.abort())
+      await saveShare(brokenBackground, OPEN_SHARE, 'signal-home.png', join(dir, 'solid-background.png'))
+    } finally {
+      await browser.close()
+      rmSync(dir, { recursive: true, force: true })
+    }
+  }, TIMEOUT)
+
+  it('生成中允许关闭，旧任务不会重弹，失败重试后恢复可用', async () => {
     const browser = await launch()
     try {
-      const shared = await openHome(browser)
-      await stubShare(shared, 'ok')
-      await expectNoDownload(shared)
-
-      const aborted = await openHome(browser)
-      await stubShare(aborted, 'abort')
-      await expectNoDownload(aborted)
-
-      const refused = await openHome(browser)
-      await stubShare(refused, 'refuse')
-      const refusedFile = await saveShare(
-        refused,
-        'button[data-share-kind="home"]',
-        'signal-home.png',
-        join(tmpdir(), `signal-refuse-${Date.now()}.png`),
-      )
-      rmSync(refusedFile, { force: true })
-
-      const broken = await openHome(browser)
-      await broken.route('**/*share/backgrounds/*.webp', (route) => route.abort())
-      const brokenFile = await saveShare(
-        broken,
-        'button[data-share-kind="home"]',
-        'signal-home.png',
-        join(tmpdir(), `signal-broken-${Date.now()}.png`),
-      )
-      rmSync(brokenFile, { force: true })
+      const page = await openHome(browser)
+      await observeShare(page)
+      await page.evaluate(`
+        const encode = HTMLCanvasElement.prototype.toBlob
+        HTMLCanvasElement.prototype.toBlob = function (...args) {
+          if (!window.__signalReleasePng) {
+            window.__signalReleasePng = () => encode.apply(this, args)
+            return
+          }
+          if (window.__signalFailPng) {
+            window.__signalFailPng = false
+            args[0](null)
+            return
+          }
+          return encode.apply(this, args)
+        }
+        window.scrollTo(0, 350)
+        window.__signalScrollBefore = window.scrollY
+        document.querySelector('${OPEN_SHARE}').click()
+      `)
+      await page.waitForFunction('typeof window.__signalReleasePng === "function"', null, { timeout: TIMEOUT })
+      expect(await page.locator(SAVE_SHARE).count()).toBe(0)
+      expect(await page.locator(`${PREVIEW} button:text-is("更多分享")[disabled]`).count()).toBe(1)
+      expect(await page.evaluate('document.documentElement.classList.contains("share-preview-open")')).toBe(true)
+      await page.keyboard.press('Escape')
+      expect(await page.locator(PREVIEW).count()).toBe(0)
+      expect(await page.evaluate('window.scrollY === window.__signalScrollBefore')).toBe(true)
+      await page.evaluate('window.__signalReleasePng(); window.__signalFailPng = true')
+      await page.locator(OPEN_SHARE).click()
+      await page.locator(`${PREVIEW} button:text-is("重试")`).waitFor({ timeout: TIMEOUT })
+      expect(await page.locator(POSTER).count()).toBe(0)
+      await page.locator(`${PREVIEW} button:text-is("重试")`).click()
+      await page.locator(POSTER).waitFor({ timeout: TIMEOUT })
+      expect(await page.locator(PREVIEW).count()).toBe(1)
+      expect(await page.evaluate('window.__signalPosterUrls.length')).toBe(1)
+      await page.locator(CLOSE_SHARE).click()
+      expect(await page.locator(PREVIEW).count()).toBe(0)
+      expect(await page.evaluate('window.__signalRevokedUrls.length')).toBe(1)
     } finally {
       await browser.close()
     }
-  }, 180_000)
+  }, TIMEOUT)
+
+  it('320px、375px、横屏和桌面共享预览可操作，焦点留在弹层', async () => {
+    const browser = await launch()
+    try {
+      const page = await openHome(browser, 320)
+      await openPreview(page)
+      expect(await page.evaluate(`document.activeElement?.matches('${CLOSE_SHARE}')`)).toBe(true)
+      await page.keyboard.press('Tab')
+      expect(await page.evaluate(`document.activeElement?.closest('${PREVIEW}') !== null`)).toBe(true)
+      for (const viewport of [{ width: 320, height: 640 }, { width: 375, height: 800 },
+        { width: 667, height: 375 }, { width: 1440, height: 950 }]) {
+        await page.setViewportSize(viewport)
+        const dialog = await page.locator(PREVIEW).boundingBox()
+        const poster = await page.locator(POSTER).boundingBox()
+        expect(dialog?.x).toBeGreaterThanOrEqual(0)
+        expect((dialog?.x ?? 0) + (dialog?.width ?? Infinity)).toBeLessThanOrEqual(viewport.width)
+        expect((poster?.width ?? 0) / (poster?.height ?? 1)).toBeCloseTo(16 / 9, 2)
+        expect(await page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')).toBe(true)
+      }
+      const oldWidth = (await page.locator(POSTER).boundingBox())?.width ?? Infinity
+      await page.locator(`${PREVIEW} button[aria-label="放大查看海报"]`).click()
+      expect((await page.locator(POSTER).boundingBox())?.width).toBeGreaterThan(oldWidth)
+      await page.locator(`${PREVIEW} button[aria-label="恢复完整预览"]`).click()
+      await page.keyboard.press('Escape')
+      expect(await page.evaluate(`document.activeElement?.matches('${OPEN_SHARE}')`)).toBe(true)
+      await page.evaluate('HTMLDialogElement.prototype.showModal = undefined')
+      await page.locator(OPEN_SHARE).click()
+      expect(await page.locator('[role="status"]:text-is("请用支持海报预览的新版浏览器打开。")').count()).toBe(1)
+      expect(await page.evaluate('document.documentElement.classList.contains("share-preview-open")')).toBe(false)
+    } finally {
+      await browser.close()
+    }
+  }, TIMEOUT)
 
   it('数据集目录可以打开，规划中没有下载，CSV 能取到，分享和指标页还在', async () => {
     const browser = await launch()

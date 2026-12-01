@@ -8,7 +8,7 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import { latestKnown, type FeatureTable } from '@slowmoonship/metrics'
 
@@ -25,7 +25,7 @@ import {
 } from '../src/share/backgrounds.js'
 import { wrap } from '../src/share/canvas.js'
 import { drawShareCard, type SharePainter } from '../src/share/draw.js'
-import { deliverShareFile } from '../src/share/deliver.js'
+import { deliverShareFile, platformShareLinks } from '../src/share/deliver.js'
 import { buildHomeShareCard, buildMetricShareCard, splitShareRuns } from '../src/share/model.js'
 import { posterUsd } from '../src/share/poster.js'
 import { compositeOverWhite, contrastRatio, POSTER_FAINT, POSTER_INK, POSTER_PANEL, scrimAlpha } from '../src/share/theme.js'
@@ -379,46 +379,49 @@ describe('背景素材', () => {
 describe('分享投递', () => {
   const file = new File([new Uint8Array([1, 2, 3])], 'signal-home.png', { type: 'image/png' })
 
-  it('不能分享文件时下载，用户取消时不下载，拒绝时下载', async () => {
-    await expect(deliverShareFile(file, 'Signal', {})).resolves.toBe('fallback')
-    await expect(
-      deliverShareFile(file, 'Signal', { share: async () => undefined, canShare: () => false }),
-    ).resolves.toBe('fallback')
-    await expect(deliverShareFile(file, 'Signal', { share: async () => undefined, canShare: () => true })).resolves.toBe(
-      'shared',
-    )
-    await expect(
-      deliverShareFile(file, 'Signal', {
-        canShare: () => true,
-        share: async () => {
-          throw new DOMException('cancel', 'AbortError')
-        },
-      }),
-    ).resolves.toBe('aborted')
-    await expect(
-      deliverShareFile(file, 'Signal', {
-        canShare: () => true,
-        share: async () => {
-          throw new DOMException('lost', 'NotAllowedError')
-        },
-      }),
-    ).resolves.toBe('fallback')
+  it('在当前调用栈中检查并传递原 File', async () => {
+    const share = vi.fn(async () => undefined)
+    const canShare = vi.fn(() => true)
+    const pending = deliverShareFile(file, { canShare, share })
+    expect(canShare).toHaveBeenCalledWith({ files: [file] })
+    expect(share).toHaveBeenCalledWith({ files: [file] })
+    expect(share.mock.calls).toHaveLength(1)
+    await expect(pending).resolves.toBe('shared')
   })
-})
 
-describe('分享按钮只有一个', () => {
-  it('组件里没有第二颗按钮，也不截整页', () => {
-    const src = readFileSync(fileURLToPath(new URL('../src/share/ShareButton.tsx', import.meta.url)), 'utf8')
-    const deliver = readFileSync(fileURLToPath(new URL('../src/share/deliver.ts', import.meta.url)), 'utf8')
-    const dictionary = readFileSync(fileURLToPath(new URL('../src/i18n/dictionaries.ts', import.meta.url)), 'utf8')
-    expect(src.match(/<button/g)).toHaveLength(1)
-    expect(src).not.toContain('html2canvas')
-    expect(src).not.toContain('分享到')
-    expect(src).toContain('deliverShareFile')
-    expect(src).toContain('useRef')
-    expect(deliver).toContain('canShare')
-    expect(deliver).toContain('AbortError')
-    expect(dictionary).toContain('生成中')
+  it('完整区分取消、不支持文件和调用失败', async () => {
+    const share = vi.fn(async () => undefined)
+    await expect(deliverShareFile(file, {})).resolves.toBe('unsupported')
+    await expect(deliverShareFile(file, { share })).resolves.toBe('unsupported')
+    await expect(deliverShareFile(file, { share, canShare: () => false })).resolves.toBe('unsupported')
+    expect(share).not.toHaveBeenCalled()
+    await expect(deliverShareFile(file, {
+      canShare: () => true,
+      share: async () => { throw new DOMException('cancel', 'AbortError') },
+    })).resolves.toBe('aborted')
+    await expect(deliverShareFile(file, {
+      canShare: () => true,
+      share: async () => { throw new DOMException('blocked', 'NotAllowedError') },
+    })).resolves.toBe('failed')
+    await expect(deliverShareFile(file, {
+      canShare: () => { throw new DOMException('blocked', 'NotAllowedError') },
+      share,
+    })).resolves.toBe('failed')
+  })
+
+  it('三个网页分享入口只编码文字与页面链接', () => {
+    const url = 'https://slowmoonship.github.io/signal/metrics/price/?a=1&b=2'
+    const text = 'Signal · 价格 +&'
+    const links = platformShareLinks(url, text)
+    for (const [href, route] of [[links.x, 'https://twitter.com/intent/tweet'], [links.telegram, 'https://t.me/share/url']]) {
+      if (!href || !route) throw new Error('missing fixture')
+      const link = new URL(href)
+      expect(link.origin + link.pathname).toBe(route)
+      expect([...link.searchParams.entries()]).toEqual([['url', url], ['text', text]])
+    }
+    const whatsapp = new URL(links.whatsapp)
+    expect(whatsapp.origin + whatsapp.pathname).toBe('https://wa.me/')
+    expect([...whatsapp.searchParams.entries()]).toEqual([['text', `${text}\n${url}`]])
   })
 })
 

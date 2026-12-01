@@ -1,0 +1,184 @@
+.dialog {
+  --gap-top: max(8px, env(safe-area-inset-top));
+  --gap-bottom: max(8px, env(safe-area-inset-bottom));
+  --gap-left: max(8px, env(safe-area-inset-left));
+  --gap-right: max(8px, env(safe-area-inset-right));
+  position: fixed;
+  inset: var(--gap-top) var(--gap-right) var(--gap-bottom) var(--gap-left);
+  margin: auto;
+  inline-size: min(58rem, calc(100% - var(--gap-left) - var(--gap-right)));
+  max-inline-size: none;
+  max-block-size: calc(100vh - var(--gap-top) - var(--gap-bottom));
+  max-block-size: calc(100dvh - var(--gap-top) - var(--gap-bottom));
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.dialog[data-zoomed="true"] {
+  inline-size: min(76rem, calc(100% - var(--gap-left) - var(--gap-right)));
+}
+
+.dialog::backdrop {
+  background: var(--share-preview-overlay);
+  backdrop-filter: blur(4px);
+}
+
+.panel {
+  padding: 0 clamp(8px, 2vw, 18px) clamp(10px, 2vw, 18px);
+}
+
+.header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: 46px;
+  background: var(--surface);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.close {
+  display: grid;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  place-items: center;
+  cursor: pointer;
+  color: var(--ink-muted);
+}
+
+.imageViewport {
+  overflow: auto;
+}
+
+.poster {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  cursor: zoom-in;
+}
+
+.dialog[data-zoomed="true"] .poster {
+  inline-size: max(100%, 52rem);
+  cursor: zoom-out;
+}
+
+.poster img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.zoomControl {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-block-size: 36px;
+  margin-inline-start: auto;
+  padding-inline: 3px;
+  cursor: pointer;
+}
+
+.zoomControl:hover {
+  text-decoration: underline;
+}
+
+.zoomControl svg {
+  inline-size: 14px;
+  block-size: 14px;
+}
+
+.placeholder {
+  display: grid;
+  aspect-ratio: 16 / 9;
+  place-items: center;
+  background: var(--surface-sunken);
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  margin-block: 2px;
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.textButton {
+  min-block-size: 36px;
+  padding-inline: 3px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  border-block-start: 1px solid var(--rule);
+  padding-block: 4px;
+}
+
+.action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-block-size: 52px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.action small {
+  display: block;
+  margin-block-start: 2px;
+  color: var(--ink-muted);
+  font-size: 11px;
+}
+
+.action:hover:not(:disabled):not([aria-disabled="true"]),
+.close:hover {
+  background: var(--surface-sunken);
+  color: var(--ink);
+}
+
+.action:disabled,
+.action[aria-disabled="true"],
+.textButton[aria-disabled="true"] {
+  color: var(--ink-muted);
+  opacity: 0.55;
+  cursor: default;
+}
+
+.panel :is(button, a, input):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+.message,
+.linkField {
+  margin-block-start: 6px;
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.linkField {
+  display: block;
+  inline-size: 100%;
+  border: 1px solid var(--rule-strong);
+  padding: 8px;
+}
