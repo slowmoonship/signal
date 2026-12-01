@@ -6,7 +6,7 @@
     "noteZh": "这是表内日期的最小和最大，不是发布日。各字段自己的最后观测在 quality.json。"
   },
   "generatedAt": "2026-12-01T23:03:36.899Z",
-  "publishedAt": null,
+  "publishedAt": "2026-12-01T23:09:33Z",
   "history": "incremental",
   "inputBatch": "770183fe105c6af25a6e0127a0d8a893d4c3537bf74bf5f51169557e16c8b1a7",
   "upstreamStale": false,
@@ -15,5 +15,7 @@
   "notesZh": [
     "本表不读其他开放数据表。上游快照失败时，这张表保持上一份文件，不标成已更新。",
     "推荐费率和矿池集中度不在列里，也不通过其他字段输出数值。"
-  ]
+  ],
+  "baselinePublishedAt": "2026-11-30T09:32:10Z",
+  "publicationEvidence": "https://github.com/slowmoonship/signal/actions/runs/46765811352/job/143070219993"
 }
