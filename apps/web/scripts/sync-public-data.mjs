@@ -16,7 +16,7 @@
  */
 
 import { spawnSync } from 'node:child_process'
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -68,6 +68,10 @@ if (!existsSync(catalog)) {
 rmSync(datasetTarget, { recursive: true, force: true })
 mkdirSync(datasetTarget, { recursive: true })
 cpSync(datasets, datasetTarget, { recursive: true, filter: (path) => !/\.(prev|staging|tmp)$/.test(path) })
+// The product version belongs to the website mirror. Keep the data catalog's own version intact.
+const { version: productVersion } = JSON.parse(readFileSync(join(here, '../package.json'), 'utf8'))
+const catalogBody = JSON.parse(readFileSync(catalog, 'utf8'))
+writeFileSync(join(datasetTarget, 'catalog.json'), JSON.stringify({ ...catalogBody, productVersion }, null, 2) + '\n')
 console.log('已同步开放数据 → apps/web/public/datasets/')
 
 

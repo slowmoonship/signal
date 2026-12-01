@@ -21,6 +21,7 @@ import { SiteFooter } from '@/components/SiteFooter'
 import { getDictionary } from '@/i18n/dictionaries'
 import { BASE_PATH } from '@/lib/base-path'
 import { fontVariables } from '@/lib/fonts'
+import { PRODUCT_VERSION } from '@/lib/product-version'
 import { siteUrl } from '@/lib/site-url'
 
 import './globals.css'
@@ -34,6 +35,7 @@ export function generateMetadata(): Metadata {
   return {
     title: `${t.siteTitle} — ${description}`,
     description,
+    other: { 'signal:product-version': PRODUCT_VERSION },
     ...(base ? { metadataBase: base } : {}),
     // 只有一种语言，不需要 hreflang 互指（ADR-021）。
     // 规范地址指向 `/signal/`：`/zh` 是同一页面的历史别名，它自己也这么声明。

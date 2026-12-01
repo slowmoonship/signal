@@ -32,6 +32,7 @@
 :root {
   color-scheme: light dark;
 
+  --share-preview-overlay: rgb(9 9 11 / 52%);
   --surface: #ffffff;
   --surface-sunken: #fafafa; /* 凹陷面：比纯白略低一档，不引入第二个色相 */
   --ink: #18181b;
@@ -153,6 +154,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
+    --share-preview-overlay: rgb(0 0 0 / 72%);
     --surface: #09090b;
     --surface-sunken: #18181b;
     --ink: #e4e4e7;
@@ -394,4 +396,15 @@ kbd {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+html.share-preview-open {
+  overflow: hidden;
+}
+
+/* A fixed body also locks the page in iOS Safari. */
+html.share-preview-open body {
+  position: fixed;
+  inset-inline: 0;
+  top: var(--share-scroll-top, 0px);
 }

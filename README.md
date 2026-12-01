@@ -1,13 +1,22 @@
 # Signal
 
-面向公众的加密资产市场与链上指标目录。阶段一只做 BTC，架构预留 ETH / SOL。
+Signal 是 SlowMoonShip 面向公众的比特币市场与链上数据研究平台。
 **界面为中文单语言**（底层文案保留 en/zh 双语），日更抓取，明暗主题，视觉参考 leerob.com。
 
 线上站点：<https://slowmoonship.github.io/signal/>（GitHub Pages 静态站，每日自动更新）。
 
 ## 状态
 
-**开放数据发布 V0.2.8**（<https://slowmoonship.github.io/signal/>）。
+**正式产品版本 V1.0.0**。主体开发完成，进入稳定维护阶段。
+
+- **Bitcoin Market** 提供比特币市场三态、场景分析、45 项指标、历史曲线与原创定投等待期。
+- **Signal Open Data** 提供七张 BTC 业务表的 CSV、Parquet、不可变基线与每日增量。
+- **Data Governance** 提供字段级血缘、数据质量、许可、校验值与历史修订。
+- **Research Toolkit** 提供五本 Jupyter Notebook、DuckDB SQL 和 Python 下载与重建工具。
+
+首页和指标详情可先预览 1920×1080 海报，再放大、换背景、保存、复制或分享。
+产品版本由站点和数据目录展示。数据集版本、Schema、规则和增量协议沿用各自的标识。
+[版本记录](CHANGELOG.md) · [数据集](https://slowmoonship.github.io/signal/datasets/) · [数据治理](https://slowmoonship.github.io/signal/datasets/governance/) · [研究工具包](https://slowmoonship.github.io/signal/datasets/research/)
 GitHub Actions 每天 04:37 UTC（北京时间 12:37）自动采集、计算、校验、导出并部署。
 发布物是注册表里的全部指标快照，历史写在 `public/data/*.json` 里，不靠 runner 上的临时数据库。
 披露类指标按披露频率更新，不要求每个自然日都有新观测。
