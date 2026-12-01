@@ -3,6 +3,8 @@
  * 定投不是视觉中心，所以它只占面板和页脚之间的一行。
  */
 
+import { QUOTE_LICENSE, QUOTE_LICENSE_URL } from '@/quotes/provider.js'
+
 import { face, fitSize, wrap, type SharePainter } from './canvas.js'
 import { paintBackdrop, paintFooter } from './draw-frame.js'
 import { POSTER_GAP, POSTER_MARGIN, POSTER_PANEL_H, POSTER_PANELS_Y, POSTER_RADIUS } from './layout.js'
@@ -32,7 +34,7 @@ export function drawHomePoster(
   drawHero(painter, card, family)
   painter.setFill(POSTER_MUTED)
   painter.setFont(face(400, 24, family))
-  const sentence = wrap(painter, card.sentence, SHARE_WIDTH - POSTER_MARGIN * 2, 2)
+  const sentence = wrap(painter, `日频市场分析 · ${card.sentence}`, SHARE_WIDTH - POSTER_MARGIN * 2, 2)
   sentence.forEach((line, index) => painter.fillText(line, POSTER_MARGIN, 252 + index * 30))
 
   const panelW = (SHARE_WIDTH - POSTER_MARGIN * 2 - POSTER_GAP) / 2
@@ -46,9 +48,12 @@ export function drawHomePoster(
     painter,
     family,
     generatedAt,
-    [card.priceAsOf, card.strategyAsOf ? `Strategy 披露 ${card.strategyAsOf}` : '', `来源 ${card.sources.join('、')}`].filter(
-      (part) => part.length > 0,
-    ),
+    [
+      card.priceAsOf,
+      card.strategyAsOf ? `Strategy 披露 ${card.strategyAsOf}` : '',
+      card.quote ? `分钟参考价 ${card.quote.source} · ${QUOTE_LICENSE} · ${QUOTE_LICENSE_URL}` : '',
+      `研究来源 ${card.sources.join('、')}`,
+    ].filter(Boolean),
     background?.image ? background.credit : null,
   )
   painter.setFill(POSTER_MUTED)
@@ -76,11 +81,19 @@ function drawHero(painter: SharePainter, card: HomeShareCard, family: string): v
   const priceMax = rightX - rightW - 36 - priceX
   painter.setFill(POSTER_FAINT)
   painter.setFont(face(400, 18, family))
-  painter.fillText(card.price.name, priceX, 116)
-  const priceSize = fitSize(painter, card.price.value, Math.max(180, priceMax), 76, 40, 700, family)
+  const label = card.quote?.label ?? card.price.name
+  const price = card.quote?.price ?? card.price.value
+  painter.fillText(label, priceX, 116)
+  const priceSize = fitSize(painter, price, Math.max(180, priceMax), 76, 40, 700, family)
   painter.setFill(POSTER_INK)
   painter.setFont(face(700, priceSize, family))
-  painter.fillText(card.price.value, priceX, 142)
+  painter.fillText(price, priceX, 142)
+  if (card.quote) {
+    painter.setFill(POSTER_MUTED)
+    const note = `报价 ${card.quote.time} · 24小时 ${card.quote.change}（Signal 计算）`
+    painter.setFont(face(400, fitSize(painter, note, priceMax, 20, 14, 400, family), family))
+    painter.fillText(note, priceX, 222)
+  }
 
   drawSideStat(painter, card.drawdown, rightX, 112, rightW, family)
   drawSideStat(painter, card.change90, rightX, 196, rightW, family)

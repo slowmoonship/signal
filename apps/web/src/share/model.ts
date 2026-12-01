@@ -18,6 +18,7 @@ import {
   MISSING,
   registry,
   SITE_LOCALE,
+  SPARKLINE_PRICE_METRIC_ID,
   timeAxisTicks,
   type DetailChart,
   type FormatSpec,
@@ -58,8 +59,9 @@ export function buildMetricShareCard(id: string): MetricShareCard | null {
 
   return {
     kind: 'metric',
+    ...(id === SPARKLINE_PRICE_METRIC_ID ? { dailyPriceDay: latest ? formatUtcDay(latest.ts) : null } : {}),
     filename,
-    shareText: `${t.siteTitle} · ${def.name[locale]} ${value}`,
+    shareText: `${t.siteTitle} · ${id === SPARKLINE_PRICE_METRIC_ID ? t.sharePrice : def.name[locale]} ${value}`,
     title: t.siteTitle,
     category: t.categories[def.category],
     name: def.name[locale],

@@ -5,6 +5,8 @@
  * 就另起一笔，不把缺口连成一条直线。
  */
 
+import { QUOTE_LICENSE, QUOTE_LICENSE_URL } from '@/quotes/provider.js'
+
 import type { ShareBackdrop } from './backgrounds.js'
 import { face, fitSize, wrap, type SharePainter } from './canvas.js'
 import { paintBackdrop, paintFooter } from './draw-frame.js'
@@ -44,25 +46,38 @@ export function drawMetricPoster(
   const textW = 640
   painter.setFill(POSTER_INK)
   painter.setFont(face(700, 48, family))
-  const nameLines = wrap(painter, card.name, textW, 2)
+  const isPrice = card.dailyPriceDay !== undefined
+  const name = card.quote?.label ?? (isPrice ? 'BTC/USD 日均参考价' : card.name)
+  const nameLines = wrap(painter, name, textW, 2)
   nameLines.forEach((line, index) => painter.fillText(line, POSTER_MARGIN, 120 + index * 58))
   const valueY = 120 + nameLines.length * 58 + 8
-  const valueSize = fitSize(painter, card.value, textW, 72, 36, 700, family)
+  const value = card.quote?.price ?? card.value
+  const valueSize = fitSize(painter, value, textW, 72, 36, 700, family)
   painter.setFont(face(700, valueSize, family))
-  painter.fillText(card.value, POSTER_MARGIN, valueY)
+  painter.fillText(value, POSTER_MARGIN, valueY)
+
+  const valueBottom = valueY + valueSize
+  const statusTop = valueBottom + (card.quote ? 120 : 28)
+  if (card.quote) {
+    painter.setFill(POSTER_MUTED)
+    painter.setFont(face(400, 22, family))
+    painter.fillText(`报价 ${card.quote.time}`, POSTER_MARGIN, valueBottom + 14)
+    painter.fillText(`24小时 ${card.quote.change}（Signal 计算）`, POSTER_MARGIN, valueBottom + 44)
+    painter.fillText(`日均参考价 ${card.value} · ${card.dailyPriceDay ?? '—'} UTC`, POSTER_MARGIN, valueBottom + 74)
+  }
 
   painter.setFill(POSTER_FAINT)
   painter.setFont(face(400, 16, family))
-  painter.fillText(card.statusLabel, POSTER_MARGIN, valueY + valueSize + 28)
+  painter.fillText(isPrice ? '日频判定' : card.statusLabel, POSTER_MARGIN, statusTop)
   painter.setFill(POSTER_INK)
   painter.setFont(face(700, 32, family))
-  painter.fillText(card.status, POSTER_MARGIN, valueY + valueSize + 50)
+  painter.fillText(card.status, POSTER_MARGIN, statusTop + 22)
 
   if (card.basis) {
     painter.setFill(POSTER_MUTED)
     painter.setFont(face(400, 22, family))
     const basis = wrap(painter, card.basis, textW, 4)
-    basis.forEach((line, index) => painter.fillText(line, POSTER_MARGIN, valueY + valueSize + 108 + index * 32))
+    basis.forEach((line, index) => painter.fillText(line, POSTER_MARGIN, statusTop + 80 + index * 32))
   }
 
   drawChart(painter, card, family)
@@ -70,7 +85,11 @@ export function drawMetricPoster(
     painter,
     family,
     generatedAt,
-    [card.rangeLabel, `来源 ${card.sources.join('、')}`],
+    [
+      card.rangeLabel,
+      `来源 ${card.sources.join('、')}`,
+      card.quote ? `分钟参考价 ${card.quote.source} · ${QUOTE_LICENSE} · ${QUOTE_LICENSE_URL}` : '',
+    ].filter(Boolean),
     background?.image ? background.credit : null,
   )
 }

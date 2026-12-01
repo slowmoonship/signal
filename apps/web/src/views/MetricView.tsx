@@ -25,6 +25,7 @@ import {
   readingAsStatus,
   registry,
   SITE_LOCALE,
+  SPARKLINE_PRICE_METRIC_ID,
   STATUS_SPEC_BY_METRIC,
   statusBasis,
   type SeriesPoint,
@@ -46,7 +47,8 @@ import { StrategyNote } from '@/components/StrategyNote'
 import { loadMetric } from '@/data/load'
 import { siteRead } from '@/data/read'
 import { getDictionary } from '@/i18n/dictionaries'
-import { formatUtcDateTime } from '@/lib/format-time'
+import { formatUtcDateTime, formatUtcDay } from '@/lib/format-time'
+import { LivePrice, type PricePoint } from '@/quotes/LivePrice'
 import { ShareButton } from '@/share/ShareButton'
 import { buildMetricShareCard } from '@/share/model'
 
@@ -89,6 +91,7 @@ export function MetricView({ id }: { readonly id: string }) {
           reading.basisKind,
         )
       : null
+  const isPrice = def.id === SPARKLINE_PRICE_METRIC_ID
   const share = buildMetricShareCard(def.id)
 
   return (
@@ -109,11 +112,15 @@ export function MetricView({ id }: { readonly id: string }) {
         {pill && basis ? (
           <p className="mt-3 flex items-center gap-3">
             <StatusPill status={pill} locale={locale} />
-            <span className="font-mono text-xs text-ink-subtle">{basis}</span>
+            <span className="font-mono text-xs text-ink-subtle">{isPrice ? '日频判定 · ' : ''}{basis}</span>
           </p>
         ) : null}
 
-        <p className="mt-6 font-mono text-2xl tabular-nums break-words sm:text-3xl">
+        {isPrice ? (
+          <LivePrice cost={estimateParent('btc-realized-price', Number.MIN_VALUE)} holdings={estimateParent('strategy-btc-holdings')} />
+        ) : null}
+        {isPrice ? <p className="mt-5 text-xs text-ink-muted">Coin Metrics 日均参考价</p> : null}
+        <p className={`${isPrice ? 'mt-1' : 'mt-6'} font-mono text-2xl tabular-nums break-words sm:text-3xl`}>
           {value ?? MISSING}
           {windowDays !== null ? (
             <span className="ml-4 align-middle font-mono text-sm text-ink-subtle">
@@ -124,7 +131,7 @@ export function MetricView({ id }: { readonly id: string }) {
         </p>
         {latest ? (
           <p className="mt-1 font-mono text-xs text-ink-subtle">
-            {formatUtcDateTime(new Date(latest.ts * 1000).toISOString())} UTC
+            {isPrice ? formatUtcDay(latest.ts) : formatUtcDateTime(new Date(latest.ts * 1000).toISOString())} UTC
           </p>
         ) : null}
       </header>
@@ -239,4 +246,14 @@ function detailOverlay(
     series[parent] = loaded.value.points
   }
   return buildDetailChart(metricId, series, locale)
+}
+
+function estimateParent(id: string, minimum = 0): PricePoint | null {
+  const loaded = loadMetric(id)
+  if (!loaded.ok) return null
+  const { points, model } = loaded.value
+  const point = latestKnown(points.filter(({ value }) => value !== null && Number.isFinite(value) && value >= minimum))
+  if (!point || point.value === null) return null
+  const filedOn = model?.kind === 'disclosure' && model.holdings === point.value ? model.filedOn : undefined
+  return { value: point.value, ts: point.ts, filedOn }
 }

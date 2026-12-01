@@ -23,10 +23,12 @@ export function SharePreview({
   card,
   trigger,
   onDismiss,
+  onOpened,
 }: {
   readonly card: ShareCard
   readonly trigger: RefObject<HTMLButtonElement | null>
   readonly onDismiss: () => void
+  readonly onOpened: (open: boolean) => void
 }) {
   const title = useId()
   const dialog = useRef<HTMLDialogElement>(null)
@@ -38,6 +40,7 @@ export function SharePreview({
   const [snapshot] = useState(() => ({ card, generatedAt: new Date().toISOString(), url: pageShareUrl() }))
   const [poster, setPoster] = useState<PreparedPoster | null>(null)
   const [busy, setBusy] = useState(true)
+  const [firstGenerationFinished, setFirstGenerationFinished] = useState(false)
   const [generationFailed, setGenerationFailed] = useState(false)
   const [zoomed, setZoomed] = useState(false)
   const [message, setMessage] = useState('')
@@ -64,27 +67,34 @@ export function SharePreview({
       if (!abort.signal.aborted) {
         request.current = null
         setBusy(false)
+        setFirstGenerationFinished(true)
       }
     }
   }, [snapshot])
 
   useEffect(() => {
-    const element = dialog.current
-    if (!element) return
-    const opener = trigger.current
-    const { scrollX, scrollY } = window
-    const body = document.body
-    const previousTop = body.style.getPropertyValue('--share-scroll-top')
-    element.showModal()
-    body.style.setProperty('--share-scroll-top', `-${scrollY}px`)
-    document.documentElement.classList.add('share-preview-open')
-    closeButton.current?.focus({ preventScroll: true })
     void generate()
     return () => {
       request.current?.abort()
       request.current = null
       if (previewUrl.current) URL.revokeObjectURL(previewUrl.current)
       previewUrl.current = null
+    }
+  }, [generate])
+
+  useEffect(() => {
+    const element = dialog.current
+    if (!firstGenerationFinished || !element) return
+    const opener = trigger.current
+    const { scrollX, scrollY } = window
+    const body = document.body
+    const previousTop = body.style.getPropertyValue('--share-scroll-top')
+    element.showModal()
+    onOpened(true)
+    body.style.setProperty('--share-scroll-top', `-${scrollY}px`)
+    document.documentElement.classList.add('share-preview-open')
+    closeButton.current?.focus({ preventScroll: true })
+    return () => {
       element.close()
       document.documentElement.classList.remove('share-preview-open')
       if (previousTop) body.style.setProperty('--share-scroll-top', previousTop)
@@ -94,7 +104,7 @@ export function SharePreview({
         opener.focus({ preventScroll: true })
       }
     }
-  }, [generate, trigger])
+  }, [firstGenerationFinished, onOpened, trigger])
 
   const ready = !busy && poster !== null
   const links = platformShareLinks(snapshot.url, snapshot.card.shareText)
