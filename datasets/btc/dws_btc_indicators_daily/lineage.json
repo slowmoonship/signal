@@ -15,7 +15,5 @@
   "notesZh": [
     "本表不读 dwd_btc_daily 的文件，只读 public/data。日频表导出失败时，本表不会因此被标成失败或已更新。",
     "任一父序列标记为 stale 时，质量报告的 stale 为 true，已有日期保留。"
-  ],
-  "baselinePublishedAt": "2026-11-30T09:32:10Z",
-  "publicationEvidence": "https://github.com/slowmoonship/signal/actions/runs/46589058525/job/142445991542"
+  ]
 }

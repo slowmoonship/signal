@@ -5,7 +5,7 @@
   "fields": [
     {
       "name": "record_id",
-      "observations": 2335,
+      "observations": 2336,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2020-07-14",
@@ -19,7 +19,7 @@
     },
     {
       "name": "lookback_days",
-      "observations": 2335,
+      "observations": 2336,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2020-07-14",
@@ -33,7 +33,7 @@
     },
     {
       "name": "daily_investment_usd",
-      "observations": 2335,
+      "observations": 2336,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2020-07-14",
@@ -47,7 +47,7 @@
     },
     {
       "name": "target_return_pct",
-      "observations": 2335,
+      "observations": 2336,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2020-07-14",
@@ -61,7 +61,7 @@
     },
     {
       "name": "total_cohorts",
-      "observations": 2335,
+      "observations": 2336,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2020-07-14",
@@ -75,7 +75,7 @@
     },
     {
       "name": "completed_cohorts",
-      "observations": 2335,
+      "observations": 2336,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2020-07-14",
@@ -89,7 +89,7 @@
     },
     {
       "name": "censored_cohorts",
-      "observations": 2335,
+      "observations": 2336,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2020-07-14",
@@ -103,9 +103,9 @@
     },
     {
       "name": "invalid_cohorts",
-      "observations": 2335,
+      "observations": 2336,
       "nulls": 0,
-      "zeros": 2335,
+      "zeros": 2336,
       "firstDt": "2020-07-14",
       "lastDt": "2026-11-30",
       "coverageDays": 0,
@@ -117,7 +117,7 @@
     },
     {
       "name": "completed_ratio",
-      "observations": 2335,
+      "observations": 2336,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2020-07-14",
@@ -131,7 +131,7 @@
     },
     {
       "name": "max_wait_days",
-      "observations": 2335,
+      "observations": 2336,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2020-07-14",
@@ -145,7 +145,7 @@
     },
     {
       "name": "min_wait_days",
-      "observations": 2335,
+      "observations": 2336,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2020-07-14",
@@ -159,7 +159,7 @@
     },
     {
       "name": "mean_wait_days",
-      "observations": 2335,
+      "observations": 2336,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2020-07-14",
@@ -173,7 +173,7 @@
     },
     {
       "name": "median_wait_days",
-      "observations": 2335,
+      "observations": 2336,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2020-07-14",
@@ -187,7 +187,7 @@
     },
     {
       "name": "p25_wait_days",
-      "observations": 2335,
+      "observations": 2336,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2020-07-14",
@@ -201,7 +201,7 @@
     },
     {
       "name": "p75_wait_days",
-      "observations": 2335,
+      "observations": 2336,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2020-07-14",
@@ -215,7 +215,7 @@
     },
     {
       "name": "p90_wait_days",
-      "observations": 2335,
+      "observations": 2336,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2020-07-14",
@@ -229,7 +229,7 @@
     },
     {
       "name": "p95_wait_days",
-      "observations": 2335,
+      "observations": 2336,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2020-07-14",
@@ -243,7 +243,7 @@
     },
     {
       "name": "worst_start_date",
-      "observations": 2335,
+      "observations": 2336,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2020-07-14",
@@ -257,7 +257,7 @@
     },
     {
       "name": "worst_passage_date",
-      "observations": 2335,
+      "observations": 2336,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2020-07-14",
@@ -271,7 +271,7 @@
     },
     {
       "name": "formula_version",
-      "observations": 2335,
+      "observations": 2336,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2020-07-14",
@@ -285,7 +285,7 @@
     },
     {
       "name": "quality_status",
-      "observations": 2335,
+      "observations": 2336,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2020-07-14",
@@ -299,7 +299,7 @@
     },
     {
       "name": "calculation_mode",
-      "observations": 2335,
+      "observations": 2336,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2020-07-14",
@@ -313,7 +313,7 @@
     },
     {
       "name": "reference_at",
-      "observations": 2335,
+      "observations": 2336,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2020-07-14",
@@ -327,7 +327,7 @@
     },
     {
       "name": "calculated_at",
-      "observations": 2335,
+      "observations": 2336,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2020-07-14",
@@ -341,7 +341,7 @@
     },
     {
       "name": "available_at",
-      "observations": 4,
+      "observations": 5,
       "nulls": 2331,
       "zeros": 0,
       "firstDt": "2026-11-29",
@@ -356,7 +356,7 @@
     {
       "name": "published_at",
       "observations": 0,
-      "nulls": 2335,
+      "nulls": 2336,
       "zeros": 0,
       "firstDt": null,
       "lastDt": null,
@@ -369,7 +369,7 @@
     },
     {
       "name": "input_batch",
-      "observations": 2335,
+      "observations": 2336,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2020-07-14",
@@ -383,7 +383,7 @@
     },
     {
       "name": "production_run_id",
-      "observations": 4,
+      "observations": 5,
       "nulls": 2331,
       "zeros": 0,
       "firstDt": "2026-11-29",
@@ -397,7 +397,7 @@
     },
     {
       "name": "revision",
-      "observations": 2335,
+      "observations": 2336,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2020-07-14",
@@ -414,10 +414,10 @@
     {
       "field": "invalid_cohorts",
       "kind": "real-zero",
-      "noteZh": "invalid_cohorts 有 2335 个真实零值。零是观测结果，不是缺失。"
+      "noteZh": "invalid_cohorts 有 2336 个真实零值。零是观测结果，不是缺失。"
     }
   ],
   "issues": [
-    "invalid_cohorts 有 2335 个真实零值。零是观测结果，不是缺失。"
+    "invalid_cohorts 有 2336 个真实零值。零是观测结果，不是缺失。"
   ]
 }
