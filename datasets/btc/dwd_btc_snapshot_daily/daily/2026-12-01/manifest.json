@@ -1,0 +1,27 @@
+{
+  "dataset": "dwd_btc_snapshot_daily",
+  "protocol": "signal-opendata-delta-v1",
+  "batchId": "2026-12-01.r1",
+  "releaseDate": "2026-12-01",
+  "generatedAt": "2026-12-01T06:17:58.661Z",
+  "publishedAt": "2026-12-01T06:25:09Z",
+  "revision": 1,
+  "isBackfilled": false,
+  "op": "upsert-full-row",
+  "primaryKey": [
+    "dt"
+  ],
+  "inputBatchId": "6a8f9ca3b57ce5773574916ce8b1b5589a4fa44256a7671d38af5bb6a4ccfe53",
+  "changes": {
+    "start": "2026-12-01",
+    "end": "2026-12-01",
+    "inserts": 1,
+    "updates": 0
+  },
+  "upserts": 1,
+  "deletes": 0,
+  "sha256": "2e54278984a56550a7574e27abb6e41242f8aad1f24097ffc62b84fbdb2a055e",
+  "parquetSha256": "c4a2b07581754f7f3d41a293ba9c9426d6156774490b6ecefb91847ee416a6b7",
+  "parquetBytes": 1658,
+  "publicationEvidence": "https://github.com/slowmoonship/signal/actions/runs/46589058525/job/142445991542"
+}

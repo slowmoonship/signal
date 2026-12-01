@@ -2,11 +2,11 @@
   "dataset": "ads_btc_market_analysis_daily",
   "dataCutoff": {
     "start": "2010-07-18",
-    "end": "2026-11-29",
+    "end": "2026-11-30",
     "noteZh": "这是表内日期的最小和最大，不是发布日。各字段自己的最后观测在 quality.json。"
   },
-  "generatedAt": "2026-11-30T23:30:52.641Z",
-  "publishedAt": "2026-11-30T23:36:18Z",
+  "generatedAt": "2026-12-01T06:19:50.360Z",
+  "publishedAt": "2026-12-01T06:25:09Z",
   "history": "incremental",
   "inputBatch": "544f89b36ac2a5fcf5585d02f6ed10c4efd1e6751728c6eda6e4a042d903a7fc",
   "upstreamStale": false,
@@ -16,5 +16,5 @@
     "读取 public/data 快照，先审计特征父指标许可，再按日截断并调用 computeAllFeatures、classifyRegime 和 readMarketScenario。"
   ],
   "baselinePublishedAt": "2026-11-30T14:20:41Z",
-  "publicationEvidence": "https://github.com/slowmoonship/signal/actions/runs/46536674684/job/142269048179"
+  "publicationEvidence": "https://github.com/slowmoonship/signal/actions/runs/46589058525/job/142445991542"
 }
