@@ -15,7 +15,5 @@
   "notesZh": [
     "下游表不读这张表的文件。本表导出失败时，其他表不会被标成已更新。",
     "某份来源快照是 stale 时，对应字段保留上一份有效值，质量报告标待更新。"
-  ],
-  "baselinePublishedAt": "2026-11-30T09:32:10Z",
-  "publicationEvidence": "https://github.com/slowmoonship/signal/actions/runs/46589058525/job/142445991542"
+  ]
 }

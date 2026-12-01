@@ -68,7 +68,7 @@
       },
       "quality": {
         "path": "quality.json",
-        "sha256": "66ee15d3bd3871c60842f103132a58a18a27f28973ff5e7b20f3c30582be27e2",
+        "sha256": "db90b337d8398e4f404fd06c57f0ea09abfa7a20660c6d4e52d2b51935a3e619",
         "bytes": 35294
       },
       "license": {
@@ -76,8 +76,7 @@
         "sha256": "ba68fac926f8c9d2e63f6d1076729971a51e625e172c3ed799e3e78e7b3774b6",
         "bytes": 404
       }
-    },
-    "publicationEvidence": "https://github.com/slowmoonship/signal/actions/runs/46589058525/job/142445991542"
+    }
   },
   "deltas": [
     {

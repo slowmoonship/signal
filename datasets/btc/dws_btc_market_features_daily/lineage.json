@@ -5,8 +5,8 @@
     "end": "2026-12-01",
     "noteZh": "这是表内日期的最小和最大，不是发布日。各字段自己的最后观测在 quality.json。"
   },
-  "generatedAt": "2026-12-01T06:18:01.705Z",
-  "publishedAt": "2026-12-01T06:25:09Z",
+  "generatedAt": "2026-12-01T23:03:39.438Z",
+  "publishedAt": null,
   "history": "incremental",
   "inputBatch": "770183fe105c6af25a6e0127a0d8a893d4c3537bf74bf5f51169557e16c8b1a7",
   "upstreamStale": false,
@@ -16,7 +16,5 @@
     "本表不读其他开放数据表的文件。父表导出失败不会改写本表，也不会把它标成已更新。",
     "fees.rate7 与 mining.pool30 的 observed_value、percentile、band、direction 都为空。不通过别的特征输出推荐费率或矿池集中度。",
     "来源快照 stale 时，质量报告 upstreamStale 为 true。失败行的分档和数值保持为空。"
-  ],
-  "baselinePublishedAt": "2026-11-30T09:32:10Z",
-  "publicationEvidence": "https://github.com/slowmoonship/signal/actions/runs/46589058525/job/142445991542"
+  ]
 }

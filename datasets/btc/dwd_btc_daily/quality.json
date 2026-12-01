@@ -16,7 +16,7 @@
     {
       "name": "price_usd",
       "sourceTime": "2026-11-30T00:00:00.000Z",
-      "ingestedAt": "2026-12-01T06:16:42.336Z",
+      "ingestedAt": "2026-12-01T23:02:25.015Z",
       "stale": false,
       "firstDt": "2010-07-18",
       "lastDt": "2026-11-30",
@@ -35,7 +35,7 @@
     {
       "name": "market_cap_usd",
       "sourceTime": "2026-11-30T00:00:00.000Z",
-      "ingestedAt": "2026-12-01T06:16:45.578Z",
+      "ingestedAt": "2026-12-01T23:02:28.786Z",
       "stale": false,
       "firstDt": "2010-07-18",
       "lastDt": "2026-11-30",
@@ -54,7 +54,7 @@
     {
       "name": "circulating_supply_btc",
       "sourceTime": "2026-11-30T00:00:00.000Z",
-      "ingestedAt": "2026-12-01T06:16:42.476Z",
+      "ingestedAt": "2026-12-01T23:02:25.266Z",
       "stale": false,
       "firstDt": "2009-01-03",
       "lastDt": "2026-11-30",
@@ -73,7 +73,7 @@
     {
       "name": "active_addresses",
       "sourceTime": "2026-11-30T00:00:00.000Z",
-      "ingestedAt": "2026-12-01T06:16:42.909Z",
+      "ingestedAt": "2026-12-01T23:02:25.772Z",
       "stale": false,
       "firstDt": "2009-01-03",
       "lastDt": "2026-11-30",
@@ -92,7 +92,7 @@
     {
       "name": "tx_count",
       "sourceTime": "2026-11-30T00:00:00.000Z",
-      "ingestedAt": "2026-12-01T06:16:43.037Z",
+      "ingestedAt": "2026-12-01T23:02:25.993Z",
       "stale": false,
       "firstDt": "2009-01-03",
       "lastDt": "2026-11-30",
@@ -111,7 +111,7 @@
     {
       "name": "block_count",
       "sourceTime": "2026-11-30T00:00:00.000Z",
-      "ingestedAt": "2026-12-01T06:16:43.151Z",
+      "ingestedAt": "2026-12-01T23:02:26.192Z",
       "stale": false,
       "firstDt": "2009-01-03",
       "lastDt": "2026-11-30",
@@ -130,7 +130,7 @@
     {
       "name": "hashrate_hs",
       "sourceTime": "2026-11-30T00:00:00.000Z",
-      "ingestedAt": "2026-12-01T06:16:45.023Z",
+      "ingestedAt": "2026-12-01T23:02:28.161Z",
       "stale": false,
       "firstDt": "2009-01-09",
       "lastDt": "2026-11-30",
@@ -149,7 +149,7 @@
     {
       "name": "issuance_btc",
       "sourceTime": "2026-11-30T00:00:00.000Z",
-      "ingestedAt": "2026-12-01T06:16:43.729Z",
+      "ingestedAt": "2026-12-01T23:02:27.202Z",
       "stale": false,
       "firstDt": "2009-01-09",
       "lastDt": "2026-11-30",
@@ -168,7 +168,7 @@
     {
       "name": "issuance_usd",
       "sourceTime": "2026-11-30T00:00:00.000Z",
-      "ingestedAt": "2026-12-01T06:16:45.390Z",
+      "ingestedAt": "2026-12-01T23:02:28.509Z",
       "stale": false,
       "firstDt": "2010-07-18",
       "lastDt": "2026-11-30",
@@ -187,7 +187,7 @@
     {
       "name": "total_fees_btc",
       "sourceTime": "2026-11-30T00:00:00.000Z",
-      "ingestedAt": "2026-12-01T06:16:43.589Z",
+      "ingestedAt": "2026-12-01T23:02:26.998Z",
       "stale": false,
       "firstDt": "2009-01-03",
       "lastDt": "2026-11-30",
@@ -206,7 +206,7 @@
     {
       "name": "exchange_inflow_btc",
       "sourceTime": "2026-11-30T00:00:00.000Z",
-      "ingestedAt": "2026-12-01T06:16:43.358Z",
+      "ingestedAt": "2026-12-01T23:02:26.620Z",
       "stale": false,
       "firstDt": "2011-04-24",
       "lastDt": "2026-11-30",
@@ -225,7 +225,7 @@
     {
       "name": "exchange_outflow_btc",
       "sourceTime": "2026-11-30T00:00:00.000Z",
-      "ingestedAt": "2026-12-01T06:16:43.358Z",
+      "ingestedAt": "2026-12-01T23:02:26.620Z",
       "stale": false,
       "firstDt": "2011-04-24",
       "lastDt": "2026-11-30",
@@ -244,7 +244,7 @@
     {
       "name": "exchange_netflow_btc",
       "sourceTime": "2026-11-30T00:00:00.000Z",
-      "ingestedAt": "2026-12-01T06:16:43.358Z",
+      "ingestedAt": "2026-12-01T23:02:26.620Z",
       "stale": false,
       "firstDt": "2011-04-24",
       "lastDt": "2026-11-30",
@@ -263,7 +263,7 @@
     {
       "name": "exchange_balance_btc",
       "sourceTime": "2026-11-30T00:00:00.000Z",
-      "ingestedAt": "2026-12-01T06:16:43.494Z",
+      "ingestedAt": "2026-12-01T23:02:26.853Z",
       "stale": false,
       "firstDt": "2011-04-24",
       "lastDt": "2026-11-30",
@@ -282,7 +282,7 @@
     {
       "name": "mvrv",
       "sourceTime": "2026-11-30T00:00:00.000Z",
-      "ingestedAt": "2026-12-01T06:16:45.700Z",
+      "ingestedAt": "2026-12-01T23:02:29.001Z",
       "stale": false,
       "firstDt": "2010-07-18",
       "lastDt": "2026-11-30",
