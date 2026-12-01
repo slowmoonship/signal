@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { linksFor, type DatasetCard, type PublishedDataset } from '@/data/open-data'
 import { getDictionary } from '@/i18n/dictionaries'
 import { formatUtcDateTime } from '@/lib/format-time'
+import { PRODUCT_VERSION } from '@/lib/product-version'
 
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`
@@ -15,6 +16,7 @@ export function DatasetsView({ catalog }: { catalog: readonly DatasetCard[] }) {
   return (
     <div>
       <h1 className="text-2xl font-semibold tracking-tight">{t.datasetsTitle}</h1>
+      <p className="mt-1 font-mono text-xs text-ink-muted">{`Signal V${PRODUCT_VERSION}`}</p>
       <p className="mt-3 max-w-2xl text-sm leading-6 text-ink-muted">{t.datasetsIntro}</p>
       <nav className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm" aria-label="数据集帮助">
         <Link href="/datasets/governance/" className="underline">数据质量与血缘</Link>

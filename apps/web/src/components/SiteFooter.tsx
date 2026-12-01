@@ -13,6 +13,7 @@
 import type { ReactNode } from 'react'
 
 import { getDictionary } from '@/i18n/dictionaries'
+import { PRODUCT_VERSION } from '@/lib/product-version'
 
 /** GitHub 主页。真实账号，不是占位地址。 */
 const GITHUB_URL = 'https://github.com/slowmoonship'
@@ -27,6 +28,7 @@ export function SiteFooter() {
       {/* flex-wrap：窄屏上品牌名与两个按钮换行，而不是把页面撑出横向滚动。 */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <span className="font-medium text-ink-muted">{t.footerBrand}</span>
+        <span className="font-mono">{`V${PRODUCT_VERSION}`}</span>
 
         <SocialLink href={GITHUB_URL} label="GitHub">
           <GitHubMark />
