@@ -114,7 +114,11 @@ type Page = {
     (event: 'pageerror', handler: (err: Error) => void): void
     (event: 'download', handler: () => void): void
   }
-  route: (url: string, handler: (route: { abort: () => Promise<void> }) => unknown) => Promise<void>
+  route: (url: string, handler: (route: {
+    abort: () => Promise<void>
+    request: () => { url: () => string }
+    fulfill: (response: { status?: number; json?: unknown; headers?: Record<string, string> }) => Promise<void>
+  }) => unknown) => Promise<void>
   waitForEvent: (event: 'download', opts?: { timeout?: number }) => Promise<Download>
   waitForTimeout: (ms: number) => Promise<void>
   waitForFunction: (expression: string, arg?: unknown, opts?: { timeout?: number }) => Promise<unknown>
@@ -872,15 +876,48 @@ describe.skipIf(!available)('真实浏览器：静态导出', () => {
     const browser = await launch()
     const dir = mkdtempSync(join(tmpdir(), 'signal-share-preview-'))
     try {
-      const page = await openHome(browser, 375)
+      const page = await browser.newPage({ viewport: { width: 375, height: 812 } })
+      let price = '61234.56'
+      let latestRequests = 0
+      await page.route('https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?*', async (route) => {
+        const end = new URL(route.request().url()).searchParams.get('end_time')
+        if (!end) latestRequests += 1
+        await route.fulfill({
+          headers: { 'Access-Control-Allow-Origin': '*' },
+          json: { data: [{
+            asset: 'btc',
+            time: end ?? new Date(Math.floor(Date.now() / 60_000) * 60_000).toISOString(),
+            ReferenceRateUSD: end ? '60000' : price,
+          }] },
+        })
+      })
+      await page.goto(`${SITE}/`)
+      await page.locator('[data-live-price="live"]').waitFor({ timeout: TIMEOUT })
+      expect(await page.locator('[data-live-price="live"]').innerText()).toContain('61,234.56')
+      expect(latestRequests).toBe(1)
+      price = '62345.67'
       await observeShare(page)
       let downloads = 0
       page.on('download', () => { downloads += 1 })
       await openPreview(page)
+      expect(latestRequests).toBe(2)
+      const texts = await page.evaluate('window.__signalPosterDraws[0].join(" ")') as string
+      expect(texts).toContain('62,345.67')
+      expect(texts).toContain('BTC/USD 实时报价')
+      expect(texts).toContain('报价 ')
+      expect(texts).toContain('日频研究 · 价格截至')
+      expect(texts).toContain('Strategy 披露')
+      expect(texts).toContain('图片生成')
+      expect(texts).toContain('creativecommons.org/licenses/by-nc/4.0/')
+      expect(await page.evaluate('document.documentElement.scrollWidth === window.innerWidth')).toBe(true)
       expect(downloads).toBe(0)
       expect(await page.evaluate('window.__signalShareCalls.length')).toBe(0)
       expect(await page.evaluate('window.__signalClipboardCalls.length')).toBe(0)
       const first = await verifyExports(page, join(dir, 'first.png'), 0)
+      price = '63456.78'
+      await page.evaluate('document.dispatchEvent(new Event("visibilitychange"))')
+      await page.waitForFunction('document.querySelector("[data-live-price]")?.textContent.includes("63,456.78")', null, { timeout: TIMEOUT })
+      expect(latestRequests).toBe(3)
       const firstUrl = await page.locator(POSTER).getAttribute('src')
       await page.locator(`${PREVIEW} button:text-is("换一张背景")`).click()
       await page.waitForFunction(
@@ -902,6 +939,27 @@ describe.skipIf(!available)('真实浏览器：静态导出', () => {
     } finally {
       await browser.close()
       rmSync(dir, { recursive: true, force: true })
+    }
+  }, TIMEOUT)
+
+  it('报价接口不可用时首页、价格详情与首页海报显示日均参考价', async () => {
+    const browser = await launch()
+    try {
+      const page = await browser.newPage({ viewport: { width: 1366, height: 768 } })
+      await page.route('https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?*', (route) => route.abort())
+      await page.goto(`${SITE}/`)
+      await page.waitForFunction('document.querySelector("[data-live-price=daily]")?.textContent.includes("行情接口暂不可用")')
+      expect(await page.locator('[data-live-price="daily"]').innerText()).toContain('日均参考价')
+      await observeShare(page)
+      await openPreview(page)
+      const text = await page.evaluate('window.__signalPosterDraws[0].join(" ")') as string
+      expect(text).toContain('BTC/USD 日均参考价')
+      expect(text).not.toContain('实时报价')
+      await page.goto(`${SITE}/metrics/price/`)
+      await page.locator('[data-live-price="daily"]').waitFor({ timeout: TIMEOUT })
+      expect(await page.locator('article header').innerText()).toContain('Coin Metrics 日均参考价')
+    } finally {
+      await browser.close()
     }
   }, TIMEOUT)
 
@@ -964,7 +1022,7 @@ describe.skipIf(!available)('真实浏览器：静态导出', () => {
     }
   }, TIMEOUT)
 
-  it('生成中允许关闭，旧任务不会重弹，失败重试后恢复可用', async () => {
+  it('PNG 完成后打开预览，生成中可取消并可从错误重试', async () => {
     const browser = await launch()
     try {
       const page = await openHome(browser)
@@ -989,9 +1047,9 @@ describe.skipIf(!available)('真实浏览器：静态导出', () => {
       `)
       await page.waitForFunction('typeof window.__signalReleasePng === "function"', null, { timeout: TIMEOUT })
       expect(await page.locator(SAVE_SHARE).count()).toBe(0)
-      expect(await page.locator(`${PREVIEW} button:text-is("更多分享")[disabled]`).count()).toBe(1)
-      expect(await page.evaluate('document.documentElement.classList.contains("share-preview-open")')).toBe(true)
-      await page.keyboard.press('Escape')
+      expect(await page.locator(PREVIEW).count()).toBe(0)
+      expect(await page.locator(OPEN_SHARE).innerText()).toBe('取消生成海报')
+      await page.evaluate(`document.querySelector('${OPEN_SHARE}').click()`)
       expect(await page.locator(PREVIEW).count()).toBe(0)
       expect(await page.evaluate('window.scrollY === window.__signalScrollBefore')).toBe(true)
       await page.evaluate('window.__signalReleasePng(); window.__signalFailPng = true')

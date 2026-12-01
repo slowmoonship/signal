@@ -29,7 +29,7 @@ import {
 import type { LoadResult } from '@/data/load.js'
 import { siteRead } from '@/data/read.js'
 import { getDictionary } from '@/i18n/dictionaries.js'
-import { formatUtcDateTime, formatUtcDay } from '@/lib/format-time.js'
+import { formatUtcDay } from '@/lib/format-time.js'
 
 import { lineageOf } from './lineage.js'
 import type { HomeShareCard, PosterPanel, PosterStat } from './types.js'
@@ -53,7 +53,6 @@ export function buildHomeShareCard(
       ? REGIME_DATA_FAULT.zh
       : chooseSentence(scenarioSentence(features), clean(regime.basis.zh), change90)
 
-  const priceSnap = snapshot(data, 'price')
   const pricePoint = knownPoint(data, 'price')
   const priceValue = pricePoint ? posterUsd(pricePoint.value, 2) : MISSING
   const price: PosterStat = {
@@ -66,14 +65,15 @@ export function buildHomeShareCard(
   const drawdown = drawdownStat(data)
   const change = changeStat(
     'price.90d',
-    '90日变化',
+    '日频 · 90日变化',
     change90,
     featureFailure(features, SHARE_POSTER_FEATURES.change90),
     '相对 90 个 UTC 日前的日均价',
   )
   const priceDay = pricePoint ? formatUtcDay(pricePoint.ts) : null
-  const panels = SHARE_POSTER_GROUPS.map((group) => panelFor(group.id, data, features, priceDay))
-  const holdings = knownPoint(data, 'strategy-btc-holdings')
+  const strategy = snapshot(data, 'strategy-btc-holdings')?.model
+  const strategyFiledOn = strategy?.kind === 'disclosure' ? strategy.filedOn ?? null : null
+  const panels = SHARE_POSTER_GROUPS.map((group) => panelFor(group.id, data, features, priceDay, strategyFiledOn))
 
   return {
     kind: 'home',
@@ -89,8 +89,8 @@ export function buildHomeShareCard(
     change90: change,
     panels,
     dca: dcaLine(data),
-    priceAsOf: priceSnap ? posterPriceAsOf(priceSnap.sourceTime) : 'BTC 数据截止 —',
-    strategyAsOf: holdings ? formatUtcDay(holdings.ts) : null,
+    priceAsOf: priceDay ? `日频研究 · 价格截至 ${priceDay} UTC` : '日频研究 · 价格截至 —',
+    strategyAsOf: strategyFiledOn,
     sources: lineageOf(SHARE_HOME_METRIC_IDS),
   }
 }
@@ -100,12 +100,13 @@ function panelFor(
   data: ReadonlyMap<string, LoadResult<Snap>>,
   features: FeatureTable,
   priceDay: string | null,
+  strategyFiledOn: string | null,
 ): PosterPanel {
   if (id === 'market') {
     return {
       id,
       title: '市场行情',
-      blurb: '价格变化与地址活跃度',
+      blurb: '日频价格变化与地址活跃度',
       columns: 3,
       items: [
         changeStat(
@@ -113,7 +114,7 @@ function panelFor(
           '7日价格变化',
           knownPoint(data, 'price-change-7d')?.value ?? null,
           null,
-          '相对 7 个 UTC 日前的日均价',
+          '日均价对比 7 个 UTC 日前',
           staleOf(data, 'price-change-7d'),
         ),
         changeStat(
@@ -121,7 +122,7 @@ function panelFor(
           '30日价格变化',
           featureNumber(features, SHARE_POSTER_FEATURES.change30),
           featureFailure(features, SHARE_POSTER_FEATURES.change30),
-          '相对 30 个 UTC 日前的日均价',
+          '日均价对比 30 个 UTC 日前',
         ),
         activityStat(data, features),
       ],
@@ -131,13 +132,13 @@ function panelFor(
     return {
       id,
       title: '估值水平',
-      blurb: '多个口径下的相对位置',
+      blurb: '日频估值参考',
       columns: 2,
       items: [
         metricStat(data, 'ahr999', 'AHR999', '相对 0.45 与 1.2 参考线', priceDay),
         metricStat(data, 'rainbow-zone', '彩虹图', 'Signal 自有彩虹分区，不是价格预测', priceDay),
         metricStat(data, 'mvrv-zscore', 'MVRV Z', '相对零线与 7 参考线', priceDay),
-        metricStat(data, 'btc-realized-price', '链上平均成本', '现价相对链上平均成本的偏离', priceDay),
+        metricStat(data, 'btc-realized-price', '链上平均成本', '由日频链上数据估算', priceDay),
       ],
     }
   }
@@ -160,7 +161,7 @@ function panelFor(
     title: 'Strategy (MSTR)',
     blurb: '公司披露的持仓与成本',
     columns: 2,
-    items: strategyItems(data),
+    items: strategyItems(data, strategyFiledOn),
   }
 }
 
@@ -177,8 +178,9 @@ function metricStat(
     return { id, name, value: MISSING, note: failureNote(reading), tone: 'plain' }
   }
   const value = formatMetric(id, point.value)
-  const basis = reading?.ok ? (reading.basis.zh ?? '') : ''
-  const note = posterNote(basis, value, fallback)
+  const basis = reading?.ok ? reading.basis.zh : ''
+  const dailyBasis = id === 'btc-realized-price' && /^(高于|低于)链上成本/.test(basis) ? `日均价${basis}` : basis
+  const note = posterNote(dailyBasis, value, fallback)
   const day = formatUtcDay(point.ts)
   const dated = priceDay && day !== priceDay ? joinSentences([note, day]) : note
   return { id, name, value, note: withStale(dated, staleOf(data, id)), tone: 'plain' }
@@ -211,7 +213,7 @@ function activityStat(data: ReadonlyMap<string, LoadResult<Snap>>, features: Fea
   }
 }
 
-function strategyItems(data: ReadonlyMap<string, LoadResult<Snap>>): PosterStat[] {
+function strategyItems(data: ReadonlyMap<string, LoadResult<Snap>>, filedOn: string | null): PosterStat[] {
   const holdings = knownPoint(data, 'strategy-btc-holdings')
   const cost = knownPoint(data, 'strategy-btc-cost')
   const perShare = knownPoint(data, 'strategy-btc-per-share')
@@ -224,7 +226,7 @@ function strategyItems(data: ReadonlyMap<string, LoadResult<Snap>>): PosterStat[
       id: 'strategy-btc-holdings',
       name: 'BTC 持仓',
       value: holdings ? (formatValue(holdings.value, registry.get('strategy-btc-holdings').format, SITE_LOCALE) ?? MISSING) : MISSING,
-      note: holdings ? `公司披露的持仓。披露 ${formatUtcDay(holdings.ts)}` : '没有持仓披露',
+      note: holdings ? `持仓截至 ${formatUtcDay(holdings.ts)}` : '没有持仓披露',
       tone: 'plain',
     },
     {
@@ -233,8 +235,8 @@ function strategyItems(data: ReadonlyMap<string, LoadResult<Snap>>): PosterStat[
       value: cost ? posterUsd(cost.value, Math.abs(cost.value) >= 1000 ? 0 : 2) : MISSING,
       note: cost
         ? joinSentences([
-            posterNote(costReading?.basis.zh ?? '', posterUsd(cost.value, 0), '披露的平均成本'),
-            `披露 ${formatUtcDay(cost.ts)}`,
+            posterNote(costReading?.basis.zh.replaceAll('现价', '日均价') ?? '', posterUsd(cost.value, 0), '披露的平均成本'),
+            `成本截至 ${formatUtcDay(cost.ts)}`,
           ])
         : '没有披露均价',
       tone: 'plain',
@@ -249,12 +251,12 @@ function strategyItems(data: ReadonlyMap<string, LoadResult<Snap>>): PosterStat[
         ? joinSentences([
             '假定稀释股，不是基本流通股',
             posterNote(shareReading?.basis.zh ?? '', String(Math.round(perShare.value)), ''),
-            heldDay && formatUtcDay(perShare.ts) !== heldDay ? `披露 ${formatUtcDay(perShare.ts)}` : '',
+            heldDay && formatUtcDay(perShare.ts) !== heldDay ? `数据截至 ${formatUtcDay(perShare.ts)}` : '',
           ])
         : '没有每股披露',
       tone: 'plain',
     },
-    flowStat(holdingsReading, holdings ? formatUtcDay(holdings.ts) : null),
+    flowStat(holdingsReading, filedOn),
   ]
 }
 
@@ -282,11 +284,11 @@ function flowStat(reading: HomeReading | undefined, day: string | null): PosterS
 function drawdownStat(data: ReadonlyMap<string, LoadResult<Snap>>): PosterStat {
   const point = knownPoint(data, 'drawdown-ath')
   if (!point) {
-    return { id: 'drawdown-ath', name: '距历史高点', value: MISSING, note: '数据不足', tone: 'plain' }
+    return { id: 'drawdown-ath', name: '日频 · 距历史高点', value: MISSING, note: '数据不足', tone: 'plain' }
   }
   return {
     id: 'drawdown-ath',
-    name: '距历史高点',
+    name: '日频 · 距历史高点',
     value: posterPercent(point.value),
     note: withStale('相对截至当日的最高日均价', staleOf(data, 'drawdown-ath')),
     tone: point.value < 0 ? 'down' : 'plain',
@@ -449,9 +451,4 @@ function joinSentences(parts: readonly string[]): string {
     .map((part) => part.replace(/。$/u, '').trim())
     .filter((part) => part.length > 0)
     .join('。')
-}
-
-/** 供单指标海报复用同一套来源句子。测试也会直接点名这些格式。 */
-export function posterPriceAsOf(iso: string): string {
-  return `BTC 数据截止 ${formatUtcDateTime(iso)} UTC`
 }

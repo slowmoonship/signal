@@ -37,6 +37,7 @@ import {
   latestChange,
   latestKnown,
   MISSING,
+  SPARKLINE_PRICE_METRIC_ID,
   readingAsStatus,
   statusBasis,
   tableName,
@@ -52,6 +53,8 @@ import {
 import type { LoadResult } from '@/data/load'
 import { getDictionary } from '@/i18n/dictionaries'
 import { homeTintFor } from '@/lib/categories'
+import { formatUtcDay } from '@/lib/format-time'
+import { LivePrice } from '@/quotes/LivePrice'
 
 import { StatusPill } from './StatusPill'
 
@@ -203,6 +206,8 @@ export function MetricTable({
               const marketStatus = statuses.get(def.id)
               const reading = readings.get(def.id)
               const shown = reading ? readingAsStatus(reading) : marketStatus
+              const isHomePrice = Boolean(catalogHref) && def.id === SPARKLINE_PRICE_METRIC_ID
+              const dailyPrice = isHomePrice && metric ? latestKnown(metric.points) : null
               return (
                 <tr
                   key={def.id}
@@ -245,7 +250,12 @@ export function MetricTable({
                       表格于是能收进视口。宽屏（sm 以上）恢复默认，
                       长数字在桌面端仍然完整显示在一行里。 */}
                   <td className="border-r border-rule py-1.5 pr-3 text-right font-mono text-sm text-ink tabular-nums wrap-anywhere sm:wrap-normal">
-                    <Value metric={metric} def={def} locale={locale} status={status} />
+                    {isHomePrice ? (
+                      <LivePrice fallback={{
+                        value: dailyPrice ? formatValue(dailyPrice.value, def.format, locale) ?? MISSING : MISSING,
+                        day: dailyPrice ? formatUtcDay(dailyPrice.ts) : null,
+                      }} />
+                    ) : <Value metric={metric} def={def} locale={locale} status={status} />}
                   </td>
 
                   <td className="border-r border-rule py-1.5 pr-3 text-right font-mono text-sm text-ink-subtle tabular-nums">
@@ -254,7 +264,10 @@ export function MetricTable({
 
                   <td className="py-1.5 pr-3 pl-2 text-left align-baseline xl:border-r xl:border-rule">
                     {shown ? (
-                      <StatusPill status={shown} locale={locale} />
+                      <>
+                        <StatusPill status={shown} locale={locale} />
+                        {isHomePrice ? <span className="block text-xs text-ink-muted">日频判定</span> : null}
+                      </>
                     ) : (
                       <span className="font-mono text-xs text-ink-subtle">{t.dataNoValue}</span>
                     )}

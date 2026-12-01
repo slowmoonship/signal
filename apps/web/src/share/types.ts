@@ -5,6 +5,10 @@
  * 首页和详情页共用 1920×1080。尺寸写死，不跟窗口宽度或设备像素比走。
  */
 
+import type { quoteDisplay } from '@/quotes/format.js'
+
+type ShareQuote = NonNullable<ReturnType<typeof quoteDisplay>>
+
 export const SHARE_WIDTH = 1920
 export const SHARE_HEIGHT = 1080
 
@@ -82,6 +86,7 @@ export type HomeShareCard = Readonly<{
   regimeLabel: string
   sentence: string
   price: PosterStat
+  quote?: ShareQuote
   drawdown: PosterStat
   change90: PosterStat
   panels: readonly PosterPanel[]
@@ -93,6 +98,8 @@ export type HomeShareCard = Readonly<{
 
 export type MetricShareCard = Readonly<{
   kind: 'metric'
+  dailyPriceDay?: string | null
+  quote?: ShareQuote
   filename: string
   shareText: string
   title: string
