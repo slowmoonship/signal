@@ -42,7 +42,8 @@ export const coinMetricsQuote: QuoteProvider = {
     if (!latest) return null
 
     const comparisonTime = latest.sourceTime - DAY_MS
-    const comparison = point(await readJson(rateUrl(comparisonTime)))
+    // Community history can be unavailable even while the latest quote is valid.
+    const comparison = point(await readJson(rateUrl(comparisonTime)).catch(() => null))
     const change = comparison?.sourceTime === comparisonTime
       ? (latest.price / comparison.price - 1) * 100
       : null

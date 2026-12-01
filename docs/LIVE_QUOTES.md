@@ -8,7 +8,7 @@ Coin Metrics 的官方社区产品文档把 Reference Rates 列为 [CC BY-NC 4.0
 
 | 候选 | 请求与口径 | 决策 |
 | --- | --- | --- |
-| Coin Metrics Community | 无需 Key。官方社区限额 10 请求／6 秒／IP，本地探测也见到不同响应配额，按官方低限额评估。每轮取最新点与其前 24 小时的同分钟点，最多两次小请求。官方文档提示细粒度历史有限。同分钟点缺失时 24 小时涨跌显示缺值。 | 主源。 [API 说明](https://github.com/coinmetrics/product-docs/blob/master/docs/access-our-data/api/README.md) |
+| Coin Metrics Community | 无需 Key。官方社区限额 10 请求／6 秒／IP，本地探测也见到不同响应配额，按官方低限额评估。每轮取最新点与其前 24 小时的同分钟点，最多两次小请求。官方文档提示细粒度历史有限。同分钟点缺失、查询失败、时间错位或价格无效时，保留有效的最新报价，24 小时涨跌显示缺值。 | 主源。 [API 说明](https://github.com/coinmetrics/product-docs/blob/master/docs/access-our-data/api/README.md) |
 | Bitstamp BTC/USD | 公开 ticker 无需 Key。文档列出 `last`、Unix 秒 `timestamp`、`open_24`、`percent_change_24`，标准限额 400 请求／秒且默认阈值 10,000 请求／10 分钟。 | 当前出口跨站 fetch 失败，另行 HTTP 检查返回 403 防护页。官方再分发说明指向商业数据协议，本次没有获得非商业网站与海报的明确授权。 [API 与许可](https://www.bitstamp.net/api/) |
 | Kraken XBT/USD | 公开 ticker 无需 Key。公开 REST 建议每秒最多一次。最新成交价有值，Ticker 无成交时间戳，`o` 是 UTC 当日开盘价。24 小时高低和成交额采用滚动口径。完整需求还需最近成交及 24 小时基准端点。 | 跨域可读。EEA 条款 §11.1 对超出允许用途的价格内容要求事先许可。 [Ticker](https://docs.kraken.com/api-reference/market-data/get-ticker-information) · [限流](https://support.kraken.com/ca/articles/206548367-what-are-the-api-rate-limits-) · [官方条款 §11](https://assets-cms.kraken.com/files/51n36hrp/facade/e7cb2e6758f56b3eaa044d4b0b8097f2d1252a63.pdf#page=19) |
 | Coinbase Exchange BTC-USD | 公开 ticker 无需 Key。跨域可读，返回成交价和 ISO 成交时刻。 | 市场数据条款 §3 要求事先取得书面同意才可对第三方展示或分发数据及衍生作品。 [市场数据条款](https://www.coinbase.com/legal/market_data) |

@@ -86,6 +86,52 @@ describe('浏览器行情状态（模拟网络与时钟）', () => {
     expect(fetch).toHaveBeenCalledTimes(4)
   })
 
+  it.each([
+    ['缺少同分钟点', () => Promise.resolve(Response.json({ data: [] }))],
+    ['查询失败', () => Promise.reject(new Error('Network blocked'))],
+    ['HTTP 查询失败', () => Promise.resolve(new Response(null, { status: 403 }))],
+    ['时间不对齐', () => Promise.resolve(Response.json(payload('50000', NOW - DAY - 60_000)))],
+    ['基准价格无效', () => Promise.resolve(Response.json(payload('0', NOW - DAY)))],
+  ] as const)('基准%s时仍展示最新价格', async (_name, comparison) => {
+    vi.stubGlobal('fetch', successfulFetch().mockResolvedValueOnce(Response.json(payload('62500', NOW))).mockImplementationOnce(comparison))
+    const store = createQuoteStore(coinMetricsQuote)
+    expect(await store.refresh()).toMatchObject({
+      kind: 'live', quote: { price: 62500, change24h: null, sourceTime: NOW },
+    })
+  })
+
+  it('基准超时仍展示报价，分享刷新在总时限内返回', async () => {
+    const fetch = successfulFetch()
+    vi.stubGlobal('fetch', (url: URL, options: { signal: AbortSignal }) => {
+      if (!url.searchParams.has('end_time')) return fetch(url)
+      return new Promise<Response>((_resolve, reject) => {
+        options.signal.addEventListener('abort', () => reject(new Error('Aborted')), { once: true })
+      })
+    })
+    const pending = createQuoteStore(coinMetricsQuote).refresh()
+    await vi.advanceTimersByTimeAsync(4_000)
+    expect(await pending).toMatchObject({ kind: 'live', quote: { price: 62500, change24h: null } })
+  })
+
+  it('连续 HTTP 200 返回同一时间戳也会从实时报价退为缓存并过期', async () => {
+    vi.stubGlobal('fetch', vi.fn(async (url: URL) => Response.json(
+      url.searchParams.has('end_time') ? payload('50000', NOW - DAY) : payload('62500', NOW),
+    )))
+    const page = visibility()
+    const store = createQuoteStore(coinMetricsQuote, page)
+    const stop = store.subscribe(() => {})
+    expect((await store.refresh()).kind).toBe('live')
+    await vi.advanceTimersByTimeAsync(60_000)
+    expect(store.getSnapshot()).toMatchObject({ kind: 'live', quote: { sourceTime: NOW, fetchedAt: NOW + 60_000 } })
+    await vi.advanceTimersByTimeAsync(30_000)
+    expect(store.getSnapshot()).toMatchObject({ kind: 'cached', issue: 'stale' })
+    page.change(true)
+    await vi.advanceTimersByTimeAsync(510_000)
+    page.change(false)
+    expect(await store.refresh()).toMatchObject({ kind: 'daily', quote: null })
+    stop()
+  })
+
   it('后台暂停，过期缓存自动回退，回前台立即恢复', async () => {
     const fetch = successfulFetch()
     vi.stubGlobal('fetch', fetch)
