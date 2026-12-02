@@ -27,6 +27,8 @@ import {
   type PublishedMetric,
 } from '@slowmoonship/metrics'
 
+import { WeeklyEvents } from '@/components/EventPanels'
+import { loadEventIndex } from '@/data/open-data'
 import { HeroMetric, MarketRead } from '@/components/HeroMetric'
 import { MetricTable, type MetricGroup } from '@/components/MetricTable'
 import { loadAll, type LoadResult } from '@/data/load'
@@ -146,6 +148,7 @@ export function HomeView() {
           />
         </div>
       </div>
+      <WeeklyEvents index={loadEventIndex()} initialNow={nowMs} />
     </div>
   )
 }

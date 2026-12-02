@@ -48,6 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'daily',
     priority: 0.8,
   })
+  out.push({ url: abs(`${BASE_PATH}/events/`), changeFrequency: 'daily', priority: 0.6 })
   for (const path of datasetSitemapPaths()) {
     out.push({ url: abs(path), changeFrequency: 'daily', priority: 0.6 })
   }

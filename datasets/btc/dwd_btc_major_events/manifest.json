@@ -57,8 +57,8 @@
       },
       "schema": {
         "path": "schema.json",
-        "sha256": "3887f66ec8d522be8e20405f4a8beac8ea8d35b45eeafe4fb115ffe999b1f783",
-        "bytes": 11709
+        "sha256": "93c51879bd9fd9712a3391272033547ae2fa82fa9b7d64bf938cb6b2ff6219de",
+        "bytes": 22773
       },
       "dictionary": {
         "path": "dictionary.md",
@@ -67,8 +67,8 @@
       },
       "quality": {
         "path": "quality.json",
-        "sha256": "a1c83ff9ba5bd4b2085a0951a15897f81a8a8e0af9dcd9f95ba3a469c29d1358",
-        "bytes": 6599
+        "sha256": "d5effbe596ac11ca35218065ef56d7a55e5f209fab74be27c6e49905f92423d9",
+        "bytes": 13389
       },
       "license": {
         "path": "LICENSE.md",

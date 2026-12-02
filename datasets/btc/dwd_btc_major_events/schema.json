@@ -11,7 +11,13 @@
       "unit": null,
       "descriptionZh": "事件 UTC 日期",
       "descriptionEn": "UTC event date",
-      "methodologyZh": "事件 UTC 日期"
+      "noteZh": "事件 UTC 日期",
+      "methodologyZh": "事件 UTC 日期",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "event_id",
@@ -19,7 +25,13 @@
       "unit": null,
       "descriptionZh": "事件标识",
       "descriptionEn": "Stable event identity",
-      "methodologyZh": "事件标识"
+      "noteZh": "事件标识",
+      "methodologyZh": "事件标识",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "category",
@@ -27,7 +39,13 @@
       "unit": null,
       "descriptionZh": "分类",
       "descriptionEn": "Event category",
-      "methodologyZh": "分类"
+      "noteZh": "分类",
+      "methodologyZh": "分类",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "event_type",
@@ -35,7 +53,13 @@
       "unit": null,
       "descriptionZh": "事件类型",
       "descriptionEn": "Registered event type",
-      "methodologyZh": "事件类型"
+      "noteZh": "事件类型",
+      "methodologyZh": "事件类型",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "title_zh",
@@ -43,7 +67,13 @@
       "unit": null,
       "descriptionZh": "中文标题",
       "descriptionEn": "Chinese title",
-      "methodologyZh": "中文标题"
+      "noteZh": "中文标题",
+      "methodologyZh": "中文标题",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "title_en",
@@ -51,7 +81,13 @@
       "unit": null,
       "descriptionZh": "英文标题",
       "descriptionEn": "English title",
-      "methodologyZh": "英文标题"
+      "noteZh": "英文标题",
+      "methodologyZh": "英文标题",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "summary_zh",
@@ -59,7 +95,13 @@
       "unit": null,
       "descriptionZh": "中文事实摘要",
       "descriptionEn": "Chinese factual summary",
-      "methodologyZh": "中文事实摘要"
+      "noteZh": "中文事实摘要",
+      "methodologyZh": "中文事实摘要",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "summary_en",
@@ -67,7 +109,13 @@
       "unit": null,
       "descriptionZh": "英文事实摘要",
       "descriptionEn": "English factual summary",
-      "methodologyZh": "英文事实摘要"
+      "noteZh": "英文事实摘要",
+      "methodologyZh": "英文事实摘要",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "entity",
@@ -75,7 +123,13 @@
       "unit": null,
       "descriptionZh": "主体",
       "descriptionEn": "Primary entity",
-      "methodologyZh": "主体"
+      "noteZh": "主体",
+      "methodologyZh": "主体",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "country_code",
@@ -83,7 +137,13 @@
       "unit": null,
       "descriptionZh": "国家代码",
       "descriptionEn": "ISO 3166-1 alpha-2 country code",
-      "methodologyZh": "国家代码"
+      "noteZh": "国家代码",
+      "methodologyZh": "国家代码",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "importance",
@@ -91,7 +151,13 @@
       "unit": null,
       "descriptionZh": "重要程度",
       "descriptionEn": "Editorial importance tier",
-      "methodologyZh": "重要程度"
+      "noteZh": "重要程度",
+      "methodologyZh": "重要程度",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "importance_reason",
@@ -99,7 +165,13 @@
       "unit": null,
       "descriptionZh": "重要程度依据",
       "descriptionEn": "Importance basis",
-      "methodologyZh": "重要程度依据"
+      "noteZh": "重要程度依据",
+      "methodologyZh": "重要程度依据",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "status",
@@ -107,7 +179,13 @@
       "unit": null,
       "descriptionZh": "事件状态",
       "descriptionEn": "Last evidenced status",
-      "methodologyZh": "事件状态"
+      "noteZh": "事件状态",
+      "methodologyZh": "事件状态",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "scheduled_at",
@@ -115,7 +193,13 @@
       "unit": null,
       "descriptionZh": "当前计划时刻 UTC",
       "descriptionEn": "Current scheduled time in UTC",
-      "methodologyZh": "当前计划时刻 UTC"
+      "noteZh": "当前计划时刻 UTC",
+      "methodologyZh": "当前计划时刻 UTC",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "original_scheduled_date",
@@ -123,7 +207,13 @@
       "unit": null,
       "descriptionZh": "首次留存的计划日期",
       "descriptionEn": "First retained scheduled date",
-      "methodologyZh": "首次留存的计划日期"
+      "noteZh": "首次留存的计划日期",
+      "methodologyZh": "首次留存的计划日期",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "original_scheduled_at",
@@ -131,7 +221,13 @@
       "unit": null,
       "descriptionZh": "首次留存的计划时刻 UTC",
       "descriptionEn": "First retained scheduled time in UTC",
-      "methodologyZh": "首次留存的计划时刻 UTC"
+      "noteZh": "首次留存的计划时刻 UTC",
+      "methodologyZh": "首次留存的计划时刻 UTC",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "occurred_at",
@@ -139,7 +235,13 @@
       "unit": null,
       "descriptionZh": "实际发生时刻 UTC",
       "descriptionEn": "Evidenced occurrence time in UTC",
-      "methodologyZh": "实际发生时刻 UTC"
+      "noteZh": "实际发生时刻 UTC",
+      "methodologyZh": "实际发生时刻 UTC",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "announced_at",
@@ -147,7 +249,13 @@
       "unit": null,
       "descriptionZh": "公告时刻 UTC",
       "descriptionEn": "Announcement time in UTC",
-      "methodologyZh": "公告时刻 UTC"
+      "noteZh": "公告时刻 UTC",
+      "methodologyZh": "公告时刻 UTC",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "reference_period",
@@ -155,7 +263,13 @@
       "unit": null,
       "descriptionZh": "统计所属期间",
       "descriptionEn": "Reference period",
-      "methodologyZh": "统计所属期间"
+      "noteZh": "统计所属期间",
+      "methodologyZh": "统计所属期间",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "time_precision",
@@ -163,7 +277,13 @@
       "unit": null,
       "descriptionZh": "日期或秒级",
       "descriptionEn": "Day or second precision of the event",
-      "methodologyZh": "日期或秒级"
+      "noteZh": "日期或秒级",
+      "methodologyZh": "日期或秒级",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "first_seen_at",
@@ -171,7 +291,13 @@
       "unit": null,
       "descriptionZh": "Signal 首次整理或采集的 UTC 时间",
       "descriptionEn": "First observed by Signal in UTC",
-      "methodologyZh": "Signal 首次整理或采集的 UTC 时间"
+      "noteZh": "Signal 首次整理或采集的 UTC 时间",
+      "methodologyZh": "Signal 首次整理或采集的 UTC 时间",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "available_at",
@@ -179,7 +305,13 @@
       "unit": null,
       "descriptionZh": "证据支持的信息可得时刻 UTC",
       "descriptionEn": "Evidence-backed availability time in UTC",
-      "methodologyZh": "证据支持的信息可得时刻 UTC"
+      "noteZh": "证据支持的信息可得时刻 UTC",
+      "methodologyZh": "证据支持的信息可得时刻 UTC",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "published_at",
@@ -187,7 +319,13 @@
       "unit": null,
       "descriptionZh": "实际公开时刻，候选为空",
       "descriptionEn": "Public availability time, null for candidate rows",
-      "methodologyZh": "实际公开时刻，候选为空"
+      "noteZh": "实际公开时刻，候选为空",
+      "methodologyZh": "实际公开时刻，候选为空",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "unit",
@@ -195,7 +333,13 @@
       "unit": null,
       "descriptionZh": "主数值单位",
       "descriptionEn": "Primary value unit",
-      "methodologyZh": "主数值单位"
+      "noteZh": "主数值单位",
+      "methodologyZh": "主数值单位",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "values_json",
@@ -203,7 +347,13 @@
       "unit": null,
       "descriptionZh": "多项数值、单位与公布版本",
       "descriptionEn": "Structured values, units and release vintages",
-      "methodologyZh": "多项数值、单位与公布版本"
+      "noteZh": "多项数值、单位与公布版本",
+      "methodologyZh": "多项数值、单位与公布版本",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "source_name",
@@ -211,7 +361,13 @@
       "unit": null,
       "descriptionZh": "主证据名称",
       "descriptionEn": "Primary source name",
-      "methodologyZh": "主证据名称"
+      "noteZh": "主证据名称",
+      "methodologyZh": "主证据名称",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "source_url",
@@ -219,7 +375,13 @@
       "unit": null,
       "descriptionZh": "主证据链接",
       "descriptionEn": "Primary evidence URL",
-      "methodologyZh": "主证据链接"
+      "noteZh": "主证据链接",
+      "methodologyZh": "主证据链接",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "sources_json",
@@ -227,7 +389,13 @@
       "unit": null,
       "descriptionZh": "证据清单",
       "descriptionEn": "All evidence",
-      "methodologyZh": "证据清单"
+      "noteZh": "证据清单",
+      "methodologyZh": "证据清单",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "source_event_id",
@@ -235,7 +403,13 @@
       "unit": null,
       "descriptionZh": "主证据上游身份",
       "descriptionEn": "Primary upstream identity",
-      "methodologyZh": "主证据上游身份"
+      "noteZh": "主证据上游身份",
+      "methodologyZh": "主证据上游身份",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "source_license",
@@ -243,7 +417,13 @@
       "unit": null,
       "descriptionZh": "源内容使用范围",
       "descriptionEn": "Scope of permitted source use",
-      "methodologyZh": "源内容使用范围"
+      "noteZh": "源内容使用范围",
+      "methodologyZh": "源内容使用范围",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "ingestion_method",
@@ -251,7 +431,13 @@
       "unit": null,
       "descriptionZh": "整理方式",
       "descriptionEn": "Ingestion method",
-      "methodologyZh": "整理方式"
+      "noteZh": "整理方式",
+      "methodologyZh": "整理方式",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "curator",
@@ -259,7 +445,13 @@
       "unit": null,
       "descriptionZh": "人工整理身份",
       "descriptionEn": "Manual curator",
-      "methodologyZh": "人工整理身份"
+      "noteZh": "人工整理身份",
+      "methodologyZh": "人工整理身份",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "quality_status",
@@ -267,7 +459,13 @@
       "unit": null,
       "descriptionZh": "证据状态",
       "descriptionEn": "Evidence quality status",
-      "methodologyZh": "证据状态"
+      "noteZh": "证据状态",
+      "methodologyZh": "证据状态",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "actual_value",
@@ -275,7 +473,13 @@
       "unit": null,
       "descriptionZh": "主公布值",
       "descriptionEn": "Primary published value",
-      "methodologyZh": "主公布值"
+      "noteZh": "主公布值",
+      "methodologyZh": "主公布值",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "previous_value",
@@ -283,7 +487,13 @@
       "unit": null,
       "descriptionZh": "原公告提供且口径相同的前值",
       "descriptionEn": "Comparable prior value supplied in the release",
-      "methodologyZh": "原公告提供且口径相同的前值"
+      "noteZh": "原公告提供且口径相同的前值",
+      "methodologyZh": "原公告提供且口径相同的前值",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "consensus_value",
@@ -291,7 +501,13 @@
       "unit": null,
       "descriptionZh": "有许可依据的市场预期",
       "descriptionEn": "Licensed consensus estimate",
-      "methodologyZh": "有许可依据的市场预期"
+      "noteZh": "有许可依据的市场预期",
+      "methodologyZh": "有许可依据的市场预期",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "revision",
@@ -299,7 +515,13 @@
       "unit": null,
       "descriptionZh": "事件修订序号",
       "descriptionEn": "Event revision",
-      "methodologyZh": "事件修订序号"
+      "noteZh": "事件修订序号",
+      "methodologyZh": "事件修订序号",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     },
     {
       "name": "is_backfilled",
@@ -307,7 +529,13 @@
       "unit": null,
       "descriptionZh": "历史回填标记 0/1",
       "descriptionEn": "Historical backfill flag 0/1",
-      "methodologyZh": "历史回填标记 0/1"
+      "noteZh": "历史回填标记 0/1",
+      "methodologyZh": "历史回填标记 0/1",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
     }
   ],
   "sourceRegistry": {

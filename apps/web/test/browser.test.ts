@@ -28,6 +28,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import { BASE_PATH } from '../src/lib/base-path.js'
+import type { EventIndex } from '../src/lib/events.js'
 
 const BASE_URL = process.env['SIGNAL_BASE_URL'] ?? 'http://127.0.0.1:4310'
 /**
@@ -93,6 +94,8 @@ type Locator = {
   waitFor: (opts?: { state?: 'visible' | 'hidden'; timeout?: number }) => Promise<void>
   getAttribute: (name: string) => Promise<string | null>
   click: (opts?: { timeout?: number; clickCount?: number }) => Promise<void>
+  fill: (value: string) => Promise<void>
+  selectOption: (value: string) => Promise<unknown>
 }
 
 type ResponseLike = { status: () => number; url: () => string }
@@ -124,6 +127,7 @@ type Page = {
   waitForFunction: (expression: string, arg?: unknown, opts?: { timeout?: number }) => Promise<unknown>
   setViewportSize: (size: { width: number; height: number }) => Promise<void>
   keyboard: { press: (key: string) => Promise<void> }
+  clock: { install: (options: { time: Date }) => Promise<void>; fastForward: (ms: number) => Promise<void> }
   goto: (
     url: string,
     opts?: { waitUntil?: string; timeout?: number },
@@ -138,7 +142,7 @@ type Page = {
 }
 
 type Browser = {
-  newPage: (opts?: { viewport?: { width: number; height: number } }) => Promise<Page>
+  newPage: (opts?: { viewport?: { width: number; height: number }; timezoneId?: string }) => Promise<Page>
   close: () => Promise<void>
 }
 
@@ -744,6 +748,97 @@ describe.skipIf(!available)('真实浏览器：估值与周期详情页', () => 
       expect(text).toContain('估值')
       expect(text).not.toContain('估值与定投')
       expect(text).toContain('牛熊周期')
+    } finally {
+      await browser.close()
+    }
+  }, TIMEOUT)
+})
+
+describe.skipIf(!available)('真实浏览器：BTC 大事件', () => {
+  async function eventIndex(): Promise<EventIndex> {
+    const response = await fetch(`${SITE}/datasets/btc/dwd_btc_major_events/events-index.json`)
+    expect(response.ok).toBe(true)
+    return await response.json() as EventIndex
+  }
+
+  it('本周和上周使用同一数据源，按自然周切换并注明来源异常', async () => {
+    const browser = await launch()
+    try {
+      const page = await browser.newPage({ viewport: { width: 375, height: 800 }, timezoneId: 'America/New_York' })
+      await page.clock.install({ time: new Date('2026-12-02T12:00:00Z') })
+      await page.goto(`${SITE}/`, { waitUntil: 'networkidle' })
+      const weekly = '[data-weekly-events]'
+      const index = await eventIndex()
+      const countBetween = (from: string, to: string) => new Set(index.rows.filter((row) => row.date >= from && row.date < to).map((row) => row.id)).size
+      expect(await page.locator(`${weekly} button:has-text("本周")`).innerText()).toBe(`本周 ${countBetween('2026-11-30', '2026-12-07')}`)
+      expect(await page.locator(`${weekly} button:has-text("上周")`).innerText()).toBe(`上周 ${countBetween('2026-11-23', '2026-11-30')}`)
+      expect(await page.locator(`${weekly} [data-event-week-start]`).getAttribute('data-event-week-start')).toBe('2026-11-30')
+      expect(await page.locator(`${weekly} [data-event-status="occurred"]`).count()).toBeGreaterThan(0)
+      expect(await page.locator(`${weekly} [data-event-coverage]`).count()).toBe(1)
+      await page.locator(`${weekly} button:has-text("上周")`).click()
+      expect(await page.locator(`${weekly} [data-event-week-start]`).getAttribute('data-event-week-start')).toBe('2026-11-23')
+      const ids = await page.evaluate(`[...document.querySelectorAll('${weekly} [data-event-id]')].map(row => row.dataset.eventId)`) as string[]
+      expect(ids.length).toBeGreaterThan(0)
+      expect(new Set(ids).size).toBe(ids.length)
+      await page.locator(`${weekly} button:has-text("English")`).click()
+      expect(await page.locator(`${weekly} h2`).innerText()).toBe('Bitcoin Major Events')
+      await clickAndWait(page, `${weekly} a[href="${BASE_PATH}/events/"]`, '**/events/')
+    } finally {
+      await browser.close()
+    }
+  }, TIMEOUT)
+
+  it('页面停留时跨年周自动切换，超期计划进入待确认', async () => {
+    const browser = await launch()
+    try {
+      const page = await browser.newPage({ timezoneId: 'Asia/Shanghai' })
+      await page.clock.install({ time: new Date('2027-01-03T23:59:45Z') })
+      await page.goto(`${SITE}/`, { waitUntil: 'networkidle' })
+      expect(await page.locator('[data-event-week-start]').getAttribute('data-event-week-start')).toBe('2026-12-28')
+      await page.clock.fastForward(20_000)
+      await page.locator('[data-event-week-start="2027-01-04"]').waitFor()
+      const overdue = await browser.newPage()
+      await overdue.clock.install({ time: new Date('2026-12-04T14:00:00Z') })
+      await overdue.goto(`${SITE}/events/`, { waitUntil: 'networkidle' })
+      await overdue.locator('label:has-text("时间范围") select').selectOption('this')
+      const payroll = (await eventIndex()).rows.find((row) => row.id === 'us-payrolls:2026-11')
+      expect(payroll).toBeDefined()
+      const status = payroll?.status === 'scheduled' ? 'unconfirmed' : payroll?.status
+      expect(await overdue.locator(`[data-event-group="history"] [data-event-id="us-payrolls:2026-11"] [data-event-status="${status}"]`).count()).toBe(1)
+    } finally {
+      await browser.close()
+    }
+  }, TIMEOUT)
+
+  it('筛选、展开证据、下载入口和深浅主题在 320、375、1440px 可用', async () => {
+    const browser = await launch()
+    try {
+      const page = await browser.newPage()
+      await page.goto(`${SITE}/events/`, { waitUntil: 'networkidle' })
+      const directory = '[data-event-directory]'
+      await page.locator(`${directory} button:has-text("English")`).click()
+      await page.locator('label:has-text("Date range") select').selectOption('custom')
+      await page.locator('label:has-text("Start date") input').fill('2024-01-10')
+      await page.locator('label:has-text("End date") input').fill('2024-01-11')
+      await page.locator('label:has-text("Category") select').selectOption('etf')
+      await page.locator('label:has-text("Importance") select').selectOption('major')
+      await page.locator('label:has-text("Status") select').selectOption('occurred')
+      await page.locator('input[type="search"]').fill('SEC')
+      expect(await page.locator(`${directory} [data-event-id]`).count()).toBe(1)
+      await page.locator(`${directory} details summary`).click()
+      expect(await page.locator(`${directory} details[open] a`).first().getAttribute('href')).toMatch(/^https:\/\/www\.sec\.gov\//)
+      for (const [width, theme] of [[320, 'dark'], [375, 'light'], [1440, 'dark']] as const) {
+        await page.setViewportSize({ width, height: 800 })
+        await page.emulateMedia({ colorScheme: theme })
+        expect(await page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')).toBe(true)
+      }
+      for (const file of ['full.csv', 'full.parquet', 'dictionary.md']) {
+        expect(await page.locator(`${directory} a[href$="/${file}"]`).count()).toBe(1)
+      }
+      await clickAndWait(page, `${directory} a[href="${BASE_PATH}/datasets/dwd_btc_major_events/"]`, '**/datasets/dwd_btc_major_events/')
+      expect(await page.locator(`a[href="${BASE_PATH}/events/"]`).count()).toBeGreaterThan(0)
+      expect((await page.goto(`${SITE}/datasets/governance/`))?.status()).toBe(200)
+      expect(await page.locator(`h2 a[href="${BASE_PATH}/datasets/dwd_btc_major_events/"]`).innerText()).toBe('BTC 大事件')
     } finally {
       await browser.close()
     }

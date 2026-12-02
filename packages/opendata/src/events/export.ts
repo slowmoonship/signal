@@ -121,7 +121,7 @@ export function publishEvents(input: {
   const stale = input.checks.some((check) => check.status !== 'ok')
   const fields = Object.entries(descriptions).map(([name, [zh, en]]) => ({
     name, logicalType: name === 'dt' ? 'date' : storage[name] === 'double' ? 'number' : 'string',
-    unit: null, descriptionZh: zh, descriptionEn: en, methodologyZh: zh,
+    unit: null, descriptionZh: zh, descriptionEn: en, noteZh: zh, methodologyZh: zh, license,
   }))
   const coverage = Object.keys(eventTypes).map((type) => {
     const dates = events.filter((event) => event.type === type).map((event) => event.date).sort()
@@ -136,12 +136,18 @@ export function publishEvents(input: {
     historicalBackfills: events.filter((e) => e.isBackfilled).length,
     initialDedup: input.incoming.length - new Set(input.incoming.map((e) => `${e.type}:${e.identity}`)).size
       + input.checks.reduce((sum, check) => sum + (check.merged ?? 0), 0),
-    fields: fields.map(({ name }) => ({
-      name, stale: false, nulls: rows.filter((r) => name !== 'dt' && r.cells[name] == null).length,
-    })),
+    fields: fields.map(({ name, logicalType }) => {
+      const known = rows.filter((row) => name === 'dt' || row.cells[name] != null)
+      const days = known.map((row) => row.dt).sort()
+      return {
+        name, stale: false, observations: known.length, nulls: rows.length - known.length,
+        zeros: logicalType === 'number' ? known.filter((row) => Number(row.cells[name]) === 0).length : 0,
+        firstDt: days[0] ?? null, lastDt: days.at(-1) ?? null, sourceTime: null, ingestedAt: input.checkedAt,
+      }
+    }),
     findings: input.checks.filter((check) => check.status !== 'ok').map((check) => ({
       kind: 'upstream-missing', metricId: check.id, field: 'source_url',
-      summaryZh: `${check.label} 更新异常，已保留既有事件。`, summaryEn: `${check.label} is unavailable or stale. Prior events were retained.`,
+      noteZh: `${check.label} 更新异常，已保留既有事件。`, summaryEn: `${check.label} is unavailable or stale. Prior events were retained.`,
     })),
   }
   return publishRelease({
@@ -153,7 +159,7 @@ export function publishEvents(input: {
           vintage: { enum: ['reported','as-released','revised'] } }, additionalProperties: false } } }),
     dictionaryText: `# BTC 大事件 / Bitcoin Major Events\n\n${noteZh}\n\n${noteEn}\n\n| 字段 / Field | 类型 / Type | 中文 | English |\n| --- | --- | --- | --- |\n${fields.map((f) => `| ${f.name} | ${f.logicalType} | ${f.descriptionZh} | ${f.descriptionEn} |`).join('\n')}\n`,
     qualityText: pretty(quality), licenseText: `# ${license.name}\n\n${license.url}\n\n${license.summaryZh}\n\nOnly independently written summaries and factual extracts are distributed. Original documents retain their terms.\n`,
-    sampleText: pretty(rows.slice(0, 5).map(({ dt, cells }) => ({ dt, ...cells }))),
+    sampleText: pretty({ rows: rows.slice(0, 5).map(({ dt, cells }) => ({ dt, values: cells })) }),
     card: { id: EVENT_DATASET, version: 'V1.2.0', nameZh: 'BTC 大事件', nameEn: 'Bitcoin Major Events',
       summaryZh: '可追溯的比特币历史事件、宏观发布及计划日历。', grainZh: '每个稳定事件身份一行',
       frequencyZh: '每日检查', license, coverage: cutoff, withheld: ['consensus_value'] },

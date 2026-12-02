@@ -6,7 +6,7 @@
 ## 项目
 
 **Signal** —— 面向公众的加密资产市场与链上指标目录。阶段一只做 BTC，架构预留 ETH / SOL。
-**界面只有中文**（V0.1，ADR-021）：底层文案仍保留 en/zh 双语，但对外不提供英文界面，
+**金融指标界面只有中文**（V0.1，ADR-021）：底层文案仍保留 en/zh 双语，但对外不提供英文界面，
 页头没有语言切换，`/en` 也不再生成。GitHub Actions 日更抓取，明暗主题，
 视觉参考 leerob.com（灰阶、字重驱动层级、极简）。
 
@@ -46,9 +46,9 @@ apps/web ──→ packages/metrics ←── packages/ingest
 
 1. `packages/metrics` 是**唯一事实源**（类型 + 指标注册表 + 派生计算）。web、ingest、opendata 都依赖它。
 2. **`apps/web` 不得 import `packages/ingest` 或 `packages/opendata`**，只允许 ADR-045 的浏览器行情模块直连已获许可的公开行情 API。
-   正式研究数据只读 `public/data/*.json` 和已经生成的 `datasets/catalog.json`。
+   正式研究数据只读 `public/data/*.json` 和已经生成的开放数据元数据，事件界面使用经过全量校验的静态索引。
 3. **`packages/ingest` 不得 import `apps/web` 或 `packages/opendata`**，不得感知前端存在。
-   `packages/opendata` 只依赖 `packages/metrics`，从已经发布的快照导出，不再请求上游。
+   `packages/opendata` 只依赖 `packages/metrics`，从已经发布的金融快照导出。独立事件适配器按 ADR-046 请求经过审查的官方日历。
 4. 任何一方**硬编码指标列表**都是 bug。指标只能通过 `packages/metrics` 的 `defineMetric` 定义。
 5. 正式研究数据的新鲜度上限为日更。ADR-045 的独立行情展示可在前台轮询。
 6. 站点是**纯静态导出**（`output: 'export'`，ADR-024）：没有服务端运行时，
