@@ -5,7 +5,7 @@
   "fields": [
     {
       "name": "analysis_id",
-      "observations": 5985,
+      "observations": 5986,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2010-07-18",
@@ -19,7 +19,7 @@
     },
     {
       "name": "rule_version",
-      "observations": 5985,
+      "observations": 5986,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2010-07-18",
@@ -33,7 +33,7 @@
     },
     {
       "name": "market_regime",
-      "observations": 5895,
+      "observations": 5896,
       "nulls": 90,
       "zeros": 0,
       "firstDt": "2010-10-16",
@@ -47,7 +47,7 @@
     },
     {
       "name": "regime_status",
-      "observations": 5985,
+      "observations": 5986,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2010-07-18",
@@ -61,7 +61,7 @@
     },
     {
       "name": "confidence",
-      "observations": 5895,
+      "observations": 5896,
       "nulls": 90,
       "zeros": 0,
       "firstDt": "2010-10-16",
@@ -75,7 +75,7 @@
     },
     {
       "name": "regime_rule_id",
-      "observations": 5985,
+      "observations": 5986,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2010-07-18",
@@ -89,7 +89,7 @@
     },
     {
       "name": "scenario_rule_id",
-      "observations": 5985,
+      "observations": 5986,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2010-07-18",
@@ -103,7 +103,7 @@
     },
     {
       "name": "scenario_status",
-      "observations": 5985,
+      "observations": 5986,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2010-07-18",
@@ -117,7 +117,7 @@
     },
     {
       "name": "price_direction",
-      "observations": 5895,
+      "observations": 5896,
       "nulls": 90,
       "zeros": 0,
       "firstDt": "2010-10-16",
@@ -131,7 +131,7 @@
     },
     {
       "name": "onchain_direction",
-      "observations": 5985,
+      "observations": 5986,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2010-07-18",
@@ -145,7 +145,7 @@
     },
     {
       "name": "price_change_7d_pct",
-      "observations": 5620,
+      "observations": 5621,
       "nulls": 365,
       "zeros": 0,
       "firstDt": "2011-07-18",
@@ -159,7 +159,7 @@
     },
     {
       "name": "price_change_30d_pct",
-      "observations": 5620,
+      "observations": 5621,
       "nulls": 365,
       "zeros": 0,
       "firstDt": "2011-07-18",
@@ -173,7 +173,7 @@
     },
     {
       "name": "price_change_90d_pct",
-      "observations": 5620,
+      "observations": 5621,
       "nulls": 365,
       "zeros": 0,
       "firstDt": "2011-07-18",
@@ -187,7 +187,7 @@
     },
     {
       "name": "active_addresses_change_30d_pct",
-      "observations": 5985,
+      "observations": 5986,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2010-07-18",
@@ -201,7 +201,7 @@
     },
     {
       "name": "active_addresses_percentile",
-      "observations": 5985,
+      "observations": 5986,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2010-07-18",
@@ -215,7 +215,7 @@
     },
     {
       "name": "active_addresses_band",
-      "observations": 5985,
+      "observations": 5986,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2010-07-18",
@@ -229,7 +229,7 @@
     },
     {
       "name": "valid_feature_count",
-      "observations": 5985,
+      "observations": 5986,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2010-07-18",
@@ -243,7 +243,7 @@
     },
     {
       "name": "missing_feature_count",
-      "observations": 5985,
+      "observations": 5986,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2010-07-18",
@@ -257,7 +257,7 @@
     },
     {
       "name": "analysis_zh",
-      "observations": 5985,
+      "observations": 5986,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2010-07-18",
@@ -271,7 +271,7 @@
     },
     {
       "name": "analysis_en",
-      "observations": 5985,
+      "observations": 5986,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2010-07-18",
@@ -285,7 +285,7 @@
     },
     {
       "name": "basis_zh",
-      "observations": 5985,
+      "observations": 5986,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2010-07-18",
@@ -299,7 +299,7 @@
     },
     {
       "name": "basis_en",
-      "observations": 5985,
+      "observations": 5986,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2010-07-18",
@@ -313,7 +313,7 @@
     },
     {
       "name": "also_matched_rule_ids",
-      "observations": 5985,
+      "observations": 5986,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2010-07-18",
@@ -327,7 +327,7 @@
     },
     {
       "name": "evidence_json",
-      "observations": 5985,
+      "observations": 5986,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2010-07-18",
@@ -341,7 +341,7 @@
     },
     {
       "name": "data_issues_json",
-      "observations": 5985,
+      "observations": 5986,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2010-07-18",
@@ -355,7 +355,7 @@
     },
     {
       "name": "quality_status",
-      "observations": 5985,
+      "observations": 5986,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2010-07-18",
@@ -369,7 +369,7 @@
     },
     {
       "name": "calculation_mode",
-      "observations": 5985,
+      "observations": 5986,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2010-07-18",
@@ -383,7 +383,7 @@
     },
     {
       "name": "reference_at",
-      "observations": 5985,
+      "observations": 5986,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2010-07-18",
@@ -397,7 +397,7 @@
     },
     {
       "name": "calculated_at",
-      "observations": 5985,
+      "observations": 5986,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2010-07-18",
@@ -411,7 +411,7 @@
     },
     {
       "name": "available_at",
-      "observations": 5,
+      "observations": 6,
       "nulls": 5980,
       "zeros": 0,
       "firstDt": "2026-11-29",
@@ -426,7 +426,7 @@
     {
       "name": "published_at",
       "observations": 0,
-      "nulls": 5985,
+      "nulls": 5986,
       "zeros": 0,
       "firstDt": null,
       "lastDt": null,
@@ -439,7 +439,7 @@
     },
     {
       "name": "input_batch",
-      "observations": 5985,
+      "observations": 5986,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2010-07-18",
@@ -453,7 +453,7 @@
     },
     {
       "name": "production_run_id",
-      "observations": 5,
+      "observations": 6,
       "nulls": 5980,
       "zeros": 0,
       "firstDt": "2026-11-29",
@@ -467,7 +467,7 @@
     },
     {
       "name": "revision",
-      "observations": 5985,
+      "observations": 5986,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2010-07-18",

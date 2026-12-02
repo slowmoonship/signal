@@ -5,7 +5,7 @@
   "fields": [
     {
       "name": "record_id",
-      "observations": 202957,
+      "observations": 202988,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2009-01-03",
@@ -19,7 +19,7 @@
     },
     {
       "name": "metric_id",
-      "observations": 202957,
+      "observations": 202988,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2009-01-03",
@@ -33,7 +33,7 @@
     },
     {
       "name": "metric_category",
-      "observations": 202957,
+      "observations": 202988,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2009-01-03",
@@ -47,7 +47,7 @@
     },
     {
       "name": "value",
-      "observations": 163063,
+      "observations": 163094,
       "nulls": 39894,
       "zeros": 1161,
       "firstDt": "2009-01-03",
@@ -61,7 +61,7 @@
     },
     {
       "name": "unit",
-      "observations": 202957,
+      "observations": 202988,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2009-01-03",
@@ -75,7 +75,7 @@
     },
     {
       "name": "formatted_zh",
-      "observations": 163063,
+      "observations": 163094,
       "nulls": 39894,
       "zeros": 0,
       "firstDt": "2009-01-03",
@@ -89,7 +89,7 @@
     },
     {
       "name": "formatted_en",
-      "observations": 163063,
+      "observations": 163094,
       "nulls": 39894,
       "zeros": 0,
       "firstDt": "2009-01-03",
@@ -103,7 +103,7 @@
     },
     {
       "name": "status_code",
-      "observations": 160611,
+      "observations": 160642,
       "nulls": 42346,
       "zeros": 0,
       "firstDt": "2009-02-08",
@@ -117,7 +117,7 @@
     },
     {
       "name": "status_zh",
-      "observations": 160611,
+      "observations": 160642,
       "nulls": 42346,
       "zeros": 0,
       "firstDt": "2009-02-08",
@@ -131,7 +131,7 @@
     },
     {
       "name": "status_en",
-      "observations": 160611,
+      "observations": 160642,
       "nulls": 42346,
       "zeros": 0,
       "firstDt": "2009-02-08",
@@ -145,7 +145,7 @@
     },
     {
       "name": "basis_kind",
-      "observations": 202957,
+      "observations": 202988,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2009-01-03",
@@ -159,7 +159,7 @@
     },
     {
       "name": "basis_zh",
-      "observations": 160611,
+      "observations": 160642,
       "nulls": 42346,
       "zeros": 0,
       "firstDt": "2009-02-08",
@@ -173,7 +173,7 @@
     },
     {
       "name": "basis_en",
-      "observations": 160611,
+      "observations": 160642,
       "nulls": 42346,
       "zeros": 0,
       "firstDt": "2009-02-08",
@@ -187,8 +187,8 @@
     },
     {
       "name": "threshold_lower",
-      "observations": 6547,
-      "nulls": 196410,
+      "observations": 6548,
+      "nulls": 196440,
       "zeros": 0,
       "firstDt": "2009-01-03",
       "lastDt": "2026-12-01",
@@ -201,8 +201,8 @@
     },
     {
       "name": "threshold_upper",
-      "observations": 6547,
-      "nulls": 196410,
+      "observations": 6548,
+      "nulls": 196440,
       "zeros": 0,
       "firstDt": "2009-01-03",
       "lastDt": "2026-12-01",
@@ -215,8 +215,8 @@
     },
     {
       "name": "reference_value",
-      "observations": 18519,
-      "nulls": 184438,
+      "observations": 18522,
+      "nulls": 184466,
       "zeros": 0,
       "firstDt": "2009-01-03",
       "lastDt": "2026-12-01",
@@ -229,8 +229,8 @@
     },
     {
       "name": "comparison_pct",
-      "observations": 5986,
-      "nulls": 196971,
+      "observations": 5987,
+      "nulls": 197001,
       "zeros": 0,
       "firstDt": "2010-07-18",
       "lastDt": "2026-12-01",
@@ -243,8 +243,8 @@
     },
     {
       "name": "reference_metric_id",
-      "observations": 13094,
-      "nulls": 189863,
+      "observations": 13096,
+      "nulls": 189892,
       "zeros": 0,
       "firstDt": "2009-01-03",
       "lastDt": "2026-12-01",
@@ -258,7 +258,7 @@
     {
       "name": "event_date",
       "observations": 324,
-      "nulls": 202633,
+      "nulls": 202664,
       "zeros": 0,
       "firstDt": "2013-04-06",
       "lastDt": "2021-04-22",
@@ -271,7 +271,7 @@
     },
     {
       "name": "observation_at",
-      "observations": 163063,
+      "observations": 163094,
       "nulls": 39894,
       "zeros": 0,
       "firstDt": "2009-01-03",
@@ -285,7 +285,7 @@
     },
     {
       "name": "status_at",
-      "observations": 160611,
+      "observations": 160642,
       "nulls": 42346,
       "zeros": 0,
       "firstDt": "2009-02-08",
@@ -299,7 +299,7 @@
     },
     {
       "name": "quality_status",
-      "observations": 202957,
+      "observations": 202988,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2009-01-03",
@@ -314,7 +314,7 @@
     {
       "name": "missing_reason",
       "observations": 42346,
-      "nulls": 160611,
+      "nulls": 160642,
       "zeros": 0,
       "firstDt": "2009-01-03",
       "lastDt": "2026-12-01",
@@ -327,8 +327,8 @@
     },
     {
       "name": "formula_version",
-      "observations": 85111,
-      "nulls": 117846,
+      "observations": 85124,
+      "nulls": 117864,
       "zeros": 0,
       "firstDt": "2009-01-03",
       "lastDt": "2026-12-01",
@@ -341,7 +341,7 @@
     },
     {
       "name": "status_rule_id",
-      "observations": 202957,
+      "observations": 202988,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2009-01-03",
@@ -355,7 +355,7 @@
     },
     {
       "name": "status_rule_version",
-      "observations": 202957,
+      "observations": 202988,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2009-01-03",
@@ -369,7 +369,7 @@
     },
     {
       "name": "calculation_mode",
-      "observations": 202957,
+      "observations": 202988,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2009-01-03",
@@ -383,7 +383,7 @@
     },
     {
       "name": "reference_at",
-      "observations": 202957,
+      "observations": 202988,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2009-01-03",
@@ -397,7 +397,7 @@
     },
     {
       "name": "calculated_at",
-      "observations": 202957,
+      "observations": 202988,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2009-01-03",
@@ -411,7 +411,7 @@
     },
     {
       "name": "available_at",
-      "observations": 155,
+      "observations": 186,
       "nulls": 202802,
       "zeros": 0,
       "firstDt": "2026-11-29",
@@ -426,7 +426,7 @@
     {
       "name": "published_at",
       "observations": 0,
-      "nulls": 202957,
+      "nulls": 202988,
       "zeros": 0,
       "firstDt": null,
       "lastDt": null,
@@ -439,7 +439,7 @@
     },
     {
       "name": "input_batch",
-      "observations": 202957,
+      "observations": 202988,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2009-01-03",
@@ -453,7 +453,7 @@
     },
     {
       "name": "production_run_id",
-      "observations": 155,
+      "observations": 186,
       "nulls": 202802,
       "zeros": 0,
       "firstDt": "2026-11-29",
@@ -467,7 +467,7 @@
     },
     {
       "name": "revision",
-      "observations": 202957,
+      "observations": 202988,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2009-01-03",
