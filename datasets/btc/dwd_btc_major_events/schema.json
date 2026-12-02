@@ -1,0 +1,435 @@
+{
+  "version": 1,
+  "dataset": "dwd_btc_major_events",
+  "primaryKey": [
+    "event_id"
+  ],
+  "fields": [
+    {
+      "name": "dt",
+      "logicalType": "date",
+      "unit": null,
+      "descriptionZh": "事件 UTC 日期",
+      "descriptionEn": "UTC event date",
+      "methodologyZh": "事件 UTC 日期"
+    },
+    {
+      "name": "event_id",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "事件标识",
+      "descriptionEn": "Stable event identity",
+      "methodologyZh": "事件标识"
+    },
+    {
+      "name": "category",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "分类",
+      "descriptionEn": "Event category",
+      "methodologyZh": "分类"
+    },
+    {
+      "name": "event_type",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "事件类型",
+      "descriptionEn": "Registered event type",
+      "methodologyZh": "事件类型"
+    },
+    {
+      "name": "title_zh",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "中文标题",
+      "descriptionEn": "Chinese title",
+      "methodologyZh": "中文标题"
+    },
+    {
+      "name": "title_en",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "英文标题",
+      "descriptionEn": "English title",
+      "methodologyZh": "英文标题"
+    },
+    {
+      "name": "summary_zh",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "中文事实摘要",
+      "descriptionEn": "Chinese factual summary",
+      "methodologyZh": "中文事实摘要"
+    },
+    {
+      "name": "summary_en",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "英文事实摘要",
+      "descriptionEn": "English factual summary",
+      "methodologyZh": "英文事实摘要"
+    },
+    {
+      "name": "entity",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "主体",
+      "descriptionEn": "Primary entity",
+      "methodologyZh": "主体"
+    },
+    {
+      "name": "country_code",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "国家代码",
+      "descriptionEn": "ISO 3166-1 alpha-2 country code",
+      "methodologyZh": "国家代码"
+    },
+    {
+      "name": "importance",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "重要程度",
+      "descriptionEn": "Editorial importance tier",
+      "methodologyZh": "重要程度"
+    },
+    {
+      "name": "importance_reason",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "重要程度依据",
+      "descriptionEn": "Importance basis",
+      "methodologyZh": "重要程度依据"
+    },
+    {
+      "name": "status",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "事件状态",
+      "descriptionEn": "Last evidenced status",
+      "methodologyZh": "事件状态"
+    },
+    {
+      "name": "scheduled_at",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "当前计划时刻 UTC",
+      "descriptionEn": "Current scheduled time in UTC",
+      "methodologyZh": "当前计划时刻 UTC"
+    },
+    {
+      "name": "original_scheduled_date",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "首次留存的计划日期",
+      "descriptionEn": "First retained scheduled date",
+      "methodologyZh": "首次留存的计划日期"
+    },
+    {
+      "name": "original_scheduled_at",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "首次留存的计划时刻 UTC",
+      "descriptionEn": "First retained scheduled time in UTC",
+      "methodologyZh": "首次留存的计划时刻 UTC"
+    },
+    {
+      "name": "occurred_at",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "实际发生时刻 UTC",
+      "descriptionEn": "Evidenced occurrence time in UTC",
+      "methodologyZh": "实际发生时刻 UTC"
+    },
+    {
+      "name": "announced_at",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "公告时刻 UTC",
+      "descriptionEn": "Announcement time in UTC",
+      "methodologyZh": "公告时刻 UTC"
+    },
+    {
+      "name": "reference_period",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "统计所属期间",
+      "descriptionEn": "Reference period",
+      "methodologyZh": "统计所属期间"
+    },
+    {
+      "name": "time_precision",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "日期或秒级",
+      "descriptionEn": "Day or second precision of the event",
+      "methodologyZh": "日期或秒级"
+    },
+    {
+      "name": "first_seen_at",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "Signal 首次整理或采集的 UTC 时间",
+      "descriptionEn": "First observed by Signal in UTC",
+      "methodologyZh": "Signal 首次整理或采集的 UTC 时间"
+    },
+    {
+      "name": "available_at",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "证据支持的信息可得时刻 UTC",
+      "descriptionEn": "Evidence-backed availability time in UTC",
+      "methodologyZh": "证据支持的信息可得时刻 UTC"
+    },
+    {
+      "name": "published_at",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "实际公开时刻，候选为空",
+      "descriptionEn": "Public availability time, null for candidate rows",
+      "methodologyZh": "实际公开时刻，候选为空"
+    },
+    {
+      "name": "unit",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "主数值单位",
+      "descriptionEn": "Primary value unit",
+      "methodologyZh": "主数值单位"
+    },
+    {
+      "name": "values_json",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "多项数值、单位与公布版本",
+      "descriptionEn": "Structured values, units and release vintages",
+      "methodologyZh": "多项数值、单位与公布版本"
+    },
+    {
+      "name": "source_name",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "主证据名称",
+      "descriptionEn": "Primary source name",
+      "methodologyZh": "主证据名称"
+    },
+    {
+      "name": "source_url",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "主证据链接",
+      "descriptionEn": "Primary evidence URL",
+      "methodologyZh": "主证据链接"
+    },
+    {
+      "name": "sources_json",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "证据清单",
+      "descriptionEn": "All evidence",
+      "methodologyZh": "证据清单"
+    },
+    {
+      "name": "source_event_id",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "主证据上游身份",
+      "descriptionEn": "Primary upstream identity",
+      "methodologyZh": "主证据上游身份"
+    },
+    {
+      "name": "source_license",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "源内容使用范围",
+      "descriptionEn": "Scope of permitted source use",
+      "methodologyZh": "源内容使用范围"
+    },
+    {
+      "name": "ingestion_method",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "整理方式",
+      "descriptionEn": "Ingestion method",
+      "methodologyZh": "整理方式"
+    },
+    {
+      "name": "curator",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "人工整理身份",
+      "descriptionEn": "Manual curator",
+      "methodologyZh": "人工整理身份"
+    },
+    {
+      "name": "quality_status",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "证据状态",
+      "descriptionEn": "Evidence quality status",
+      "methodologyZh": "证据状态"
+    },
+    {
+      "name": "actual_value",
+      "logicalType": "number",
+      "unit": null,
+      "descriptionZh": "主公布值",
+      "descriptionEn": "Primary published value",
+      "methodologyZh": "主公布值"
+    },
+    {
+      "name": "previous_value",
+      "logicalType": "number",
+      "unit": null,
+      "descriptionZh": "原公告提供且口径相同的前值",
+      "descriptionEn": "Comparable prior value supplied in the release",
+      "methodologyZh": "原公告提供且口径相同的前值"
+    },
+    {
+      "name": "consensus_value",
+      "logicalType": "number",
+      "unit": null,
+      "descriptionZh": "有许可依据的市场预期",
+      "descriptionEn": "Licensed consensus estimate",
+      "methodologyZh": "有许可依据的市场预期"
+    },
+    {
+      "name": "revision",
+      "logicalType": "number",
+      "unit": null,
+      "descriptionZh": "事件修订序号",
+      "descriptionEn": "Event revision",
+      "methodologyZh": "事件修订序号"
+    },
+    {
+      "name": "is_backfilled",
+      "logicalType": "number",
+      "unit": null,
+      "descriptionZh": "历史回填标记 0/1",
+      "descriptionEn": "Historical backfill flag 0/1",
+      "methodologyZh": "历史回填标记 0/1"
+    }
+  ],
+  "sourceRegistry": {
+    "fed": {
+      "name": "Federal Reserve",
+      "hosts": [
+        "www.federalreserve.gov"
+      ],
+      "license": "US federal public information (facts only)",
+      "modes": [
+        "fomc-decision",
+        "fomc-emergency"
+      ]
+    },
+    "bls": {
+      "name": "Bureau of Labor Statistics",
+      "hosts": [
+        "www.bls.gov"
+      ],
+      "license": "BLS public information (facts only)",
+      "modes": [
+        "us-cpi",
+        "us-payrolls"
+      ]
+    },
+    "bea": {
+      "name": "Bureau of Economic Analysis",
+      "hosts": [
+        "www.bea.gov"
+      ],
+      "license": "BEA public information (facts only)",
+      "modes": [
+        "us-pce",
+        "us-gdp"
+      ]
+    },
+    "sec": {
+      "name": "SEC EDGAR",
+      "hosts": [
+        "www.sec.gov"
+      ],
+      "license": "US filing and regulatory facts (issuer prose excluded)",
+      "modes": [
+        "spot-etf-approval",
+        "strategy-disclosure",
+        "corporate-reserve"
+      ]
+    },
+    "courts": {
+      "name": "U.S. Courts / GovInfo",
+      "hosts": [
+        "www.govinfo.gov"
+      ],
+      "license": "US federal public information (facts only)",
+      "modes": [
+        "regulatory-ruling",
+        "exchange-bankruptcy",
+        "spot-etf-approval"
+      ]
+    },
+    "executive": {
+      "name": "The White House",
+      "hosts": [
+        "www.whitehouse.gov"
+      ],
+      "license": "US federal public information (facts only)",
+      "modes": [
+        "sovereign-reserve"
+      ]
+    },
+    "ledger": {
+      "name": "Bitcoin ledger / Blockstream",
+      "hosts": [
+        "blockstream.info"
+      ],
+      "license": "Public ledger facts (no source software or prose)",
+      "modes": [
+        "genesis",
+        "halving",
+        "soft-fork"
+      ]
+    },
+    "doj": {
+      "name": "U.S. Department of Justice",
+      "hosts": [
+        "www.justice.gov"
+      ],
+      "license": "US federal public information (facts only)",
+      "modes": [
+        "exchange-security-disclosure"
+      ]
+    }
+  },
+  "structuredValues": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "required": [
+        "key",
+        "value",
+        "unit",
+        "vintage"
+      ],
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "vintage": {
+          "enum": [
+            "reported",
+            "as-released",
+            "revised"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

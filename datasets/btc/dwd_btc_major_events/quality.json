@@ -1,0 +1,377 @@
+{
+  "dataset": "dwd_btc_major_events",
+  "checkedAt": "2026-12-02T11:11:57.059Z",
+  "completeness": "partial",
+  "checks": [
+    {
+      "id": "fed",
+      "label": "FOMC",
+      "status": "ok",
+      "rows": 54,
+      "merged": 0,
+      "detail": null
+    },
+    {
+      "id": "bea",
+      "label": "BEA",
+      "status": "ok",
+      "rows": 21,
+      "merged": 0,
+      "detail": null
+    },
+    {
+      "id": "bls",
+      "label": "BLS",
+      "status": "unavailable",
+      "rows": 0,
+      "detail": "HTTP 403"
+    },
+    {
+      "id": "sec",
+      "label": "Strategy / EDGAR",
+      "status": "ok",
+      "rows": 129,
+      "merged": 5,
+      "detail": null
+    }
+  ],
+  "rows": 222,
+  "categories": {
+    "corporate": 130,
+    "infrastructure": 1,
+    "security": 1,
+    "macro": 80,
+    "protocol": 7,
+    "regulation": 1,
+    "government": 1,
+    "etf": 1
+  },
+  "coverage": [
+    {
+      "type": "fomc-decision",
+      "rows": 54,
+      "first": "2021-01-27",
+      "last": "2027-11-17"
+    },
+    {
+      "type": "fomc-emergency",
+      "rows": 1,
+      "first": "2020-03-15",
+      "last": "2020-03-15"
+    },
+    {
+      "type": "us-cpi",
+      "rows": 2,
+      "first": "2026-11-10",
+      "last": "2026-12-10"
+    },
+    {
+      "type": "us-payrolls",
+      "rows": 2,
+      "first": "2026-11-06",
+      "last": "2026-12-04"
+    },
+    {
+      "type": "us-pce",
+      "rows": 12,
+      "first": "2026-02-20",
+      "last": "2026-12-23"
+    },
+    {
+      "type": "us-gdp",
+      "rows": 9,
+      "first": "2026-04-30",
+      "last": "2026-12-23"
+    },
+    {
+      "type": "regulatory-ruling",
+      "rows": 1,
+      "first": "2023-08-29",
+      "last": "2023-08-29"
+    },
+    {
+      "type": "spot-etf-approval",
+      "rows": 1,
+      "first": "2024-01-10",
+      "last": "2024-01-10"
+    },
+    {
+      "type": "strategy-disclosure",
+      "rows": 129,
+      "first": "2020-08-11",
+      "last": "2026-11-30"
+    },
+    {
+      "type": "corporate-reserve",
+      "rows": 1,
+      "first": "2021-02-08",
+      "last": "2021-02-08"
+    },
+    {
+      "type": "sovereign-reserve",
+      "rows": 1,
+      "first": "2025-03-06",
+      "last": "2025-03-06"
+    },
+    {
+      "type": "genesis",
+      "rows": 1,
+      "first": "2009-01-03",
+      "last": "2009-01-03"
+    },
+    {
+      "type": "halving",
+      "rows": 4,
+      "first": "2012-11-28",
+      "last": "2024-04-20"
+    },
+    {
+      "type": "soft-fork",
+      "rows": 2,
+      "first": "2017-08-24",
+      "last": "2021-11-14"
+    },
+    {
+      "type": "exchange-bankruptcy",
+      "rows": 1,
+      "first": "2022-11-11",
+      "last": "2022-11-11"
+    },
+    {
+      "type": "exchange-security-disclosure",
+      "rows": 1,
+      "first": "2023-06-09",
+      "last": "2023-06-09"
+    }
+  ],
+  "importance": {
+    "high": 68,
+    "major": 13,
+    "routine": 141
+  },
+  "status": {
+    "occurred": 209,
+    "scheduled": 13
+  },
+  "method": {
+    "manual": 21,
+    "automatic": 201
+  },
+  "timePrecision": {
+    "date": 211,
+    "second": 11
+  },
+  "sources": [
+    "bea",
+    "bls",
+    "courts",
+    "doj",
+    "executive",
+    "fed",
+    "ledger",
+    "sec"
+  ],
+  "historicalBackfills": 209,
+  "initialDedup": 8,
+  "fields": [
+    {
+      "name": "dt",
+      "stale": false,
+      "nulls": 0
+    },
+    {
+      "name": "event_id",
+      "stale": false,
+      "nulls": 0
+    },
+    {
+      "name": "category",
+      "stale": false,
+      "nulls": 0
+    },
+    {
+      "name": "event_type",
+      "stale": false,
+      "nulls": 0
+    },
+    {
+      "name": "title_zh",
+      "stale": false,
+      "nulls": 0
+    },
+    {
+      "name": "title_en",
+      "stale": false,
+      "nulls": 0
+    },
+    {
+      "name": "summary_zh",
+      "stale": false,
+      "nulls": 0
+    },
+    {
+      "name": "summary_en",
+      "stale": false,
+      "nulls": 0
+    },
+    {
+      "name": "entity",
+      "stale": false,
+      "nulls": 0
+    },
+    {
+      "name": "country_code",
+      "stale": false,
+      "nulls": 7
+    },
+    {
+      "name": "importance",
+      "stale": false,
+      "nulls": 0
+    },
+    {
+      "name": "importance_reason",
+      "stale": false,
+      "nulls": 0
+    },
+    {
+      "name": "status",
+      "stale": false,
+      "nulls": 0
+    },
+    {
+      "name": "scheduled_at",
+      "stale": false,
+      "nulls": 199
+    },
+    {
+      "name": "original_scheduled_date",
+      "stale": false,
+      "nulls": 209
+    },
+    {
+      "name": "original_scheduled_at",
+      "stale": false,
+      "nulls": 199
+    },
+    {
+      "name": "occurred_at",
+      "stale": false,
+      "nulls": 215
+    },
+    {
+      "name": "announced_at",
+      "stale": false,
+      "nulls": 219
+    },
+    {
+      "name": "reference_period",
+      "stale": false,
+      "nulls": 68
+    },
+    {
+      "name": "time_precision",
+      "stale": false,
+      "nulls": 0
+    },
+    {
+      "name": "first_seen_at",
+      "stale": false,
+      "nulls": 0
+    },
+    {
+      "name": "available_at",
+      "stale": false,
+      "nulls": 219
+    },
+    {
+      "name": "published_at",
+      "stale": false,
+      "nulls": 222
+    },
+    {
+      "name": "unit",
+      "stale": false,
+      "nulls": 79
+    },
+    {
+      "name": "values_json",
+      "stale": false,
+      "nulls": 79
+    },
+    {
+      "name": "source_name",
+      "stale": false,
+      "nulls": 0
+    },
+    {
+      "name": "source_url",
+      "stale": false,
+      "nulls": 0
+    },
+    {
+      "name": "sources_json",
+      "stale": false,
+      "nulls": 0
+    },
+    {
+      "name": "source_event_id",
+      "stale": false,
+      "nulls": 0
+    },
+    {
+      "name": "source_license",
+      "stale": false,
+      "nulls": 0
+    },
+    {
+      "name": "ingestion_method",
+      "stale": false,
+      "nulls": 0
+    },
+    {
+      "name": "curator",
+      "stale": false,
+      "nulls": 201
+    },
+    {
+      "name": "quality_status",
+      "stale": false,
+      "nulls": 0
+    },
+    {
+      "name": "actual_value",
+      "stale": false,
+      "nulls": 79
+    },
+    {
+      "name": "previous_value",
+      "stale": false,
+      "nulls": 219
+    },
+    {
+      "name": "consensus_value",
+      "stale": false,
+      "nulls": 222
+    },
+    {
+      "name": "revision",
+      "stale": false,
+      "nulls": 0
+    },
+    {
+      "name": "is_backfilled",
+      "stale": false,
+      "nulls": 0
+    }
+  ],
+  "findings": [
+    {
+      "kind": "upstream-missing",
+      "metricId": "bls",
+      "field": "source_url",
+      "summaryZh": "BLS 更新异常，已保留既有事件。",
+      "summaryEn": "BLS is unavailable or stale. Prior events were retained."
+    }
+  ]
+}

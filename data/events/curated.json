@@ -1,0 +1,605 @@
+[
+  {
+    "type": "genesis",
+    "identity": "0",
+    "date": "2009-01-03",
+    "entity": "Bitcoin",
+    "titleZh": "比特币创世区块",
+    "titleEn": "Bitcoin genesis block",
+    "summaryZh": "区块高度 0。事件时间取区块头。",
+    "summaryEn": "Block height 0. Event time is the timestamp in the block header.",
+    "status": "occurred",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "ledger",
+        "url": "https://blockstream.info/block/000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f",
+        "upstreamId": "0"
+      }
+    ],
+    "occurredAt": "2009-01-03T18:15:05Z",
+    "values": [
+      {
+        "key": "block-height",
+        "value": 0,
+        "unit": "block",
+        "vintage": "reported"
+      },
+      {
+        "key": "block-subsidy",
+        "value": 50,
+        "unit": "BTC/block",
+        "vintage": "reported"
+      }
+    ]
+  },
+  {
+    "type": "halving",
+    "identity": "210000",
+    "date": "2012-11-28",
+    "entity": "Bitcoin",
+    "titleZh": "比特币首次减半",
+    "titleEn": "First Bitcoin halving",
+    "summaryZh": "区块高度 210,000。事件时间取区块头。",
+    "summaryEn": "Block height 210,000. Event time is the timestamp in the block header.",
+    "status": "occurred",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "ledger",
+        "url": "https://blockstream.info/block/000000000000048b95347e83192f69cf0366076336c639f9b7228e9ba171342e",
+        "upstreamId": "210000"
+      }
+    ],
+    "occurredAt": "2012-11-28T15:24:38Z",
+    "values": [
+      {
+        "key": "block-height",
+        "value": 210000,
+        "unit": "block",
+        "vintage": "reported"
+      },
+      {
+        "key": "block-subsidy",
+        "value": 25,
+        "unit": "BTC/block",
+        "vintage": "reported"
+      }
+    ]
+  },
+  {
+    "type": "halving",
+    "identity": "420000",
+    "date": "2016-07-09",
+    "entity": "Bitcoin",
+    "titleZh": "比特币第二次减半",
+    "titleEn": "Second Bitcoin halving",
+    "summaryZh": "区块高度 420,000。事件时间取区块头。",
+    "summaryEn": "Block height 420,000. Event time is the timestamp in the block header.",
+    "status": "occurred",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "ledger",
+        "url": "https://blockstream.info/block/000000000000000002cce816c0ab2c5c269cb081896b7dcb34b8422d6b74ffa1",
+        "upstreamId": "420000"
+      }
+    ],
+    "occurredAt": "2016-07-09T16:46:13Z",
+    "values": [
+      {
+        "key": "block-height",
+        "value": 420000,
+        "unit": "block",
+        "vintage": "reported"
+      },
+      {
+        "key": "block-subsidy",
+        "value": 12.5,
+        "unit": "BTC/block",
+        "vintage": "reported"
+      }
+    ]
+  },
+  {
+    "type": "soft-fork",
+    "identity": "481824",
+    "date": "2017-08-24",
+    "entity": "Bitcoin",
+    "titleZh": "隔离见证激活",
+    "titleEn": "SegWit activation",
+    "summaryZh": "区块高度 481,824。事件时间取区块头。",
+    "summaryEn": "Block height 481,824. Event time is the timestamp in the block header.",
+    "status": "occurred",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "ledger",
+        "url": "https://blockstream.info/block/0000000000000000001c8018d9cb3b742ef25114f27563e3fc4a1902167f9893",
+        "upstreamId": "481824"
+      }
+    ],
+    "occurredAt": "2017-08-24T01:57:37Z",
+    "values": [
+      {
+        "key": "block-height",
+        "value": 481824,
+        "unit": "block",
+        "vintage": "reported"
+      }
+    ]
+  },
+  {
+    "type": "halving",
+    "identity": "630000",
+    "date": "2020-05-11",
+    "entity": "Bitcoin",
+    "titleZh": "比特币第三次减半",
+    "titleEn": "Third Bitcoin halving",
+    "summaryZh": "区块高度 630,000。事件时间取区块头。",
+    "summaryEn": "Block height 630,000. Event time is the timestamp in the block header.",
+    "status": "occurred",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "ledger",
+        "url": "https://blockstream.info/block/000000000000000000024bead8df69990852c202db0e0097c1a12ea637d7e96d",
+        "upstreamId": "630000"
+      }
+    ],
+    "occurredAt": "2020-05-11T19:23:43Z",
+    "values": [
+      {
+        "key": "block-height",
+        "value": 630000,
+        "unit": "block",
+        "vintage": "reported"
+      },
+      {
+        "key": "block-subsidy",
+        "value": 6.25,
+        "unit": "BTC/block",
+        "vintage": "reported"
+      }
+    ]
+  },
+  {
+    "type": "soft-fork",
+    "identity": "709632",
+    "date": "2021-11-14",
+    "entity": "Bitcoin",
+    "titleZh": "Taproot 激活",
+    "titleEn": "Taproot activation",
+    "summaryZh": "区块高度 709,632。事件时间取区块头。",
+    "summaryEn": "Block height 709,632. Event time is the timestamp in the block header.",
+    "status": "occurred",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "ledger",
+        "url": "https://blockstream.info/block/0000000000000000000687bca986194dc2c1f949318629b44bb54ec0a94d8244",
+        "upstreamId": "709632"
+      }
+    ],
+    "occurredAt": "2021-11-14T05:15:27Z",
+    "values": [
+      {
+        "key": "block-height",
+        "value": 709632,
+        "unit": "block",
+        "vintage": "reported"
+      }
+    ]
+  },
+  {
+    "type": "halving",
+    "identity": "840000",
+    "date": "2024-04-20",
+    "entity": "Bitcoin",
+    "titleZh": "比特币第四次减半",
+    "titleEn": "Fourth Bitcoin halving",
+    "summaryZh": "区块高度 840,000。事件时间取区块头。",
+    "summaryEn": "Block height 840,000. Event time is the timestamp in the block header.",
+    "status": "occurred",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "ledger",
+        "url": "https://blockstream.info/block/0000000000000000000320283a032748cef8227873ff4872689bf23f1cda83a5",
+        "upstreamId": "840000"
+      }
+    ],
+    "occurredAt": "2024-04-20T00:09:27Z",
+    "values": [
+      {
+        "key": "block-height",
+        "value": 840000,
+        "unit": "block",
+        "vintage": "reported"
+      },
+      {
+        "key": "block-subsidy",
+        "value": 3.125,
+        "unit": "BTC/block",
+        "vintage": "reported"
+      }
+    ]
+  },
+  {
+    "type": "exchange-security-disclosure",
+    "identity": "mt-gox-doj-2023",
+    "date": "2023-06-09",
+    "entity": "Mt. Gox",
+    "titleZh": "美国司法部公开 Mt. Gox 入侵案指控",
+    "titleEn": "U.S. DOJ discloses Mt. Gox hacking charges",
+    "summaryZh": "美国司法部公开针对交易所入侵的指控。日期为起诉文件公开日。",
+    "summaryEn": "The DOJ unsealed charges concerning the exchange breach. This event is dated to public disclosure.",
+    "status": "occurred",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "doj",
+        "url": "https://www.justice.gov/archives/opa/pr/russian-nationals-charged-hacking-one-cryptocurrency-exchange-and-illicitly-operating-another",
+        "upstreamId": "mt-gox-doj-2023"
+      }
+    ],
+    "country": "US"
+  },
+  {
+    "type": "exchange-bankruptcy",
+    "identity": "ftx-chapter-11",
+    "date": "2022-11-11",
+    "entity": "FTX",
+    "titleZh": "FTX 申请破产保护",
+    "titleEn": "FTX files for Chapter 11",
+    "summaryZh": "法院后续意见载明 FTX 等债务人于该日申请第 11 章破产保护。",
+    "summaryEn": "A later court opinion records that the debtors filed for Chapter 11 on that date.",
+    "status": "occurred",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "courts",
+        "url": "https://www.govinfo.gov/content/pkg/USCOURTS-deb-1_22-bk-11068/pdf/USCOURTS-deb-1_22-bk-11068-0.pdf",
+        "upstreamId": "ftx-chapter-11"
+      }
+    ],
+    "country": "US"
+  },
+  {
+    "type": "regulatory-ruling",
+    "identity": "grayscale-22-1142",
+    "date": "2023-08-29",
+    "entity": "Grayscale / SEC",
+    "titleZh": "美国上诉法院撤销 SEC 对 Grayscale 的否决令",
+    "titleEn": "U.S. appeals court vacates SEC Grayscale decision",
+    "summaryZh": "华盛顿特区联邦上诉法院撤销对转换申请的否决令并发回处理。",
+    "summaryEn": "The D.C. Circuit vacated the order denying the conversion proposal and remanded it.",
+    "status": "occurred",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "courts",
+        "url": "https://www.govinfo.gov/app/details/USCOURTS-caDC-22-01142/USCOURTS-caDC-22-01142-0",
+        "upstreamId": "grayscale-22-1142"
+      }
+    ],
+    "country": "US"
+  },
+  {
+    "type": "spot-etf-approval",
+    "identity": "sec-34-99306",
+    "date": "2024-01-10",
+    "entity": "SEC",
+    "titleZh": "SEC 批准多只现货比特币 ETP 上市交易",
+    "titleEn": "SEC approves listing of spot Bitcoin ETPs",
+    "summaryZh": "SEC 通过上市和交易所需的交易所规则变更。",
+    "summaryEn": "The SEC approved exchange rule changes for listing and trading the products.",
+    "status": "occurred",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "sec",
+        "url": "https://www.sec.gov/newsroom/speeches-statements/gensler-statement-spot-bitcoin-011023",
+        "upstreamId": "sec-34-99306"
+      },
+      {
+        "source": "courts",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2024-01-17/html/2024-00743.htm",
+        "upstreamId": "34-99306"
+      }
+    ],
+    "country": "US"
+  },
+  {
+    "type": "sovereign-reserve",
+    "identity": "us-strategic-bitcoin-reserve",
+    "date": "2025-03-06",
+    "entity": "U.S. Treasury",
+    "titleZh": "美国发布战略比特币储备行政令",
+    "titleEn": "U.S. orders creation of a Strategic Bitcoin Reserve",
+    "summaryZh": "行政命令要求设立战略比特币储备，并规定初始资产来源。",
+    "summaryEn": "The executive order directs creation of the reserve and sets out its initial funding source.",
+    "status": "occurred",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "executive",
+        "url": "https://www.whitehouse.gov/presidential-actions/2025/03/establishment-of-the-strategic-bitcoin-reserve-and-united-states-digital-asset-stockpile/",
+        "upstreamId": "us-strategic-bitcoin-reserve"
+      }
+    ],
+    "country": "US"
+  },
+  {
+    "type": "corporate-reserve",
+    "identity": "tesla-first-disclosure",
+    "date": "2021-02-08",
+    "entity": "Tesla",
+    "titleZh": "Tesla 披露建立比特币持仓",
+    "titleEn": "Tesla discloses Bitcoin treasury investment",
+    "summaryZh": "Tesla 在年度报告中披露依据新投资政策购买了比特币。",
+    "summaryEn": "Tesla disclosed Bitcoin purchases under its updated investment policy in its annual filing.",
+    "status": "occurred",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "sec",
+        "url": "https://www.sec.gov/Archives/edgar/data/1318605/000156459021004599/tsla-10k_20201231.htm",
+        "upstreamId": "tesla-first-disclosure"
+      }
+    ],
+    "country": "US",
+    "values": [
+      {
+        "key": "bitcoin-investment",
+        "value": 1500000000,
+        "unit": "USD",
+        "vintage": "reported"
+      }
+    ]
+  },
+  {
+    "type": "fomc-emergency",
+    "identity": "2020-03-15",
+    "date": "2020-03-15",
+    "entity": "FOMC",
+    "titleZh": "美联储紧急降息",
+    "titleEn": "Federal Reserve emergency rate cut",
+    "summaryZh": "FOMC 将联邦基金利率目标区间降至 0%–0.25%。",
+    "summaryEn": "The FOMC lowered the target range for the federal funds rate to 0%–0.25%.",
+    "status": "occurred",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "fed",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200315a.htm",
+        "upstreamId": "2020-03-15"
+      }
+    ],
+    "country": "US",
+    "announcedAt": "2020-03-15T21:00:00Z",
+    "availableAt": "2020-03-15T21:00:00Z",
+    "values": [
+      {
+        "key": "target-lower",
+        "value": 0,
+        "unit": "%",
+        "vintage": "as-released"
+      },
+      {
+        "key": "target-upper",
+        "value": 0.25,
+        "unit": "%",
+        "vintage": "as-released"
+      }
+    ]
+  },
+  {
+    "type": "us-cpi",
+    "identity": "2026-10",
+    "date": "2026-11-10",
+    "entity": "BLS",
+    "titleZh": "美国 CPI · 2026-10",
+    "titleEn": "U.S. CPI · October 2026",
+    "summaryZh": "BLS 公布该月经季节调整的 CPI 环比上涨 0.4%。",
+    "summaryEn": "BLS reported seasonally adjusted monthly CPI growth of 0.4%.",
+    "status": "occurred",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "bls",
+        "url": "https://www.bls.gov/news.release/archives/cpi_11102026.htm",
+        "upstreamId": "2026-10"
+      }
+    ],
+    "country": "US",
+    "period": "2026-10",
+    "announcedAt": "2026-11-10T13:30:00Z",
+    "availableAt": "2026-11-10T13:30:00Z",
+    "values": [
+      {
+        "key": "cpi-monthly-sa",
+        "value": 0.4,
+        "unit": "%",
+        "vintage": "as-released"
+      }
+    ],
+    "previousValue": 0.6
+  },
+  {
+    "type": "us-payrolls",
+    "identity": "2026-11",
+    "date": "2026-12-04",
+    "entity": "BLS",
+    "titleZh": "美国就业报告 · 2026-11",
+    "titleEn": "U.S. Employment Situation · November 2026",
+    "summaryZh": "BLS 日历列出的计划发布。",
+    "summaryEn": "Scheduled in the BLS calendar.",
+    "status": "scheduled",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "bls",
+        "url": "https://www.bls.gov/schedule/2026/home.htm",
+        "upstreamId": "2026-11"
+      }
+    ],
+    "country": "US",
+    "period": "2026-11",
+    "scheduledAt": "2026-12-04T13:30:00Z"
+  },
+  {
+    "type": "us-cpi",
+    "identity": "2026-11",
+    "date": "2026-12-10",
+    "entity": "BLS",
+    "titleZh": "美国 CPI · 2026-11",
+    "titleEn": "U.S. CPI · November 2026",
+    "summaryZh": "BLS 日历列出的计划发布。",
+    "summaryEn": "Scheduled in the BLS calendar.",
+    "status": "scheduled",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "bls",
+        "url": "https://www.bls.gov/schedule/2026/home.htm",
+        "upstreamId": "2026-11"
+      }
+    ],
+    "country": "US",
+    "period": "2026-11",
+    "scheduledAt": "2026-12-10T13:30:00Z"
+  },
+  {
+    "type": "us-gdp",
+    "identity": "2026-q3.advance",
+    "date": "2026-10-29",
+    "entity": "BEA",
+    "titleZh": "美国 GDP · 2026-Q3 · 初值",
+    "titleEn": "U.S. GDP · 2026 Q3 · advance",
+    "summaryZh": "BEA 公布本季度实际 GDP 环比折年率。",
+    "summaryEn": "The BEA released its estimate of annualized quarterly real GDP growth.",
+    "status": "occurred",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "bea",
+        "url": "https://www.bea.gov/news/2026/gdp-advance-estimate-3rd-quarter-2026",
+        "upstreamId": "2026-q3.advance"
+      }
+    ],
+    "country": "US",
+    "period": "2026-q3",
+    "values": [
+      {
+        "key": "real-gdp-qoq-annualized",
+        "value": 3.4,
+        "unit": "%",
+        "vintage": "as-released"
+      }
+    ]
+  },
+  {
+    "type": "us-gdp",
+    "identity": "2026-q3.second",
+    "date": "2026-11-25",
+    "entity": "BEA",
+    "titleZh": "美国 GDP · 2026-Q3 · 第二次估计",
+    "titleEn": "U.S. GDP · 2026 Q3 · second",
+    "summaryZh": "BEA 公布本季度实际 GDP 环比折年率。",
+    "summaryEn": "The BEA released its estimate of annualized quarterly real GDP growth.",
+    "status": "occurred",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "bea",
+        "url": "https://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026",
+        "upstreamId": "2026-q3.second"
+      }
+    ],
+    "country": "US",
+    "period": "2026-q3",
+    "values": [
+      {
+        "key": "real-gdp-qoq-annualized",
+        "value": 4.3,
+        "unit": "%",
+        "vintage": "revised"
+      }
+    ],
+    "previousValue": 3.4
+  },
+  {
+    "type": "us-payrolls",
+    "identity": "2026-10",
+    "date": "2026-11-06",
+    "entity": "BLS",
+    "titleZh": "美国就业报告 · 2026-10",
+    "titleEn": "U.S. Employment Situation · October 2026",
+    "summaryZh": "BLS 公布非农就业增加 16.5 万人，失业率为 4.1%。",
+    "summaryEn": "BLS reported 165,000 additional nonfarm jobs and a 4.1% unemployment rate.",
+    "status": "occurred",
+    "curator": "signal-editorial",
+    "country": "US",
+    "evidence": [
+      {
+        "source": "bls",
+        "url": "https://www.bls.gov/news.release/archives/empsit_11062026.htm",
+        "upstreamId": "2026-10"
+      }
+    ],
+    "values": [
+      {
+        "key": "nonfarm-payroll-change",
+        "value": 165000,
+        "unit": "jobs",
+        "vintage": "as-released"
+      },
+      {
+        "key": "unemployment-rate",
+        "value": 4.1,
+        "unit": "%",
+        "vintage": "as-released"
+      }
+    ],
+    "period": "2026-10",
+    "announcedAt": "2026-11-06T13:30:00Z",
+    "availableAt": "2026-11-06T13:30:00Z"
+  },
+  {
+    "type": "us-pce",
+    "identity": "2026-10",
+    "date": "2026-11-25",
+    "entity": "BEA",
+    "titleZh": "美国 PCE · 2026-10",
+    "titleEn": "U.S. PCE · October 2026",
+    "summaryZh": "BEA 公布 PCE 价格指数环比上涨 0.3%，同比上涨 3.8%。",
+    "summaryEn": "BEA reported PCE price index growth of 0.3% monthly and 3.8% year over year.",
+    "status": "occurred",
+    "curator": "signal-editorial",
+    "country": "US",
+    "evidence": [
+      {
+        "source": "bea",
+        "url": "https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026",
+        "upstreamId": "2026-10"
+      }
+    ],
+    "values": [
+      {
+        "key": "pce-prices-monthly",
+        "value": 0.3,
+        "unit": "%",
+        "vintage": "as-released"
+      },
+      {
+        "key": "pce-prices-yearly",
+        "value": 3.8,
+        "unit": "%",
+        "vintage": "as-released"
+      }
+    ],
+    "period": "2026-10",
+    "previousValue": 0.5
+  }
+]

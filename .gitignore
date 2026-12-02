@@ -58,3 +58,6 @@ out/
 /examples/**/.ipynb_checkpoints/
 
 /.venv-research/
+
+# Derived from the verified event table at static build time
+/datasets/btc/dwd_btc_major_events/events-index.json

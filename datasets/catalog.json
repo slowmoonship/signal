@@ -158,6 +158,57 @@
       }
     },
     {
+      "id": "dwd_btc_major_events",
+      "status": "candidate",
+      "version": "V1.2.0",
+      "nameZh": "BTC 大事件",
+      "nameEn": "Bitcoin Major Events",
+      "table": "dwd_btc_major_events",
+      "summaryZh": "可追溯的比特币历史事件、宏观发布及计划日历。",
+      "grainZh": "每个稳定事件身份一行",
+      "coverage": {
+        "start": "2009-01-03",
+        "end": "2027-11-17",
+        "noteZh": "这是表内日期的最小和最大，不是发布日。各字段自己的最后观测在 quality.json。"
+      },
+      "primaryKey": [
+        "event_id"
+      ],
+      "baselinePublishedAt": null,
+      "rows": 222,
+      "columns": 38,
+      "businessFields": 38,
+      "publishedAt": null,
+      "generatedAt": "2026-12-02T11:11:57.059Z",
+      "frequencyZh": "每日检查",
+      "bytes": {
+        "csv": 188601,
+        "parquet": 31159,
+        "latestDelta": null
+      },
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      },
+      "backfill": true,
+      "withheld": [
+        "consensus_value"
+      ],
+      "downloads": {
+        "csv": "btc/dwd_btc_major_events/full.csv",
+        "parquet": "btc/dwd_btc_major_events/full.parquet",
+        "dictionary": "btc/dwd_btc_major_events/dictionary.md",
+        "quality": "btc/dwd_btc_major_events/quality.json",
+        "license": "btc/dwd_btc_major_events/LICENSE.md",
+        "schema": "btc/dwd_btc_major_events/schema.json",
+        "manifest": "btc/dwd_btc_major_events/manifest.json",
+        "lineage": "btc/dwd_btc_major_events/lineage.json",
+        "latestDelta": null,
+        "deltas": []
+      }
+    },
+    {
       "id": "dws_btc_indicators_daily",
       "status": "published",
       "version": "V0.2.2",

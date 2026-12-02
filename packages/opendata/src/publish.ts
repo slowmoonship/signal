@@ -199,6 +199,7 @@ export function replaceDatasetDir(
 const TABLE_ORDER = [
   'dwd_btc_daily',
   'dwd_btc_snapshot_daily',
+  'dwd_btc_major_events',
   'dws_btc_indicators_daily',
   'dws_btc_market_features_daily',
   'ads_btc_market_analysis_daily',
@@ -239,7 +240,7 @@ function cardOf(manifest: ReleaseManifest, info: ReleaseCard): Record<string, un
   const latestDownload = latestDelta ? deltaDownload(latestDelta) : null
   return {
     id: info.id,
-    status: info.id.startsWith('ads_') && manifest.baseline.publishedAt === null ? 'candidate' : 'published',
+    status: (info.id.startsWith('ads_') || info.id === 'dwd_btc_major_events') && manifest.baseline.publishedAt === null ? 'candidate' : 'published',
     version: info.version,
     nameZh: info.nameZh,
     nameEn: info.nameEn,
@@ -406,7 +407,7 @@ export function publishRelease(input: {
   const touched = previous
     ? input.rows.filter((row) => {
         const prev = prevByKey.get(rowKey(row))
-        if (!prev || columnsChanged) return true
+        if (!prev || columnsChanged || prev.dt !== row.dt) return true
         return input.columns.some((name) => (prev.cells[name] ?? null) !== (row.cells[name] ?? null))
       })
     : []

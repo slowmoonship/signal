@@ -1,0 +1,19 @@
+{
+  "dataset": "dwd_btc_major_events",
+  "dataCutoff": {
+    "start": "2009-01-03",
+    "end": "2027-11-17",
+    "noteZh": "这是表内日期的最小和最大，不是发布日。各字段自己的最后观测在 quality.json。"
+  },
+  "generatedAt": "2026-12-02T11:11:57.059Z",
+  "publishedAt": null,
+  "history": "backfill",
+  "inputBatch": "818c1919b78c2fdcbc7eb559b7bf750332f176ed9627a6189ecd07fa1759bef7",
+  "upstreamStale": true,
+  "dependsOnDatasets": [],
+  "pointInTimeZh": "有证据的历史精选与当前可见日历。date 级事件的时刻保持为空；实际公开由下载核验后的 Manifest 记录。",
+  "notesZh": [
+    "历史人工整理来自 data/events/curated.json。",
+    "Federal Reserve、BEA 和 BLS 适配器读取官方日历。Strategy 读取已核实的 SEC 申报快照。"
+  ]
+}
