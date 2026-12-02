@@ -1,8 +1,12 @@
 # BTC 大事件 / Bitcoin Major Events
 
-有证据的历史精选与当前可见日历。date 级事件的时刻保持为空；实际公开由下载核验后的 Manifest 记录。
+BTC 重大事件精选及官方经济日历。各类别覆盖不均，历史突发事件主要由人工整理，部分来源有访问限制。缺少记录不能据此推断事件没有发生。
 
-A selective evidence-backed history and current calendars. Day-precision events have no instant. Publication is recorded in the verified batch manifest.
+适合历史回顾和探索性研究。严格的 point-in-time 研究须筛选具有证据支持的 available_at 记录，并按信息可得时刻对齐。未知时刻保留 NULL。实际公开时间见核验后的批次 Manifest。
+
+Selected Bitcoin milestones and official economic calendars. Coverage varies by category. Historical unscheduled events are mostly curated and some sources have access restrictions. Missing records do not establish that no event took place.
+
+Suitable for historical review and exploratory research. Strict point-in-time studies must filter to records with evidence-backed available_at and align on that instant. Unknown times remain NULL. See the verified batch manifest for publication time.
 
 | 字段 / Field | 类型 / Type | 中文 | English |
 | --- | --- | --- | --- |
@@ -28,7 +32,7 @@ A selective evidence-backed history and current calendars. Day-precision events 
 | time_precision | string | 日期或秒级 | Day or second precision of the event |
 | first_seen_at | string | Signal 首次整理或采集的 UTC 时间 | First observed by Signal in UTC |
 | available_at | string | 证据支持的信息可得时刻 UTC | Evidence-backed availability time in UTC |
-| published_at | string | 实际公开时刻，候选为空 | Public availability time, null for candidate rows |
+| published_at | string | 行级实际公开时刻。见批次 Manifest 中经核验的发布时间。 | Row publication time. See the verified publication time in the batch manifest. |
 | unit | string | 主数值单位 | Primary value unit |
 | values_json | string | 多项数值、单位与公布版本 | Structured values, units and release vintages |
 | source_name | string | 主证据名称 | Primary source name |

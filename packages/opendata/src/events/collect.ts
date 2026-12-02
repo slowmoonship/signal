@@ -124,7 +124,10 @@ export function strategyEvents(path: string): { events: InputEvent[]; stale: boo
   return { events: [...events.values()], stale: data.stale === true, merged }
 }
 
-export type SourceCheck = { id: string; label: string; status: 'ok' | 'unavailable' | 'stale'; rows: number; merged?: number; detail: string | null }
+export type SourceCheck = {
+  id: string; label: string; status: 'ok' | 'unavailable' | 'stale'; rows: number; merged?: number; detail: string | null
+  httpStatus?: number | null; through?: string | null; throughOccurred?: string | null
+}
 function checked(id: string, label: string, events: InputEvent[], stale = false, merged = 0) {
   if (!events.length) throw new Error('No recognized event records')
   events.forEach(validateEvent)
@@ -135,25 +138,33 @@ function checked(id: string, label: string, events: InputEvent[], stale = false,
   return { events, check }
 }
 
-export async function collectEvents(dataDir: string, now: string, read = async (url: string) => {
-  const response = await fetch(url, { signal: AbortSignal.timeout(12_000) })
-  if (!response.ok) throw new Error(`HTTP ${response.status}`)
-  return response.text()
-}) {
+export async function collectEvents(dataDir: string, now: string, read?: (url: string) => Promise<string>) {
+  const statuses = new Map<string, number>()
+  const request = read ?? (async (url: string) => {
+    const response = await fetch(url, { signal: AbortSignal.timeout(12_000) })
+    statuses.set(url, response.status)
+    if (!response.ok) throw new Error(`HTTP ${response.status}`)
+    return response.text()
+  })
   const year = Number(now.slice(0, 4))
-  const jobs: { id: string; label: string; types: EventType[]; run: () => Promise<{ events: InputEvent[]; stale?: boolean; merged?: number }> }[] = [
-    { id: 'fed', label: 'FOMC', types: ['fomc-decision'], run: async () => ({ events: fedEvents(await read(FED), now) }) },
-    { id: 'bea', label: 'BEA', types: ['us-pce','us-gdp'], run: async () => ({ events: beaEvents(await read(BEA), year, now) }) },
-    { id: 'bls', label: 'BLS', types: ['us-cpi','us-payrolls'], run: async () => ({ events: blsEvents(await read(BLS)) }) },
+  const jobs: { id: string; label: string; url?: string; types: EventType[]; run: () => Promise<{ events: InputEvent[]; stale?: boolean; merged?: number }> }[] = [
+    { id: 'fed', label: 'FOMC', url: FED, types: ['fomc-decision'], run: async () => ({ events: fedEvents(await request(FED), now) }) },
+    { id: 'bea', label: 'BEA', url: BEA, types: ['us-pce','us-gdp'], run: async () => ({ events: beaEvents(await request(BEA), year, now) }) },
+    { id: 'bls', label: 'BLS', url: BLS, types: ['us-cpi','us-payrolls'], run: async () => ({ events: blsEvents(await request(BLS)) }) },
     { id: 'sec', label: 'Strategy / EDGAR', types: ['strategy-disclosure'], run: () => Promise.resolve(strategyEvents(`${dataDir}/strategy-btc-holdings.json`)) },
   ]
-  return Promise.all(jobs.map(async ({ id, label, types, run }) => {
+  return Promise.all(jobs.map(async ({ id, label, url, types, run }) => {
     try {
       const { events, stale, merged } = await run()
       if (types.some((type) => !events.some((e) => e.type === type))) throw new Error('Feed omitted a supported event type')
-      return checked(id, label, events, stale, merged)
+      const result = checked(id, label, events, stale, merged)
+      result.check.httpStatus = url ? statuses.get(url) ?? null : null
+      result.check.through = events.map((event) => event.date).sort().at(-1) ?? null
+      result.check.throughOccurred = events.filter((event) => event.status === 'occurred').map((event) => event.date).sort().at(-1) ?? null
+      return result
     } catch (error) {
-      const check: SourceCheck = { id, label, status: 'unavailable', rows: 0, detail: error instanceof Error ? error.message : 'Unknown error' }
+      const check: SourceCheck = { id, label, status: 'unavailable', rows: 0, httpStatus: url ? statuses.get(url) ?? null : null,
+        through: null, throughOccurred: null, detail: error instanceof Error ? error.message : 'Unknown error' }
       return { events: [], check }
     }
   }))

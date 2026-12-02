@@ -164,7 +164,7 @@
       "nameZh": "BTC 大事件",
       "nameEn": "Bitcoin Major Events",
       "table": "dwd_btc_major_events",
-      "summaryZh": "可追溯的比特币历史事件、宏观发布及计划日历。",
+      "summaryZh": "BTC 重大事件精选及官方经济日历。各类别覆盖不均，历史突发事件主要由人工整理，部分来源有访问限制。缺少记录不能据此推断事件没有发生。",
       "grainZh": "每个稳定事件身份一行",
       "coverage": {
         "start": "2009-01-03",

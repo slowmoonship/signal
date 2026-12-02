@@ -57,18 +57,18 @@
       },
       "schema": {
         "path": "schema.json",
-        "sha256": "93c51879bd9fd9712a3391272033547ae2fa82fa9b7d64bf938cb6b2ff6219de",
-        "bytes": 22773
+        "sha256": "fecd88377edacd7412439e87baa2646433614043cb743f1423963d5493bf922a",
+        "bytes": 22931
       },
       "dictionary": {
         "path": "dictionary.md",
-        "sha256": "4ae8ad6127f75ce6126507084f8baf6eb4cbdae377371a526ca265ef20c27a75",
-        "bytes": 3267
+        "sha256": "87d1fd6ab0bc424b3f2ae2ad895df18e1cd08e996595a6245d5b3948d41c5164",
+        "bytes": 3968
       },
       "quality": {
         "path": "quality.json",
-        "sha256": "d5effbe596ac11ca35218065ef56d7a55e5f209fab74be27c6e49905f92423d9",
-        "bytes": 13389
+        "sha256": "83f8db61a0da4e42d76ba2cb427ade5f75cf8066869a5dd9e943a14daea06931",
+        "bytes": 14820
       },
       "license": {
         "path": "LICENSE.md",

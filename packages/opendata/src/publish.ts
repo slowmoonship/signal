@@ -49,6 +49,7 @@ export type ReleaseManifest = {
     releaseDate: string
     generatedAt: string
     publishedAt: string | null
+    publicationEvidence?: string
     revision: 1
     isBackfilled: true
     rowCount: number
@@ -64,6 +65,7 @@ export type ReleaseManifest = {
     releaseDate: string
     generatedAt: string
     publishedAt: string | null
+    publicationEvidence?: string
     revision: number
     isBackfilled: boolean
     rowCount: number
@@ -511,6 +513,7 @@ export function publishRelease(input: {
       releaseDate: previous && !changed ? previous.latest.releaseDate : input.releaseDate,
       generatedAt: previous && !changed ? previous.latest.generatedAt : input.generatedAt,
       publishedAt: previous && !changed ? (previous.latest.publishedAt ?? publishedAt) : publishedAt,
+      ...(!changed && previous?.latest.publicationEvidence ? { publicationEvidence: previous.latest.publicationEvidence } : {}),
       revision: deltas.length === 0 ? 1 : (deltas[deltas.length - 1]?.revision ?? 1),
       isBackfilled: deltas.length === 0,
       rowCount: input.rows.length,
@@ -536,6 +539,8 @@ export function publishRelease(input: {
     dataset: input.dataset,
     generatedAt: manifest.latest.generatedAt,
     publishedAt: manifest.latest.publishedAt,
+    ...(manifest.baseline.publishedAt ? { baselinePublishedAt: manifest.baseline.publishedAt } : {}),
+    ...(manifest.latest.publicationEvidence ? { publicationEvidence: manifest.latest.publicationEvidence } : {}),
     isBackfill: manifest.latest.isBackfilled,
     inputBatchId: manifest.inputBatch?.id ?? null,
     dataCutoff: manifest.dataCutoff ?? dataCutoffOf(input.rows),

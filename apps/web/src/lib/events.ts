@@ -53,9 +53,9 @@ export function eventsInWeek(rows: readonly EventRow[], now: number, offset: -1 
     if (row.date >= from && row.date < to) chosen.set(row.id, row)
   }
   const events = [...chosen.values()]
-  const occurred = events.filter((row) => row.status === 'occurred').length
-  const due = events.filter((row) => upcoming(row, now)).length
-  return { from, to, total: events.length, occurred, due, events }
+  const counts: Record<EventStatus, number> = { occurred: 0, scheduled: 0, unconfirmed: 0, postponed: 0, cancelled: 0 }
+  for (const row of events) counts[eventStatus(row, now)] += 1
+  return { from, to, total: events.length, counts, events }
 }
 
 export function coverageProblem(index: EventIndex | null, now: number): string[] {

@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
@@ -57,6 +57,34 @@ describe('事件时点与身份', () => {
 })
 
 describe('事件开放数据', () => {
+  it('只有采集状态变化时更新质量报告并保留已确认的发布证据', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'signal-events-'))
+    try {
+      const first = publishEvents({ outRoot: dir, checkedAt: now, incoming: [scheduled], checks: [] })
+      const table = join(dir, 'btc/dwd_btc_major_events')
+      const publishedAt = '2026-12-02T14:00:00Z'
+      const publicationEvidence = 'https://github.com/slowmoonship/signal/actions/runs/123/job/456'
+      const confirmed = { ...first.manifest, baseline: { ...first.manifest.baseline, publishedAt, publicationEvidence },
+        latest: { ...first.manifest.latest, publishedAt, publicationEvidence } }
+      writeFileSync(join(table, 'manifest.json'), JSON.stringify(confirmed))
+      const checkedAt = '2026-12-03T13:00:00Z'
+      const result = publishEvents({ outRoot: dir, checkedAt, incoming: [], checks: [
+        { id: 'bls', label: 'BLS', status: 'unavailable', rows: 0, httpStatus: 403, detail: 'HTTP 403' },
+      ] })
+      expect(result.changes).toEqual({ inserts: 0, revisions: 0 })
+      expect(result.manifest.deltas).toEqual([])
+      expect(result.manifest.baseline).toEqual(confirmed.baseline)
+      expect(result.manifest.latest).toMatchObject({ publishedAt, publicationEvidence,
+        files: { csv: confirmed.latest.files.csv, parquet: confirmed.latest.files.parquet } })
+      expect(JSON.parse(readFileSync(join(table, 'lineage.json'), 'utf8'))).toMatchObject({ publishedAt, publicationEvidence })
+      expect(JSON.parse(readFileSync(join(table, 'quality.json'), 'utf8'))).toMatchObject({
+        checkedAt, checks: [{ id: 'bls', status: 'unavailable', httpStatus: 403 }],
+      })
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  })
+
   it('来源失败后保留历史，取消和移期通过增量按主键精确重建', () => {
     const dir = mkdtempSync(join(tmpdir(), 'signal-events-'))
     try {

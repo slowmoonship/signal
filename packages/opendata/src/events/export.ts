@@ -24,7 +24,7 @@ const textFields = {
   time_precision: ['日期或秒级', 'Day or second precision of the event'],
   first_seen_at: ['Signal 首次整理或采集的 UTC 时间', 'First observed by Signal in UTC'],
   available_at: ['证据支持的信息可得时刻 UTC', 'Evidence-backed availability time in UTC'],
-  published_at: ['实际公开时刻，候选为空', 'Public availability time, null for candidate rows'],
+  published_at: ['行级实际公开时刻。见批次 Manifest 中经核验的发布时间。', 'Row publication time. See the verified publication time in the batch manifest.'],
   unit: ['主数值单位', 'Primary value unit'], values_json: ['多项数值、单位与公布版本', 'Structured values, units and release vintages'],
   source_name: ['主证据名称', 'Primary source name'], source_url: ['主证据链接', 'Primary evidence URL'],
   sources_json: ['证据清单', 'All evidence'], source_event_id: ['主证据上游身份', 'Primary upstream identity'],
@@ -50,8 +50,10 @@ const license = {
   url: 'https://creativecommons.org/licenses/by/4.0/',
   summaryZh: 'Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。',
 }
-const noteZh = '有证据的历史精选与当前可见日历。date 级事件的时刻保持为空；实际公开由下载核验后的 Manifest 记录。'
-const noteEn = 'A selective evidence-backed history and current calendars. Day-precision events have no instant. Publication is recorded in the verified batch manifest.'
+const coverageZh = 'BTC 重大事件精选及官方经济日历。各类别覆盖不均，历史突发事件主要由人工整理，部分来源有访问限制。缺少记录不能据此推断事件没有发生。'
+const coverageEn = 'Selected Bitcoin milestones and official economic calendars. Coverage varies by category. Historical unscheduled events are mostly curated and some sources have access restrictions. Missing records do not establish that no event took place.'
+const noteZh = '适合历史回顾和探索性研究。严格的 point-in-time 研究须筛选具有证据支持的 available_at 记录，并按信息可得时刻对齐。未知时刻保留 NULL。实际公开时间见核验后的批次 Manifest。'
+const noteEn = 'Suitable for historical review and exploratory research. Strict point-in-time studies must filter to records with evidence-backed available_at and align on that instant. Unknown times remain NULL. See the verified batch manifest for publication time.'
 
 function toRow(event: Event): TableRow {
   const [category, standard] = eventTypes[event.type]
@@ -117,6 +119,11 @@ export function publishEvents(input: {
   const { events } = mergeEvents(old, input.incoming, input.checkedAt)
   if (!events.length) throw new Error('No verified event candidates')
   const rows = events.map(toRow)
+  const previous = new Map(old.map((event) => [event.id, event.revision]))
+  const changes = {
+    inserts: events.filter((event) => !previous.has(event.id)).length,
+    revisions: events.filter((event) => previous.has(event.id) && previous.get(event.id) !== event.revision).length,
+  }
   const cutoff = dataCutoffOf(rows)
   const stale = input.checks.some((check) => check.status !== 'ok')
   const fields = Object.entries(descriptions).map(([name, [zh, en]]) => ({
@@ -128,7 +135,8 @@ export function publishEvents(input: {
     return { type, rows: dates.length, first: dates[0] ?? null, last: dates.at(-1) ?? null }
   })
   const quality = {
-    dataset: EVENT_DATASET, checkedAt: input.checkedAt, completeness: 'partial', checks: input.checks,
+    dataset: EVENT_DATASET, checkedAt: input.checkedAt, completeness: 'partial', checks: input.checks, changes,
+    coverageNoteZh: coverageZh, coverageNoteEn: coverageEn, pointInTimeZh: noteZh, pointInTimeEn: noteEn,
     rows: events.length, categories: count(rows, (r) => r.cells['category'] ?? ''), coverage,
     importance: count(rows, (r) => r.cells['importance'] ?? ''), status: count(events, (e) => e.status),
     method: count(rows, (r) => r.cells['ingestion_method'] ?? ''), timePrecision: count(rows, (r) => r.cells['time_precision'] ?? ''),
@@ -150,24 +158,25 @@ export function publishEvents(input: {
       noteZh: `${check.label} 更新异常，已保留既有事件。`, summaryEn: `${check.label} is unavailable or stale. Prior events were retained.`,
     })),
   }
-  return publishRelease({
+  const released = publishRelease({
     outRoot: input.outRoot, dataset: EVENT_DATASET, primaryKey, columns, rows, deleted: [],
     storage, columnCount: columns.length + 1, businessFieldCount: columns.length + 1, parquetCodec: 'SNAPPY',
     schemaText: pretty({ version: 1, dataset: EVENT_DATASET, primaryKey, fields, sourceRegistry: sources,
       structuredValues: { type: 'array', items: { type: 'object', required: ['key','value','unit','vintage'],
         properties: { key: { type: 'string' }, value: { type: 'number' }, unit: { type: 'string' },
           vintage: { enum: ['reported','as-released','revised'] } }, additionalProperties: false } } }),
-    dictionaryText: `# BTC 大事件 / Bitcoin Major Events\n\n${noteZh}\n\n${noteEn}\n\n| 字段 / Field | 类型 / Type | 中文 | English |\n| --- | --- | --- | --- |\n${fields.map((f) => `| ${f.name} | ${f.logicalType} | ${f.descriptionZh} | ${f.descriptionEn} |`).join('\n')}\n`,
+    dictionaryText: `# BTC 大事件 / Bitcoin Major Events\n\n${coverageZh}\n\n${noteZh}\n\n${coverageEn}\n\n${noteEn}\n\n| 字段 / Field | 类型 / Type | 中文 | English |\n| --- | --- | --- | --- |\n${fields.map((f) => `| ${f.name} | ${f.logicalType} | ${f.descriptionZh} | ${f.descriptionEn} |`).join('\n')}\n`,
     qualityText: pretty(quality), licenseText: `# ${license.name}\n\n${license.url}\n\n${license.summaryZh}\n\nOnly independently written summaries and factual extracts are distributed. Original documents retain their terms.\n`,
     sampleText: pretty({ rows: rows.slice(0, 5).map(({ dt, cells }) => ({ dt, values: cells })) }),
     card: { id: EVENT_DATASET, version: 'V1.2.0', nameZh: 'BTC 大事件', nameEn: 'Bitcoin Major Events',
-      summaryZh: '可追溯的比特币历史事件、宏观发布及计划日历。', grainZh: '每个稳定事件身份一行',
+      summaryZh: coverageZh, grainZh: '每个稳定事件身份一行',
       frequencyZh: '每日检查', license, coverage: cutoff, withheld: ['consensus_value'] },
     releaseDate: input.checkedAt.slice(0, 10), generatedAt: input.checkedAt, publishedAt: null,
     ...(input.establishBaseline ? { establishBaseline: true } : {}),
-    inputBatchId: sha256(pretty(input.incoming)), pointInTimeZh: noteZh, noteZh, noteEn,
+    inputBatchId: sha256(pretty(input.incoming)), pointInTimeZh: `${coverageZh} ${noteZh}`, noteZh, noteEn,
     upstreamStale: stale, lineageNotes: ['历史人工整理来自 data/events/curated.json。', 'Federal Reserve、BEA 和 BLS 适配器读取官方日历。Strategy 读取已核实的 SEC 申报快照。'],
   })
+  return { ...released, checks: input.checks, changes }
 }
 
 export async function exportEvents(input: { outRoot: string; dataDir: string; curatedPath: string; checkedAt: string; establishBaseline?: boolean }) {

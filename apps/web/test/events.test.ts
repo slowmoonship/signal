@@ -25,8 +25,8 @@ describe('UTC event observation', () => {
     const completed = row('completed', 'occurred')
     const now = Date.parse('2026-12-04T13:29:59Z')
     const rows = [plan, cancelled, completed, { ...completed, revision: 2 }]
-    expect(eventsInWeek(rows, now, 0)).toMatchObject({ total: 3, occurred: 1, due: 1 })
-    expect(eventsInWeek(rows, now + 1000, 0).due).toBe(0)
+    expect(eventsInWeek(rows, now, 0)).toMatchObject({ total: 3, counts: { occurred: 1, scheduled: 1, cancelled: 1 } })
+    expect(eventsInWeek(rows, now + 1000, 0).counts).toEqual({ occurred: 1, scheduled: 0, unconfirmed: 1, postponed: 0, cancelled: 1 })
     expect(eventStatus(plan, now + 1000)).toBe('unconfirmed')
     expect(eventStatus(cancelled, now)).toBe('cancelled')
     expect(eventStatus({ ...plan, status: 'postponed' }, now)).toBe('postponed')

@@ -22,7 +22,7 @@ const copy = [
     scheduled: '当前计划', original: '原计划', happened: '实际发生', announced: '公告时间',
     available: '可得时间', period: '统计期间', curator: '人工整理', tracked: '首次记录',
     previous: '公告中的前值', revision: '修订', backfill: '历史回填', basis: '重要程度依据',
-    load: '显示更多', dictionary: '数据字典', plans: '计划时间随来源修订', coverage: '覆盖有限，历史为精选记录。',
+    load: '显示更多', dictionary: '数据字典', plans: '计划时间随来源修订', coverage: '历史为精选收录，覆盖有限。',
     vintage: { 'as-released': '初次公布', revised: '修订值', reported: '已披露' },
   }, {
     title: 'Bitcoin Major Events', today: 'This week', last: 'Last week', occurred: 'Occurred', pending: 'Upcoming',
@@ -114,7 +114,11 @@ export function WeeklyEvents({ index, initialNow }: { index: EventIndex | null; 
       <button type="button" aria-pressed={week === -1} className={week === -1 ? 'font-semibold underline' : 'text-ink-muted'} onClick={() => setWeek(-1)}>{t.last} {number(prior.total)}</button>
     </div>
     <p className="mt-2 font-mono text-xs text-ink-muted" data-event-week-start={report.from}>{report.from} – {eventDay(report.to, -1)} UTC</p>
-    <p className="mt-2 text-sm">{t.occurred} {number(report.occurred)} · {t.pending} {number(report.due)}</p>
+    <ul className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm">
+      {(Object.keys(report.counts) as EventRow['status'][]).map((status) => <li key={status} data-event-count={status}>
+        {eventStatuses[status][locale]} {number(report.counts[status])}
+      </li>)}
+    </ul>
     <Coverage index={index} now={now} locale={locale} />
     {highlights.length ? <ul className="mt-3 divide-y divide-rule">
       {highlights.map((event) => <li key={event.id} data-event-id={event.id} className="py-2">
@@ -205,7 +209,7 @@ export function EventDirectory({ index, initialNow }: { index: EventIndex | null
       </> : null}
       <label className="min-w-0 text-sm sm:col-span-2">{t.search}<input type="search" value={search} onChange={(e) => { setSearch(e.target.value); reset() }} className="mt-1 block w-full min-w-0 border border-rule bg-surface px-2 py-1.5" /></label>
     </div>
-    {!filtered.length ? <p className="mt-4 text-sm text-ink-muted">{t.empty}</p> : null}
+    {!filtered.length && !hasSourceProblem(index, now) ? <p className="mt-4 text-sm text-ink-muted">{t.empty}</p> : null}
     {([['future',future,t.upcoming],['history',history,t.history]] as const).map(([group, rows, title]) =>
       rows.length > 0 ? <section key={group} data-event-group={group} className="mt-6 bg-surface">
         <h2 className="border-b border-rule pb-2 text-lg font-semibold">{title}</h2>
