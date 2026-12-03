@@ -9,7 +9,7 @@
     "batchId": "baseline",
     "releaseDate": "2026-12-02",
     "generatedAt": "2026-12-02T11:11:57.059Z",
-    "publishedAt": null,
+    "publishedAt": "2026-12-03T00:39:58Z",
     "revision": 1,
     "isBackfilled": true,
     "rowCount": 222,
@@ -32,13 +32,14 @@
       "parquet": "9a7984b26148be0e855b27be5689f991f6eb60fc4438d9cd63eeb54a531fa244"
     },
     "noteZh": "有证据的历史精选与当前可见日历。date 级事件的时刻保持为空；实际公开由下载核验后的 Manifest 记录。",
-    "noteEn": "A selective evidence-backed history and current calendars. Day-precision events have no instant. Publication is recorded in the verified batch manifest."
+    "noteEn": "A selective evidence-backed history and current calendars. Day-precision events have no instant. Publication is recorded in the verified batch manifest.",
+    "publicationEvidence": "https://github.com/slowmoonship/signal/actions/runs/47004008917/job/143907890188"
   },
   "latest": {
     "batchId": "baseline",
     "releaseDate": "2026-12-02",
     "generatedAt": "2026-12-02T11:11:57.059Z",
-    "publishedAt": null,
+    "publishedAt": "2026-12-03T00:39:58Z",
     "revision": 1,
     "isBackfilled": true,
     "rowCount": 222,
@@ -75,7 +76,8 @@
         "sha256": "d7bfaae5832e2076347cd8e89fad1ef92b48471e9d782baf8f903902832c85d6",
         "bytes": 283
       }
-    }
+    },
+    "publicationEvidence": "https://github.com/slowmoonship/signal/actions/runs/47004008917/job/143907890188"
   },
   "deltas": [],
   "storage": {
