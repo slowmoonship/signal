@@ -223,10 +223,10 @@ export function writeEventIndex(outRoot: string): void {
   const { checkedAt, checks } = JSON.parse(readFileSync(join(dir, 'quality.json'), 'utf8')) as { checkedAt: string; checks: SourceCheck[] }
   writeFileSync(join(dir, 'events-index.json'), pretty({
     checkedAt, checks, rows: rows.map((row) => {
-      const event = eventFromRow(row)
+      const { evidence, ...event } = eventFromRow(row)
       return { ...event, category: row.cells['category'], importance: row.cells['importance'],
         importanceReason: row.cells['importance_reason'], precision: row.cells['time_precision'],
-        sources: event.evidence.map((e) => ({ name: sources[e.source].name, url: e.url, license: sources[e.source].license })) }
+        sources: evidence.map((e) => ({ name: sources[e.source].name, url: e.url, license: sources[e.source].license })) }
     }),
   }))
 }

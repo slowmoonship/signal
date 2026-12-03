@@ -761,6 +761,25 @@ describe.skipIf(!available)('真实浏览器：BTC 大事件', () => {
     return await response.json() as EventIndex
   }
 
+  it('历史时间轴接受 2008 年的独立事件，首页只加载近期观察数据', async () => {
+    const browser = await launch()
+    try {
+      const page = await browser.newPage({ viewport: { width: 375, height: 800 } })
+      await page.goto(`${SITE}/`, { waitUntil: 'networkidle' })
+      expect(await page.evaluate('document.documentElement.innerHTML.includes("bitcoin-white-paper")')).toBe(false)
+      await page.goto(`${SITE}/events/`, { waitUntil: 'networkidle' })
+      await page.locator('input[type="search"]').fill('Bitcoin white paper')
+      const record = '[data-event-id="protocol-publication:bitcoin-white-paper"]'
+      expect(await page.locator(record).innerText()).toContain('2008-10-31')
+      await page.locator(`${record} summary`).click()
+      expect(await page.locator(`${record} details[open] a`).first().getAttribute('href')).toMatch(/^https:\/\/www\.metzdowd\.com\//)
+      await page.setViewportSize({ width: 1440, height: 900 })
+      expect(await page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')).toBe(true)
+    } finally {
+      await browser.close()
+    }
+  }, TIMEOUT)
+
   it('本周和上周使用同一数据源，按自然周切换并注明来源异常', async () => {
     const browser = await launch()
     try {

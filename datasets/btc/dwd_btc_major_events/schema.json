@@ -387,10 +387,10 @@
       "name": "sources_json",
       "logicalType": "string",
       "unit": null,
-      "descriptionZh": "证据清单",
-      "descriptionEn": "All evidence",
-      "noteZh": "证据清单",
-      "methodologyZh": "证据清单",
+      "descriptionZh": "证据清单及可选证据等级、时刻和语义",
+      "descriptionEn": "Evidence with optional class, clock and clock semantics",
+      "noteZh": "证据清单及可选证据等级、时刻和语义",
+      "methodologyZh": "证据清单及可选证据等级、时刻和语义",
       "license": {
         "name": "CC BY 4.0 (Signal compilation)",
         "url": "https://creativecommons.org/licenses/by/4.0/",
@@ -443,10 +443,10 @@
       "name": "curator",
       "logicalType": "string",
       "unit": null,
-      "descriptionZh": "人工整理身份",
-      "descriptionEn": "Manual curator",
-      "noteZh": "人工整理身份",
-      "methodologyZh": "人工整理身份",
+      "descriptionZh": "整理或档案校验身份",
+      "descriptionEn": "Curator or archive review identity",
+      "noteZh": "整理或档案校验身份",
+      "methodologyZh": "整理或档案校验身份",
       "license": {
         "name": "CC BY 4.0 (Signal compilation)",
         "url": "https://creativecommons.org/licenses/by/4.0/",
@@ -581,7 +581,12 @@
       "modes": [
         "spot-etf-approval",
         "strategy-disclosure",
-        "corporate-reserve"
+        "corporate-reserve",
+        "regulatory-policy",
+        "etf-launch",
+        "etf-rule-change",
+        "market-launch",
+        "protocol-fork"
       ]
     },
     "courts": {
@@ -615,7 +620,8 @@
       "modes": [
         "genesis",
         "halving",
-        "soft-fork"
+        "soft-fork",
+        "historical-adoption"
       ]
     },
     "doj": {
@@ -625,7 +631,219 @@
       ],
       "license": "US federal public information (facts only)",
       "modes": [
+        "exchange-security-disclosure",
+        "exchange-bankruptcy",
+        "regulatory-ruling",
+        "government-disposition"
+      ]
+    },
+    "cryptography": {
+      "name": "Cryptography mailing list original archive",
+      "hosts": [
+        "www.metzdowd.com"
+      ],
+      "license": "Original correspondence retained by its authors; documented facts only",
+      "modes": [
+        "protocol-publication"
+      ]
+    },
+    "bitcointalk": {
+      "name": "Bitcoin Forum author posts",
+      "hosts": [
+        "bitcointalk.org"
+      ],
+      "license": "Participant facts only; no post text or images redistributed",
+      "modes": [
+        "historical-adoption"
+      ]
+    },
+    "bitcoin-project": {
+      "name": "Bitcoin Core and Bitcoin improvement proposals",
+      "hosts": [
+        "bitcoincore.org",
+        "github.com"
+      ],
+      "license": "Project record facts only; document and software licenses remain separate",
+      "modes": [
+        "protocol-incident",
+        "protocol-fork",
+        "soft-fork"
+      ]
+    },
+    "fincen": {
+      "name": "FinCEN",
+      "hosts": [
+        "www.fincen.gov"
+      ],
+      "license": "US federal regulatory facts",
+      "modes": [
+        "regulatory-policy"
+      ]
+    },
+    "cn-regulators": {
+      "name": "China ministry and regulator publications",
+      "hosts": [
+        "www.miit.gov.cn",
+        "www.csrc.gov.cn",
+        "www.safe.gov.cn",
+        "www.ndrc.gov.cn"
+      ],
+      "license": "Public regulatory facts only; no third-party site material",
+      "modes": [
+        "regulatory-policy"
+      ]
+    },
+    "japan-fsa": {
+      "name": "Japan Financial Services Agency",
+      "hosts": [
+        "www.fsa.go.jp"
+      ],
+      "license": "Regulatory facts only; no document or third-party material reproduced",
+      "modes": [
+        "regulatory-policy"
+      ]
+    },
+    "eur-lex": {
+      "name": "EUR-Lex Official Journal",
+      "hosts": [
+        "eur-lex.europa.eu"
+      ],
+      "license": "EU legislative facts; EUR-Lex source and reuse terms retained",
+      "modes": [
+        "regulatory-policy"
+      ]
+    },
+    "fca": {
+      "name": "UK Financial Conduct Authority",
+      "hosts": [
+        "www.fca.org.uk"
+      ],
+      "license": "Regulatory facts only; FCA source and site terms retained",
+      "modes": [
+        "regulatory-policy"
+      ]
+    },
+    "salvador": {
+      "name": "Legislative Assembly of El Salvador",
+      "hosts": [
+        "www.asamblea.gob.sv"
+      ],
+      "license": "Legislative facts only, original text not reproduced",
+      "modes": [
+        "regulatory-policy"
+      ]
+    },
+    "mtgox": {
+      "name": "Mt. Gox court-appointed trustee",
+      "hosts": [
+        "www.mtgox.com"
+      ],
+      "license": "Trustee report facts only, no document reproduction",
+      "modes": [
+        "exchange-bankruptcy",
+        "market-restructuring"
+      ]
+    },
+    "cme": {
+      "name": "CME Group",
+      "hosts": [
+        "www.cmegroup.com"
+      ],
+      "license": "Documented launch facts only; no market feed or text redistribution",
+      "modes": [
+        "market-launch",
+        "historical-adoption"
+      ]
+    },
+    "cboe": {
+      "name": "Cboe",
+      "hosts": [
+        "cdn.cboe.com"
+      ],
+      "license": "Documented launch facts only; no market feed or text redistribution",
+      "modes": [
+        "market-launch"
+      ]
+    },
+    "paypal": {
+      "name": "PayPal official newsroom",
+      "hosts": [
+        "newsroom.paypal-corp.com"
+      ],
+      "license": "Company announcement facts only",
+      "modes": [
+        "market-launch"
+      ]
+    },
+    "hkex": {
+      "name": "Hong Kong Exchanges and Clearing",
+      "hosts": [
+        "www.hkex.com.hk"
+      ],
+      "license": "Listing facts only; no market data or exchange content redistribution",
+      "modes": [
+        "etf-launch"
+      ]
+    },
+    "tsx": {
+      "name": "Toronto Stock Exchange",
+      "hosts": [
+        "www.tsx.com"
+      ],
+      "license": "Issuer-reported listing facts only, no document redistribution",
+      "modes": [
+        "etf-launch"
+      ]
+    },
+    "bitfinex": {
+      "name": "Bitfinex original statements",
+      "hosts": [
+        "blog.bitfinex.com"
+      ],
+      "license": "Issuer facts only; no statement or images redistributed",
+      "modes": [
         "exchange-security-disclosure"
+      ]
+    },
+    "ice": {
+      "name": "Intercontinental Exchange",
+      "hosts": [
+        "ir.theice.com"
+      ],
+      "license": "Exchange announcement facts only",
+      "modes": [
+        "market-launch"
+      ]
+    },
+    "fdic": {
+      "name": "Federal Deposit Insurance Corporation",
+      "hosts": [
+        "www.fdic.gov"
+      ],
+      "license": "US federal agency facts only",
+      "modes": [
+        "market-restructuring"
+      ]
+    },
+    "sec-metadata": {
+      "name": "SEC EDGAR submission metadata",
+      "hosts": [
+        "data.sec.gov"
+      ],
+      "license": "US federal filing metadata facts only",
+      "modes": [
+        "strategy-disclosure"
+      ]
+    },
+    "sf-fed-study": {
+      "name": "Federal Reserve Bank of San Francisco USMPD",
+      "hosts": [
+        "www.frbsf.org"
+      ],
+      "license": "Timing corroboration credited to the San Francisco Fed; source site terms apply, no market data redistributed",
+      "modes": [
+        "fomc-decision",
+        "fomc-emergency"
       ]
     }
   },

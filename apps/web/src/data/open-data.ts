@@ -402,11 +402,12 @@ export function loadDatasetGovernance(): DatasetGovernance | null {
 }
 
 /** The build derives this index from the hash-verified event table. */
-export function loadEventIndex(): EventIndex | null {
+export function loadEventIndex(from?: string): EventIndex | null {
   const file = join(repoRoot(), 'datasets', 'btc', EVENT_TABLE, 'events-index.json')
   if (!existsSync(file)) return null
   const result = readJson(file)
   if (!isRecord(result) || typeof result['checkedAt'] !== 'string'
     || !Array.isArray(result['checks']) || !Array.isArray(result['rows'])) throw new Error('事件索引无效')
-  return result as EventIndex
+  const index = result as EventIndex
+  return from ? { ...index, rows: index.rows.filter((row) => row.date >= from) } : index
 }

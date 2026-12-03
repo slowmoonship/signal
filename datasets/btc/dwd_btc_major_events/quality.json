@@ -1,6 +1,6 @@
 {
   "dataset": "dwd_btc_major_events",
-  "checkedAt": "2026-12-03T04:18:31.324Z",
+  "checkedAt": "2026-12-03T08:42:21.985Z",
   "completeness": "partial",
   "checks": [
     {
@@ -48,66 +48,66 @@
     }
   ],
   "changes": {
-    "inserts": 0,
-    "revisions": 0
+    "inserts": 496,
+    "revisions": 195
   },
   "coverageNoteZh": "BTC 重大事件精选及官方经济日历。各类别覆盖不均，历史突发事件主要由人工整理，部分来源有访问限制。缺少记录不能据此推断事件没有发生。",
   "coverageNoteEn": "Selected Bitcoin milestones and official economic calendars. Coverage varies by category. Historical unscheduled events are mostly curated and some sources have access restrictions. Missing records do not establish that no event took place.",
   "pointInTimeZh": "适合历史回顾和探索性研究。严格的 point-in-time 研究须筛选具有证据支持的 available_at 记录，并按信息可得时刻对齐。未知时刻保留 NULL。实际公开时间见核验后的批次 Manifest。",
   "pointInTimeEn": "Suitable for historical review and exploratory research. Strict point-in-time studies must filter to records with evidence-backed available_at and align on that instant. Unknown times remain NULL. See the verified batch manifest for publication time.",
-  "rows": 222,
+  "rows": 718,
   "categories": {
     "corporate": 130,
-    "infrastructure": 1,
-    "security": 1,
-    "macro": 80,
-    "protocol": 7,
-    "regulation": 1,
-    "government": 1,
-    "etf": 1
+    "etf": 7,
+    "infrastructure": 11,
+    "security": 4,
+    "macro": 540,
+    "protocol": 10,
+    "government": 2,
+    "regulation": 14
   },
   "coverage": [
     {
       "type": "fomc-decision",
-      "rows": 54,
-      "first": "2021-01-27",
+      "rows": 143,
+      "first": "2010-01-27",
       "last": "2027-11-17"
     },
     {
       "type": "fomc-emergency",
-      "rows": 1,
-      "first": "2020-03-15",
+      "rows": 2,
+      "first": "2020-03-03",
       "last": "2020-03-15"
     },
     {
       "type": "us-cpi",
-      "rows": 2,
-      "first": "2026-11-10",
+      "rows": 8,
+      "first": "2010-02-19",
       "last": "2026-12-10"
     },
     {
       "type": "us-payrolls",
-      "rows": 2,
-      "first": "2026-11-06",
+      "rows": 8,
+      "first": "2010-02-05",
       "last": "2026-12-04"
     },
     {
       "type": "us-pce",
-      "rows": 12,
-      "first": "2026-02-20",
+      "rows": 200,
+      "first": "2010-02-01",
       "last": "2026-12-23"
     },
     {
       "type": "us-gdp",
-      "rows": 9,
-      "first": "2026-04-30",
+      "rows": 179,
+      "first": "2010-01-29",
       "last": "2026-12-23"
     },
     {
       "type": "regulatory-ruling",
-      "rows": 1,
+      "rows": 2,
       "first": "2023-08-29",
-      "last": "2023-08-29"
+      "last": "2023-11-21"
     },
     {
       "type": "spot-etf-approval",
@@ -153,464 +153,718 @@
     },
     {
       "type": "exchange-bankruptcy",
-      "rows": 1,
-      "first": "2022-11-11",
+      "rows": 3,
+      "first": "2014-02-28",
       "last": "2022-11-11"
     },
     {
       "type": "exchange-security-disclosure",
-      "rows": 1,
-      "first": "2023-06-09",
+      "rows": 2,
+      "first": "2016-08-02",
       "last": "2023-06-09"
+    },
+    {
+      "type": "protocol-publication",
+      "rows": 2,
+      "first": "2008-10-31",
+      "last": "2009-01-08"
+    },
+    {
+      "type": "protocol-fork",
+      "rows": 1,
+      "first": "2017-08-01",
+      "last": "2017-08-01"
+    },
+    {
+      "type": "protocol-incident",
+      "rows": 2,
+      "first": "2013-03-11",
+      "last": "2018-09-20"
+    },
+    {
+      "type": "historical-adoption",
+      "rows": 2,
+      "first": "2009-01-12",
+      "last": "2010-05-22"
+    },
+    {
+      "type": "market-launch",
+      "rows": 4,
+      "first": "2017-12-10",
+      "last": "2020-10-21"
+    },
+    {
+      "type": "market-restructuring",
+      "rows": 2,
+      "first": "2023-03-12",
+      "last": "2024-07-05"
+    },
+    {
+      "type": "regulatory-policy",
+      "rows": 12,
+      "first": "2013-03-18",
+      "last": "2026-03-17"
+    },
+    {
+      "type": "etf-launch",
+      "rows": 4,
+      "first": "2021-02-18",
+      "last": "2024-04-30"
+    },
+    {
+      "type": "etf-rule-change",
+      "rows": 2,
+      "first": "2025-07-29",
+      "last": "2025-09-17"
+    },
+    {
+      "type": "government-disposition",
+      "rows": 1,
+      "first": "2014-01-15",
+      "last": "2014-01-15"
     }
   ],
   "importance": {
-    "high": 68,
-    "major": 13,
-    "routine": 141
+    "high": 366,
+    "major": 23,
+    "routine": 329
   },
   "status": {
-    "occurred": 209,
+    "occurred": 705,
     "scheduled": 13
   },
+  "byYear": {
+    "2008": 1,
+    "2009": 3,
+    "2010": 35,
+    "2011": 31,
+    "2012": 32,
+    "2013": 32,
+    "2014": 31,
+    "2015": 31,
+    "2016": 31,
+    "2017": 36,
+    "2018": 31,
+    "2019": 27,
+    "2020": 40,
+    "2021": 49,
+    "2022": 40,
+    "2023": 44,
+    "2024": 56,
+    "2025": 77,
+    "2026": 83,
+    "2027": 8
+  },
+  "byCountry": {
+    "US": 690,
+    "HK": 1,
+    "CA": 1,
+    "JP": 3,
+    "unassigned": 15,
+    "CN": 5,
+    "SV": 1,
+    "EU": 1,
+    "GB": 1
+  },
+  "temporal": {
+    "total": 718,
+    "dated": 718,
+    "occurred": 705,
+    "occurredAt": 8,
+    "announcedAt": 119,
+    "availableAt": 117,
+    "officialEmbargo": 2,
+    "edgarAcceptance": 129,
+    "macroWithAsReleasedValue": 183,
+    "macroWithAvailableAtAndAsReleasedValue": 104,
+    "macroSurpriseEligible": 0,
+    "historical": {
+      "total": 705,
+      "dated": 705,
+      "occurred": 705,
+      "occurredAt": 8,
+      "announcedAt": 119,
+      "availableAt": 117,
+      "officialEmbargo": 2,
+      "edgarAcceptance": 129,
+      "macroWithAsReleasedValue": 183,
+      "macroWithAvailableAtAndAsReleasedValue": 104,
+      "macroSurpriseEligible": 0
+    },
+    "byCategory": {
+      "corporate": {
+        "total": 130,
+        "dated": 130,
+        "occurred": 130,
+        "occurredAt": 0,
+        "announcedAt": 0,
+        "availableAt": 0,
+        "officialEmbargo": 0,
+        "edgarAcceptance": 129,
+        "macroWithAsReleasedValue": 0,
+        "macroWithAvailableAtAndAsReleasedValue": 0,
+        "macroSurpriseEligible": 0
+      },
+      "etf": {
+        "total": 7,
+        "dated": 7,
+        "occurred": 7,
+        "occurredAt": 0,
+        "announcedAt": 0,
+        "availableAt": 0,
+        "officialEmbargo": 0,
+        "edgarAcceptance": 0,
+        "macroWithAsReleasedValue": 0,
+        "macroWithAvailableAtAndAsReleasedValue": 0,
+        "macroSurpriseEligible": 0
+      },
+      "infrastructure": {
+        "total": 11,
+        "dated": 11,
+        "occurred": 11,
+        "occurredAt": 1,
+        "announcedAt": 0,
+        "availableAt": 0,
+        "officialEmbargo": 0,
+        "edgarAcceptance": 0,
+        "macroWithAsReleasedValue": 0,
+        "macroWithAvailableAtAndAsReleasedValue": 0,
+        "macroSurpriseEligible": 0
+      },
+      "security": {
+        "total": 4,
+        "dated": 4,
+        "occurred": 4,
+        "occurredAt": 0,
+        "announcedAt": 0,
+        "availableAt": 0,
+        "officialEmbargo": 0,
+        "edgarAcceptance": 0,
+        "macroWithAsReleasedValue": 0,
+        "macroWithAvailableAtAndAsReleasedValue": 0,
+        "macroSurpriseEligible": 0
+      },
+      "macro": {
+        "total": 540,
+        "dated": 540,
+        "occurred": 527,
+        "occurredAt": 0,
+        "announcedAt": 117,
+        "availableAt": 117,
+        "officialEmbargo": 2,
+        "edgarAcceptance": 0,
+        "macroWithAsReleasedValue": 183,
+        "macroWithAvailableAtAndAsReleasedValue": 104,
+        "macroSurpriseEligible": 0
+      },
+      "protocol": {
+        "total": 10,
+        "dated": 10,
+        "occurred": 10,
+        "occurredAt": 7,
+        "announcedAt": 2,
+        "availableAt": 0,
+        "officialEmbargo": 0,
+        "edgarAcceptance": 0,
+        "macroWithAsReleasedValue": 0,
+        "macroWithAvailableAtAndAsReleasedValue": 0,
+        "macroSurpriseEligible": 0
+      },
+      "government": {
+        "total": 2,
+        "dated": 2,
+        "occurred": 2,
+        "occurredAt": 0,
+        "announcedAt": 0,
+        "availableAt": 0,
+        "officialEmbargo": 0,
+        "edgarAcceptance": 0,
+        "macroWithAsReleasedValue": 0,
+        "macroWithAvailableAtAndAsReleasedValue": 0,
+        "macroSurpriseEligible": 0
+      },
+      "regulation": {
+        "total": 14,
+        "dated": 14,
+        "occurred": 14,
+        "occurredAt": 0,
+        "announcedAt": 0,
+        "availableAt": 0,
+        "officialEmbargo": 0,
+        "edgarAcceptance": 0,
+        "macroWithAsReleasedValue": 0,
+        "macroWithAvailableAtAndAsReleasedValue": 0,
+        "macroSurpriseEligible": 0
+      }
+    },
+    "proofKinds": {
+      "official-archive": 132,
+      "published-source": 49,
+      "official-release": 527,
+      "official-research": 117,
+      "ledger": 8,
+      "firsthand": 3,
+      "protocol-document": 2
+    }
+  },
   "method": {
-    "manual": 21,
-    "automatic": 201
+    "manual": 69,
+    "automatic": 649
   },
   "timePrecision": {
-    "date": 211,
-    "second": 11
+    "date": 706,
+    "second": 12
   },
   "sources": [
     "bea",
+    "bitcoin-project",
+    "bitcointalk",
+    "bitfinex",
     "bls",
+    "cboe",
+    "cme",
+    "cn-regulators",
     "courts",
+    "cryptography",
     "doj",
+    "eur-lex",
     "executive",
+    "fca",
+    "fdic",
     "fed",
+    "fincen",
+    "hkex",
+    "ice",
+    "japan-fsa",
     "ledger",
-    "sec"
+    "mtgox",
+    "paypal",
+    "salvador",
+    "sec",
+    "sec-metadata",
+    "sf-fed-study",
+    "tsx"
   ],
-  "historicalBackfills": 209,
-  "initialDedup": 8,
+  "historicalBackfills": 705,
+  "initialDedup": 69,
   "fields": [
     {
       "name": "dt",
       "stale": false,
-      "observations": 222,
+      "observations": 718,
       "nulls": 0,
       "zeros": 0,
-      "firstDt": "2009-01-03",
+      "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "event_id",
       "stale": false,
-      "observations": 222,
+      "observations": 718,
       "nulls": 0,
       "zeros": 0,
-      "firstDt": "2009-01-03",
+      "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "category",
       "stale": false,
-      "observations": 222,
+      "observations": 718,
       "nulls": 0,
       "zeros": 0,
-      "firstDt": "2009-01-03",
+      "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "event_type",
       "stale": false,
-      "observations": 222,
+      "observations": 718,
       "nulls": 0,
       "zeros": 0,
-      "firstDt": "2009-01-03",
+      "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "title_zh",
       "stale": false,
-      "observations": 222,
+      "observations": 718,
       "nulls": 0,
       "zeros": 0,
-      "firstDt": "2009-01-03",
+      "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "title_en",
       "stale": false,
-      "observations": 222,
+      "observations": 718,
       "nulls": 0,
       "zeros": 0,
-      "firstDt": "2009-01-03",
+      "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "summary_zh",
       "stale": false,
-      "observations": 222,
+      "observations": 718,
       "nulls": 0,
       "zeros": 0,
-      "firstDt": "2009-01-03",
+      "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "summary_en",
       "stale": false,
-      "observations": 222,
+      "observations": 718,
       "nulls": 0,
       "zeros": 0,
-      "firstDt": "2009-01-03",
+      "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "entity",
       "stale": false,
-      "observations": 222,
+      "observations": 718,
       "nulls": 0,
       "zeros": 0,
-      "firstDt": "2009-01-03",
+      "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "country_code",
       "stale": false,
-      "observations": 215,
-      "nulls": 7,
+      "observations": 703,
+      "nulls": 15,
       "zeros": 0,
-      "firstDt": "2020-03-15",
+      "firstDt": "2010-01-27",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "importance",
       "stale": false,
-      "observations": 222,
+      "observations": 718,
       "nulls": 0,
       "zeros": 0,
-      "firstDt": "2009-01-03",
+      "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "importance_reason",
       "stale": false,
-      "observations": 222,
+      "observations": 718,
       "nulls": 0,
       "zeros": 0,
-      "firstDt": "2009-01-03",
+      "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "status",
       "stale": false,
-      "observations": 222,
+      "observations": 718,
       "nulls": 0,
       "zeros": 0,
-      "firstDt": "2009-01-03",
+      "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "scheduled_at",
       "stale": false,
-      "observations": 23,
-      "nulls": 199,
+      "observations": 478,
+      "nulls": 240,
       "zeros": 0,
-      "firstDt": "2026-02-20",
+      "firstDt": "2010-01-29",
       "lastDt": "2026-12-23",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "original_scheduled_date",
       "stale": false,
       "observations": 13,
-      "nulls": 209,
+      "nulls": 705,
       "zeros": 0,
       "firstDt": "2026-12-04",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "original_scheduled_at",
       "stale": false,
-      "observations": 23,
-      "nulls": 199,
+      "observations": 478,
+      "nulls": 240,
       "zeros": 0,
-      "firstDt": "2026-02-20",
+      "firstDt": "2010-01-29",
       "lastDt": "2026-12-23",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "occurred_at",
       "stale": false,
-      "observations": 7,
-      "nulls": 215,
+      "observations": 8,
+      "nulls": 710,
       "zeros": 0,
       "firstDt": "2009-01-03",
       "lastDt": "2024-04-20",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "announced_at",
       "stale": false,
-      "observations": 3,
-      "nulls": 219,
+      "observations": 119,
+      "nulls": 599,
       "zeros": 0,
-      "firstDt": "2020-03-15",
-      "lastDt": "2026-11-10",
+      "firstDt": "2008-10-31",
+      "lastDt": "2026-10-28",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "reference_period",
       "stale": false,
-      "observations": 154,
-      "nulls": 68,
+      "observations": 524,
+      "nulls": 194,
       "zeros": 0,
-      "firstDt": "2020-08-11",
+      "firstDt": "2010-01-29",
       "lastDt": "2026-12-23",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "time_precision",
       "stale": false,
-      "observations": 222,
+      "observations": 718,
       "nulls": 0,
       "zeros": 0,
-      "firstDt": "2009-01-03",
+      "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "first_seen_at",
       "stale": false,
-      "observations": 222,
+      "observations": 718,
       "nulls": 0,
       "zeros": 0,
-      "firstDt": "2009-01-03",
+      "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "available_at",
       "stale": false,
-      "observations": 3,
-      "nulls": 219,
+      "observations": 117,
+      "nulls": 601,
       "zeros": 0,
-      "firstDt": "2020-03-15",
-      "lastDt": "2026-11-10",
+      "firstDt": "2010-01-27",
+      "lastDt": "2026-10-28",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "published_at",
       "stale": false,
       "observations": 0,
-      "nulls": 222,
+      "nulls": 718,
       "zeros": 0,
       "firstDt": null,
       "lastDt": null,
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "unit",
       "stale": false,
-      "observations": 143,
-      "nulls": 79,
+      "observations": 620,
+      "nulls": 98,
       "zeros": 0,
       "firstDt": "2009-01-03",
       "lastDt": "2026-11-30",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "values_json",
       "stale": false,
-      "observations": 143,
-      "nulls": 79,
+      "observations": 620,
+      "nulls": 98,
       "zeros": 0,
       "firstDt": "2009-01-03",
       "lastDt": "2026-11-30",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "source_name",
       "stale": false,
-      "observations": 222,
+      "observations": 718,
       "nulls": 0,
       "zeros": 0,
-      "firstDt": "2009-01-03",
+      "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "source_url",
       "stale": false,
-      "observations": 222,
+      "observations": 718,
       "nulls": 0,
       "zeros": 0,
-      "firstDt": "2009-01-03",
+      "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "sources_json",
       "stale": false,
-      "observations": 222,
+      "observations": 718,
       "nulls": 0,
       "zeros": 0,
-      "firstDt": "2009-01-03",
+      "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "source_event_id",
       "stale": false,
-      "observations": 222,
+      "observations": 718,
       "nulls": 0,
       "zeros": 0,
-      "firstDt": "2009-01-03",
+      "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "source_license",
       "stale": false,
-      "observations": 222,
+      "observations": 718,
       "nulls": 0,
       "zeros": 0,
-      "firstDt": "2009-01-03",
+      "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "ingestion_method",
       "stale": false,
-      "observations": 222,
+      "observations": 718,
       "nulls": 0,
       "zeros": 0,
-      "firstDt": "2009-01-03",
+      "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "curator",
       "stale": false,
-      "observations": 21,
-      "nulls": 201,
+      "observations": 578,
+      "nulls": 140,
       "zeros": 0,
-      "firstDt": "2009-01-03",
+      "firstDt": "2008-10-31",
       "lastDt": "2026-12-10",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "quality_status",
       "stale": false,
-      "observations": 222,
+      "observations": 718,
       "nulls": 0,
       "zeros": 0,
-      "firstDt": "2009-01-03",
+      "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "actual_value",
       "stale": false,
-      "observations": 143,
-      "nulls": 79,
-      "zeros": 2,
+      "observations": 620,
+      "nulls": 98,
+      "zeros": 50,
       "firstDt": "2009-01-03",
       "lastDt": "2026-11-30",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "previous_value",
       "stale": false,
       "observations": 3,
-      "nulls": 219,
+      "nulls": 715,
       "zeros": 0,
       "firstDt": "2026-11-10",
       "lastDt": "2026-11-25",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "consensus_value",
       "stale": false,
       "observations": 0,
-      "nulls": 222,
+      "nulls": 718,
       "zeros": 0,
       "firstDt": null,
       "lastDt": null,
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "revision",
       "stale": false,
-      "observations": 222,
+      "observations": 718,
       "nulls": 0,
       "zeros": 0,
-      "firstDt": "2009-01-03",
+      "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     },
     {
       "name": "is_backfilled",
       "stale": false,
-      "observations": 222,
+      "observations": 718,
       "nulls": 0,
       "zeros": 13,
-      "firstDt": "2009-01-03",
+      "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-03T04:18:31.324Z"
+      "ingestedAt": "2026-12-03T08:42:21.985Z"
     }
   ],
   "findings": [
