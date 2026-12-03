@@ -601,5 +601,738 @@
     ],
     "period": "2026-10",
     "previousValue": 0.5
+  },
+  {
+    "type": "protocol-publication",
+    "identity": "bitcoin-white-paper",
+    "entity": "Satoshi Nakamoto",
+    "date": "2008-10-31",
+    "status": "occurred",
+    "titleZh": "比特币白皮书在密码学邮件列表发布",
+    "titleEn": "Bitcoin white paper announced on the Cryptography mailing list",
+    "summaryZh": "作者在公开密码学邮件列表发布白皮书链接并概述点对点电子现金方案。",
+    "summaryEn": "The author posted the paper link and outlined the peer-to-peer electronic cash design.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "cryptography",
+        "url": "https://www.metzdowd.com/pipermail/cryptography/2008-October/014810.html",
+        "upstreamId": "014810"
+      }
+    ]
+  },
+  {
+    "type": "protocol-publication",
+    "identity": "bitcoin-v0.1",
+    "entity": "Satoshi Nakamoto",
+    "date": "2009-01-08",
+    "status": "occurred",
+    "titleZh": "比特币软件 v0.1 公开发布",
+    "titleEn": "Bitcoin v0.1 released",
+    "summaryZh": "作者在密码学邮件列表公布首个比特币客户端及下载地址。",
+    "summaryEn": "The author announced the first Bitcoin client and its download location to the Cryptography mailing list.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "cryptography",
+        "url": "https://www.metzdowd.com/pipermail/cryptography/2009-January/014994.html",
+        "upstreamId": "014994"
+      }
+    ]
+  },
+  {
+    "type": "historical-adoption",
+    "identity": "early-transfer-block-170",
+    "entity": "Bitcoin",
+    "date": "2009-01-12",
+    "status": "occurred",
+    "titleZh": "区块 170 记录 10 BTC 的早期转账",
+    "titleEn": "Early 10 BTC transfer recorded in block 170",
+    "summaryZh": "区块 170 记录了一个非区块奖励交易，其中一笔输出为 10 BTC。记录时刻来自区块头。",
+    "summaryEn": "Block 170 includes a non-coinbase transaction with a 10 BTC output. The recorded time is the block-header timestamp.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "ledger",
+        "url": "https://blockstream.info/block/00000000d1145790a8694403d4063f323d499e655c83426834d4ce2f8dd4a2ee",
+        "upstreamId": "170"
+      }
+    ],
+    "occurredAt": "2009-01-12T03:30:25Z"
+  },
+  {
+    "type": "historical-adoption",
+    "identity": "bitcoin-pizza-report",
+    "entity": "Laszlo Hanyecz",
+    "date": "2010-05-22",
+    "status": "occurred",
+    "titleZh": "参与者公布 10,000 BTC 披萨交易",
+    "titleEn": "Participant reports the 10,000 BTC pizza trade",
+    "summaryZh": "参与者在原讨论串中报告完成用 10,000 BTC 换取披萨。日期按报告记录。",
+    "summaryEn": "A participant reported in the original forum thread that he exchanged 10,000 BTC for pizza. The date is that of the report.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "bitcointalk",
+        "url": "https://bitcointalk.org/index.php?topic=137.0",
+        "upstreamId": "thread-137"
+      },
+      {
+        "source": "cme",
+        "url": "https://www.cmegroup.com/articles/2025/celebrating-bitcoins-16th-birthday-a-look-at-achievements-in-the-crypto-space.html",
+        "upstreamId": "16th-birthday"
+      }
+    ]
+  },
+  {
+    "type": "protocol-incident",
+    "identity": "march-2013-chain-split",
+    "entity": "Bitcoin",
+    "date": "2013-03-11",
+    "status": "occurred",
+    "titleZh": "比特币主网发生临时分链",
+    "titleEn": "Bitcoin mainnet experiences a temporary chain split",
+    "summaryZh": "项目复盘记录了节点版本兼容性导致的临时分链及随后恢复。",
+    "summaryEn": "The project post-mortem records a temporary chain split caused by node-version incompatibility, followed by recovery.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "bitcoin-project",
+        "url": "https://github.com/bitcoin/bips/blob/master/bip-0050.mediawiki",
+        "upstreamId": "bip-50"
+      }
+    ]
+  },
+  {
+    "type": "regulatory-policy",
+    "identity": "fincen-fin-2013-g001",
+    "entity": "FinCEN",
+    "date": "2013-03-18",
+    "status": "occurred",
+    "titleZh": "FinCEN 发布可兑换虚拟货币指引",
+    "titleEn": "FinCEN issues convertible virtual currency guidance",
+    "summaryZh": "指引阐明美国汇款机构规定怎样适用于可兑换虚拟货币的使用者、管理者和兑换商。",
+    "summaryEn": "FinCEN clarified how U.S. money-transmitter rules apply to users, administrators and exchangers of convertible virtual currency.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "fincen",
+        "url": "https://www.fincen.gov/system/files/shared/FIN-2013-G001.pdf",
+        "upstreamId": "fin-2013-g001"
+      }
+    ],
+    "country": "US"
+  },
+  {
+    "type": "regulatory-policy",
+    "identity": "china-bitcoin-notice-publication",
+    "entity": "PBoC and partner regulators",
+    "date": "2013-12-06",
+    "status": "occurred",
+    "titleZh": "工信部公示五部门比特币风险通知",
+    "titleEn": "Chinese ministry publishes five-agency Bitcoin risk notice",
+    "summaryZh": "工信部公示银发〔2013〕289号文件，明确比特币的虚拟商品属性及金融和支付机构相关业务限制。日期采用该公示页时间。",
+    "summaryEn": "MIIT posted the five-agency notice defining Bitcoin as a virtual commodity and restricting related activities by financial and payment institutions. The date is the date of this posting.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "cn-regulators",
+        "url": "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2013/art_d7241872221f43708e47fd30ac30eac0.html",
+        "upstreamId": "2013-289"
+      }
+    ],
+    "country": "CN"
+  },
+  {
+    "type": "exchange-bankruptcy",
+    "identity": "mtgox-rehabilitation-petition",
+    "entity": "Mt. Gox",
+    "date": "2014-02-28",
+    "status": "occurred",
+    "titleZh": "Mt. Gox 申请民事再生",
+    "titleEn": "Mt. Gox petitions for civil rehabilitation",
+    "summaryZh": "受托人报告确认 Mt. Gox 在经营难以继续后向东京地方法院申请启动民事再生。",
+    "summaryEn": "The trustee report confirms that Mt. Gox petitioned the Tokyo District Court for civil rehabilitation after normal operations became difficult.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "mtgox",
+        "url": "https://www.mtgox.com/d/04y7ivbnz5gw.pdf",
+        "upstreamId": "trustee-report-20140228"
+      }
+    ],
+    "country": "JP"
+  },
+  {
+    "type": "government-disposition",
+    "identity": "silk-road-server-btc-forfeiture",
+    "entity": "U.S. District Court, SDNY",
+    "date": "2014-01-15",
+    "status": "occurred",
+    "titleZh": "美国法院裁定没收 Silk Road 服务器扣押的 BTC",
+    "titleEn": "U.S. court orders forfeiture of BTC seized from Silk Road servers",
+    "summaryZh": "司法部次日公告确认，法院裁定没收从 Silk Road 服务器扣押的约 29,655 BTC。",
+    "summaryEn": "The Justice Department confirmed the next day that a court ordered forfeiture of approximately 29,655 BTC seized from Silk Road servers.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "doj",
+        "url": "https://www.justice.gov/archive/usao/nys/pressreleases/January14/SilkRoadForfeiture.php",
+        "upstreamId": "forfeiture-20140115"
+      }
+    ],
+    "country": "US"
+  },
+  {
+    "type": "regulatory-policy",
+    "identity": "winklevoss-trust-34-80206",
+    "entity": "SEC",
+    "date": "2017-03-10",
+    "status": "occurred",
+    "titleZh": "SEC 否决 Winklevoss Bitcoin Trust 上市规则提案",
+    "titleEn": "SEC disapproves listing proposal for Winklevoss Bitcoin Trust",
+    "summaryZh": "SEC 驳回 BZX 提出的上市规则更改，相关现货比特币信托未获该次上市许可。",
+    "summaryEn": "The SEC disapproved BZX’s proposed listing rule change for the spot Bitcoin trust.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "sec",
+        "url": "https://www.sec.gov/files/rules/sro/batsbzx/2017/34-80206.pdf",
+        "upstreamId": "34-80206"
+      }
+    ],
+    "country": "US"
+  },
+  {
+    "type": "regulatory-policy",
+    "identity": "japan-fsa-virtual-currency-user-notice",
+    "entity": "Japan FSA",
+    "date": "2017-09-29",
+    "status": "occurred",
+    "titleZh": "日本金融厅发布虚拟货币交易提醒",
+    "titleEn": "Japan FSA issues public notice on virtual currency trading",
+    "summaryZh": "日本金融厅向市场参与者发布交易风险提醒。当年已开始适用兑换服务注册制度。",
+    "summaryEn": "Japan’s FSA issued a trading-risk notice. The registration regime for exchange services had taken effect earlier that year.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "japan-fsa",
+        "url": "https://www.fsa.go.jp/news/30/virtual_currency/20180425.html",
+        "upstreamId": "fsa-user-notice-20170929"
+      },
+      {
+        "source": "japan-fsa",
+        "url": "https://www.fsa.go.jp/news/30/singi/20180410-2.html",
+        "upstreamId": "fsa-registration-framework"
+      }
+    ],
+    "country": "JP"
+  },
+  {
+    "type": "regulatory-policy",
+    "identity": "china-ico-platform-notice",
+    "entity": "PBoC and partner regulators",
+    "date": "2017-09-04",
+    "status": "occurred",
+    "titleZh": "中国七部门发布代币融资与交易平台公告",
+    "titleEn": "Chinese regulators issue ICO and trading-platform notice",
+    "summaryZh": "公告要求停止代币发行融资，并限制相关平台的法币兑换、定价和中介服务，明确涉及比特币等虚拟货币。",
+    "summaryEn": "The notice halted ICO fundraising and restricted relevant platforms’ fiat exchange, pricing and intermediary activities, naming Bitcoin among the virtual currencies concerned.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "cn-regulators",
+        "url": "https://www.csrc.gov.cn/csrc/c100028/c1001463/content.shtml",
+        "upstreamId": "ico-20170904"
+      }
+    ],
+    "country": "CN"
+  },
+  {
+    "type": "market-launch",
+    "identity": "cboe-xbt-futures-launch",
+    "entity": "Cboe Futures Exchange",
+    "date": "2017-12-10",
+    "status": "occurred",
+    "titleZh": "Cboe XBT 比特币期货开市",
+    "titleEn": "Cboe XBT Bitcoin futures begin trading",
+    "summaryZh": "Cboe 推出以美元计价的比特币期货，上市日为 12 月 10 日。",
+    "summaryEn": "Cboe launched its U.S.-dollar Bitcoin futures, with trading commencing on December 10.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "cboe",
+        "url": "https://cdn.cboe.com/resources/fee_schedule/2017/Cboe-Bitcoin-Futures-Product-Launch-Date-and-December-Transaction-Fee-Waiver.pdf",
+        "upstreamId": "xbt-launch"
+      },
+      {
+        "source": "cboe",
+        "url": "https://cdn.cboe.com/resources/regulation/rule_filings/pending/2018/SR-CboeBZX-2018-001.pdf",
+        "upstreamId": "sr-cboebzx-2018-001"
+      }
+    ],
+    "country": "US"
+  },
+  {
+    "type": "market-launch",
+    "identity": "cme-btc-futures-launch",
+    "entity": "CME Group",
+    "date": "2017-12-17",
+    "status": "occurred",
+    "titleZh": "CME 比特币期货开始交易",
+    "titleEn": "CME Bitcoin futures begin trading",
+    "summaryZh": "合约于周日晚盘开始交易，CME 交易日记为次日 12 月 18 日。",
+    "summaryEn": "Trading began in the Sunday evening session, for CME trade date December 18.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "cme",
+        "url": "https://www.cmegroup.com/notices/electronic-trading/2017/12/20171211.html",
+        "upstreamId": "globex-20171211"
+      },
+      {
+        "source": "cboe",
+        "url": "https://cdn.cboe.com/resources/regulation/rule_filings/pending/2018/SR-CboeBZX-2018-001.pdf",
+        "upstreamId": "sr-cboebzx-2018-001"
+      }
+    ],
+    "country": "US"
+  },
+  {
+    "type": "protocol-incident",
+    "identity": "bitcoin-core-cve-2018-17144-disclosure",
+    "entity": "Bitcoin Core",
+    "date": "2018-09-20",
+    "status": "occurred",
+    "titleZh": "Bitcoin Core 公开 CVE-2018-17144 安全通报",
+    "titleEn": "Bitcoin Core publishes CVE-2018-17144 security notice",
+    "summaryZh": "项目公开通报一项影响共识安全的漏洞及已于 9 月 18 日发布的修复。事件日期为公开通报日。",
+    "summaryEn": "The project publicly documented a consensus security issue and the fix released on September 18. The event date refers to this public notice.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "bitcoin-project",
+        "url": "https://bitcoincore.org/en/2018/09/20/notice/",
+        "upstreamId": "cve-2018-17144"
+      }
+    ]
+  },
+  {
+    "type": "market-launch",
+    "identity": "paypal-crypto-service-announcement",
+    "entity": "PayPal",
+    "date": "2020-10-21",
+    "status": "occurred",
+    "titleZh": "PayPal 公告推出比特币等资产服务",
+    "titleEn": "PayPal announces a service supporting Bitcoin",
+    "summaryZh": "PayPal 公告将向美国用户提供包括比特币在内的加密资产购买、持有及出售服务。该日期为公告日。",
+    "summaryEn": "PayPal announced plans for U.S. customers to buy, hold and sell cryptoassets including Bitcoin. The date is that of the announcement.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "paypal",
+        "url": "https://newsroom.paypal-corp.com/2020-10-21-PayPal-Launches-New-Service-Enabling-Users-to-Buy-Hold-and-Sell-Cryptocurrency",
+        "upstreamId": "paypal-20201021"
+      }
+    ],
+    "country": "US"
+  },
+  {
+    "type": "etf-launch",
+    "identity": "tsx-purpose-bitcoin-etf-launch",
+    "entity": "Toronto Stock Exchange",
+    "date": "2021-02-18",
+    "status": "occurred",
+    "titleZh": "加拿大 Purpose 比特币 ETF 在多伦多交易所开市",
+    "titleEn": "Purpose Bitcoin ETF begins trading on the Toronto Stock Exchange",
+    "summaryZh": "多伦多交易所确认了 Purpose 比特币 ETF 首日交易。",
+    "summaryEn": "The Toronto Stock Exchange confirmed the first trading day for the Purpose Bitcoin ETF.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "tsx",
+        "url": "https://www.tsx.com/en/news?id=814&year=2021",
+        "upstreamId": "tsx-814"
+      }
+    ],
+    "country": "CA"
+  },
+  {
+    "type": "regulatory-policy",
+    "identity": "el-salvador-bitcoin-law-effective",
+    "entity": "Legislative Assembly of El Salvador",
+    "date": "2021-09-07",
+    "status": "occurred",
+    "titleZh": "萨尔瓦多《比特币法》生效",
+    "titleEn": "El Salvador’s Bitcoin Law takes effect",
+    "summaryZh": "第 57 号法令规定公报刊登后 90 日生效，并赋予比特币法定货币地位。",
+    "summaryEn": "Decree 57 took effect 90 days after its gazette publication and gave Bitcoin legal-tender status.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "salvador",
+        "url": "https://www.asamblea.gob.sv/sites/default/files/documents/decretos/FC7303D5-78F1-4D23-9467-5226F6EFD510.pdf",
+        "upstreamId": "decree-57"
+      }
+    ],
+    "country": "SV"
+  },
+  {
+    "type": "regulatory-policy",
+    "identity": "china-crypto-trading-notice-publication",
+    "entity": "PBoC and partner regulators",
+    "date": "2021-09-24",
+    "status": "occurred",
+    "titleZh": "中国公开虚拟货币交易风险通知",
+    "titleEn": "China publishes virtual currency trading-risk notice",
+    "summaryZh": "多部门通知将比特币等虚拟货币的相关兑换和交易服务列为非法金融活动，包含面向境内居民的境外交易所服务。",
+    "summaryEn": "The interagency notice classified exchange and trading services for virtual currencies including Bitcoin as illegal financial activity, including services from overseas exchanges to domestic residents.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "cn-regulators",
+        "url": "https://www.safe.gov.cn/safe/2021/0924/19911.html",
+        "upstreamId": "2021-237"
+      }
+    ],
+    "country": "CN"
+  },
+  {
+    "type": "regulatory-policy",
+    "identity": "china-mining-notice-publication",
+    "entity": "NDRC and partner regulators",
+    "date": "2021-09-24",
+    "status": "occurred",
+    "titleZh": "中国公开整治虚拟货币挖矿通知",
+    "titleEn": "China publishes virtual currency mining restrictions",
+    "summaryZh": "国家发展改革委公布清理既有挖矿项目、限制新增投资的政策解释，直接涉及比特币挖矿。",
+    "summaryEn": "The NDRC published an explanation of policies to phase out existing mining projects and restrict new investment, directly relevant to Bitcoin mining.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "cn-regulators",
+        "url": "https://www.ndrc.gov.cn/xxgk/jd/jd/202109/t20210924_1297478.html",
+        "upstreamId": "fa-gai-2021-1283"
+      }
+    ],
+    "country": "CN"
+  },
+  {
+    "type": "etf-launch",
+    "identity": "bito-bitcoin-futures-etf-launch",
+    "entity": "NYSE Arca and ProShares",
+    "date": "2021-10-19",
+    "status": "occurred",
+    "titleZh": "美国比特币期货 ETF BITO 开始交易",
+    "titleEn": "U.S. Bitcoin futures ETF BITO begins trading",
+    "summaryZh": "交易所申报文件确认 BITO 于该日开始交易，产品以比特币期货为主要敞口。",
+    "summaryEn": "An exchange filing confirms that BITO began trading on this date and primarily used Bitcoin futures for exposure.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "sec",
+        "url": "https://www.sec.gov/Archives/edgar/vprr/2100/21009294.pdf",
+        "upstreamId": "bito-19b4e"
+      }
+    ],
+    "country": "US"
+  },
+  {
+    "type": "exchange-bankruptcy",
+    "identity": "celsius-chapter-11",
+    "entity": "Celsius Network",
+    "date": "2022-07-13",
+    "status": "occurred",
+    "titleZh": "Celsius 启动第 11 章破产程序",
+    "titleEn": "Celsius files for Chapter 11",
+    "summaryZh": "美国司法部的后续官方案情说明确认 Celsius 申请破产保护。该借贷平台接受包括 BTC 在内的客户加密资产。",
+    "summaryEn": "The Justice Department’s later case account confirms the Chapter 11 filing. The lending platform accepted customer cryptoassets including BTC.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "doj",
+        "url": "https://www.justice.gov/usao-sdny/pr/celsius-founder-and-former-chief-revenue-officer-charged-connection-multibillion",
+        "upstreamId": "celsius-2022-petition"
+      }
+    ],
+    "country": "US"
+  },
+  {
+    "type": "market-restructuring",
+    "identity": "signature-bank-receivership",
+    "entity": "Signature Bank and FDIC",
+    "date": "2023-03-12",
+    "status": "occurred",
+    "titleZh": "美国监管方关闭 Signature Bank",
+    "titleEn": "U.S. regulators close Signature Bank",
+    "summaryZh": "纽约监管方关闭这家为多家数字资产机构提供银行服务的银行，并任命 FDIC 接管。",
+    "summaryEn": "New York closed the bank, which served digital-asset institutions, and appointed the FDIC as receiver.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "fdic",
+        "url": "https://www.fdic.gov/news/press-releases/2023/pr23033a.pdf",
+        "upstreamId": "fdic-signature-supervision"
+      }
+    ],
+    "country": "US"
+  },
+  {
+    "type": "regulatory-policy",
+    "identity": "eu-mica-official-journal",
+    "entity": "European Union",
+    "date": "2023-06-09",
+    "status": "occurred",
+    "titleZh": "欧盟官方公报刊登 MiCA 法规",
+    "titleEn": "EU Official Journal publishes MiCA",
+    "summaryZh": "欧盟在官方公报刊登关于加密资产及相关服务提供者的法规。此事件对应刊登日。",
+    "summaryEn": "The EU published its cryptoasset and service-provider regulation in the Official Journal. This event is dated to publication.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "eur-lex",
+        "url": "https://eur-lex.europa.eu/eli/reg/2023/1114/oj/eng",
+        "upstreamId": "32023r1114"
+      }
+    ],
+    "country": "EU"
+  },
+  {
+    "type": "regulatory-ruling",
+    "identity": "binance-us-guilty-plea",
+    "entity": "Binance and U.S. DOJ",
+    "date": "2023-11-21",
+    "status": "occurred",
+    "titleZh": "Binance 就美国刑事指控认罪",
+    "titleEn": "Binance pleads guilty in U.S. criminal resolution",
+    "summaryZh": "经营比特币交易市场的 Binance 同意就美国刑事指控认罪。司法部公布了相关和解。",
+    "summaryEn": "Binance, operator of Bitcoin trading markets, agreed to plead guilty to U.S. criminal charges. The Justice Department announced the resolution.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "doj",
+        "url": "https://www.justice.gov/usao-wdwa/pr/binance-and-ceo-plead-guilty-federal-charges-4b-resolution",
+        "upstreamId": "23-cr-00178-raj"
+      }
+    ],
+    "country": "US"
+  },
+  {
+    "type": "etf-launch",
+    "identity": "nasdaq-ibit-us-spot-launch",
+    "entity": "Nasdaq and iShares",
+    "date": "2024-01-11",
+    "status": "occurred",
+    "titleZh": "iShares 现货比特币 ETF 在 Nasdaq 开始交易",
+    "titleEn": "iShares spot Bitcoin ETF begins trading on Nasdaq",
+    "summaryZh": "产品正式申报文件确认 iShares Bitcoin Trust ETF 于该日开始交易。",
+    "summaryEn": "A formal filing confirms the iShares Bitcoin Trust ETF began trading on this date.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "sec",
+        "url": "https://www.sec.gov/Archives/edgar/data/1665650/000121390025125949/ea0271146-01_424b2.htm",
+        "upstreamId": "ibit-first-trade"
+      }
+    ],
+    "country": "US"
+  },
+  {
+    "type": "etf-launch",
+    "identity": "hkex-spot-bitcoin-etf-launch",
+    "entity": "HKEX",
+    "date": "2024-04-30",
+    "status": "occurred",
+    "titleZh": "香港交易所上市首批现货比特币 ETF",
+    "titleEn": "Hong Kong lists its first spot Bitcoin ETFs",
+    "summaryZh": "香港交易所确认首批现货比特币和以太币 ETF 上市，此事件记录比特币产品的上市节点。",
+    "summaryEn": "HKEX confirmed the first listings of its spot Bitcoin and Ether ETFs. This entry records the Bitcoin product milestone.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "hkex",
+        "url": "https://www.hkex.com.hk/News/News-Release/2024/240430news?sc_lang=en",
+        "upstreamId": "hkex-240430"
+      }
+    ],
+    "country": "HK"
+  },
+  {
+    "type": "market-restructuring",
+    "identity": "mtgox-first-btc-repayments",
+    "entity": "Mt. Gox rehabilitation trustee",
+    "date": "2024-07-05",
+    "status": "occurred",
+    "titleZh": "Mt. Gox 受托人开始向部分债权人偿付 BTC",
+    "titleEn": "Mt. Gox trustee begins BTC repayments to some creditors",
+    "summaryZh": "受托人确认通过部分指定交易所向部分债权人偿付 BTC 及 BCH。",
+    "summaryEn": "The trustee confirmed Bitcoin and Bitcoin Cash repayments to some creditors through designated exchanges.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "mtgox",
+        "url": "https://www.mtgox.com/img/pdf/20240705_01_announcement_en.pdf",
+        "upstreamId": "trustee-20240705"
+      }
+    ],
+    "country": "JP"
+  },
+  {
+    "type": "etf-rule-change",
+    "identity": "sec-crypto-etp-in-kind",
+    "entity": "SEC",
+    "date": "2025-07-29",
+    "status": "occurred",
+    "titleZh": "SEC 许可比特币等 ETP 实物申赎",
+    "titleEn": "SEC approves in-kind creation and redemption for crypto ETPs",
+    "summaryZh": "SEC 通过批准令允许相关比特币和以太币 ETP 使用实物申赎。",
+    "summaryEn": "SEC approval orders allowed in-kind creations and redemptions for covered Bitcoin and Ether ETPs.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "sec",
+        "url": "https://www.sec.gov/newsroom/press-releases/2025-101-sec-permits-kind-creations-redemptions-crypto-etps",
+        "upstreamId": "2025-101"
+      }
+    ],
+    "country": "US"
+  },
+  {
+    "type": "etf-rule-change",
+    "identity": "sec-generic-commodity-etp-listing-standards",
+    "entity": "SEC",
+    "date": "2025-09-17",
+    "status": "occurred",
+    "titleZh": "SEC 批准商品信托份额通用上市标准",
+    "titleEn": "SEC approves generic commodity-based trust listing standards",
+    "summaryZh": "SEC 批准三家全国性交易所的规则提案，满足通用标准的商品型 ETP 可采用标准化上市程序。",
+    "summaryEn": "SEC approved rule changes for three national exchanges, establishing a standardized listing path for commodity ETPs that meet the generic standards.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "sec",
+        "url": "https://www.sec.gov/newsroom/press-releases/2025-121-sec-approves-generic-listing-standards-commodity-based-trust-shares",
+        "upstreamId": "2025-121"
+      }
+    ],
+    "country": "US"
+  },
+  {
+    "type": "regulatory-policy",
+    "identity": "uk-retail-crypto-etn-access",
+    "entity": "Financial Conduct Authority",
+    "date": "2025-10-08",
+    "status": "occurred",
+    "titleZh": "英国开放合规加密资产 ETN 的零售渠道",
+    "titleEn": "UK opens retail access to qualifying crypto ETNs",
+    "summaryZh": "FCA 规则变更自该日适用，符合条件的交易所加密资产票据可面向零售客户。",
+    "summaryEn": "FCA changes took effect allowing qualifying exchange-listed crypto ETNs to be made available to retail customers.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "fca",
+        "url": "https://www.fca.org.uk/news/press-releases/fca-opens-retail-access-crypto-etns",
+        "upstreamId": "fca-retail-etn-2025"
+      }
+    ],
+    "country": "GB"
+  },
+  {
+    "type": "regulatory-policy",
+    "identity": "china-virtual-currency-and-tokenisation-notice",
+    "entity": "PBoC and partner regulators",
+    "date": "2026-02-06",
+    "status": "occurred",
+    "titleZh": "中国公布虚拟货币与现实资产代币化风险通知",
+    "titleEn": "China publishes virtual currency and real-world tokenisation risk notice",
+    "summaryZh": "多个监管部门公开关于虚拟货币及资产代币化活动的监管通知，并废止 2021 年交易炒作风险文件。",
+    "summaryEn": "Regulators published a notice covering virtual currencies and real-world asset tokenisation and repealing the 2021 trading-speculation notice.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "cn-regulators",
+        "url": "https://www.csrc.gov.cn/csrc/c100028/c7614318/content.shtml",
+        "upstreamId": "csrc-7614318"
+      }
+    ],
+    "country": "CN"
+  },
+  {
+    "type": "regulatory-policy",
+    "identity": "sec-cftc-crypto-interpretation",
+    "entity": "SEC and CFTC",
+    "date": "2026-03-17",
+    "status": "occurred",
+    "titleZh": "SEC 与 CFTC 公布加密资产联邦证券法解释",
+    "titleEn": "SEC and CFTC publish cryptoasset securities-law interpretation",
+    "summaryZh": "SEC 公布有关加密资产及相关交易如何适用联邦证券法的解释。这是公开发布节点。",
+    "summaryEn": "The SEC announced interpretive guidance on federal securities law for cryptoassets and related transactions. The date refers to its publication.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "sec",
+        "url": "https://www.sec.gov/newsroom/press-releases/2026-30-sec-clarifies-application-federal-securities-laws-crypto-assets",
+        "upstreamId": "2026-30"
+      }
+    ],
+    "country": "US"
+  },
+  {
+    "type": "exchange-security-disclosure",
+    "identity": "bitfinex-security-breach-disclosure",
+    "entity": "Bitfinex",
+    "date": "2016-08-02",
+    "status": "occurred",
+    "titleZh": "Bitfinex 首次公开安全事故及暂停交易",
+    "titleEn": "Bitfinex publicly discloses breach and suspends trading",
+    "summaryZh": "交易所公告暂停交易与充提，并确认用户比特币被盗。此记录对应初次公开公告。",
+    "summaryEn": "The exchange announced a trading and transfers suspension and confirmed stolen customer Bitcoin. This entry dates the original disclosure.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "bitfinex",
+        "url": "https://blog.bitfinex.com/announcements/security-breach/",
+        "upstreamId": "bitfinex-20160802"
+      }
+    ]
+  },
+  {
+    "type": "protocol-fork",
+    "identity": "bitcoin-cash-fork",
+    "entity": "Bitcoin and Bitcoin Cash",
+    "date": "2017-08-01",
+    "status": "occurred",
+    "titleZh": "比特币网络硬分叉形成 Bitcoin Cash",
+    "titleEn": "Bitcoin network hard fork creates Bitcoin Cash",
+    "summaryZh": "SEC 上市规则记录确认部分节点采用不同的规则并形成独立的 Bitcoin Cash 网络。",
+    "summaryEn": "An SEC listing-rule record confirms that a split led to the separate Bitcoin Cash network.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "sec",
+        "url": "https://www.sec.gov/files/rules/sro/nysearca/2024/34-101641.pdf",
+        "upstreamId": "sec-34-101641"
+      }
+    ]
+  },
+  {
+    "type": "market-launch",
+    "identity": "ice-announces-bakkt-bitcoin-platform",
+    "entity": "Intercontinental Exchange",
+    "date": "2018-08-03",
+    "status": "occurred",
+    "titleZh": "洲际交易所宣布筹建 Bakkt",
+    "titleEn": "Intercontinental Exchange announces Bakkt",
+    "summaryZh": "ICE 公布筹建数字资产平台，并将涉及比特币的交易及结算列为首批用途。此记录日期为筹建公告。",
+    "summaryEn": "ICE announced plans for a digital-asset platform with Bitcoin trading and settlement among the initial use cases. The date is the announcement date.",
+    "curator": "signal-editorial",
+    "evidence": [
+      {
+        "source": "ice",
+        "url": "https://ir.theice.com/press/news-details/2018/Intercontinental-Exchange-Announces-Bakkt-a-Global-Platform-and-Ecosystem-for-Digital-Assets/default.aspx",
+        "upstreamId": "ice-bakkt-announcement"
+      }
+    ],
+    "country": "US"
   }
 ]
