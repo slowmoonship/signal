@@ -72,7 +72,7 @@
     {
       "dt": "2026-12-02",
       "values": {
-        "record_id": "observed:47004008917",
+        "record_id": "observed:47033530794",
         "lookback_days": "3650",
         "daily_investment_usd": "1",
         "target_return_pct": "5",
@@ -95,11 +95,11 @@
         "quality_status": "ok",
         "calculation_mode": "observed",
         "reference_at": "2026-12-02T00:00:00.000Z",
-        "calculated_at": "2026-12-03T00:38:13.935Z",
-        "available_at": "2026-12-03T00:38:13.935Z",
+        "calculated_at": "2026-12-03T04:18:30.816Z",
+        "available_at": "2026-12-03T04:18:30.816Z",
         "published_at": null,
-        "input_batch": "4a12ba91633ecc68ff4ec5c7cd1374937773b9676b21e88ac069c00aa99af53c",
-        "production_run_id": "47004008917",
+        "input_batch": "2994a037d7d411ca1616afaffb7ab2c61d2aa835cf7ffb53eeac5b10acde3262",
+        "production_run_id": "47033530794",
         "revision": "1"
       }
     }

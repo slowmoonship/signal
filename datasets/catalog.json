@@ -21,13 +21,13 @@
       "rows": 6543,
       "columns": 16,
       "businessFields": 15,
-      "publishedAt": "2026-12-03T00:39:58Z",
-      "generatedAt": "2026-12-03T00:33:45.620Z",
+      "publishedAt": null,
+      "generatedAt": "2026-12-03T04:15:09.884Z",
       "frequencyZh": "每日。计划时刻为北京时间 12:37。实际发布时间是 publishedAt；generatedAt 只是导出程序的本地时间。",
       "bytes": {
-        "csv": 1294578,
-        "parquet": 750354,
-        "latestDelta": 2388
+        "csv": 1294758,
+        "parquet": 750432,
+        "latestDelta": 2327
       },
       "license": {
         "name": "CC BY-NC 4.0",
@@ -45,7 +45,7 @@
         "schema": "btc/dwd_btc_daily/schema.json",
         "manifest": "btc/dwd_btc_daily/manifest.json",
         "lineage": "btc/dwd_btc_daily/lineage.json",
-        "latestDelta": "btc/dwd_btc_daily/daily/2026-12-03/delta.parquet",
+        "latestDelta": "btc/dwd_btc_daily/daily/2026-12-03/r2/delta.parquet",
         "deltas": [
           {
             "releaseDate": "2026-11-30",
@@ -64,6 +64,12 @@
             "revision": 1,
             "batchId": "2026-12-03.r1",
             "path": "btc/dwd_btc_daily/daily/2026-12-03/delta.parquet"
+          },
+          {
+            "releaseDate": "2026-12-03",
+            "revision": 2,
+            "batchId": "2026-12-03.r2",
+            "path": "btc/dwd_btc_daily/daily/2026-12-03/r2/delta.parquet"
           }
         ]
       }
@@ -88,11 +94,11 @@
       "rows": 427,
       "columns": 11,
       "businessFields": 10,
-      "publishedAt": "2026-12-03T00:39:58Z",
-      "generatedAt": "2026-12-03T00:33:46.546Z",
+      "publishedAt": null,
+      "generatedAt": "2026-12-03T04:15:10.677Z",
       "frequencyZh": "每日。计划时刻为 04:37 UTC。逐行采集时间未保存。",
       "bytes": {
-        "csv": 47312,
+        "csv": 47313,
         "parquet": 41939,
         "latestDelta": 1658
       },
@@ -116,7 +122,7 @@
         "schema": "btc/dwd_btc_snapshot_daily/schema.json",
         "manifest": "btc/dwd_btc_snapshot_daily/manifest.json",
         "lineage": "btc/dwd_btc_snapshot_daily/lineage.json",
-        "latestDelta": "btc/dwd_btc_snapshot_daily/daily/2026-12-03/delta.parquet",
+        "latestDelta": "btc/dwd_btc_snapshot_daily/daily/2026-12-03/r2/delta.parquet",
         "deltas": [
           {
             "releaseDate": "2026-11-30",
@@ -165,6 +171,12 @@
             "revision": 1,
             "batchId": "2026-12-03.r1",
             "path": "btc/dwd_btc_snapshot_daily/daily/2026-12-03/delta.parquet"
+          },
+          {
+            "releaseDate": "2026-12-03",
+            "revision": 2,
+            "batchId": "2026-12-03.r2",
+            "path": "btc/dwd_btc_snapshot_daily/daily/2026-12-03/r2/delta.parquet"
           }
         ]
       }
@@ -240,13 +252,13 @@
       "rows": 6543,
       "columns": 52,
       "businessFields": 51,
-      "publishedAt": "2026-12-03T00:39:58Z",
-      "generatedAt": "2026-12-03T00:33:47.069Z",
+      "publishedAt": null,
+      "generatedAt": "2026-12-03T04:15:11.111Z",
       "frequencyZh": "每日。与父指标同一批 UTC 日频快照。",
       "bytes": {
-        "csv": 5272780,
-        "parquet": 2309153,
-        "latestDelta": 7840
+        "csv": 5273094,
+        "parquet": 2309253,
+        "latestDelta": 7451
       },
       "license": {
         "name": "CC BY-NC 4.0",
@@ -264,7 +276,7 @@
         "schema": "btc/dws_btc_indicators_daily/schema.json",
         "manifest": "btc/dws_btc_indicators_daily/manifest.json",
         "lineage": "btc/dws_btc_indicators_daily/lineage.json",
-        "latestDelta": "btc/dws_btc_indicators_daily/daily/2026-12-03/delta.parquet",
+        "latestDelta": "btc/dws_btc_indicators_daily/daily/2026-12-03/r2/delta.parquet",
         "deltas": [
           {
             "releaseDate": "2026-11-30",
@@ -283,6 +295,12 @@
             "revision": 1,
             "batchId": "2026-12-03.r1",
             "path": "btc/dws_btc_indicators_daily/daily/2026-12-03/delta.parquet"
+          },
+          {
+            "releaseDate": "2026-12-03",
+            "revision": 2,
+            "batchId": "2026-12-03.r2",
+            "path": "btc/dws_btc_indicators_daily/daily/2026-12-03/r2/delta.parquet"
           }
         ]
       }
@@ -308,13 +326,13 @@
       "rows": 215952,
       "columns": 17,
       "businessFields": 16,
-      "publishedAt": "2026-12-03T00:39:58Z",
-      "generatedAt": "2026-12-03T00:33:49.125Z",
+      "publishedAt": null,
+      "generatedAt": "2026-12-03T04:15:12.841Z",
       "frequencyZh": "每日。历史部分是事后重建，不是当时保存的特征快照。",
       "bytes": {
-        "csv": 34859331,
+        "csv": 34859319,
         "parquet": 9955039,
-        "latestDelta": 8723
+        "latestDelta": 5496
       },
       "license": {
         "name": "CC BY-NC 4.0",
@@ -335,7 +353,7 @@
         "schema": "btc/dws_btc_market_features_daily/schema.json",
         "manifest": "btc/dws_btc_market_features_daily/manifest.json",
         "lineage": "btc/dws_btc_market_features_daily/lineage.json",
-        "latestDelta": "btc/dws_btc_market_features_daily/daily/2026-12-03/delta.parquet",
+        "latestDelta": "btc/dws_btc_market_features_daily/daily/2026-12-03/r2/delta.parquet",
         "deltas": [
           {
             "releaseDate": "2026-11-30",
@@ -384,6 +402,12 @@
             "revision": 1,
             "batchId": "2026-12-03.r1",
             "path": "btc/dws_btc_market_features_daily/daily/2026-12-03/delta.parquet"
+          },
+          {
+            "releaseDate": "2026-12-03",
+            "revision": 2,
+            "batchId": "2026-12-03.r2",
+            "path": "btc/dws_btc_market_features_daily/daily/2026-12-03/r2/delta.parquet"
           }
         ]
       }
@@ -406,16 +430,16 @@
         "analysis_id"
       ],
       "baselinePublishedAt": "2026-11-30T14:20:41Z",
-      "rows": 5989,
+      "rows": 5990,
       "columns": 35,
       "businessFields": 34,
-      "publishedAt": "2026-12-03T00:39:58Z",
-      "generatedAt": "2026-12-03T00:35:21.966Z",
+      "publishedAt": null,
+      "generatedAt": "2026-12-03T04:16:22.771Z",
       "frequencyZh": "每日，使用同一轮采集快照。",
       "bytes": {
-        "csv": 12957596,
-        "parquet": 1691238,
-        "latestDelta": 7569
+        "csv": 12959415,
+        "parquet": 1691565,
+        "latestDelta": 7422
       },
       "license": {
         "name": "CC BY-NC 4.0",
@@ -436,7 +460,7 @@
         "schema": "btc/ads_btc_market_analysis_daily/schema.json",
         "manifest": "btc/ads_btc_market_analysis_daily/manifest.json",
         "lineage": "btc/ads_btc_market_analysis_daily/lineage.json",
-        "latestDelta": "btc/ads_btc_market_analysis_daily/daily/2026-12-03/delta.parquet",
+        "latestDelta": "btc/ads_btc_market_analysis_daily/daily/2026-12-03/r2/delta.parquet",
         "deltas": [
           {
             "releaseDate": "2026-11-30",
@@ -473,6 +497,12 @@
             "revision": 1,
             "batchId": "2026-12-03.r1",
             "path": "btc/ads_btc_market_analysis_daily/daily/2026-12-03/delta.parquet"
+          },
+          {
+            "releaseDate": "2026-12-03",
+            "revision": 2,
+            "batchId": "2026-12-03.r2",
+            "path": "btc/ads_btc_market_analysis_daily/daily/2026-12-03/r2/delta.parquet"
           }
         ]
       }
@@ -495,16 +525,16 @@
         "record_id"
       ],
       "baselinePublishedAt": "2026-11-30T14:20:41Z",
-      "rows": 203081,
+      "rows": 203112,
       "columns": 35,
       "businessFields": 34,
-      "publishedAt": "2026-12-03T00:39:58Z",
-      "generatedAt": "2026-12-03T00:36:50.614Z",
+      "publishedAt": null,
+      "generatedAt": "2026-12-03T04:17:28.074Z",
       "frequencyZh": "每日，使用同一轮采集快照。",
       "bytes": {
-        "csv": 80142275,
-        "parquet": 6767237,
-        "latestDelta": 13787
+        "csv": 80157751,
+        "parquet": 6768912,
+        "latestDelta": 12479
       },
       "license": {
         "name": "CC BY-NC 4.0",
@@ -525,7 +555,7 @@
         "schema": "btc/ads_btc_metric_status_daily/schema.json",
         "manifest": "btc/ads_btc_metric_status_daily/manifest.json",
         "lineage": "btc/ads_btc_metric_status_daily/lineage.json",
-        "latestDelta": "btc/ads_btc_metric_status_daily/daily/2026-12-03/delta.parquet",
+        "latestDelta": "btc/ads_btc_metric_status_daily/daily/2026-12-03/r2/delta.parquet",
         "deltas": [
           {
             "releaseDate": "2026-11-30",
@@ -562,6 +592,12 @@
             "revision": 1,
             "batchId": "2026-12-03.r1",
             "path": "btc/ads_btc_metric_status_daily/daily/2026-12-03/delta.parquet"
+          },
+          {
+            "releaseDate": "2026-12-03",
+            "revision": 2,
+            "batchId": "2026-12-03.r2",
+            "path": "btc/ads_btc_metric_status_daily/daily/2026-12-03/r2/delta.parquet"
           }
         ]
       }
@@ -584,16 +620,16 @@
         "record_id"
       ],
       "baselinePublishedAt": "2026-11-30T14:20:41Z",
-      "rows": 2340,
+      "rows": 2341,
       "columns": 30,
       "businessFields": 29,
-      "publishedAt": "2026-12-03T00:39:58Z",
-      "generatedAt": "2026-12-03T00:38:12.346Z",
+      "publishedAt": null,
+      "generatedAt": "2026-12-03T04:18:29.525Z",
       "frequencyZh": "每日，使用同一轮采集快照。",
       "bytes": {
-        "csv": 723787,
-        "parquet": 61721,
-        "latestDelta": 5257
+        "csv": 724107,
+        "parquet": 61842,
+        "latestDelta": 4480
       },
       "license": {
         "name": "CC BY-NC 4.0",
@@ -611,7 +647,7 @@
         "schema": "btc/ads_btc_dca_analysis_daily/schema.json",
         "manifest": "btc/ads_btc_dca_analysis_daily/manifest.json",
         "lineage": "btc/ads_btc_dca_analysis_daily/lineage.json",
-        "latestDelta": "btc/ads_btc_dca_analysis_daily/daily/2026-12-03/delta.parquet",
+        "latestDelta": "btc/ads_btc_dca_analysis_daily/daily/2026-12-03/r2/delta.parquet",
         "deltas": [
           {
             "releaseDate": "2026-11-30",
@@ -648,6 +684,12 @@
             "revision": 1,
             "batchId": "2026-12-03.r1",
             "path": "btc/ads_btc_dca_analysis_daily/daily/2026-12-03/delta.parquet"
+          },
+          {
+            "releaseDate": "2026-12-03",
+            "revision": 2,
+            "batchId": "2026-12-03.r2",
+            "path": "btc/ads_btc_dca_analysis_daily/daily/2026-12-03/r2/delta.parquet"
           }
         ]
       }

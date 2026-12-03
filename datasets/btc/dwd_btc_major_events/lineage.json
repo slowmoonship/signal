@@ -7,6 +7,8 @@
   },
   "generatedAt": "2026-12-02T11:11:57.059Z",
   "publishedAt": "2026-12-03T00:39:58Z",
+  "baselinePublishedAt": "2026-12-03T00:39:58Z",
+  "publicationEvidence": "https://github.com/slowmoonship/signal/actions/runs/47004008917/job/143907890188",
   "history": "backfill",
   "inputBatch": "818c1919b78c2fdcbc7eb559b7bf750332f176ed9627a6189ecd07fa1759bef7",
   "upstreamStale": true,
@@ -15,7 +17,5 @@
   "notesZh": [
     "历史人工整理来自 data/events/curated.json。",
     "Federal Reserve、BEA 和 BLS 适配器读取官方日历。Strategy 读取已核实的 SEC 申报快照。"
-  ],
-  "baselinePublishedAt": "2026-12-03T00:39:58Z",
-  "publicationEvidence": "https://github.com/slowmoonship/signal/actions/runs/47004008917/job/143907890188"
+  ]
 }

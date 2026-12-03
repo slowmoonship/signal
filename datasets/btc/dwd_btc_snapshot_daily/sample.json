@@ -36,12 +36,12 @@
       "values": {
         "scheduled_at": "2026-12-03T04:37:00.000Z",
         "observed_at": null,
-        "block_timestamp": "2026-12-03T00:24:27.000Z",
+        "block_timestamp": "2026-12-03T04:10:29.000Z",
         "block_height": null,
         "difficulty": "145088938867954.28",
-        "block_weight_wu": "3993537",
+        "block_weight_wu": "3992743",
         "block_weight_timestamp": null,
-        "block_tx_count": "986",
+        "block_tx_count": "5198",
         "block_tx_timestamp": null,
         "block_fields_aligned": "aligned"
       }
