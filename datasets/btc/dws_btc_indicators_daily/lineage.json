@@ -2,11 +2,12 @@
   "dataset": "dws_btc_indicators_daily",
   "dataCutoff": {
     "start": "2009-01-03",
-    "end": "2026-11-30",
+    "end": "2026-12-02",
     "noteZh": "这是表内日期的最小和最大，不是发布日。各字段自己的最后观测在 quality.json。"
   },
-  "generatedAt": "2026-12-01T06:17:59.276Z",
-  "publishedAt": "2026-12-01T06:25:09Z",
+  "generatedAt": "2026-12-03T00:33:47.069Z",
+  "publishedAt": null,
+  "baselinePublishedAt": "2026-11-30T09:32:10Z",
   "history": "incremental",
   "inputBatch": "770183fe105c6af25a6e0127a0d8a893d4c3537bf74bf5f51169557e16c8b1a7",
   "upstreamStale": false,
