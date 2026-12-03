@@ -29,7 +29,7 @@ const textFields = {
   source_name: ['主证据名称', 'Primary source name'], source_url: ['主证据链接', 'Primary evidence URL'],
   sources_json: ['证据清单', 'All evidence'], source_event_id: ['主证据上游身份', 'Primary upstream identity'],
   source_license: ['源内容使用范围', 'Scope of permitted source use'],
-  ingestion_method: ['整理方式', 'Ingestion method'], curator: ['人工整理身份', 'Manual curator'],
+  ingestion_method: ['整理方式', 'Ingestion method'], curator: ['整理或档案校验身份', 'Curator or archive review identity'],
   quality_status: ['证据状态', 'Evidence quality status'],
 } as const
 const numberFields = {
@@ -73,7 +73,7 @@ function toRow(event: Event): TableRow {
     actual_value: value ? String(value.value) : null, previous_value: event.previousValue === undefined ? null : String(event.previousValue), consensus_value: null, unit: value?.unit ?? null,
     values_json: event.values ? JSON.stringify(event.values) : null, source_name: source.name,
     source_url: proof.url, sources_json: JSON.stringify(event.evidence), source_event_id: proof.upstreamId,
-    source_license: source.license, ingestion_method: event.curator ? 'manual' : 'automatic', curator: event.curator ?? null,
+    source_license: source.license, ingestion_method: event.curator && event.curator !== 'signal-archive' ? 'manual' : 'automatic', curator: event.curator ?? null,
     revision: String(event.revision), is_backfilled: event.isBackfilled ? '1' : '0', quality_status: 'sourced',
   } }
 }
@@ -179,19 +179,28 @@ export function publishEvents(input: {
   return { ...released, checks: input.checks, changes }
 }
 
-export async function exportEvents(input: { outRoot: string; dataDir: string; curatedPath: string; checkedAt: string; establishBaseline?: boolean }) {
-  const curated: unknown = JSON.parse(readFileSync(input.curatedPath, 'utf8'))
-  if (!Array.isArray(curated)) throw new Error('Manual events file must be an array')
-  const manual = curated.map((item: unknown) => {
+function reviewedEvents(path: string, archive: boolean): InputEvent[] {
+  const reviewed: unknown = JSON.parse(readFileSync(path, 'utf8'))
+  if (!Array.isArray(reviewed)) throw new Error('Event input file must be an array')
+  return reviewed.map((item: unknown) => {
     validateEvent(item)
-    if (!item.curator) throw new Error('Manual event requires curator')
-    return item
+    if (!item.curator && !archive) throw new Error('Manual event requires curator')
+    return item.curator ? item : { ...item, curator: 'signal-archive' }
   })
+}
+
+export async function exportEvents(input: { outRoot: string; dataDir: string; curatedPath: string; archivePaths?: readonly string[];
+  checkedAt: string; establishBaseline?: boolean }) {
+  const manual = reviewedEvents(input.curatedPath, false)
+  const curatedOccurrences = new Set(manual.filter((event) => event.status === 'occurred')
+    .map((event) => `${event.type}:${event.identity}`))
+  const archive = input.archivePaths?.flatMap((path) => reviewedEvents(path, true))
+    .filter((event) => !curatedOccurrences.has(`${event.type}:${event.identity}`)) ?? []
   const collected = await collectEvents(input.dataDir, input.checkedAt)
   const automatic = collected.flatMap(({ events }) => events)
   const automaticIds = new Set(automatic.map((event) => `${event.type}:${event.identity}`))
   const supplements = manual.filter((event) => event.status !== 'scheduled' || !automaticIds.has(`${event.type}:${event.identity}`))
-  return publishEvents({ ...input, incoming: [...automatic, ...supplements],
+  return publishEvents({ ...input, incoming: [...automatic, ...supplements, ...archive],
     checks: collected.map(({ check }) => check) })
 }
 

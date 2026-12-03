@@ -89,8 +89,14 @@ if (command === 'confirm-publication') {
 
 if (only === EVENT_DATASET) {
   const started = Date.now()
+  const archivePaths = args.flatMap((arg, i) => {
+    if (arg !== '--archive') return []
+    const path = args[i + 1]
+    if (!path || path.startsWith('--')) throw new Error('--archive requires a validated local events JSON path')
+    return [resolve(root, path)]
+  })
   const { manifest, checks, changes } = await exportEvents({
-    dataDir, outRoot, curatedPath: join(root, 'data/events/curated.json'), checkedAt: generatedAt, establishBaseline,
+    dataDir, outRoot, curatedPath: join(root, 'data/events/curated.json'), checkedAt: generatedAt, establishBaseline, archivePaths,
   })
   console.log(`${EVENT_DATASET} ${manifest.latest.rowCount} 行，${manifest.latest.columnCount} 列，${Date.now() - started} ms`)
   console.log(JSON.stringify({ checkedAt: generatedAt, checks, changes, dataCutoff: manifest.dataCutoff }))

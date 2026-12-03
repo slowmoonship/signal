@@ -374,6 +374,11 @@
         "source": "fed",
         "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200315a.htm",
         "upstreamId": "2020-03-15"
+      },
+      {
+        "source": "fed",
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200303a.htm",
+        "upstreamId": "2020-03-03-prior-target"
       }
     ],
     "country": "US",
@@ -391,6 +396,24 @@
         "value": 0.25,
         "unit": "%",
         "vintage": "as-released"
+      },
+      {
+        "key": "previous-target-lower",
+        "value": 1,
+        "unit": "%",
+        "vintage": "reported"
+      },
+      {
+        "key": "previous-target-upper",
+        "value": 1.25,
+        "unit": "%",
+        "vintage": "reported"
+      },
+      {
+        "key": "target-range-shift",
+        "value": -100,
+        "unit": "bp",
+        "vintage": "reported"
       }
     ]
   },
