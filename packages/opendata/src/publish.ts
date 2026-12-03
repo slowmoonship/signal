@@ -49,6 +49,7 @@ export type ReleaseManifest = {
     releaseDate: string
     generatedAt: string
     publishedAt: string | null
+    publicationEvidence?: string
     revision: 1
     isBackfilled: true
     rowCount: number
@@ -64,6 +65,7 @@ export type ReleaseManifest = {
     releaseDate: string
     generatedAt: string
     publishedAt: string | null
+    publicationEvidence?: string
     revision: number
     isBackfilled: boolean
     rowCount: number
@@ -199,6 +201,7 @@ export function replaceDatasetDir(
 const TABLE_ORDER = [
   'dwd_btc_daily',
   'dwd_btc_snapshot_daily',
+  'dwd_btc_major_events',
   'dws_btc_indicators_daily',
   'dws_btc_market_features_daily',
   'ads_btc_market_analysis_daily',
@@ -239,7 +242,7 @@ function cardOf(manifest: ReleaseManifest, info: ReleaseCard): Record<string, un
   const latestDownload = latestDelta ? deltaDownload(latestDelta) : null
   return {
     id: info.id,
-    status: info.id.startsWith('ads_') && manifest.baseline.publishedAt === null ? 'candidate' : 'published',
+    status: (info.id.startsWith('ads_') || info.id === 'dwd_btc_major_events') && manifest.baseline.publishedAt === null ? 'candidate' : 'published',
     version: info.version,
     nameZh: info.nameZh,
     nameEn: info.nameEn,
@@ -406,7 +409,7 @@ export function publishRelease(input: {
   const touched = previous
     ? input.rows.filter((row) => {
         const prev = prevByKey.get(rowKey(row))
-        if (!prev || columnsChanged) return true
+        if (!prev || columnsChanged || prev.dt !== row.dt) return true
         return input.columns.some((name) => (prev.cells[name] ?? null) !== (row.cells[name] ?? null))
       })
     : []
@@ -510,6 +513,7 @@ export function publishRelease(input: {
       releaseDate: previous && !changed ? previous.latest.releaseDate : input.releaseDate,
       generatedAt: previous && !changed ? previous.latest.generatedAt : input.generatedAt,
       publishedAt: previous && !changed ? (previous.latest.publishedAt ?? publishedAt) : publishedAt,
+      ...(!changed && previous?.latest.publicationEvidence ? { publicationEvidence: previous.latest.publicationEvidence } : {}),
       revision: deltas.length === 0 ? 1 : (deltas[deltas.length - 1]?.revision ?? 1),
       isBackfilled: deltas.length === 0,
       rowCount: input.rows.length,
@@ -535,6 +539,8 @@ export function publishRelease(input: {
     dataset: input.dataset,
     generatedAt: manifest.latest.generatedAt,
     publishedAt: manifest.latest.publishedAt,
+    ...(manifest.baseline.publishedAt ? { baselinePublishedAt: manifest.baseline.publishedAt } : {}),
+    ...(manifest.latest.publicationEvidence ? { publicationEvidence: manifest.latest.publicationEvidence } : {}),
     isBackfill: manifest.latest.isBackfilled,
     inputBatchId: manifest.inputBatch?.id ?? null,
     dataCutoff: manifest.dataCutoff ?? dataCutoffOf(input.rows),

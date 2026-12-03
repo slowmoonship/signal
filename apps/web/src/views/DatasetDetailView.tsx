@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 import { linksFor, type DatasetDetail } from '@/data/open-data'
+import { EVENT_TABLE } from '@/lib/events'
 import { formatUtcDateTime } from '@/lib/format-time'
 
 export function DatasetDetailView({ detail }: { detail: DatasetDetail }) {
@@ -25,6 +26,7 @@ export function DatasetDetailView({ detail }: { detail: DatasetDetail }) {
           历史覆盖 {card.coverage.start && card.coverage.end ? `${card.coverage.start} – ${card.coverage.end}` : '—'}
         </div>
       </dl>
+      {card.id === EVENT_TABLE ? <Link href="/events/" className="mt-3 inline-block text-sm underline">查看 BTC 事件时间轴</Link> : null}
       <ul className="mt-4 flex flex-col gap-1 text-sm">
         {links.map((link) => (
           <li key={link.href}>
@@ -44,7 +46,7 @@ export function DatasetDetailView({ detail }: { detail: DatasetDetail }) {
               <p className="mt-2 text-sm leading-6 text-ink">{field.noteZh}</p>
               <p className="mt-2 text-sm leading-6 text-ink-muted">{field.methodologyZh}</p>
               <dl className="mt-3 grid grid-cols-1 gap-y-1 font-mono text-xs text-ink-subtle">
-                <div>类型 {field.logicalType} · 存储 double · 单位 {field.unit ?? '—'}</div>
+                <div>类型 {field.logicalType} · 存储 {field.logicalType === 'string' || field.logicalType === 'text' || field.name === 'dt' ? 'string' : 'double'} · 单位 {field.unit ?? '—'}</div>
                 <div>聚合 {field.aggregation ?? '—'} · 窗口 {field.window ?? '—'}</div>
                 <div className="break-all">来源 {field.sourceZh}</div>
                 <div>

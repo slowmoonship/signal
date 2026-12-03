@@ -53,9 +53,9 @@ describe('sitemap', () => {
   it('配置域名后覆盖首页与全部指标，且每条 URL 都是绝对的', () => {
     process.env[ENV_KEY] = 'https://signal.example'
     const entries = sitemap()
-    // 全部指标 + 首页 + 指标库，再加上已经发布的数据集页面。
+    // 全部指标、首页、指标库、事件目录及已上架的数据集页面。
     // 数据集数量从清单推导：没有 catalog 时就是 0，不在测试里写死。
-    expect(entries).toHaveLength(registry.all().length + 2 + datasetSitemapPaths().length)
+    expect(entries).toHaveLength(registry.all().length + 3 + datasetSitemapPaths().length)
 
     for (const entry of entries) {
       expect(entry.url.startsWith('https://signal.example/')).toBe(true)
@@ -80,6 +80,7 @@ describe('sitemap', () => {
     const urls = sitemap().map((e) => e.url)
     expect(urls).toContain('https://signal.example/signal/')
     expect(urls).toContain('https://signal.example/signal/metrics/')
+    expect(urls).toContain('https://signal.example/signal/events/')
     for (const path of datasetSitemapPaths()) {
       expect(urls).toContain(`https://signal.example${path}`)
     }

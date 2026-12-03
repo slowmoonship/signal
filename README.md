@@ -1,16 +1,16 @@
 # Signal
 
 Signal 是 SlowMoonShip 面向公众的比特币市场与链上数据研究平台。
-**界面为中文单语言**（底层文案保留 en/zh 双语），日更抓取，明暗主题，视觉参考 leerob.com。
+界面以中文为主，事件页面支持中英文。数据每日更新，站点支持明暗主题。
 
 线上站点：<https://slowmoonship.github.io/signal/>（GitHub Pages 静态站，每日自动更新）。
 
 ## 状态
 
-**正式产品版本 V1.1.0**。主体开发完成，进入稳定维护阶段。
+**产品版本 V1.2.1**。包含每周事件观察和 [BTC 大事件数据集](docs/BTC_EVENTS.md)。
 
 - **Bitcoin Market** 提供比特币市场三态、场景分析、45 项指标、历史曲线与原创定投等待期。
-- **Signal Open Data** 提供七张 BTC 业务表的 CSV、Parquet、不可变基线与每日增量。
+- **Signal Open Data** 提供八张 BTC 业务表的 CSV、Parquet、不可变基线与每日增量。
 - **Data Governance** 提供字段级血缘、数据质量、许可、校验值与历史修订。
 - **Research Toolkit** 提供五本 Jupyter Notebook、DuckDB SQL 和 Python 下载与重建工具。
 

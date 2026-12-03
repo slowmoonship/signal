@@ -236,6 +236,8 @@ export function lineageText(input: {
   dataset: string
   generatedAt: string
   publishedAt: string | null
+  baselinePublishedAt?: string
+  publicationEvidence?: string
   isBackfill: boolean
   inputBatchId: string | null
   dataCutoff: { start: string | null; end: string | null }
@@ -248,6 +250,8 @@ export function lineageText(input: {
     dataCutoff: input.dataCutoff,
     generatedAt: input.generatedAt,
     publishedAt: input.publishedAt,
+    ...(input.baselinePublishedAt ? { baselinePublishedAt: input.baselinePublishedAt } : {}),
+    ...(input.publicationEvidence ? { publicationEvidence: input.publicationEvidence } : {}),
     history: input.isBackfill ? 'backfill' : 'incremental',
     inputBatch: input.inputBatchId,
     upstreamStale: input.upstreamStale,

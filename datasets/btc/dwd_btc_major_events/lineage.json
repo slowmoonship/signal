@@ -1,0 +1,19 @@
+{
+  "dataset": "dwd_btc_major_events",
+  "dataCutoff": {
+    "start": "2009-01-03",
+    "end": "2027-11-17",
+    "noteZh": "这是表内日期的最小和最大，不是发布日。各字段自己的最后观测在 quality.json。"
+  },
+  "generatedAt": "2026-12-02T11:11:57.059Z",
+  "publishedAt": null,
+  "history": "backfill",
+  "inputBatch": "818c1919b78c2fdcbc7eb559b7bf750332f176ed9627a6189ecd07fa1759bef7",
+  "upstreamStale": true,
+  "dependsOnDatasets": [],
+  "pointInTimeZh": "BTC 重大事件精选及官方经济日历。各类别覆盖不均，历史突发事件主要由人工整理，部分来源有访问限制。缺少记录不能据此推断事件没有发生。 适合历史回顾和探索性研究。严格的 point-in-time 研究须筛选具有证据支持的 available_at 记录，并按信息可得时刻对齐。未知时刻保留 NULL。实际公开时间见核验后的批次 Manifest。",
+  "notesZh": [
+    "历史人工整理来自 data/events/curated.json。",
+    "Federal Reserve、BEA 和 BLS 适配器读取官方日历。Strategy 读取已核实的 SEC 申报快照。"
+  ]
+}

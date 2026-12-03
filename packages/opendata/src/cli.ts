@@ -16,6 +16,8 @@ import { exportBtcDcaAnalysis } from './export-dca.js'
 import { exportBtcMetricStatus } from './export-metric-status.js'
 import { exportBtcMarketAnalysis } from './export-market-analysis.js'
 import { exportBtcSnapshotDaily } from './export-snapshot.js'
+import { exportEvents, writeEventIndex } from './events/export.js'
+import { EVENT_DATASET } from './events/model.js'
 import { writeGovernance } from './governance.js'
 import { sha256 } from './hash.js'
 import { materializeTree } from './materialize.js'
@@ -53,6 +55,7 @@ if (command === 'materialize') {
   const output = flag(args, '--out') ?? join(root, 'datasets')
   const count = materializeTree(output)
   writeGovernance(output)
+  writeEventIndex(output)
   console.log(`已生成 ${count} 张表的全量 CSV 与 Parquet`)
   process.exit(0)
 }
@@ -81,6 +84,16 @@ function inputBatchId(dir: string): string {
 if (command === 'confirm-publication') {
   const changed = await confirmPublication(outRoot, explicitPublishedAt ?? '', flag(args, '--evidence') ?? '', only)
   console.log(`已确认 ${changed} 张表的公开批次`)
+  process.exit(0)
+}
+
+if (only === EVENT_DATASET) {
+  const started = Date.now()
+  const { manifest, checks, changes } = await exportEvents({
+    dataDir, outRoot, curatedPath: join(root, 'data/events/curated.json'), checkedAt: generatedAt, establishBaseline,
+  })
+  console.log(`${EVENT_DATASET} ${manifest.latest.rowCount} 行，${manifest.latest.columnCount} 列，${Date.now() - started} ms`)
+  console.log(JSON.stringify({ checkedAt: generatedAt, checks, changes, dataCutoff: manifest.dataCutoff }))
   process.exit(0)
 }
 

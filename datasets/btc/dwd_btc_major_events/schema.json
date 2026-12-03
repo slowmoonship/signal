@@ -1,0 +1,663 @@
+{
+  "version": 1,
+  "dataset": "dwd_btc_major_events",
+  "primaryKey": [
+    "event_id"
+  ],
+  "fields": [
+    {
+      "name": "dt",
+      "logicalType": "date",
+      "unit": null,
+      "descriptionZh": "事件 UTC 日期",
+      "descriptionEn": "UTC event date",
+      "noteZh": "事件 UTC 日期",
+      "methodologyZh": "事件 UTC 日期",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "event_id",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "事件标识",
+      "descriptionEn": "Stable event identity",
+      "noteZh": "事件标识",
+      "methodologyZh": "事件标识",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "category",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "分类",
+      "descriptionEn": "Event category",
+      "noteZh": "分类",
+      "methodologyZh": "分类",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "event_type",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "事件类型",
+      "descriptionEn": "Registered event type",
+      "noteZh": "事件类型",
+      "methodologyZh": "事件类型",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "title_zh",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "中文标题",
+      "descriptionEn": "Chinese title",
+      "noteZh": "中文标题",
+      "methodologyZh": "中文标题",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "title_en",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "英文标题",
+      "descriptionEn": "English title",
+      "noteZh": "英文标题",
+      "methodologyZh": "英文标题",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "summary_zh",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "中文事实摘要",
+      "descriptionEn": "Chinese factual summary",
+      "noteZh": "中文事实摘要",
+      "methodologyZh": "中文事实摘要",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "summary_en",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "英文事实摘要",
+      "descriptionEn": "English factual summary",
+      "noteZh": "英文事实摘要",
+      "methodologyZh": "英文事实摘要",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "entity",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "主体",
+      "descriptionEn": "Primary entity",
+      "noteZh": "主体",
+      "methodologyZh": "主体",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "country_code",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "国家代码",
+      "descriptionEn": "ISO 3166-1 alpha-2 country code",
+      "noteZh": "国家代码",
+      "methodologyZh": "国家代码",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "importance",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "重要程度",
+      "descriptionEn": "Editorial importance tier",
+      "noteZh": "重要程度",
+      "methodologyZh": "重要程度",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "importance_reason",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "重要程度依据",
+      "descriptionEn": "Importance basis",
+      "noteZh": "重要程度依据",
+      "methodologyZh": "重要程度依据",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "status",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "事件状态",
+      "descriptionEn": "Last evidenced status",
+      "noteZh": "事件状态",
+      "methodologyZh": "事件状态",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "scheduled_at",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "当前计划时刻 UTC",
+      "descriptionEn": "Current scheduled time in UTC",
+      "noteZh": "当前计划时刻 UTC",
+      "methodologyZh": "当前计划时刻 UTC",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "original_scheduled_date",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "首次留存的计划日期",
+      "descriptionEn": "First retained scheduled date",
+      "noteZh": "首次留存的计划日期",
+      "methodologyZh": "首次留存的计划日期",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "original_scheduled_at",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "首次留存的计划时刻 UTC",
+      "descriptionEn": "First retained scheduled time in UTC",
+      "noteZh": "首次留存的计划时刻 UTC",
+      "methodologyZh": "首次留存的计划时刻 UTC",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "occurred_at",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "实际发生时刻 UTC",
+      "descriptionEn": "Evidenced occurrence time in UTC",
+      "noteZh": "实际发生时刻 UTC",
+      "methodologyZh": "实际发生时刻 UTC",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "announced_at",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "公告时刻 UTC",
+      "descriptionEn": "Announcement time in UTC",
+      "noteZh": "公告时刻 UTC",
+      "methodologyZh": "公告时刻 UTC",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "reference_period",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "统计所属期间",
+      "descriptionEn": "Reference period",
+      "noteZh": "统计所属期间",
+      "methodologyZh": "统计所属期间",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "time_precision",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "日期或秒级",
+      "descriptionEn": "Day or second precision of the event",
+      "noteZh": "日期或秒级",
+      "methodologyZh": "日期或秒级",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "first_seen_at",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "Signal 首次整理或采集的 UTC 时间",
+      "descriptionEn": "First observed by Signal in UTC",
+      "noteZh": "Signal 首次整理或采集的 UTC 时间",
+      "methodologyZh": "Signal 首次整理或采集的 UTC 时间",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "available_at",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "证据支持的信息可得时刻 UTC",
+      "descriptionEn": "Evidence-backed availability time in UTC",
+      "noteZh": "证据支持的信息可得时刻 UTC",
+      "methodologyZh": "证据支持的信息可得时刻 UTC",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "published_at",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "行级实际公开时刻。见批次 Manifest 中经核验的发布时间。",
+      "descriptionEn": "Row publication time. See the verified publication time in the batch manifest.",
+      "noteZh": "行级实际公开时刻。见批次 Manifest 中经核验的发布时间。",
+      "methodologyZh": "行级实际公开时刻。见批次 Manifest 中经核验的发布时间。",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "unit",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "主数值单位",
+      "descriptionEn": "Primary value unit",
+      "noteZh": "主数值单位",
+      "methodologyZh": "主数值单位",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "values_json",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "多项数值、单位与公布版本",
+      "descriptionEn": "Structured values, units and release vintages",
+      "noteZh": "多项数值、单位与公布版本",
+      "methodologyZh": "多项数值、单位与公布版本",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "source_name",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "主证据名称",
+      "descriptionEn": "Primary source name",
+      "noteZh": "主证据名称",
+      "methodologyZh": "主证据名称",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "source_url",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "主证据链接",
+      "descriptionEn": "Primary evidence URL",
+      "noteZh": "主证据链接",
+      "methodologyZh": "主证据链接",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "sources_json",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "证据清单",
+      "descriptionEn": "All evidence",
+      "noteZh": "证据清单",
+      "methodologyZh": "证据清单",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "source_event_id",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "主证据上游身份",
+      "descriptionEn": "Primary upstream identity",
+      "noteZh": "主证据上游身份",
+      "methodologyZh": "主证据上游身份",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "source_license",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "源内容使用范围",
+      "descriptionEn": "Scope of permitted source use",
+      "noteZh": "源内容使用范围",
+      "methodologyZh": "源内容使用范围",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "ingestion_method",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "整理方式",
+      "descriptionEn": "Ingestion method",
+      "noteZh": "整理方式",
+      "methodologyZh": "整理方式",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "curator",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "人工整理身份",
+      "descriptionEn": "Manual curator",
+      "noteZh": "人工整理身份",
+      "methodologyZh": "人工整理身份",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "quality_status",
+      "logicalType": "string",
+      "unit": null,
+      "descriptionZh": "证据状态",
+      "descriptionEn": "Evidence quality status",
+      "noteZh": "证据状态",
+      "methodologyZh": "证据状态",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "actual_value",
+      "logicalType": "number",
+      "unit": null,
+      "descriptionZh": "主公布值",
+      "descriptionEn": "Primary published value",
+      "noteZh": "主公布值",
+      "methodologyZh": "主公布值",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "previous_value",
+      "logicalType": "number",
+      "unit": null,
+      "descriptionZh": "原公告提供且口径相同的前值",
+      "descriptionEn": "Comparable prior value supplied in the release",
+      "noteZh": "原公告提供且口径相同的前值",
+      "methodologyZh": "原公告提供且口径相同的前值",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "consensus_value",
+      "logicalType": "number",
+      "unit": null,
+      "descriptionZh": "有许可依据的市场预期",
+      "descriptionEn": "Licensed consensus estimate",
+      "noteZh": "有许可依据的市场预期",
+      "methodologyZh": "有许可依据的市场预期",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "revision",
+      "logicalType": "number",
+      "unit": null,
+      "descriptionZh": "事件修订序号",
+      "descriptionEn": "Event revision",
+      "noteZh": "事件修订序号",
+      "methodologyZh": "事件修订序号",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    },
+    {
+      "name": "is_backfilled",
+      "logicalType": "number",
+      "unit": null,
+      "descriptionZh": "历史回填标记 0/1",
+      "descriptionEn": "Historical backfill flag 0/1",
+      "noteZh": "历史回填标记 0/1",
+      "methodologyZh": "历史回填标记 0/1",
+      "license": {
+        "name": "CC BY 4.0 (Signal compilation)",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "summaryZh": "Signal 原创摘要及集合按 CC BY 4.0 提供。原始链接保留源单位权利。"
+      }
+    }
+  ],
+  "sourceRegistry": {
+    "fed": {
+      "name": "Federal Reserve",
+      "hosts": [
+        "www.federalreserve.gov"
+      ],
+      "license": "US federal public information (facts only)",
+      "modes": [
+        "fomc-decision",
+        "fomc-emergency"
+      ]
+    },
+    "bls": {
+      "name": "Bureau of Labor Statistics",
+      "hosts": [
+        "www.bls.gov"
+      ],
+      "license": "BLS public information (facts only)",
+      "modes": [
+        "us-cpi",
+        "us-payrolls"
+      ]
+    },
+    "bea": {
+      "name": "Bureau of Economic Analysis",
+      "hosts": [
+        "www.bea.gov"
+      ],
+      "license": "BEA public information (facts only)",
+      "modes": [
+        "us-pce",
+        "us-gdp"
+      ]
+    },
+    "sec": {
+      "name": "SEC EDGAR",
+      "hosts": [
+        "www.sec.gov"
+      ],
+      "license": "US filing and regulatory facts (issuer prose excluded)",
+      "modes": [
+        "spot-etf-approval",
+        "strategy-disclosure",
+        "corporate-reserve"
+      ]
+    },
+    "courts": {
+      "name": "U.S. Courts / GovInfo",
+      "hosts": [
+        "www.govinfo.gov"
+      ],
+      "license": "US federal public information (facts only)",
+      "modes": [
+        "regulatory-ruling",
+        "exchange-bankruptcy",
+        "spot-etf-approval"
+      ]
+    },
+    "executive": {
+      "name": "The White House",
+      "hosts": [
+        "www.whitehouse.gov"
+      ],
+      "license": "US federal public information (facts only)",
+      "modes": [
+        "sovereign-reserve"
+      ]
+    },
+    "ledger": {
+      "name": "Bitcoin ledger / Blockstream",
+      "hosts": [
+        "blockstream.info"
+      ],
+      "license": "Public ledger facts (no source software or prose)",
+      "modes": [
+        "genesis",
+        "halving",
+        "soft-fork"
+      ]
+    },
+    "doj": {
+      "name": "U.S. Department of Justice",
+      "hosts": [
+        "www.justice.gov"
+      ],
+      "license": "US federal public information (facts only)",
+      "modes": [
+        "exchange-security-disclosure"
+      ]
+    }
+  },
+  "structuredValues": {
+    "type": "array",
+    "items": {
+      "type": "object",
+      "required": [
+        "key",
+        "value",
+        "unit",
+        "vintage"
+      ],
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "vintage": {
+          "enum": [
+            "reported",
+            "as-released",
+            "revised"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

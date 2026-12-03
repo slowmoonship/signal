@@ -1,0 +1,103 @@
+{
+  "protocol": "signal-opendata-delta-v1",
+  "dataset": "dwd_btc_major_events",
+  "primaryKey": [
+    "event_id"
+  ],
+  "merge": "upsert-full-row",
+  "baseline": {
+    "batchId": "baseline",
+    "releaseDate": "2026-12-02",
+    "generatedAt": "2026-12-02T11:11:57.059Z",
+    "publishedAt": null,
+    "revision": 1,
+    "isBackfilled": true,
+    "rowCount": 222,
+    "columnCount": 38,
+    "businessFieldCount": 38,
+    "files": {
+      "csv": {
+        "path": "baseline/full.csv",
+        "sha256": "8bfa31271ec6e5a2e31e3ce7cf958d740ca9086e361352a6faad35d37e22074f",
+        "bytes": 188601
+      },
+      "parquet": {
+        "path": "baseline/full.parquet",
+        "sha256": "9a7984b26148be0e855b27be5689f991f6eb60fc4438d9cd63eeb54a531fa244",
+        "bytes": 31159
+      }
+    },
+    "sha256": {
+      "csv": "8bfa31271ec6e5a2e31e3ce7cf958d740ca9086e361352a6faad35d37e22074f",
+      "parquet": "9a7984b26148be0e855b27be5689f991f6eb60fc4438d9cd63eeb54a531fa244"
+    },
+    "noteZh": "有证据的历史精选与当前可见日历。date 级事件的时刻保持为空；实际公开由下载核验后的 Manifest 记录。",
+    "noteEn": "A selective evidence-backed history and current calendars. Day-precision events have no instant. Publication is recorded in the verified batch manifest."
+  },
+  "latest": {
+    "batchId": "baseline",
+    "releaseDate": "2026-12-02",
+    "generatedAt": "2026-12-02T11:11:57.059Z",
+    "publishedAt": null,
+    "revision": 1,
+    "isBackfilled": true,
+    "rowCount": 222,
+    "columnCount": 38,
+    "businessFieldCount": 38,
+    "files": {
+      "csv": {
+        "path": "full.csv",
+        "sha256": "8bfa31271ec6e5a2e31e3ce7cf958d740ca9086e361352a6faad35d37e22074f",
+        "bytes": 188601
+      },
+      "parquet": {
+        "path": "full.parquet",
+        "sha256": "9a7984b26148be0e855b27be5689f991f6eb60fc4438d9cd63eeb54a531fa244",
+        "bytes": 31159
+      },
+      "schema": {
+        "path": "schema.json",
+        "sha256": "fecd88377edacd7412439e87baa2646433614043cb743f1423963d5493bf922a",
+        "bytes": 22931
+      },
+      "dictionary": {
+        "path": "dictionary.md",
+        "sha256": "87d1fd6ab0bc424b3f2ae2ad895df18e1cd08e996595a6245d5b3948d41c5164",
+        "bytes": 3968
+      },
+      "quality": {
+        "path": "quality.json",
+        "sha256": "83f8db61a0da4e42d76ba2cb427ade5f75cf8066869a5dd9e943a14daea06931",
+        "bytes": 14820
+      },
+      "license": {
+        "path": "LICENSE.md",
+        "sha256": "d7bfaae5832e2076347cd8e89fad1ef92b48471e9d782baf8f903902832c85d6",
+        "bytes": 283
+      }
+    }
+  },
+  "deltas": [],
+  "storage": {
+    "baselineParquet": "baseline/full.parquet",
+    "baselineCsv": "baseline/full.csv",
+    "incrementalParquet": "daily/*/delta.parquet",
+    "incrementalZip": "daily/*/delta.zip",
+    "generated": [
+      "full.csv",
+      "full.parquet"
+    ],
+    "noteZh": "最新全量 CSV 与最新全量 Parquet 由构建生成，不提交进 Git。基线写入后不改。增量 ZIP 仍用来重建；增量 Parquet 是每日下载。"
+  },
+  "parquetCodec": "SNAPPY",
+  "latestInputBatchId": "818c1919b78c2fdcbc7eb559b7bf750332f176ed9627a6189ecd07fa1759bef7",
+  "inputBatch": {
+    "id": "818c1919b78c2fdcbc7eb559b7bf750332f176ed9627a6189ecd07fa1759bef7",
+    "noteZh": "这个 id 是导出当时 public/data 里 JSON 字节的 SHA-256。四张表的 id 相同，才是同一次输入。"
+  },
+  "dataCutoff": {
+    "start": "2009-01-03",
+    "end": "2027-11-17",
+    "noteZh": "这是表内日期的最小和最大，不是发布日。各字段自己的最后观测在 quality.json。"
+  }
+}

@@ -8,6 +8,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
+import { EVENT_TABLE, type EventIndex } from '../lib/events.js'
 import { BASE_PATH } from '../lib/base-path.js'
 
 export type DatasetDownload = Readonly<{
@@ -398,4 +399,14 @@ export function loadDatasetGovernance(): DatasetGovernance | null {
   const parsed = readJson(path)
   if (!isRecord(parsed) || !Array.isArray(parsed['datasets'])) throw new Error('数据治理清单无法读取')
   return parsed as DatasetGovernance
+}
+
+/** The build derives this index from the hash-verified event table. */
+export function loadEventIndex(): EventIndex | null {
+  const file = join(repoRoot(), 'datasets', 'btc', EVENT_TABLE, 'events-index.json')
+  if (!existsSync(file)) return null
+  const result = readJson(file)
+  if (!isRecord(result) || typeof result['checkedAt'] !== 'string'
+    || !Array.isArray(result['checks']) || !Array.isArray(result['rows'])) throw new Error('事件索引无效')
+  return result as EventIndex
 }

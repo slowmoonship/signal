@@ -19,7 +19,7 @@ export default function Page() {
       <Link href="/datasets/" className="text-sm text-ink-muted hover:underline">数据集目录</Link>
       <h1 className="mt-3 text-2xl font-semibold tracking-tight">数据质量与血缘</h1>
       <p className="mt-3 max-w-3xl text-sm leading-6 text-ink-muted">
-        上游数据先进入 Signal 指标快照。七张业务表从实际快照和共享公式分别导出，再由基线与增量重建下载文件。
+        七张指标研究表由实际快照和共享公式导出。BTC 大事件汇集官方日历与人工核实的事件。八张业务表的下载文件均可由基线与增量重建。
       </p>
       <ol className="my-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink">
         <li>上游数据与许可</li>

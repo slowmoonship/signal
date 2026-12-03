@@ -35,6 +35,8 @@ Signal V1.0.0 的公开 `catalog.json` 增加 `productVersion`，供使用者识
 
 空值是空字段，不是 0。各字段保留自己的起点，不补齐，不插值。
 
+V1.2.0 候选增加事件粒度表 `dwd_btc_major_events`，主键为 `event_id`。日期、来源和修订口径见 [BTC 大事件](BTC_EVENTS.md)。
+
 ## 文件
 
 入库的是基线、增量和元数据。最新全量在构建时生成，不提交：

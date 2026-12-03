@@ -80,6 +80,12 @@ function fieldParents(dataset: string, field: Field, releasedMetrics: readonly s
         .map((parent) => ({ path: `public/data/sources/${parent.id}.json`, valueField: 'points[].value' }))]
       return [PARENT_FILE(column.id)]
     }
+    case 'dwd_btc_major_events':
+      return [
+        { path: 'data/events/curated.json', valueField: 'event record' },
+        { path: 'public/data/strategy-btc-holdings.json', valueField: 'disclosures[] (Strategy only)' },
+        { path: 'packages/opendata/src/events/collect.ts', valueField: 'registered official calendars' },
+      ]
     case 'dwd_btc_snapshot_daily': {
       const parents = (SNAPSHOT_FIELDS[field.name] ?? []).map(PARENT_FILE)
       return field.name === 'block_height' ? [...parents, { path: 'data/backfill/blocks.json', valueField: 'height' }] : parents

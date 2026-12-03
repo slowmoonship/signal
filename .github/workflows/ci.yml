@@ -94,3 +94,30 @@ jobs:
       # （来源、口径、警告文案是否齐备）。
       - name: 校验指标定义
         run: npm run metrics:validate
+
+      - name: 在 runner 独立核对事件来源
+        run: |
+          audit=$(mktemp -d)
+          trap 'rm -rf "$audit"' EXIT
+          mkdir -p "$audit/btc"
+          cp datasets/catalog.json "$audit/"
+          cp -a datasets/btc/dwd_btc_major_events "$audit/btc/"
+          npm run opendata:export -- --dataset dwd_btc_major_events --out "$audit"
+          test -s "$audit/btc/dwd_btc_major_events/full.parquet"
+          node --input-type=module <<'JS'
+          const report = { source: 'SEC submissions', httpStatus: null, filings: 0, through: null, detail: null }
+          try {
+            const response = await fetch('https://data.sec.gov/submissions/CIK0001050446.json', {
+              headers: { 'user-agent': 'Signal (educational; contact: zuihoudeshenji@live.com)' },
+              signal: AbortSignal.timeout(12_000),
+            })
+            report.httpStatus = response.status
+            if (!response.ok) throw new Error(`HTTP ${response.status}`)
+            const recent = (await response.json()).filings.recent
+            report.filings = recent.accessionNumber.length
+            report.through = recent.filingDate.toSorted().at(-1) ?? null
+          } catch (error) {
+            report.detail = error.message
+          }
+          console.log(JSON.stringify(report))
+          JS

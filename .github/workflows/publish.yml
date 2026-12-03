@@ -192,6 +192,12 @@ jobs:
         continue-on-error: true
         run: npm run opendata:export -- --dataset ads_btc_dca_analysis_daily
 
+      - name: 更新 BTC 大事件
+        if: github.event_name != 'workflow_dispatch' || inputs.mode != 'confirm-publication'
+        id: opendata_events
+        continue-on-error: true
+        run: npm run opendata:export -- --dataset dwd_btc_major_events
+
       - name: 核对首发七表导出结果
         if: steps.first_release.outputs.pending == 'true' && (github.event_name != 'workflow_dispatch' || inputs.mode != 'confirm-publication')
         env:
@@ -264,6 +270,7 @@ jobs:
           add_dataset "${{ steps.opendata_market.outcome }}" ads_btc_market_analysis_daily
           add_dataset "${{ steps.opendata_status.outcome }}" ads_btc_metric_status_daily
           add_dataset "${{ steps.opendata_dca.outcome }}" ads_btc_dca_analysis_daily
+          add_dataset "${{ steps.opendata_events.outcome }}" dwd_btc_major_events
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.mode }}" = "confirm-publication" ]; then
             if [ -n "$(git status --porcelain -- datasets/catalog.json datasets/btc)" ]; then
               git add datasets/catalog.json datasets/btc
