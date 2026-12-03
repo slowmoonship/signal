@@ -437,8 +437,7 @@
     ],
     "country": "US",
     "period": "2026-10",
-    "announcedAt": "2026-11-10T13:30:00Z",
-    "availableAt": "2026-11-10T13:30:00Z",
+    "scheduledAt": "2026-11-10T13:30:00Z",
     "values": [
       {
         "key": "cpi-monthly-sa",
@@ -586,8 +585,7 @@
       }
     ],
     "period": "2026-10",
-    "announcedAt": "2026-11-06T13:30:00Z",
-    "availableAt": "2026-11-06T13:30:00Z"
+    "scheduledAt": "2026-11-06T13:30:00Z"
   },
   {
     "type": "us-pce",

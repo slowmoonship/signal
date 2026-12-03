@@ -35,3 +35,16 @@
 首轮 Fed／BEA 拉取约 590 秒，修订解析后在已有缓存上补抓与校验约 161 秒。最终流程读取 149 个美联储、425 个 BEA 官方网页或缓存页，无 HTTP 失败。BLS 原始新闻发布多数月份未连续回填。直连官方归档的有限抽样返回 403，12 条记录通过可公开核对的 BLS 原稿逐项取证。FRASER 服务条款限制批量提取和汇编，因此没有采用 FRASER 生成记录。FRED／ALFRED 的现行历史序列不提供所需逐笔初报时间证据，没有用于补值。市场预期保持 NULL。
 
 官方许可与来源参见 [美联储复用政策](https://www.federalreserve.gov/disclaimer.htm)、[BEA 复用政策](https://www.bea.gov/help/faq/145)、[BLS 版权说明](https://www.bls.gov/opub/copyright-information.htm) 及 [FRASER 条款](https://fraser.stlouisfed.org/terms-of-use)。
+
+## C. 时间可得性与证据审计
+
+[机器可读审计](../data/events/evidence-v122.json) 保存逐条主键、可核对的证据 URL、时间语义及已核实精度。事件表仍为 38 列，新增证据通过 `sources_json` 保存。档案提前公布的解禁安排保存在 `scheduled_at`。官方日期和可得时刻分别入库。
+
+- **FOMC。** 117 条公告时刻用对应政策声明日期、公布文件明确时刻或美联储逐日研究，以及 USMPD 的 Statements 时标互证。只采用三者事实一致的时点，未引用 USMPD 工作簿中的市场数据或意外值。纽约时标按当日时区转换，分钟级精度随证据保存。较早的 29 个时间点还由 IFDP 1101 的逐日表和 2014 年的明确发布刻度支持。东部当地重复的 14:00 只有在有逐条证据时才使用。
+- **BLS 和 BEA。** 首发库两条 BLS 记录的证据只能核实原稿解禁安排，修订将 `announced_at` 与 `available_at` 清空并保存计划时刻。BLS、BEA 新增官方原稿保留已证实日期与注明的安排。尚无独立公众实际可得分钟的保持 NULL。
+- **Strategy。** 本轮 SEC submissions 和一个官方历史分片均返回 HTTP 200。129 个唯一 accession 及 filingDate 逐一与现有快照匹配，日期冲突 0。API 返回带 Z 的接受时刻，另抽查冬令时 2026-11-30 和夏令时 2026-07-06 的 EDGAR 页面原始时刻。证据携带申报日期、主文档及接受时刻语义。SEC 明确没有记录文件首次可在 sec.gov 查阅的时戳，因此接受时刻不填入公开时间列。
+- **协议与监管。** 创世、减半、软分叉的区块时钟保留在发生栏。SegWit 和 Taproot 补充独立协议规范。两封密码学邮件补充其原始存档日期时刻，公众何时收到仍为空。政策和司法材料多为日级证据。缺少精确公开证据的行政命令和历史裁决不推算可得时刻。
+
+[美联储研究的逐日公告表](https://www.federalreserve.gov/pubs/ifdp/2014/1101/ifdp1101.pdf#page=41) · [2014-03-19 公告刻度](https://www.federalreserve.gov/econres/notes/feds-notes/questions-and-answers-the-information-content-of-the-post-fomc-meeting-press-conference-20211012.html) · [FRBSF USMPD 时间佐证](https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/) · [FRBSF 署名及复用条款](https://www.frbsf.org/site-policies/) · [EDGAR 时间语义](https://www.sec.gov/files/about/webmaster-faq.htm)
+
+具备可靠日期的条目可用于时间轴和选择性探索。严格时点分析应限定在 `available_at` 有证据的记录，并按来源分钟精度评估。需要原始公布值时还须筛选 `as-released`。市场预期均为 NULL，因此当前没有可开展宏观意外值研究的记录。

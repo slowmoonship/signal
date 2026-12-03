@@ -53,11 +53,19 @@ export const sources = {
   bitfinex: { name: 'Bitfinex original statements', hosts: ['blog.bitfinex.com'], license: 'Issuer facts only; no statement or images redistributed', modes: ['exchange-security-disclosure'] },
   ice: { name: 'Intercontinental Exchange', hosts: ['ir.theice.com'], license: 'Exchange announcement facts only', modes: ['market-launch'] },
   fdic: { name: 'Federal Deposit Insurance Corporation', hosts: ['www.fdic.gov'], license: 'US federal agency facts only', modes: ['market-restructuring'] },
+  'sec-metadata': { name: 'SEC EDGAR submission metadata', hosts: ['data.sec.gov'], license: 'US federal filing metadata facts only', modes: ['strategy-disclosure'] },
+  'sf-fed-study': { name: 'Federal Reserve Bank of San Francisco USMPD', hosts: ['www.frbsf.org'], license: 'Timing corroboration credited to the San Francisco Fed; source site terms apply, no market data redistributed', modes: ['fomc-decision','fomc-emergency'] },
 } as const
 
 export type SourceId = keyof typeof sources
 export type EventValue = { key: string; value: number; unit: string; vintage: 'as-released' | 'revised' | 'reported' }
-export type Evidence = { source: SourceId; url: string; upstreamId: string }
+const evidenceKinds = ['official-release', 'official-archive', 'official-research', 'ledger', 'firsthand', 'protocol-document'] as const
+const clockMeanings = ['public-release', 'stated-embargo', 'edgar-acceptance', 'archived-message-dateline'] as const
+export type Evidence = {
+  source: SourceId; url: string; upstreamId: string
+  kind?: typeof evidenceKinds[number]
+  clock?: { at: string; precision: 'minute' | 'second'; meaning: typeof clockMeanings[number] }
+}
 export type InputEvent = {
   type: EventType; identity: string; entity: string; country?: string
   titleZh: string; titleEn: string; summaryZh: string; summaryEn: string
@@ -101,6 +109,10 @@ export function validateEvent(value: unknown): asserts value is InputEvent {
     if (url.protocol !== 'https:' || url.username || url.password || !source.hosts.some((host) => host === url.hostname)
       || (url.hostname === 'github.com' && !url.pathname.startsWith('/bitcoin/bips/'))
       || !source.modes.some((type) => type === event.type) || !e.upstreamId?.trim()) throw new Error('Evidence outside audited source scope')
+    if (e.kind !== undefined && !evidenceKinds.includes(e.kind)) throw new Error('Unsupported evidence kind')
+    if (e.clock && (!validTime(e.clock.at) || !clockMeanings.includes(e.clock.meaning)
+      || !['minute', 'second'].includes(e.clock.precision)
+      || (e.clock.precision === 'minute' && e.clock.at.slice(17, 19) !== '00'))) throw new Error('Invalid evidence clock')
   }
   if (event.previousValue !== undefined && (!Number.isFinite(event.previousValue) || !event.values?.length)) {
     throw new Error('Previous value requires the comparable release value')
@@ -128,7 +140,7 @@ export function mergeEvents(previous: readonly Event[], incoming: readonly Input
     const id = `${input.type}:${input.identity}`
     const old = rows.get(id)
     const proof = new Map((old?.evidence ?? []).map((e) => [e.url, e]))
-    for (const e of input.evidence) proof.set(e.url, e)
+    for (const e of input.evidence) proof.set(e.url, { ...proof.get(e.url), ...e })
     const planChanged = old && (old.date !== input.date || old.scheduledAt !== input.scheduledAt)
     const useOld = old && (rank(old.status) > rank(input.status)
       && !(input.status === 'scheduled' && old.status === 'postponed' && planChanged)
@@ -148,6 +160,8 @@ export function mergeEvents(previous: readonly Event[], incoming: readonly Input
       isBackfilled: old?.isBackfilled ?? (input.status === 'occurred' && input.date < checkedAt.slice(0, 10)),
       evidence,
       ...(old?.scheduledAt && chosen.scheduledAt === undefined ? { scheduledAt: old.scheduledAt } : {}),
+      ...(old?.date === chosen.date && old.announcedAt && chosen.announcedAt === undefined ? { announcedAt: old.announcedAt } : {}),
+      ...(old?.date === chosen.date && old.availableAt && chosen.availableAt === undefined ? { availableAt: old.availableAt } : {}),
       ...(firstScheduledAt ? { firstScheduledAt } : {}),
       ...(firstScheduledDate ? { firstScheduledDate } : {}),
       ...(important && reason ? { importance: important, importanceReason: reason } : {}),

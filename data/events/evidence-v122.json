@@ -1,0 +1,4022 @@
+{
+  "sourceCheckedAt": "2026-12-03T08:41:19Z",
+  "basis": "Public-release clocks are corroborated between an official Board release or date-level study and USMPD. SEC acceptance does not imply public availability.",
+  "events": [
+    {
+      "eventId": "fomc-decision:2010-01",
+      "announcedAt": "2010-01-27T19:15:00Z",
+      "availableAt": "2010-01-27T19:15:00Z",
+      "evidence": {
+        "source": "fed",
+        "url": "https://www.federalreserve.gov/pubs/ifdp/2014/1101/ifdp1101.pdf#page=41",
+        "upstreamId": "board-study-2010-01-27",
+        "kind": "official-research",
+        "clock": {
+          "at": "2010-01-27T19:15:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      }
+    },
+    {
+      "eventId": "fomc-decision:2010-03",
+      "announcedAt": "2010-03-16T18:15:00Z",
+      "availableAt": "2010-03-16T18:15:00Z",
+      "evidence": {
+        "source": "fed",
+        "url": "https://www.federalreserve.gov/pubs/ifdp/2014/1101/ifdp1101.pdf#page=41",
+        "upstreamId": "board-study-2010-03-16",
+        "kind": "official-research",
+        "clock": {
+          "at": "2010-03-16T18:15:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      }
+    },
+    {
+      "eventId": "fomc-decision:2010-04",
+      "announcedAt": "2010-04-28T18:15:00Z",
+      "availableAt": "2010-04-28T18:15:00Z",
+      "evidence": {
+        "source": "fed",
+        "url": "https://www.federalreserve.gov/pubs/ifdp/2014/1101/ifdp1101.pdf#page=41",
+        "upstreamId": "board-study-2010-04-28",
+        "kind": "official-research",
+        "clock": {
+          "at": "2010-04-28T18:15:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      }
+    },
+    {
+      "eventId": "fomc-decision:2010-06",
+      "announcedAt": "2010-06-23T18:15:00Z",
+      "availableAt": "2010-06-23T18:15:00Z",
+      "evidence": {
+        "source": "fed",
+        "url": "https://www.federalreserve.gov/pubs/ifdp/2014/1101/ifdp1101.pdf#page=41",
+        "upstreamId": "board-study-2010-06-23",
+        "kind": "official-research",
+        "clock": {
+          "at": "2010-06-23T18:15:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      }
+    },
+    {
+      "eventId": "fomc-decision:2010-08",
+      "announcedAt": "2010-08-10T18:15:00Z",
+      "availableAt": "2010-08-10T18:15:00Z",
+      "evidence": {
+        "source": "fed",
+        "url": "https://www.federalreserve.gov/pubs/ifdp/2014/1101/ifdp1101.pdf#page=41",
+        "upstreamId": "board-study-2010-08-10",
+        "kind": "official-research",
+        "clock": {
+          "at": "2010-08-10T18:15:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      }
+    },
+    {
+      "eventId": "fomc-decision:2010-09",
+      "announcedAt": "2010-09-21T18:15:00Z",
+      "availableAt": "2010-09-21T18:15:00Z",
+      "evidence": {
+        "source": "fed",
+        "url": "https://www.federalreserve.gov/pubs/ifdp/2014/1101/ifdp1101.pdf#page=41",
+        "upstreamId": "board-study-2010-09-21",
+        "kind": "official-research",
+        "clock": {
+          "at": "2010-09-21T18:15:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      }
+    },
+    {
+      "eventId": "fomc-decision:2010-11",
+      "announcedAt": "2010-11-03T18:15:00Z",
+      "availableAt": "2010-11-03T18:15:00Z",
+      "evidence": {
+        "source": "fed",
+        "url": "https://www.federalreserve.gov/pubs/ifdp/2014/1101/ifdp1101.pdf#page=41",
+        "upstreamId": "board-study-2010-11-03",
+        "kind": "official-research",
+        "clock": {
+          "at": "2010-11-03T18:15:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      }
+    },
+    {
+      "eventId": "fomc-decision:2010-12",
+      "announcedAt": "2010-12-14T19:15:00Z",
+      "availableAt": "2010-12-14T19:15:00Z",
+      "evidence": {
+        "source": "fed",
+        "url": "https://www.federalreserve.gov/pubs/ifdp/2014/1101/ifdp1101.pdf#page=41",
+        "upstreamId": "board-study-2010-12-14",
+        "kind": "official-research",
+        "clock": {
+          "at": "2010-12-14T19:15:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      }
+    },
+    {
+      "eventId": "fomc-decision:2011-01",
+      "announcedAt": "2011-01-26T19:15:00Z",
+      "availableAt": "2011-01-26T19:15:00Z",
+      "evidence": {
+        "source": "fed",
+        "url": "https://www.federalreserve.gov/pubs/ifdp/2014/1101/ifdp1101.pdf#page=41",
+        "upstreamId": "board-study-2011-01-26",
+        "kind": "official-research",
+        "clock": {
+          "at": "2011-01-26T19:15:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      }
+    },
+    {
+      "eventId": "fomc-decision:2011-03",
+      "announcedAt": "2011-03-15T18:15:00Z",
+      "availableAt": "2011-03-15T18:15:00Z",
+      "evidence": {
+        "source": "fed",
+        "url": "https://www.federalreserve.gov/pubs/ifdp/2014/1101/ifdp1101.pdf#page=41",
+        "upstreamId": "board-study-2011-03-15",
+        "kind": "official-research",
+        "clock": {
+          "at": "2011-03-15T18:15:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      }
+    },
+    {
+      "eventId": "fomc-decision:2011-04",
+      "announcedAt": "2011-04-27T16:30:00Z",
+      "availableAt": "2011-04-27T16:30:00Z",
+      "evidence": {
+        "source": "fed",
+        "url": "https://www.federalreserve.gov/pubs/ifdp/2014/1101/ifdp1101.pdf#page=41",
+        "upstreamId": "board-study-2011-04-27",
+        "kind": "official-research",
+        "clock": {
+          "at": "2011-04-27T16:30:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      }
+    },
+    {
+      "eventId": "fomc-decision:2011-06",
+      "announcedAt": "2011-06-22T16:30:00Z",
+      "availableAt": "2011-06-22T16:30:00Z",
+      "evidence": {
+        "source": "fed",
+        "url": "https://www.federalreserve.gov/pubs/ifdp/2014/1101/ifdp1101.pdf#page=41",
+        "upstreamId": "board-study-2011-06-22",
+        "kind": "official-research",
+        "clock": {
+          "at": "2011-06-22T16:30:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      }
+    },
+    {
+      "eventId": "fomc-decision:2011-08",
+      "announcedAt": "2011-08-09T18:15:00Z",
+      "availableAt": "2011-08-09T18:15:00Z",
+      "evidence": {
+        "source": "fed",
+        "url": "https://www.federalreserve.gov/pubs/ifdp/2014/1101/ifdp1101.pdf#page=41",
+        "upstreamId": "board-study-2011-08-09",
+        "kind": "official-research",
+        "clock": {
+          "at": "2011-08-09T18:15:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      }
+    },
+    {
+      "eventId": "fomc-decision:2011-09",
+      "announcedAt": "2011-09-21T18:15:00Z",
+      "availableAt": "2011-09-21T18:15:00Z",
+      "evidence": {
+        "source": "fed",
+        "url": "https://www.federalreserve.gov/pubs/ifdp/2014/1101/ifdp1101.pdf#page=41",
+        "upstreamId": "board-study-2011-09-21",
+        "kind": "official-research",
+        "clock": {
+          "at": "2011-09-21T18:15:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      }
+    },
+    {
+      "eventId": "fomc-decision:2011-11",
+      "announcedAt": "2011-11-02T16:30:00Z",
+      "availableAt": "2011-11-02T16:30:00Z",
+      "evidence": {
+        "source": "fed",
+        "url": "https://www.federalreserve.gov/pubs/ifdp/2014/1101/ifdp1101.pdf#page=41",
+        "upstreamId": "board-study-2011-11-02",
+        "kind": "official-research",
+        "clock": {
+          "at": "2011-11-02T16:30:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      }
+    },
+    {
+      "eventId": "fomc-decision:2011-12",
+      "announcedAt": "2011-12-13T19:15:00Z",
+      "availableAt": "2011-12-13T19:15:00Z",
+      "evidence": {
+        "source": "fed",
+        "url": "https://www.federalreserve.gov/pubs/ifdp/2014/1101/ifdp1101.pdf#page=41",
+        "upstreamId": "board-study-2011-12-13",
+        "kind": "official-research",
+        "clock": {
+          "at": "2011-12-13T19:15:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      }
+    },
+    {
+      "eventId": "fomc-decision:2012-01",
+      "announcedAt": "2012-01-25T17:30:00Z",
+      "availableAt": "2012-01-25T17:30:00Z",
+      "evidence": {
+        "source": "fed",
+        "url": "https://www.federalreserve.gov/pubs/ifdp/2014/1101/ifdp1101.pdf#page=41",
+        "upstreamId": "board-study-2012-01-25",
+        "kind": "official-research",
+        "clock": {
+          "at": "2012-01-25T17:30:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      }
+    },
+    {
+      "eventId": "fomc-decision:2012-03",
+      "announcedAt": "2012-03-13T18:15:00Z",
+      "availableAt": "2012-03-13T18:15:00Z",
+      "evidence": {
+        "source": "fed",
+        "url": "https://www.federalreserve.gov/pubs/ifdp/2014/1101/ifdp1101.pdf#page=41",
+        "upstreamId": "board-study-2012-03-13",
+        "kind": "official-research",
+        "clock": {
+          "at": "2012-03-13T18:15:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      }
+    },
+    {
+      "eventId": "fomc-decision:2012-04",
+      "announcedAt": "2012-04-25T16:30:00Z",
+      "availableAt": "2012-04-25T16:30:00Z",
+      "evidence": {
+        "source": "fed",
+        "url": "https://www.federalreserve.gov/pubs/ifdp/2014/1101/ifdp1101.pdf#page=41",
+        "upstreamId": "board-study-2012-04-25",
+        "kind": "official-research",
+        "clock": {
+          "at": "2012-04-25T16:30:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      }
+    },
+    {
+      "eventId": "fomc-decision:2012-06",
+      "announcedAt": "2012-06-20T16:30:00Z",
+      "availableAt": "2012-06-20T16:30:00Z",
+      "evidence": {
+        "source": "fed",
+        "url": "https://www.federalreserve.gov/pubs/ifdp/2014/1101/ifdp1101.pdf#page=41",
+        "upstreamId": "board-study-2012-06-20",
+        "kind": "official-research",
+        "clock": {
+          "at": "2012-06-20T16:30:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      }
+    },
+    {
+      "eventId": "fomc-decision:2012-08",
+      "announcedAt": "2012-08-01T18:15:00Z",
+      "availableAt": "2012-08-01T18:15:00Z",
+      "evidence": {
+        "source": "fed",
+        "url": "https://www.federalreserve.gov/pubs/ifdp/2014/1101/ifdp1101.pdf#page=41",
+        "upstreamId": "board-study-2012-08-01",
+        "kind": "official-research",
+        "clock": {
+          "at": "2012-08-01T18:15:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      }
+    },
+    {
+      "eventId": "fomc-decision:2012-09",
+      "announcedAt": "2012-09-13T16:30:00Z",
+      "availableAt": "2012-09-13T16:30:00Z",
+      "evidence": {
+        "source": "fed",
+        "url": "https://www.federalreserve.gov/pubs/ifdp/2014/1101/ifdp1101.pdf#page=41",
+        "upstreamId": "board-study-2012-09-13",
+        "kind": "official-research",
+        "clock": {
+          "at": "2012-09-13T16:30:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      }
+    },
+    {
+      "eventId": "fomc-decision:2012-10",
+      "announcedAt": "2012-10-24T18:15:00Z",
+      "availableAt": "2012-10-24T18:15:00Z",
+      "evidence": {
+        "source": "fed",
+        "url": "https://www.federalreserve.gov/pubs/ifdp/2014/1101/ifdp1101.pdf#page=41",
+        "upstreamId": "board-study-2012-10-24",
+        "kind": "official-research",
+        "clock": {
+          "at": "2012-10-24T18:15:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      }
+    },
+    {
+      "eventId": "fomc-decision:2012-12",
+      "announcedAt": "2012-12-12T17:30:00Z",
+      "availableAt": "2012-12-12T17:30:00Z",
+      "evidence": {
+        "source": "fed",
+        "url": "https://www.federalreserve.gov/pubs/ifdp/2014/1101/ifdp1101.pdf#page=41",
+        "upstreamId": "board-study-2012-12-12",
+        "kind": "official-research",
+        "clock": {
+          "at": "2012-12-12T17:30:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      }
+    },
+    {
+      "eventId": "fomc-decision:2013-01",
+      "announcedAt": "2013-01-30T19:15:00Z",
+      "availableAt": "2013-01-30T19:15:00Z",
+      "evidence": {
+        "source": "fed",
+        "url": "https://www.federalreserve.gov/pubs/ifdp/2014/1101/ifdp1101.pdf#page=41",
+        "upstreamId": "board-study-2013-01-30",
+        "kind": "official-research",
+        "clock": {
+          "at": "2013-01-30T19:15:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      }
+    },
+    {
+      "eventId": "fomc-decision:2013-03",
+      "announcedAt": "2013-03-20T18:00:00Z",
+      "availableAt": "2013-03-20T18:00:00Z",
+      "evidence": {
+        "source": "fed",
+        "url": "https://www.federalreserve.gov/pubs/ifdp/2014/1101/ifdp1101.pdf#page=41",
+        "upstreamId": "board-study-2013-03-20",
+        "kind": "official-research",
+        "clock": {
+          "at": "2013-03-20T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      }
+    },
+    {
+      "eventId": "fomc-decision:2013-05",
+      "announcedAt": "2013-05-01T18:00:00Z",
+      "availableAt": "2013-05-01T18:00:00Z",
+      "evidence": {
+        "source": "fed",
+        "url": "https://www.federalreserve.gov/pubs/ifdp/2014/1101/ifdp1101.pdf#page=41",
+        "upstreamId": "board-study-2013-05-01",
+        "kind": "official-research",
+        "clock": {
+          "at": "2013-05-01T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      }
+    },
+    {
+      "eventId": "fomc-decision:2013-06",
+      "announcedAt": "2013-06-19T18:00:00Z",
+      "availableAt": "2013-06-19T18:00:00Z",
+      "evidence": {
+        "source": "fed",
+        "url": "https://www.federalreserve.gov/pubs/ifdp/2014/1101/ifdp1101.pdf#page=41",
+        "upstreamId": "board-study-2013-06-19",
+        "kind": "official-research",
+        "clock": {
+          "at": "2013-06-19T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      }
+    },
+    {
+      "eventId": "fomc-decision:2014-03",
+      "announcedAt": "2014-03-19T18:00:00Z",
+      "availableAt": "2014-03-19T18:00:00Z",
+      "evidence": {
+        "source": "fed",
+        "url": "https://www.federalreserve.gov/econres/notes/feds-notes/questions-and-answers-the-information-content-of-the-post-fomc-meeting-press-conference-20211012.html",
+        "upstreamId": "board-study-2014-03-19",
+        "kind": "official-research",
+        "clock": {
+          "at": "2014-03-19T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      }
+    },
+    {
+      "eventId": "fomc-decision:2016-01",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2016-01-27",
+        "kind": "official-research",
+        "clock": {
+          "at": "2016-01-27T19:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2016-01-27T19:00:00Z",
+      "availableAt": "2016-01-27T19:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2016-03",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2016-03-16",
+        "kind": "official-research",
+        "clock": {
+          "at": "2016-03-16T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2016-03-16T18:00:00Z",
+      "availableAt": "2016-03-16T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2016-04",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2016-04-27",
+        "kind": "official-research",
+        "clock": {
+          "at": "2016-04-27T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2016-04-27T18:00:00Z",
+      "availableAt": "2016-04-27T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2016-06",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2016-06-15",
+        "kind": "official-research",
+        "clock": {
+          "at": "2016-06-15T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2016-06-15T18:00:00Z",
+      "availableAt": "2016-06-15T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2016-07",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2016-07-27",
+        "kind": "official-research",
+        "clock": {
+          "at": "2016-07-27T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2016-07-27T18:00:00Z",
+      "availableAt": "2016-07-27T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2016-09",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2016-09-21",
+        "kind": "official-research",
+        "clock": {
+          "at": "2016-09-21T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2016-09-21T18:00:00Z",
+      "availableAt": "2016-09-21T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2016-11",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2016-11-02",
+        "kind": "official-research",
+        "clock": {
+          "at": "2016-11-02T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2016-11-02T18:00:00Z",
+      "availableAt": "2016-11-02T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2016-12",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2016-12-14",
+        "kind": "official-research",
+        "clock": {
+          "at": "2016-12-14T19:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2016-12-14T19:00:00Z",
+      "availableAt": "2016-12-14T19:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2017-02",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2017-02-01",
+        "kind": "official-research",
+        "clock": {
+          "at": "2017-02-01T19:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2017-02-01T19:00:00Z",
+      "availableAt": "2017-02-01T19:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2017-03",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2017-03-15",
+        "kind": "official-research",
+        "clock": {
+          "at": "2017-03-15T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2017-03-15T18:00:00Z",
+      "availableAt": "2017-03-15T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2017-05",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2017-05-03",
+        "kind": "official-research",
+        "clock": {
+          "at": "2017-05-03T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2017-05-03T18:00:00Z",
+      "availableAt": "2017-05-03T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2017-06",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2017-06-14",
+        "kind": "official-research",
+        "clock": {
+          "at": "2017-06-14T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2017-06-14T18:00:00Z",
+      "availableAt": "2017-06-14T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2017-07",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2017-07-26",
+        "kind": "official-research",
+        "clock": {
+          "at": "2017-07-26T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2017-07-26T18:00:00Z",
+      "availableAt": "2017-07-26T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2017-09",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2017-09-20",
+        "kind": "official-research",
+        "clock": {
+          "at": "2017-09-20T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2017-09-20T18:00:00Z",
+      "availableAt": "2017-09-20T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2017-11",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2017-11-01",
+        "kind": "official-research",
+        "clock": {
+          "at": "2017-11-01T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2017-11-01T18:00:00Z",
+      "availableAt": "2017-11-01T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2017-12",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2017-12-13",
+        "kind": "official-research",
+        "clock": {
+          "at": "2017-12-13T19:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2017-12-13T19:00:00Z",
+      "availableAt": "2017-12-13T19:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2018-01",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2018-01-31",
+        "kind": "official-research",
+        "clock": {
+          "at": "2018-01-31T19:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2018-01-31T19:00:00Z",
+      "availableAt": "2018-01-31T19:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2018-03",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2018-03-21",
+        "kind": "official-research",
+        "clock": {
+          "at": "2018-03-21T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2018-03-21T18:00:00Z",
+      "availableAt": "2018-03-21T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2018-05",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2018-05-02",
+        "kind": "official-research",
+        "clock": {
+          "at": "2018-05-02T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2018-05-02T18:00:00Z",
+      "availableAt": "2018-05-02T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2018-06",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2018-06-13",
+        "kind": "official-research",
+        "clock": {
+          "at": "2018-06-13T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2018-06-13T18:00:00Z",
+      "availableAt": "2018-06-13T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2018-08",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2018-08-01",
+        "kind": "official-research",
+        "clock": {
+          "at": "2018-08-01T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2018-08-01T18:00:00Z",
+      "availableAt": "2018-08-01T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2018-09",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2018-09-26",
+        "kind": "official-research",
+        "clock": {
+          "at": "2018-09-26T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2018-09-26T18:00:00Z",
+      "availableAt": "2018-09-26T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2018-11",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2018-11-08",
+        "kind": "official-research",
+        "clock": {
+          "at": "2018-11-08T19:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2018-11-08T19:00:00Z",
+      "availableAt": "2018-11-08T19:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2018-12",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2018-12-19",
+        "kind": "official-research",
+        "clock": {
+          "at": "2018-12-19T19:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2018-12-19T19:00:00Z",
+      "availableAt": "2018-12-19T19:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2019-01",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2019-01-30",
+        "kind": "official-research",
+        "clock": {
+          "at": "2019-01-30T19:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2019-01-30T19:00:00Z",
+      "availableAt": "2019-01-30T19:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2019-03",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2019-03-20",
+        "kind": "official-research",
+        "clock": {
+          "at": "2019-03-20T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2019-03-20T18:00:00Z",
+      "availableAt": "2019-03-20T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2019-05",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2019-05-01",
+        "kind": "official-research",
+        "clock": {
+          "at": "2019-05-01T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2019-05-01T18:00:00Z",
+      "availableAt": "2019-05-01T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2019-06",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2019-06-19",
+        "kind": "official-research",
+        "clock": {
+          "at": "2019-06-19T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2019-06-19T18:00:00Z",
+      "availableAt": "2019-06-19T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2019-07",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2019-07-31",
+        "kind": "official-research",
+        "clock": {
+          "at": "2019-07-31T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2019-07-31T18:00:00Z",
+      "availableAt": "2019-07-31T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2019-09",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2019-09-18",
+        "kind": "official-research",
+        "clock": {
+          "at": "2019-09-18T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2019-09-18T18:00:00Z",
+      "availableAt": "2019-09-18T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2019-10",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2019-10-30",
+        "kind": "official-research",
+        "clock": {
+          "at": "2019-10-30T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2019-10-30T18:00:00Z",
+      "availableAt": "2019-10-30T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2019-12",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2019-12-11",
+        "kind": "official-research",
+        "clock": {
+          "at": "2019-12-11T19:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2019-12-11T19:00:00Z",
+      "availableAt": "2019-12-11T19:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2020-01",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2020-01-29",
+        "kind": "official-research",
+        "clock": {
+          "at": "2020-01-29T19:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2020-01-29T19:00:00Z",
+      "availableAt": "2020-01-29T19:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2020-04",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2020-04-29",
+        "kind": "official-research",
+        "clock": {
+          "at": "2020-04-29T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2020-04-29T18:00:00Z",
+      "availableAt": "2020-04-29T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2020-06",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2020-06-10",
+        "kind": "official-research",
+        "clock": {
+          "at": "2020-06-10T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2020-06-10T18:00:00Z",
+      "availableAt": "2020-06-10T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2020-07",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2020-07-29",
+        "kind": "official-research",
+        "clock": {
+          "at": "2020-07-29T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2020-07-29T18:00:00Z",
+      "availableAt": "2020-07-29T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2020-09",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2020-09-16",
+        "kind": "official-research",
+        "clock": {
+          "at": "2020-09-16T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2020-09-16T18:00:00Z",
+      "availableAt": "2020-09-16T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2020-11",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2020-11-05",
+        "kind": "official-research",
+        "clock": {
+          "at": "2020-11-05T19:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2020-11-05T19:00:00Z",
+      "availableAt": "2020-11-05T19:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2020-12",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2020-12-16",
+        "kind": "official-research",
+        "clock": {
+          "at": "2020-12-16T19:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2020-12-16T19:00:00Z",
+      "availableAt": "2020-12-16T19:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2021-01",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2021-01-27",
+        "kind": "official-research",
+        "clock": {
+          "at": "2021-01-27T19:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2021-01-27T19:00:00Z",
+      "availableAt": "2021-01-27T19:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2021-03",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2021-03-17",
+        "kind": "official-research",
+        "clock": {
+          "at": "2021-03-17T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2021-03-17T18:00:00Z",
+      "availableAt": "2021-03-17T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2021-04",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2021-04-28",
+        "kind": "official-research",
+        "clock": {
+          "at": "2021-04-28T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2021-04-28T18:00:00Z",
+      "availableAt": "2021-04-28T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2021-06",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2021-06-16",
+        "kind": "official-research",
+        "clock": {
+          "at": "2021-06-16T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2021-06-16T18:00:00Z",
+      "availableAt": "2021-06-16T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2021-07",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2021-07-28",
+        "kind": "official-research",
+        "clock": {
+          "at": "2021-07-28T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2021-07-28T18:00:00Z",
+      "availableAt": "2021-07-28T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2021-09",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2021-09-22",
+        "kind": "official-research",
+        "clock": {
+          "at": "2021-09-22T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2021-09-22T18:00:00Z",
+      "availableAt": "2021-09-22T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2021-11",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2021-11-03",
+        "kind": "official-research",
+        "clock": {
+          "at": "2021-11-03T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2021-11-03T18:00:00Z",
+      "availableAt": "2021-11-03T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2021-12",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2021-12-15",
+        "kind": "official-research",
+        "clock": {
+          "at": "2021-12-15T19:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2021-12-15T19:00:00Z",
+      "availableAt": "2021-12-15T19:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2022-01",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2022-01-26",
+        "kind": "official-research",
+        "clock": {
+          "at": "2022-01-26T19:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2022-01-26T19:00:00Z",
+      "availableAt": "2022-01-26T19:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2022-03",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2022-03-16",
+        "kind": "official-research",
+        "clock": {
+          "at": "2022-03-16T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2022-03-16T18:00:00Z",
+      "availableAt": "2022-03-16T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2022-05",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2022-05-04",
+        "kind": "official-research",
+        "clock": {
+          "at": "2022-05-04T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2022-05-04T18:00:00Z",
+      "availableAt": "2022-05-04T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2022-06",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2022-06-15",
+        "kind": "official-research",
+        "clock": {
+          "at": "2022-06-15T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2022-06-15T18:00:00Z",
+      "availableAt": "2022-06-15T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2022-07",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2022-07-27",
+        "kind": "official-research",
+        "clock": {
+          "at": "2022-07-27T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2022-07-27T18:00:00Z",
+      "availableAt": "2022-07-27T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2022-09",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2022-09-21",
+        "kind": "official-research",
+        "clock": {
+          "at": "2022-09-21T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2022-09-21T18:00:00Z",
+      "availableAt": "2022-09-21T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2022-11",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2022-11-02",
+        "kind": "official-research",
+        "clock": {
+          "at": "2022-11-02T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2022-11-02T18:00:00Z",
+      "availableAt": "2022-11-02T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2022-12",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2022-12-14",
+        "kind": "official-research",
+        "clock": {
+          "at": "2022-12-14T19:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2022-12-14T19:00:00Z",
+      "availableAt": "2022-12-14T19:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2023-02",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2023-02-01",
+        "kind": "official-research",
+        "clock": {
+          "at": "2023-02-01T19:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2023-02-01T19:00:00Z",
+      "availableAt": "2023-02-01T19:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2023-03",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2023-03-22",
+        "kind": "official-research",
+        "clock": {
+          "at": "2023-03-22T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2023-03-22T18:00:00Z",
+      "availableAt": "2023-03-22T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2023-05",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2023-05-03",
+        "kind": "official-research",
+        "clock": {
+          "at": "2023-05-03T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2023-05-03T18:00:00Z",
+      "availableAt": "2023-05-03T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2023-06",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2023-06-14",
+        "kind": "official-research",
+        "clock": {
+          "at": "2023-06-14T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2023-06-14T18:00:00Z",
+      "availableAt": "2023-06-14T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2023-07",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2023-07-26",
+        "kind": "official-research",
+        "clock": {
+          "at": "2023-07-26T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2023-07-26T18:00:00Z",
+      "availableAt": "2023-07-26T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2023-09",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2023-09-20",
+        "kind": "official-research",
+        "clock": {
+          "at": "2023-09-20T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2023-09-20T18:00:00Z",
+      "availableAt": "2023-09-20T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2023-11",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2023-11-01",
+        "kind": "official-research",
+        "clock": {
+          "at": "2023-11-01T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2023-11-01T18:00:00Z",
+      "availableAt": "2023-11-01T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2023-12",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2023-12-13",
+        "kind": "official-research",
+        "clock": {
+          "at": "2023-12-13T19:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2023-12-13T19:00:00Z",
+      "availableAt": "2023-12-13T19:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2024-01",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2024-01-31",
+        "kind": "official-research",
+        "clock": {
+          "at": "2024-01-31T19:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2024-01-31T19:00:00Z",
+      "availableAt": "2024-01-31T19:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2024-03",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2024-03-20",
+        "kind": "official-research",
+        "clock": {
+          "at": "2024-03-20T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2024-03-20T18:00:00Z",
+      "availableAt": "2024-03-20T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2024-05",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2024-05-01",
+        "kind": "official-research",
+        "clock": {
+          "at": "2024-05-01T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2024-05-01T18:00:00Z",
+      "availableAt": "2024-05-01T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2024-06",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2024-06-12",
+        "kind": "official-research",
+        "clock": {
+          "at": "2024-06-12T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2024-06-12T18:00:00Z",
+      "availableAt": "2024-06-12T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2024-07",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2024-07-31",
+        "kind": "official-research",
+        "clock": {
+          "at": "2024-07-31T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2024-07-31T18:00:00Z",
+      "availableAt": "2024-07-31T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2024-09",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2024-09-18",
+        "kind": "official-research",
+        "clock": {
+          "at": "2024-09-18T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2024-09-18T18:00:00Z",
+      "availableAt": "2024-09-18T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2024-11",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2024-11-07",
+        "kind": "official-research",
+        "clock": {
+          "at": "2024-11-07T19:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2024-11-07T19:00:00Z",
+      "availableAt": "2024-11-07T19:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2024-12",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2024-12-18",
+        "kind": "official-research",
+        "clock": {
+          "at": "2024-12-18T19:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2024-12-18T19:00:00Z",
+      "availableAt": "2024-12-18T19:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2025-01",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2025-01-29",
+        "kind": "official-research",
+        "clock": {
+          "at": "2025-01-29T19:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2025-01-29T19:00:00Z",
+      "availableAt": "2025-01-29T19:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2025-03",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2025-03-19",
+        "kind": "official-research",
+        "clock": {
+          "at": "2025-03-19T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2025-03-19T18:00:00Z",
+      "availableAt": "2025-03-19T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2025-05",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2025-05-07",
+        "kind": "official-research",
+        "clock": {
+          "at": "2025-05-07T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2025-05-07T18:00:00Z",
+      "availableAt": "2025-05-07T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2025-06",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2025-06-18",
+        "kind": "official-research",
+        "clock": {
+          "at": "2025-06-18T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2025-06-18T18:00:00Z",
+      "availableAt": "2025-06-18T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2025-07",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2025-07-30",
+        "kind": "official-research",
+        "clock": {
+          "at": "2025-07-30T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2025-07-30T18:00:00Z",
+      "availableAt": "2025-07-30T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2025-09",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2025-09-17",
+        "kind": "official-research",
+        "clock": {
+          "at": "2025-09-17T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2025-09-17T18:00:00Z",
+      "availableAt": "2025-09-17T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2025-10",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2025-10-29",
+        "kind": "official-research",
+        "clock": {
+          "at": "2025-10-29T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2025-10-29T18:00:00Z",
+      "availableAt": "2025-10-29T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2025-12",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2025-12-10",
+        "kind": "official-research",
+        "clock": {
+          "at": "2025-12-10T19:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2025-12-10T19:00:00Z",
+      "availableAt": "2025-12-10T19:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2026-01",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2026-01-28",
+        "kind": "official-research",
+        "clock": {
+          "at": "2026-01-28T19:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2026-01-28T19:00:00Z",
+      "availableAt": "2026-01-28T19:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2026-03",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2026-03-18",
+        "kind": "official-research",
+        "clock": {
+          "at": "2026-03-18T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2026-03-18T18:00:00Z",
+      "availableAt": "2026-03-18T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2026-04",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2026-04-29",
+        "kind": "official-research",
+        "clock": {
+          "at": "2026-04-29T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2026-04-29T18:00:00Z",
+      "availableAt": "2026-04-29T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2026-06",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2026-06-17",
+        "kind": "official-research",
+        "clock": {
+          "at": "2026-06-17T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2026-06-17T18:00:00Z",
+      "availableAt": "2026-06-17T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2026-07",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2026-07-29",
+        "kind": "official-research",
+        "clock": {
+          "at": "2026-07-29T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2026-07-29T18:00:00Z",
+      "availableAt": "2026-07-29T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2026-09",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2026-09-16",
+        "kind": "official-research",
+        "clock": {
+          "at": "2026-09-16T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2026-09-16T18:00:00Z",
+      "availableAt": "2026-09-16T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-decision:2026-10",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2026-10-28",
+        "kind": "official-research",
+        "clock": {
+          "at": "2026-10-28T18:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2026-10-28T18:00:00Z",
+      "availableAt": "2026-10-28T18:00:00Z"
+    },
+    {
+      "eventId": "fomc-emergency:2020-03-03",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2020-03-03",
+        "kind": "official-research",
+        "clock": {
+          "at": "2020-03-03T15:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2020-03-03T15:00:00Z",
+      "availableAt": "2020-03-03T15:00:00Z"
+    },
+    {
+      "eventId": "fomc-emergency:2020-03-15",
+      "evidence": {
+        "source": "sf-fed-study",
+        "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+        "upstreamId": "statements-2020-03-15",
+        "kind": "official-research",
+        "clock": {
+          "at": "2020-03-15T21:00:00Z",
+          "precision": "minute",
+          "meaning": "public-release"
+        }
+      },
+      "announcedAt": "2020-03-15T21:00:00Z",
+      "availableAt": "2020-03-15T21:00:00Z"
+    },
+    {
+      "eventId": "protocol-publication:bitcoin-v0.1",
+      "announcedAt": "2009-01-08T19:27:40Z",
+      "evidence": {
+        "source": "cryptography",
+        "url": "https://www.metzdowd.com/pipermail/cryptography/2009-January/014994.html",
+        "upstreamId": "014994",
+        "kind": "firsthand",
+        "clock": {
+          "at": "2009-01-08T19:27:40Z",
+          "precision": "second",
+          "meaning": "archived-message-dateline"
+        }
+      }
+    },
+    {
+      "eventId": "protocol-publication:bitcoin-white-paper",
+      "announcedAt": "2008-10-31T18:10:00Z",
+      "evidence": {
+        "source": "cryptography",
+        "url": "https://www.metzdowd.com/pipermail/cryptography/2008-October/014810.html",
+        "upstreamId": "014810",
+        "kind": "firsthand",
+        "clock": {
+          "at": "2008-10-31T18:10:00Z",
+          "precision": "second",
+          "meaning": "archived-message-dateline"
+        }
+      }
+    },
+    {
+      "eventId": "soft-fork:481824",
+      "evidence": {
+        "source": "bitcoin-project",
+        "url": "https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki",
+        "upstreamId": "bip-0141",
+        "kind": "protocol-document"
+      }
+    },
+    {
+      "eventId": "soft-fork:709632",
+      "evidence": {
+        "source": "bitcoin-project",
+        "url": "https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki",
+        "upstreamId": "bip-0341",
+        "kind": "protocol-document"
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0000950170-23-057418",
+      "filingDate": "2023-11-01",
+      "primaryDocument": "mstr-20230930.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0000950170-23-057418",
+        "upstreamId": "0000950170-23-057418",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2023-11-01T20:03:44Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0000950170-24-011709",
+      "filingDate": "2024-02-06",
+      "primaryDocument": "mstr-20240206.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0000950170-24-011709",
+        "upstreamId": "0000950170-24-011709",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2024-02-06T21:04:53Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0000950170-24-049829",
+      "filingDate": "2024-04-29",
+      "primaryDocument": "mstr-20240429.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0000950170-24-049829",
+        "upstreamId": "0000950170-24-049829",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2024-04-29T20:03:47Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0000950170-24-089243",
+      "filingDate": "2024-08-01",
+      "primaryDocument": "mstr-20240801.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0000950170-24-089243",
+        "upstreamId": "0000950170-24-089243",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2024-08-01T20:04:26Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0000950170-25-025233",
+      "filingDate": "2025-02-24",
+      "primaryDocument": "mstr-20250224.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0000950170-25-025233",
+        "upstreamId": "0000950170-25-025233",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-02-24T13:00:09Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0000950170-25-039835",
+      "filingDate": "2025-03-17",
+      "primaryDocument": "mstr-20250317.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0000950170-25-039835",
+        "upstreamId": "0000950170-25-039835",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-03-17T12:00:10Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0000950170-25-043494",
+      "filingDate": "2025-03-24",
+      "primaryDocument": "mstr-20250324.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0000950170-25-043494",
+        "upstreamId": "0000950170-25-043494",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-03-24T12:00:09Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0000950170-25-047219",
+      "filingDate": "2025-03-31",
+      "primaryDocument": "mstr-20250331.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0000950170-25-047219",
+        "upstreamId": "0000950170-25-047219",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-03-31T12:00:08Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0000950170-25-053501",
+      "filingDate": "2025-04-14",
+      "primaryDocument": "mstr-20250331.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0000950170-25-053501",
+        "upstreamId": "0000950170-25-053501",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-04-14T12:00:09Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0000950170-25-056007",
+      "filingDate": "2025-04-21",
+      "primaryDocument": "mstr-20250331.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0000950170-25-056007",
+        "upstreamId": "0000950170-25-056007",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-04-21T12:00:09Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0000950170-25-058962",
+      "filingDate": "2025-04-28",
+      "primaryDocument": "mstr-20250331.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0000950170-25-058962",
+        "upstreamId": "0000950170-25-058962",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-04-28T12:00:10Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0000950170-25-061806",
+      "filingDate": "2025-05-01",
+      "primaryDocument": "mstr-20250501.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0000950170-25-061806",
+        "upstreamId": "0000950170-25-061806",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-05-01T20:02:59Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0000950170-25-063168",
+      "filingDate": "2025-05-05",
+      "primaryDocument": "mstr-20250331.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0000950170-25-063168",
+        "upstreamId": "0000950170-25-063168",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-05-05T12:00:09Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0000950170-25-068580",
+      "filingDate": "2025-05-12",
+      "primaryDocument": "mstr-20250331.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0000950170-25-068580",
+        "upstreamId": "0000950170-25-068580",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-05-12T12:00:12Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0000950170-25-073962",
+      "filingDate": "2025-05-19",
+      "primaryDocument": "mstr-20250331.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0000950170-25-073962",
+        "upstreamId": "0000950170-25-073962",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-05-19T12:00:10Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0000950170-25-077387",
+      "filingDate": "2025-05-27",
+      "primaryDocument": "mstr-20250526.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0000950170-25-077387",
+        "upstreamId": "0000950170-25-077387",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-05-27T12:00:15Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0000950170-25-080022",
+      "filingDate": "2025-06-02",
+      "primaryDocument": "mstr-20250331.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0000950170-25-080022",
+        "upstreamId": "0000950170-25-080022",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-06-02T12:00:07Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0000950170-25-091211",
+      "filingDate": "2025-06-30",
+      "primaryDocument": "mstr-20250616.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0000950170-25-091211",
+        "upstreamId": "0000950170-25-091211",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-06-30T12:00:29Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0000950170-25-094137",
+      "filingDate": "2025-07-07",
+      "primaryDocument": "mstr-20250707.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0000950170-25-094137",
+        "upstreamId": "0000950170-25-094137",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-07-07T11:59:41Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0000950170-25-095461",
+      "filingDate": "2025-07-14",
+      "primaryDocument": "mstr-20250714.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0000950170-25-095461",
+        "upstreamId": "0000950170-25-095461",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-07-14T11:59:29Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0000950170-25-097081",
+      "filingDate": "2025-07-21",
+      "primaryDocument": "mstr-20250616.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0000950170-25-097081",
+        "upstreamId": "0000950170-25-097081",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-07-21T12:00:32Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0000950170-25-098938",
+      "filingDate": "2025-07-28",
+      "primaryDocument": "mstr-20250616.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0000950170-25-098938",
+        "upstreamId": "0000950170-25-098938",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-07-28T11:59:27Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0000950170-25-101634",
+      "filingDate": "2025-08-04",
+      "primaryDocument": "mstr-20250804.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0000950170-25-101634",
+        "upstreamId": "0000950170-25-101634",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-08-04T12:00:28Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0000950170-25-106241",
+      "filingDate": "2025-08-11",
+      "primaryDocument": "mstr-20250804.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0000950170-25-106241",
+        "upstreamId": "0000950170-25-106241",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-08-11T11:59:27Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0000950170-25-109566",
+      "filingDate": "2025-08-18",
+      "primaryDocument": "mstr-20250818.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0000950170-25-109566",
+        "upstreamId": "0000950170-25-109566",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-08-18T12:00:29Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0000950170-25-111093",
+      "filingDate": "2025-08-25",
+      "primaryDocument": "mstr-20250818.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0000950170-25-111093",
+        "upstreamId": "0000950170-25-111093",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-08-25T11:59:28Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0000950170-25-113360",
+      "filingDate": "2025-09-08",
+      "primaryDocument": "mstr-20250902.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0000950170-25-113360",
+        "upstreamId": "0000950170-25-113360",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-09-08T11:00:49Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001050446-25-000008",
+      "filingDate": "2025-09-02",
+      "primaryDocument": "mstr-20250902.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001050446-25-000008",
+        "upstreamId": "0001050446-25-000008",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-09-02T11:59:26Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-20-215604",
+      "filingDate": "2020-08-11",
+      "primaryDocument": "d921849d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446-submissions-001.json#0001193125-20-215604",
+        "upstreamId": "0001193125-20-215604",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2020-08-11T11:12:54Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-20-245835",
+      "filingDate": "2020-09-15",
+      "primaryDocument": "d42524d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446-submissions-001.json#0001193125-20-245835",
+        "upstreamId": "0001193125-20-245835",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2020-09-15T12:25:31Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-20-310787",
+      "filingDate": "2020-12-04",
+      "primaryDocument": "d22733d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446-submissions-001.json#0001193125-20-310787",
+        "upstreamId": "0001193125-20-310787",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2020-12-04T22:26:54Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-21-014227",
+      "filingDate": "2021-01-22",
+      "primaryDocument": "d113711d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446-submissions-001.json#0001193125-21-014227",
+        "upstreamId": "0001193125-21-014227",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2021-01-22T13:37:54Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-21-025369",
+      "filingDate": "2021-02-02",
+      "primaryDocument": "d124926d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446-submissions-001.json#0001193125-21-025369",
+        "upstreamId": "0001193125-21-025369",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2021-02-02T13:41:00Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-21-062322",
+      "filingDate": "2021-03-01",
+      "primaryDocument": "d103788d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446-submissions-001.json#0001193125-21-062322",
+        "upstreamId": "0001193125-21-062322",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2021-03-01T12:59:54Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-21-070446",
+      "filingDate": "2021-03-05",
+      "primaryDocument": "d145869d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446-submissions-001.json#0001193125-21-070446",
+        "upstreamId": "0001193125-21-070446",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2021-03-05T13:01:31Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-21-078715",
+      "filingDate": "2021-03-12",
+      "primaryDocument": "d154639d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446-submissions-001.json#0001193125-21-078715",
+        "upstreamId": "0001193125-21-078715",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2021-03-12T13:00:33Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-21-105625",
+      "filingDate": "2021-04-05",
+      "primaryDocument": "d113059d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446-submissions-001.json#0001193125-21-105625",
+        "upstreamId": "0001193125-21-105625",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2021-04-05T12:00:31Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-21-159855",
+      "filingDate": "2021-05-13",
+      "primaryDocument": "d540617d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446-submissions-001.json#0001193125-21-159855",
+        "upstreamId": "0001193125-21-159855",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2021-05-13T12:00:31Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-21-164617",
+      "filingDate": "2021-05-18",
+      "primaryDocument": "d167554d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446-submissions-001.json#0001193125-21-164617",
+        "upstreamId": "0001193125-21-164617",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2021-05-18T12:00:32Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-21-254529",
+      "filingDate": "2021-08-24",
+      "primaryDocument": "d384256d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446-submissions-001.json#0001193125-21-254529",
+        "upstreamId": "0001193125-21-254529",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2021-08-24T12:23:02Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-21-341815",
+      "filingDate": "2021-11-29",
+      "primaryDocument": "d191335d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-21-341815",
+        "upstreamId": "0001193125-21-341815",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2021-11-29T13:00:35Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-22-095632",
+      "filingDate": "2022-04-05",
+      "primaryDocument": "d292215d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-22-095632",
+        "upstreamId": "0001193125-22-095632",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2022-04-05T12:00:35Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-22-184423",
+      "filingDate": "2022-06-29",
+      "primaryDocument": "d374401d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-22-184423",
+        "upstreamId": "0001193125-22-184423",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2022-06-29T12:01:58Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-22-247427",
+      "filingDate": "2022-09-20",
+      "primaryDocument": "d355455d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-22-247427",
+        "upstreamId": "0001193125-22-247427",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2022-09-20T12:00:54Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-22-313098",
+      "filingDate": "2022-12-28",
+      "primaryDocument": "d398241d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-22-313098",
+        "upstreamId": "0001193125-22-313098",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2022-12-28T13:01:56Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-23-079839",
+      "filingDate": "2023-03-27",
+      "primaryDocument": "d467124d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-23-079839",
+        "upstreamId": "0001193125-23-079839",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2023-03-27T12:01:00Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-23-091616",
+      "filingDate": "2023-04-05",
+      "primaryDocument": "d486424d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-23-091616",
+        "upstreamId": "0001193125-23-091616",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2023-04-05T12:07:29Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-23-176793",
+      "filingDate": "2023-06-28",
+      "primaryDocument": "d520680d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-23-176793",
+        "upstreamId": "0001193125-23-176793",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2023-06-28T12:00:30Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-23-240932",
+      "filingDate": "2023-09-25",
+      "primaryDocument": "d390258d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-23-240932",
+        "upstreamId": "0001193125-23-240932",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2023-09-25T12:00:52Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-23-285756",
+      "filingDate": "2023-11-30",
+      "primaryDocument": "d618268d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-23-285756",
+        "upstreamId": "0001193125-23-285756",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2023-11-30T13:47:28Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-23-303488",
+      "filingDate": "2023-12-27",
+      "primaryDocument": "d517550d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-23-303488",
+        "upstreamId": "0001193125-23-303488",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2023-12-27T13:00:29Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-24-045396",
+      "filingDate": "2024-02-26",
+      "primaryDocument": "d786266d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-24-045396",
+        "upstreamId": "0001193125-24-045396",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2024-02-26T13:00:58Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-24-064331",
+      "filingDate": "2024-03-11",
+      "primaryDocument": "d738431d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-24-064331",
+        "upstreamId": "0001193125-24-064331",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2024-03-11T11:46:52Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-24-070801",
+      "filingDate": "2024-03-19",
+      "primaryDocument": "d805979d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-24-070801",
+        "upstreamId": "0001193125-24-070801",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2024-03-19T12:10:31Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-24-164014",
+      "filingDate": "2024-06-20",
+      "primaryDocument": "d851818d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-24-164014",
+        "upstreamId": "0001193125-24-164014",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2024-06-20T12:12:30Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-24-218462",
+      "filingDate": "2024-09-13",
+      "primaryDocument": "d808510d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-24-218462",
+        "upstreamId": "0001193125-24-218462",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2024-09-13T12:01:00Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-24-222498",
+      "filingDate": "2024-09-20",
+      "primaryDocument": "d822569d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-24-222498",
+        "upstreamId": "0001193125-24-222498",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2024-09-20T13:04:52Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-24-255184",
+      "filingDate": "2024-11-12",
+      "primaryDocument": "d908568d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-24-255184",
+        "upstreamId": "0001193125-24-255184",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2024-11-12T13:01:01Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-24-260452",
+      "filingDate": "2024-11-18",
+      "primaryDocument": "d828461d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-24-260452",
+        "upstreamId": "0001193125-24-260452",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2024-11-18T13:00:30Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-24-264733",
+      "filingDate": "2024-11-25",
+      "primaryDocument": "d844494d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-24-264733",
+        "upstreamId": "0001193125-24-264733",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2024-11-25T13:02:29Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-24-268429",
+      "filingDate": "2024-12-02",
+      "primaryDocument": "d898104d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-24-268429",
+        "upstreamId": "0001193125-24-268429",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2024-12-02T13:00:53Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-24-272923",
+      "filingDate": "2024-12-09",
+      "primaryDocument": "d873652d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-24-272923",
+        "upstreamId": "0001193125-24-272923",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2024-12-09T13:00:52Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-24-279044",
+      "filingDate": "2024-12-16",
+      "primaryDocument": "d843539d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-24-279044",
+        "upstreamId": "0001193125-24-279044",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2024-12-16T13:01:01Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-24-283686",
+      "filingDate": "2024-12-23",
+      "primaryDocument": "d892375d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-24-283686",
+        "upstreamId": "0001193125-24-283686",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2024-12-23T13:01:28Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-24-286217",
+      "filingDate": "2024-12-30",
+      "primaryDocument": "d896561d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-24-286217",
+        "upstreamId": "0001193125-24-286217",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2024-12-30T13:00:58Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-25-001854",
+      "filingDate": "2025-01-06",
+      "primaryDocument": "d878544d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-25-001854",
+        "upstreamId": "0001193125-25-001854",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-01-06T13:00:31Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-25-005000",
+      "filingDate": "2025-01-13",
+      "primaryDocument": "d884652d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-25-005000",
+        "upstreamId": "0001193125-25-005000",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-01-13T13:00:16Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-25-009102",
+      "filingDate": "2025-01-21",
+      "primaryDocument": "d853769d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-25-009102",
+        "upstreamId": "0001193125-25-009102",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-01-21T13:00:45Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-25-012671",
+      "filingDate": "2025-01-27",
+      "primaryDocument": "d923383d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-25-012671",
+        "upstreamId": "0001193125-25-012671",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-01-27T12:01:17Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-25-023183",
+      "filingDate": "2025-02-10",
+      "primaryDocument": "d914889d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-25-023183",
+        "upstreamId": "0001193125-25-023183",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-02-10T12:46:40Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-25-073989",
+      "filingDate": "2025-04-07",
+      "primaryDocument": "d938485d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-25-073989",
+        "upstreamId": "0001193125-25-073989",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-04-07T12:01:42Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-25-202827",
+      "filingDate": "2025-09-15",
+      "primaryDocument": "mstr-20250902.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-25-202827",
+        "upstreamId": "0001193125-25-202827",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-09-15T11:59:26Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-25-210048",
+      "filingDate": "2025-09-22",
+      "primaryDocument": "mstr-20250902.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-25-210048",
+        "upstreamId": "0001193125-25-210048",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-09-22T11:59:29Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-25-221772",
+      "filingDate": "2025-09-29",
+      "primaryDocument": "mstr-20250902.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-25-221772",
+        "upstreamId": "0001193125-25-221772",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-09-29T11:59:25Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-25-230977",
+      "filingDate": "2025-10-06",
+      "primaryDocument": "d49048d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-25-230977",
+        "upstreamId": "0001193125-25-230977",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-10-06T11:59:30Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-25-238132",
+      "filingDate": "2025-10-14",
+      "primaryDocument": "mstr-20250902.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-25-238132",
+        "upstreamId": "0001193125-25-238132",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-10-14T11:59:25Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-25-243049",
+      "filingDate": "2025-10-20",
+      "primaryDocument": "mstr-20250902.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-25-243049",
+        "upstreamId": "0001193125-25-243049",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-10-20T11:59:26Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-25-250751",
+      "filingDate": "2025-10-27",
+      "primaryDocument": "mstr-20250902.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-25-250751",
+        "upstreamId": "0001193125-25-250751",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-10-27T12:00:26Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-25-261714",
+      "filingDate": "2025-11-03",
+      "primaryDocument": "mstr-20250902.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-25-261714",
+        "upstreamId": "0001193125-25-261714",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-11-03T12:59:27Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-25-273310",
+      "filingDate": "2025-11-10",
+      "primaryDocument": "mstr-20250902.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-25-273310",
+        "upstreamId": "0001193125-25-273310",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-11-10T13:00:27Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-25-283991",
+      "filingDate": "2025-11-17",
+      "primaryDocument": "mstr-20251117.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-25-283991",
+        "upstreamId": "0001193125-25-283991",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-11-17T13:23:44Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-25-303157",
+      "filingDate": "2025-12-01",
+      "primaryDocument": "d69948d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-25-303157",
+        "upstreamId": "0001193125-25-303157",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-12-01T12:58:18Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-25-310607",
+      "filingDate": "2025-12-08",
+      "primaryDocument": "mstr-20251117.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-25-310607",
+        "upstreamId": "0001193125-25-310607",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-12-08T12:59:24Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-25-318468",
+      "filingDate": "2025-12-15",
+      "primaryDocument": "mstr-20251117.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-25-318468",
+        "upstreamId": "0001193125-25-318468",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-12-15T13:00:26Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-25-327598",
+      "filingDate": "2025-12-22",
+      "primaryDocument": "mstr-20251117.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-25-327598",
+        "upstreamId": "0001193125-25-327598",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-12-22T13:00:30Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-25-332296",
+      "filingDate": "2025-12-29",
+      "primaryDocument": "mstr-20251117.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-25-332296",
+        "upstreamId": "0001193125-25-332296",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2025-12-29T13:00:25Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-001550",
+      "filingDate": "2026-01-05",
+      "primaryDocument": "mstr-20260105.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-001550",
+        "upstreamId": "0001193125-26-001550",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-01-05T13:00:27Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-009811",
+      "filingDate": "2026-01-12",
+      "primaryDocument": "mstr-20260105.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-009811",
+        "upstreamId": "0001193125-26-009811",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-01-12T13:00:28Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-016002",
+      "filingDate": "2026-01-20",
+      "primaryDocument": "mstr-20260105.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-016002",
+        "upstreamId": "0001193125-26-016002",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-01-20T13:00:28Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-021726",
+      "filingDate": "2026-01-26",
+      "primaryDocument": "mstr-20260105.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-021726",
+        "upstreamId": "0001193125-26-021726",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-01-26T13:00:26Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-032731",
+      "filingDate": "2026-02-02",
+      "primaryDocument": "mstr-20260131.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-032731",
+        "upstreamId": "0001193125-26-032731",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-02-02T13:00:25Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-041944",
+      "filingDate": "2026-02-09",
+      "primaryDocument": "mstr-20260105.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-041944",
+        "upstreamId": "0001193125-26-041944",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-02-09T13:00:26Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-053105",
+      "filingDate": "2026-02-17",
+      "primaryDocument": "mstr-20260105.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-053105",
+        "upstreamId": "0001193125-26-053105",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-02-17T13:00:25Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-062489",
+      "filingDate": "2026-02-23",
+      "primaryDocument": "mstr-20260223.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-062489",
+        "upstreamId": "0001193125-26-062489",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-02-23T13:00:26Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-084264",
+      "filingDate": "2026-03-02",
+      "primaryDocument": "mstr-20260228.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-084264",
+        "upstreamId": "0001193125-26-084264",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-03-02T13:00:27Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-097598",
+      "filingDate": "2026-03-09",
+      "primaryDocument": "d122015d8k.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-097598",
+        "upstreamId": "0001193125-26-097598",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-03-09T11:56:38Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-107263",
+      "filingDate": "2026-03-16",
+      "primaryDocument": "mstr-20260223.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-107263",
+        "upstreamId": "0001193125-26-107263",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-03-16T12:00:08Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-118584",
+      "filingDate": "2026-03-23",
+      "primaryDocument": "mstr-20260223.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-118584",
+        "upstreamId": "0001193125-26-118584",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-03-23T12:00:09Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-142925",
+      "filingDate": "2026-04-06",
+      "primaryDocument": "mstr-20260406.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-142925",
+        "upstreamId": "0001193125-26-142925",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-04-06T12:00:08Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-152015",
+      "filingDate": "2026-04-13",
+      "primaryDocument": "mstr-20260223.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-152015",
+        "upstreamId": "0001193125-26-152015",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-04-13T12:00:08Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-162756",
+      "filingDate": "2026-04-20",
+      "primaryDocument": "mstr-20260223.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-162756",
+        "upstreamId": "0001193125-26-162756",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-04-20T12:00:18Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-178994",
+      "filingDate": "2026-04-27",
+      "primaryDocument": "mstr-20260223.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-178994",
+        "upstreamId": "0001193125-26-178994",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-04-27T12:00:17Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-202611",
+      "filingDate": "2026-05-04",
+      "primaryDocument": "mstr-20260504.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-202611",
+        "upstreamId": "0001193125-26-202611",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-05-04T12:00:18Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-215754",
+      "filingDate": "2026-05-11",
+      "primaryDocument": "mstr-20260504.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-215754",
+        "upstreamId": "0001193125-26-215754",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-05-11T12:00:18Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-227918",
+      "filingDate": "2026-05-18",
+      "primaryDocument": "mstr-20260504.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-227918",
+        "upstreamId": "0001193125-26-227918",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-05-18T12:00:16Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-249768",
+      "filingDate": "2026-06-01",
+      "primaryDocument": "mstr-20260530.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-249768",
+        "upstreamId": "0001193125-26-249768",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-06-01T12:00:16Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-260709",
+      "filingDate": "2026-06-08",
+      "primaryDocument": "mstr-20260504.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-260709",
+        "upstreamId": "0001193125-26-260709",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-06-08T12:00:16Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-270311",
+      "filingDate": "2026-06-15",
+      "primaryDocument": "mstr-20260504.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-270311",
+        "upstreamId": "0001193125-26-270311",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-06-15T12:00:17Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-276717",
+      "filingDate": "2026-06-22",
+      "primaryDocument": "mstr-20260504.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-276717",
+        "upstreamId": "0001193125-26-276717",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-06-22T12:00:16Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-286871",
+      "filingDate": "2026-06-29",
+      "primaryDocument": "mstr-20260629.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-286871",
+        "upstreamId": "0001193125-26-286871",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-06-29T12:00:15Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-295586",
+      "filingDate": "2026-07-06",
+      "primaryDocument": "mstr-20260706.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-295586",
+        "upstreamId": "0001193125-26-295586",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-07-06T12:00:15Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-301483",
+      "filingDate": "2026-07-13",
+      "primaryDocument": "mstr-20260713.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-301483",
+        "upstreamId": "0001193125-26-301483",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-07-13T12:00:14Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-308369",
+      "filingDate": "2026-07-20",
+      "primaryDocument": "mstr-20260720.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-308369",
+        "upstreamId": "0001193125-26-308369",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-07-20T12:00:16Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-316917",
+      "filingDate": "2026-07-27",
+      "primaryDocument": "mstr-20260727.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-316917",
+        "upstreamId": "0001193125-26-316917",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-07-27T12:00:17Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-329565",
+      "filingDate": "2026-08-03",
+      "primaryDocument": "mstr-20260803.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-329565",
+        "upstreamId": "0001193125-26-329565",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-08-03T12:00:16Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-341297",
+      "filingDate": "2026-08-10",
+      "primaryDocument": "mstr-20260810.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-341297",
+        "upstreamId": "0001193125-26-341297",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-08-10T12:00:15Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-353240",
+      "filingDate": "2026-08-17",
+      "primaryDocument": "mstr-20260817.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-353240",
+        "upstreamId": "0001193125-26-353240",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-08-17T12:00:16Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-361845",
+      "filingDate": "2026-08-24",
+      "primaryDocument": "mstr-20260824.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-361845",
+        "upstreamId": "0001193125-26-361845",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-08-24T12:00:15Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-375463",
+      "filingDate": "2026-08-31",
+      "primaryDocument": "mstr-20260831.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-375463",
+        "upstreamId": "0001193125-26-375463",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-08-31T12:00:15Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-396093",
+      "filingDate": "2026-09-21",
+      "primaryDocument": "mstr-20260914.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-396093",
+        "upstreamId": "0001193125-26-396093",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-09-21T12:00:13Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-403417",
+      "filingDate": "2026-09-28",
+      "primaryDocument": "mstr-20260914.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-403417",
+        "upstreamId": "0001193125-26-403417",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-09-28T12:00:16Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-413164",
+      "filingDate": "2026-10-05",
+      "primaryDocument": "mstr-20261005.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-413164",
+        "upstreamId": "0001193125-26-413164",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-10-05T12:00:15Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-419726",
+      "filingDate": "2026-10-13",
+      "primaryDocument": "mstr-20261012.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-419726",
+        "upstreamId": "0001193125-26-419726",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-10-13T12:00:15Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-424688",
+      "filingDate": "2026-10-19",
+      "primaryDocument": "mstr-20261019.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-424688",
+        "upstreamId": "0001193125-26-424688",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-10-19T12:00:13Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-442707",
+      "filingDate": "2026-11-02",
+      "primaryDocument": "mstr-20261102.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-442707",
+        "upstreamId": "0001193125-26-442707",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-11-02T13:00:14Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-452693",
+      "filingDate": "2026-11-09",
+      "primaryDocument": "mstr-20261109.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-452693",
+        "upstreamId": "0001193125-26-452693",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-11-09T13:00:15Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-462151",
+      "filingDate": "2026-11-16",
+      "primaryDocument": "mstr-20261116.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-462151",
+        "upstreamId": "0001193125-26-462151",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-11-16T13:00:18Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-470961",
+      "filingDate": "2026-11-23",
+      "primaryDocument": "mstr-20261123.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-470961",
+        "upstreamId": "0001193125-26-470961",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-11-23T13:00:14Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "strategy-disclosure:0001193125-26-480940",
+      "filingDate": "2026-11-30",
+      "primaryDocument": "mstr-20261130.htm",
+      "evidence": {
+        "source": "sec-metadata",
+        "url": "https://data.sec.gov/submissions/CIK0001050446.json#0001193125-26-480940",
+        "upstreamId": "0001193125-26-480940",
+        "kind": "official-archive",
+        "clock": {
+          "at": "2026-11-30T13:00:14Z",
+          "precision": "second",
+          "meaning": "edgar-acceptance"
+        }
+      }
+    },
+    {
+      "eventId": "us-cpi:2026-10",
+      "announcedAt": null,
+      "availableAt": null,
+      "evidence": {
+        "source": "bls",
+        "url": "https://www.bls.gov/news.release/archives/cpi_11102026.htm",
+        "upstreamId": "2026-10",
+        "kind": "official-release",
+        "clock": {
+          "at": "2026-11-10T13:30:00Z",
+          "precision": "minute",
+          "meaning": "stated-embargo"
+        }
+      }
+    },
+    {
+      "eventId": "us-payrolls:2026-10",
+      "announcedAt": null,
+      "availableAt": null,
+      "evidence": {
+        "source": "bls",
+        "url": "https://www.bls.gov/news.release/archives/empsit_11062026.htm",
+        "upstreamId": "2026-10",
+        "kind": "official-release",
+        "clock": {
+          "at": "2026-11-06T13:30:00Z",
+          "precision": "minute",
+          "meaning": "stated-embargo"
+        }
+      }
+    }
+  ]
+}
