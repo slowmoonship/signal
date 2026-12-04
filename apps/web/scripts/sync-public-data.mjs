@@ -75,6 +75,28 @@ writeFileSync(join(datasetTarget, 'catalog.json'), JSON.stringify({ ...catalogBo
 console.log('已同步开放数据 → apps/web/public/datasets/')
 
 
+// The chart gets titles and dates first. Evidence is fetched by year on selection.
+const chartEventDir = join(datasetTarget, 'btc/dwd_btc_major_events')
+const fullEvents = join(chartEventDir, 'events-index.json')
+if (existsSync(fullEvents)) {
+  const { rows } = JSON.parse(readFileSync(fullEvents, 'utf8'))
+  const history = rows.filter((event) => event.status === 'occurred')
+  const eventDetails = join(chartEventDir, 'chart-events')
+  mkdirSync(eventDetails, { recursive: true })
+  const years = Map.groupBy(history, (event) => event.date.slice(0, 4))
+  for (const [year, events] of years) {
+    writeFileSync(join(eventDetails, `${year}.json`), JSON.stringify(events.map((event) => ({
+      id: event.id, summaryZh: event.summaryZh, summaryEn: event.summaryEn,
+      occurredAt: event.occurredAt, announcedAt: event.announcedAt, availableAt: event.availableAt,
+      sources: event.sources,
+    }))))
+  }
+  writeFileSync(join(eventDetails, 'index.json'), JSON.stringify(history.map((event) => ({
+    id: event.id, date: event.date, category: event.category, importance: event.importance,
+    titleZh: event.titleZh, titleEn: event.titleEn,
+  }))))
+}
+
 // Only copy authored examples. The user's local verified data cache stays private.
 const examples = join(repoRoot, 'examples')
 const research = join(datasetTarget, 'research/files')

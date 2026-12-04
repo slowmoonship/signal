@@ -10,15 +10,21 @@ import { timeAxisTicks } from '@slowmoonship/metrics'
 export function TimeAxis({
   firstTs,
   lastTs,
+  inset,
 }: {
   readonly firstTs: number
   readonly lastTs: number
+  readonly inset?: readonly [number, number] | undefined
 }) {
   const ticks = timeAxisTicks(firstTs, lastTs, 6)
   if (ticks.length < 2) return null
   const span = Math.max(1, lastTs - firstTs)
   return (
-    <div className="relative mt-1 h-4 font-mono text-[10px] text-ink-subtle" data-time-axis="">
+    <div
+      className="relative mt-1 h-4 font-mono text-[10px] text-ink-subtle"
+      style={inset ? { marginLeft: `${100 * inset[0]}%`, marginRight: `${100 * inset[1]}%` } : undefined}
+      data-time-axis=""
+    >
       {ticks.map((tick, index) => {
         const edge = index === 0 ? 'start' : index === ticks.length - 1 ? 'end' : 'mid'
         const pct = ((tick.ts - firstTs) / span) * 100
@@ -32,7 +38,7 @@ export function TimeAxis({
           <span
             key={`${tick.ts}-${tick.label}`}
             data-time-tick={tick.label}
-            className="absolute top-0 whitespace-nowrap"
+            className={`absolute top-0 whitespace-nowrap${inset && edge === 'mid' ? ' hidden sm:inline' : ''}`}
             style={style}
           >
             {tick.label}

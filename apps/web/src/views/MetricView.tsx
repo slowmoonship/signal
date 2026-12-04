@@ -32,6 +32,7 @@ import {
 } from '@slowmoonship/metrics'
 
 import { MetricChart } from '@/components/MetricChart'
+import { PriceHistory } from '@/components/PriceHistory'
 import { OverlayChart } from '@/components/OverlayChart'
 import { StatusPill } from '@/components/StatusPill'
 import {
@@ -170,6 +171,10 @@ export function MetricView({ id }: { readonly id: string }) {
 
       {overlay ? (
         <OverlayChart chart={overlay} locale={locale} />
+      ) : isPrice && drawable ? (
+        <PriceHistory def={{ id: def.id, category: def.category, format: def.format, name: def.name }}>
+          <MetricChart def={def} locale={locale} points={drawable} />
+        </PriceHistory>
       ) : drawable ? (
         <MetricChart def={def} locale={locale} points={drawable} />
       ) : null}

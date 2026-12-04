@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { SPARKLINE_PRICE_METRIC_ID } from '@slowmoonship/metrics'
 import { useEffect, useState } from 'react'
 
 import { BASE_PATH } from '@/lib/base-path'
@@ -179,6 +180,13 @@ export function EventDirectory({ index, initialNow }: { index: EventIndex | null
   const history = filtered.filter((row) => !upcoming(row, now)).sort((a, b) =>
     b.date.localeCompare(a.date) || (b.occurredAt ?? '').localeCompare(a.occurredAt ?? ''))
   const files = `${BASE_PATH}/datasets/btc/${EVENT_TABLE}`
+  const price = `/metrics/${SPARKLINE_PRICE_METRIC_ID}/`
+  const chartLink = (id?: string) => {
+    const query = new URLSearchParams()
+    if (id) query.set('event', id)
+    if (locale) query.set('lang', 'en')
+    return `${price}${query.size ? `?${query}` : ''}#price-events`
+  }
   const reset = () => setMore({ future: PAGE, history: PAGE })
   const options = (pairs: Record<string, readonly string[]>): [string, string][] => [
     ['', t.allOptions], ...Object.entries(pairs).map(([id, labels]): [string, string] => [id, labels[locale] ?? id]),
@@ -191,6 +199,7 @@ export function EventDirectory({ index, initialNow }: { index: EventIndex | null
     <p className="mt-2 text-sm text-ink-muted">{t.description}</p>
     <Coverage index={index} now={now} locale={locale} />
     <nav className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+      <Link href={chartLink()} prefetch={false} className="underline">{locale ? 'Price and events' : '价格与事件'}</Link>
       <Link href={`/datasets/${EVENT_TABLE}/`} className="underline">{t.download}</Link>
       <a href={`${files}/full.csv`} className="underline">CSV</a>
       <a href={`${files}/full.parquet`} className="underline">Parquet</a>
@@ -227,6 +236,11 @@ export function EventDirectory({ index, initialNow }: { index: EventIndex | null
             <div className="mt-2 flex flex-wrap gap-x-3 text-xs text-ink-muted">
               {event.sources[0] ? <a href={event.sources[0].url} className="underline">{t.source} · {event.sources[0].name}</a> : null}
               <span>{t.revision} {event.revision}</span>
+              {event.status === 'occurred' ? (
+                <Link className="underline" prefetch={false} href={chartLink(event.id)}>
+                  {locale ? 'View price around event' : '定位价格区间'}
+                </Link>
+              ) : null}
             </div>
             <details className="mt-2 text-sm">
               <summary className="cursor-pointer text-ink-muted">{t.details}</summary>
