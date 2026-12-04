@@ -17,31 +17,31 @@
       }
     },
     {
-      "dt": "2026-05-02",
+      "dt": "2026-05-03",
       "values": {
-        "scheduled_at": "2026-05-02T04:37:00.000Z",
+        "scheduled_at": "2026-05-03T04:37:00.000Z",
         "observed_at": null,
-        "block_timestamp": "2026-05-02T03:59:54.000Z",
-        "block_height": "947533",
+        "block_timestamp": "2026-05-03T04:32:10.000Z",
+        "block_height": "947664",
         "difficulty": "132472011079030.52",
-        "block_weight_wu": "3993935",
+        "block_weight_wu": "2731209",
         "block_weight_timestamp": null,
-        "block_tx_count": "2111",
+        "block_tx_count": "1982",
         "block_tx_timestamp": null,
         "block_fields_aligned": "aligned"
       }
     },
     {
-      "dt": "2026-12-03",
+      "dt": "2026-12-04",
       "values": {
-        "scheduled_at": "2026-12-03T04:37:00.000Z",
+        "scheduled_at": "2026-12-04T04:37:00.000Z",
         "observed_at": null,
-        "block_timestamp": "2026-12-03T04:10:29.000Z",
+        "block_timestamp": "2026-12-04T00:00:44.000Z",
         "block_height": null,
         "difficulty": "145088938867954.28",
-        "block_weight_wu": "3992743",
+        "block_weight_wu": "3997849",
         "block_weight_timestamp": null,
-        "block_tx_count": "5198",
+        "block_tx_count": "2756",
         "block_tx_timestamp": null,
         "block_fields_aligned": "aligned"
       }

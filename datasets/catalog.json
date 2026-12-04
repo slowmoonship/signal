@@ -12,22 +12,22 @@
       "grainZh": "BTC 网络 × UTC 自然日",
       "coverage": {
         "start": "2009-01-03",
-        "end": "2026-12-02"
+        "end": "2026-12-03"
       },
       "primaryKey": [
         "dt"
       ],
       "baselinePublishedAt": "2026-11-30T09:32:10Z",
-      "rows": 6543,
+      "rows": 6544,
       "columns": 16,
       "businessFields": 15,
-      "publishedAt": "2026-12-03T04:19:58Z",
-      "generatedAt": "2026-12-03T04:15:09.884Z",
+      "publishedAt": null,
+      "generatedAt": "2026-12-04T00:15:04.640Z",
       "frequencyZh": "每日。计划时刻为北京时间 12:37。实际发布时间是 publishedAt；generatedAt 只是导出程序的本地时间。",
       "bytes": {
-        "csv": 1294758,
-        "parquet": 750432,
-        "latestDelta": 2327
+        "csv": 1294800,
+        "parquet": 750482,
+        "latestDelta": 1935
       },
       "license": {
         "name": "CC BY-NC 4.0",
@@ -45,7 +45,7 @@
         "schema": "btc/dwd_btc_daily/schema.json",
         "manifest": "btc/dwd_btc_daily/manifest.json",
         "lineage": "btc/dwd_btc_daily/lineage.json",
-        "latestDelta": "btc/dwd_btc_daily/daily/2026-12-03/r2/delta.parquet",
+        "latestDelta": "btc/dwd_btc_daily/daily/2026-12-04/delta.parquet",
         "deltas": [
           {
             "releaseDate": "2026-11-30",
@@ -70,6 +70,12 @@
             "revision": 2,
             "batchId": "2026-12-03.r2",
             "path": "btc/dwd_btc_daily/daily/2026-12-03/r2/delta.parquet"
+          },
+          {
+            "releaseDate": "2026-12-04",
+            "revision": 1,
+            "batchId": "2026-12-04.r1",
+            "path": "btc/dwd_btc_daily/daily/2026-12-04/delta.parquet"
           }
         ]
       }
@@ -85,21 +91,21 @@
       "grainZh": "BTC 主网 × 每日计划采样",
       "coverage": {
         "start": "2025-10-01",
-        "end": "2026-12-03"
+        "end": "2026-12-04"
       },
       "primaryKey": [
         "dt"
       ],
       "baselinePublishedAt": "2026-11-30T09:32:10Z",
-      "rows": 427,
+      "rows": 428,
       "columns": 11,
       "businessFields": 10,
-      "publishedAt": "2026-12-03T04:19:58Z",
-      "generatedAt": "2026-12-03T04:15:10.677Z",
+      "publishedAt": null,
+      "generatedAt": "2026-12-04T00:15:05.383Z",
       "frequencyZh": "每日。计划时刻为 04:37 UTC。逐行采集时间未保存。",
       "bytes": {
-        "csv": 47313,
-        "parquet": 41939,
+        "csv": 47418,
+        "parquet": 42025,
         "latestDelta": 1658
       },
       "license": {
@@ -122,7 +128,7 @@
         "schema": "btc/dwd_btc_snapshot_daily/schema.json",
         "manifest": "btc/dwd_btc_snapshot_daily/manifest.json",
         "lineage": "btc/dwd_btc_snapshot_daily/lineage.json",
-        "latestDelta": "btc/dwd_btc_snapshot_daily/daily/2026-12-03/r2/delta.parquet",
+        "latestDelta": "btc/dwd_btc_snapshot_daily/daily/2026-12-04/delta.parquet",
         "deltas": [
           {
             "releaseDate": "2026-11-30",
@@ -177,6 +183,12 @@
             "revision": 2,
             "batchId": "2026-12-03.r2",
             "path": "btc/dwd_btc_snapshot_daily/daily/2026-12-03/r2/delta.parquet"
+          },
+          {
+            "releaseDate": "2026-12-04",
+            "revision": 1,
+            "batchId": "2026-12-04.r1",
+            "path": "btc/dwd_btc_snapshot_daily/daily/2026-12-04/delta.parquet"
           }
         ]
       }
@@ -250,22 +262,22 @@
       "grainZh": "BTC × UTC 自然日",
       "coverage": {
         "start": "2009-01-03",
-        "end": "2026-12-02"
+        "end": "2026-12-03"
       },
       "primaryKey": [
         "dt"
       ],
       "baselinePublishedAt": "2026-11-30T09:32:10Z",
-      "rows": 6543,
+      "rows": 6544,
       "columns": 52,
       "businessFields": 51,
-      "publishedAt": "2026-12-03T04:19:58Z",
-      "generatedAt": "2026-12-03T04:15:11.111Z",
+      "publishedAt": null,
+      "generatedAt": "2026-12-04T00:15:05.809Z",
       "frequencyZh": "每日。与父指标同一批 UTC 日频快照。",
       "bytes": {
-        "csv": 5273094,
-        "parquet": 2309253,
-        "latestDelta": 7451
+        "csv": 5273684,
+        "parquet": 2309543,
+        "latestDelta": 6947
       },
       "license": {
         "name": "CC BY-NC 4.0",
@@ -283,7 +295,7 @@
         "schema": "btc/dws_btc_indicators_daily/schema.json",
         "manifest": "btc/dws_btc_indicators_daily/manifest.json",
         "lineage": "btc/dws_btc_indicators_daily/lineage.json",
-        "latestDelta": "btc/dws_btc_indicators_daily/daily/2026-12-03/r2/delta.parquet",
+        "latestDelta": "btc/dws_btc_indicators_daily/daily/2026-12-04/delta.parquet",
         "deltas": [
           {
             "releaseDate": "2026-11-30",
@@ -308,6 +320,12 @@
             "revision": 2,
             "batchId": "2026-12-03.r2",
             "path": "btc/dws_btc_indicators_daily/daily/2026-12-03/r2/delta.parquet"
+          },
+          {
+            "releaseDate": "2026-12-04",
+            "revision": 1,
+            "batchId": "2026-12-04.r1",
+            "path": "btc/dws_btc_indicators_daily/daily/2026-12-04/delta.parquet"
           }
         ]
       }
@@ -323,23 +341,23 @@
       "grainZh": "UTC 观察日 × feature_id",
       "coverage": {
         "start": "2009-01-03",
-        "end": "2026-12-03"
+        "end": "2026-12-04"
       },
       "primaryKey": [
         "dt",
         "feature_id"
       ],
       "baselinePublishedAt": "2026-11-30T09:32:10Z",
-      "rows": 215952,
+      "rows": 215985,
       "columns": 17,
       "businessFields": 16,
-      "publishedAt": "2026-12-03T04:19:58Z",
-      "generatedAt": "2026-12-03T04:15:12.841Z",
+      "publishedAt": null,
+      "generatedAt": "2026-12-04T00:15:07.488Z",
       "frequencyZh": "每日。历史部分是事后重建，不是当时保存的特征快照。",
       "bytes": {
-        "csv": 34859319,
-        "parquet": 9955039,
-        "latestDelta": 5496
+        "csv": 34864728,
+        "parquet": 9956796,
+        "latestDelta": 6746
       },
       "license": {
         "name": "CC BY-NC 4.0",
@@ -360,7 +378,7 @@
         "schema": "btc/dws_btc_market_features_daily/schema.json",
         "manifest": "btc/dws_btc_market_features_daily/manifest.json",
         "lineage": "btc/dws_btc_market_features_daily/lineage.json",
-        "latestDelta": "btc/dws_btc_market_features_daily/daily/2026-12-03/r2/delta.parquet",
+        "latestDelta": "btc/dws_btc_market_features_daily/daily/2026-12-04/delta.parquet",
         "deltas": [
           {
             "releaseDate": "2026-11-30",
@@ -415,6 +433,12 @@
             "revision": 2,
             "batchId": "2026-12-03.r2",
             "path": "btc/dws_btc_market_features_daily/daily/2026-12-03/r2/delta.parquet"
+          },
+          {
+            "releaseDate": "2026-12-04",
+            "revision": 1,
+            "batchId": "2026-12-04.r1",
+            "path": "btc/dws_btc_market_features_daily/daily/2026-12-04/delta.parquet"
           }
         ]
       }
@@ -430,23 +454,23 @@
       "grainZh": "UTC 观察日 × 分析身份",
       "coverage": {
         "start": "2010-07-18",
-        "end": "2026-12-02"
+        "end": "2026-12-03"
       },
       "primaryKey": [
         "dt",
         "analysis_id"
       ],
       "baselinePublishedAt": "2026-11-30T14:20:41Z",
-      "rows": 5990,
+      "rows": 5992,
       "columns": 35,
       "businessFields": 34,
-      "publishedAt": "2026-12-03T04:19:58Z",
-      "generatedAt": "2026-12-03T04:16:22.771Z",
+      "publishedAt": null,
+      "generatedAt": "2026-12-04T00:16:17.726Z",
       "frequencyZh": "每日，使用同一轮采集快照。",
       "bytes": {
-        "csv": 12959415,
-        "parquet": 1691565,
-        "latestDelta": 7422
+        "csv": 12963324,
+        "parquet": 1692088,
+        "latestDelta": 7473
       },
       "license": {
         "name": "CC BY-NC 4.0",
@@ -467,7 +491,7 @@
         "schema": "btc/ads_btc_market_analysis_daily/schema.json",
         "manifest": "btc/ads_btc_market_analysis_daily/manifest.json",
         "lineage": "btc/ads_btc_market_analysis_daily/lineage.json",
-        "latestDelta": "btc/ads_btc_market_analysis_daily/daily/2026-12-03/r2/delta.parquet",
+        "latestDelta": "btc/ads_btc_market_analysis_daily/daily/2026-12-04/delta.parquet",
         "deltas": [
           {
             "releaseDate": "2026-11-30",
@@ -510,6 +534,12 @@
             "revision": 2,
             "batchId": "2026-12-03.r2",
             "path": "btc/ads_btc_market_analysis_daily/daily/2026-12-03/r2/delta.parquet"
+          },
+          {
+            "releaseDate": "2026-12-04",
+            "revision": 1,
+            "batchId": "2026-12-04.r1",
+            "path": "btc/ads_btc_market_analysis_daily/daily/2026-12-04/delta.parquet"
           }
         ]
       }
@@ -525,23 +555,23 @@
       "grainZh": "UTC 观察日 × BTC 指标 × 判定身份",
       "coverage": {
         "start": "2009-01-03",
-        "end": "2026-12-03"
+        "end": "2026-12-04"
       },
       "primaryKey": [
         "dt",
         "record_id"
       ],
       "baselinePublishedAt": "2026-11-30T14:20:41Z",
-      "rows": 203112,
+      "rows": 203174,
       "columns": 35,
       "businessFields": 34,
-      "publishedAt": "2026-12-03T04:19:58Z",
-      "generatedAt": "2026-12-03T04:17:28.074Z",
+      "publishedAt": null,
+      "generatedAt": "2026-12-04T00:17:26.794Z",
       "frequencyZh": "每日，使用同一轮采集快照。",
       "bytes": {
-        "csv": 80157751,
-        "parquet": 6768912,
-        "latestDelta": 12479
+        "csv": 80181933,
+        "parquet": 6770966,
+        "latestDelta": 12453
       },
       "license": {
         "name": "CC BY-NC 4.0",
@@ -562,7 +592,7 @@
         "schema": "btc/ads_btc_metric_status_daily/schema.json",
         "manifest": "btc/ads_btc_metric_status_daily/manifest.json",
         "lineage": "btc/ads_btc_metric_status_daily/lineage.json",
-        "latestDelta": "btc/ads_btc_metric_status_daily/daily/2026-12-03/r2/delta.parquet",
+        "latestDelta": "btc/ads_btc_metric_status_daily/daily/2026-12-04/delta.parquet",
         "deltas": [
           {
             "releaseDate": "2026-11-30",
@@ -605,6 +635,12 @@
             "revision": 2,
             "batchId": "2026-12-03.r2",
             "path": "btc/ads_btc_metric_status_daily/daily/2026-12-03/r2/delta.parquet"
+          },
+          {
+            "releaseDate": "2026-12-04",
+            "revision": 1,
+            "batchId": "2026-12-04.r1",
+            "path": "btc/ads_btc_metric_status_daily/daily/2026-12-04/delta.parquet"
           }
         ]
       }
@@ -620,23 +656,23 @@
       "grainZh": "UTC 观察日 × 定投研究身份",
       "coverage": {
         "start": "2020-07-14",
-        "end": "2026-12-02"
+        "end": "2026-12-03"
       },
       "primaryKey": [
         "dt",
         "record_id"
       ],
       "baselinePublishedAt": "2026-11-30T14:20:41Z",
-      "rows": 2341,
+      "rows": 2343,
       "columns": 30,
       "businessFields": 29,
-      "publishedAt": "2026-12-03T04:19:58Z",
-      "generatedAt": "2026-12-03T04:18:29.525Z",
+      "publishedAt": null,
+      "generatedAt": "2026-12-04T00:18:33.994Z",
       "frequencyZh": "每日，使用同一轮采集快照。",
       "bytes": {
-        "csv": 724107,
-        "parquet": 61842,
-        "latestDelta": 4480
+        "csv": 724735,
+        "parquet": 62027,
+        "latestDelta": 5311
       },
       "license": {
         "name": "CC BY-NC 4.0",
@@ -654,7 +690,7 @@
         "schema": "btc/ads_btc_dca_analysis_daily/schema.json",
         "manifest": "btc/ads_btc_dca_analysis_daily/manifest.json",
         "lineage": "btc/ads_btc_dca_analysis_daily/lineage.json",
-        "latestDelta": "btc/ads_btc_dca_analysis_daily/daily/2026-12-03/r2/delta.parquet",
+        "latestDelta": "btc/ads_btc_dca_analysis_daily/daily/2026-12-04/delta.parquet",
         "deltas": [
           {
             "releaseDate": "2026-11-30",
@@ -697,6 +733,12 @@
             "revision": 2,
             "batchId": "2026-12-03.r2",
             "path": "btc/ads_btc_dca_analysis_daily/daily/2026-12-03/r2/delta.parquet"
+          },
+          {
+            "releaseDate": "2026-12-04",
+            "revision": 1,
+            "batchId": "2026-12-04.r1",
+            "path": "btc/ads_btc_dca_analysis_daily/daily/2026-12-04/delta.parquet"
           }
         ]
       }

@@ -1,0 +1,26 @@
+{
+  "dataset": "dws_btc_indicators_daily",
+  "protocol": "signal-opendata-delta-v1",
+  "batchId": "2026-12-04.r1",
+  "releaseDate": "2026-12-04",
+  "generatedAt": "2026-12-04T00:15:05.809Z",
+  "publishedAt": null,
+  "revision": 1,
+  "isBackfilled": false,
+  "op": "upsert-full-row",
+  "primaryKey": [
+    "dt"
+  ],
+  "inputBatchId": "b1b08b99280eaa9e9efa1a571a63c9c691753583bc96f53f051a9cc27971eb0f",
+  "changes": {
+    "start": "2026-12-03",
+    "end": "2026-12-03",
+    "inserts": 1,
+    "updates": 0
+  },
+  "upserts": 1,
+  "deletes": 0,
+  "sha256": "e3a4eefe62b91afa4f5b3da5e7ddcd93338afb45791d1795fea428a27ec2d380",
+  "parquetSha256": "9b1e21d09061d524e8dced633b6947fb98265b35306eba12f236baff553ef0ec",
+  "parquetBytes": 6947
+}
