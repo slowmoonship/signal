@@ -87,6 +87,7 @@ if (!available) {
 type Box = { x: number; y: number; width: number; height: number }
 
 type Locator = {
+  locator: (selector: string) => Locator
   first: () => Locator
   innerText: () => Promise<string>
   count: () => Promise<number>
@@ -1056,6 +1057,44 @@ describe.skipIf(!available)('真实浏览器：静态导出', () => {
     }
   }, TIMEOUT)
 
+  it('紧凑行情跨越 UTC 午夜轮询，保留时间、署名与缓存标记', async () => {
+    const browser = await launch()
+    try {
+      const page = await browser.newPage({ viewport: { width: 320, height: 800 } })
+      await page.clock.install({ time: new Date('2026-12-04T23:59:10Z') })
+      let requests = 0
+      await page.route('https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?*', (route) => {
+        const end = new URL(route.request().url()).searchParams.get('end_time')
+        if (end) return route.fulfill({ json: { data: [] } })
+        requests += 1
+        if (requests > 1) return route.abort()
+        return route.fulfill({ json: { data: [{ asset: 'btc', time: '2026-12-04T23:59:00Z', ReferenceRateUSD: '53073.11' }] } })
+      })
+      await page.goto(`${SITE}/`)
+      const live = page.locator('[data-live-price="live"]')
+      await live.waitFor({ timeout: TIMEOUT })
+      expect(await live.locator('p').count()).toBe(2)
+      expect(await live.locator('time [aria-hidden]').innerText()).toBe('23:59 UTC')
+      expect(await live.innerText()).toContain('24h —')
+      expect(await page.evaluate(`(() => {
+        const table = document.querySelector('[data-live-price]').closest('table')
+        return table.getBoundingClientRect().right <= table.parentElement.getBoundingClientRect().right
+      })()`)).toBe(true)
+      expect(await page.locator('main a[href="https://creativecommons.org/licenses/by-nc/4.0/"]').count()).toBeGreaterThan(0)
+      await page.clock.fastForward(30_000)
+      const cached = page.locator('[data-live-price="cached"]')
+      await cached.waitFor({ timeout: TIMEOUT })
+      expect(requests).toBe(2)
+      expect(await cached.innerText()).toContain('缓存')
+      expect(await cached.locator('time [aria-hidden]').innerText()).toBe('2026-12-04 23:59 UTC')
+      await page.clock.fastForward(30_000)
+      expect(requests).toBe(2)
+      expect(await cached.locator('time [aria-hidden]').innerText()).toBe('2026-12-04 23:59 UTC')
+    } finally {
+      await browser.close()
+    }
+  }, TIMEOUT)
+
   it('报价接口不可用时首页、价格详情与首页海报显示日均参考价', async () => {
     const browser = await launch()
     try {
@@ -1248,15 +1287,25 @@ describe.skipIf(!available)('真实浏览器：静态导出', () => {
       expect(parquetDownload.suggestedFilename()).toBe('full.parquet')
       const parquetFile = join(tmpdir(), `dwd-btc-daily-${Date.now()}.parquet`)
       await parquetDownload.saveAs(parquetFile)
-      expect(readFileSync(parquetFile).subarray(0, 4).toString()).toBe('PAR1')
+      const parquetBytes = readFileSync(parquetFile)
+      expect(parquetBytes.subarray(0, 4).toString()).toBe('PAR1')
+      expect(parquetBytes.subarray(-4).toString()).toBe('PAR1')
+      const footerSize = parquetBytes.readUInt32LE(parquetBytes.length - 8)
+      expect(footerSize).toBeGreaterThan(0)
+      expect(footerSize).toBeLessThan(parquetBytes.length - 12)
+      const manifest = await fetch(`${SITE}/datasets/btc/dwd_btc_daily/manifest.json`)
+      expect(manifest.ok).toBe(true)
+      const { latest } = await manifest.json() as { latest: { files: { parquet: { bytes: number; sha256: string } } } }
+      expect(parquetBytes.length).toBe(latest.files.parquet.bytes)
+      expect(createHash('sha256').update(parquetBytes).digest('hex')).toBe(latest.files.parquet.sha256)
       rmSync(parquetFile, { force: true })
 
       const parquet = (await page.evaluate(
         `fetch(${JSON.stringify(`${BASE_PATH}/datasets/btc/dwd_btc_daily/full.parquet`)}).then(async (res) => ({ status: res.status, type: res.headers.get('content-type'), size: (await res.arrayBuffer()).byteLength }))`,
       )) as { status: number; type: string | null; size: number }
       expect(parquet.status).toBe(200)
-      expect(parquet.type).toContain('parquet')
-      expect(parquet.size).toBeGreaterThan(1000)
+      expect(parquet.type?.split(';')[0]?.trim().toLowerCase()).toMatch(/^application\/(?:vnd\.apache\.parquet|x-parquet|parquet|octet-stream)$/)
+      expect(parquet.size).toBe(parquetBytes.length)
 
       const narrow = await browser.newPage({ viewport: { width: 375, height: 800 } })
       await narrow.goto(`${SITE}/datasets/`, { waitUntil: 'networkidle', timeout: TIMEOUT })

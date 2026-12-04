@@ -171,6 +171,16 @@ describe('其余首页规则', () => {
     expect(outflow.basis.zh).not.toContain('-')
   })
 
+  it('链上成本判定使用成本当日价格；缺同日价格时显示缺数据', () => {
+    const price = days('2026-12-02', [58_913.25, 52_984.74])
+    const cost = days('2026-12-02', [52_799.39])
+    const reading = read('btc-realized-price', { price, 'btc-realized-price': cost })
+    expect(reading.word.zh).toBe('成本上')
+    expect(reading.asOf).toBe(cost[0]?.ts)
+    expect(read('btc-realized-price', { price: price.slice(1), 'btc-realized-price': cost }).word.zh)
+      .toBe('缺数据')
+  })
+
   it('没有读数时是缺数据，不是中性', () => {
     const reading = interpretMetric('price', {
       features: {

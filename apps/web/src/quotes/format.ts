@@ -9,12 +9,14 @@ function quoteTime(ms: number): string {
 export function quoteDisplay(state: QuoteState) {
   const { quote, kind } = state
   if (!quote) return null
+  const timeIso = new Date(quote.sourceTime).toISOString()
   return {
+    shortTime: kind === 'cached' ? timeIso.slice(0, 16).replace('T', ' ') + ' UTC' : timeIso.slice(11, 16) + ' UTC',
     label: kind === 'live' ? 'BTC/USD 实时报价（分钟参考价）' : 'BTC/USD 缓存报价（非实时）',
     price: usd(quote.price),
     change: quote.change24h === null ? MISSING : percentage(quote.change24h),
     time: quoteTime(quote.sourceTime),
-    timeIso: new Date(quote.sourceTime).toISOString(),
+    timeIso,
     fetchedAt: quoteTime(quote.fetchedAt),
     source: quote.source,
   }

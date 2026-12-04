@@ -492,9 +492,10 @@ function realizedPrice(input: InterpretInput): HomeReading {
   const id = 'btc-realized-price'
   const cost = lastPoint(input.series[id])
   if (!cost || cost.value === null || !(cost.value > 0)) return fail(id, 'realized-price-v1', 'missing', 'threshold')
-  const price = lastPoint(input.series['price'])
-  if (!price || price.value === null || !(price.value > 0)) {
-    return done(id, 'realized-price-v1', 'threshold', cost.ts, 'mid', { en: 'no price to compare', zh: '没有可比现价' }, 'flat', { en: 'cost', zh: '成本' })
+  // The displayed cost and its status must use the same research day.
+  const price = input.series['price']?.find((point) => point.ts === cost.ts)
+  if (!price || price.value === null || !Number.isFinite(price.value) || !(price.value > 0)) {
+    return fail(id, 'realized-price-v1', 'missing', 'threshold')
   }
   const pct = (price.value / cost.value - 1) * 100
   const shown = gapText(pct)

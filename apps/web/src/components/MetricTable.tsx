@@ -55,6 +55,7 @@ import { getDictionary } from '@/i18n/dictionaries'
 import { homeTintFor } from '@/lib/categories'
 import { formatUtcDay } from '@/lib/format-time'
 import { LivePrice } from '@/quotes/LivePrice'
+import { QUOTE_LICENSE, QUOTE_LICENSE_URL, QUOTE_METHOD_URL } from '@/quotes/provider'
 
 import { StatusPill } from './StatusPill'
 
@@ -186,17 +187,11 @@ export function MetricTable({
             <tr className="lg:hidden">
               <th
                 scope="colgroup"
+                colSpan={4}
                 className="border-b border-rule-strong py-1.5 pl-1 text-left font-mono text-xs font-medium text-ink-muted uppercase tracking-widest"
               >
                 {t.homeGroups[group.key]}
               </th>
-              <td
-                // 窄屏下分类列与判定依据列都是 display:none，可见列只剩 4 列
-                // （指标 / 当前值 / 7 日变化 / 当前状态），colSpan 必须跟着减，
-                // 否则读屏软件会以为这一行多出一列。
-                colSpan={4}
-                className="border-b border-rule-strong"
-              />
             </tr>
 
             {group.metrics.map((def, index) => {
@@ -233,7 +228,7 @@ export function MetricTable({
                     </th>
                   ) : null}
 
-                  <th scope="row" className="border-r border-rule py-1.5 pr-3 pl-1 text-left font-normal align-baseline lg:pl-2">
+                  <th scope="row" className="border-r border-rule py-1.5 pr-1 pl-1 text-left font-normal align-baseline wrap-anywhere sm:pr-3 lg:pl-2">
                     <Link
                       href={`/metrics/${def.id}`}
                       className="text-ink hover:underline"
@@ -249,20 +244,20 @@ export function MetricTable({
                       `overflow-wrap: anywhere` 会把最小宽度降到 1 个字符，
                       表格于是能收进视口。宽屏（sm 以上）恢复默认，
                       长数字在桌面端仍然完整显示在一行里。 */}
-                  <td className="border-r border-rule py-1.5 pr-3 text-right font-mono text-sm text-ink tabular-nums wrap-anywhere sm:wrap-normal">
+                  <td className="border-r border-rule py-1.5 pr-1 text-right font-mono text-sm text-ink tabular-nums wrap-anywhere sm:pr-3 sm:wrap-normal">
                     {isHomePrice ? (
-                      <LivePrice fallback={{
+                      <LivePrice mode="compact" fallback={{
                         value: dailyPrice ? formatValue(dailyPrice.value, def.format, locale) ?? MISSING : MISSING,
                         day: dailyPrice ? formatUtcDay(dailyPrice.ts) : null,
                       }} />
                     ) : <Value metric={metric} def={def} locale={locale} status={status} />}
                   </td>
 
-                  <td className="border-r border-rule py-1.5 pr-3 text-right font-mono text-sm text-ink-subtle tabular-nums">
+                  <td className="border-r border-rule py-1.5 pr-1 text-right font-mono text-sm text-ink-subtle tabular-nums sm:pr-3">
                     <Change metric={metric} locale={locale} windowDays={changeWindowFor(def)} />
                   </td>
 
-                  <td className="py-1.5 pr-3 pl-2 text-left align-baseline xl:border-r xl:border-rule">
+                  <td className="py-1.5 px-1 text-left align-baseline sm:pr-3 sm:pl-2 xl:border-r xl:border-rule">
                     {shown ? (
                       <>
                         <StatusPill status={shown} locale={locale} />
@@ -289,6 +284,14 @@ export function MetricTable({
           </tbody>
         ))}
       </table>
+      {catalogHref ? <p className="border-t border-rule px-2 py-2 text-xs text-ink-muted">
+        实时行情独立更新。其余研究指标及状态（含价格 7 日变化）按日频数据计算。
+        <br />
+        分钟参考价 <a className="underline" href={QUOTE_METHOD_URL}>Coin Metrics</a>
+        {' · '}<a className="underline" href={QUOTE_LICENSE_URL}>{QUOTE_LICENSE}</a>
+        {' · 24h 由 Signal 计算 · '}
+        <Link className="underline" href={`/metrics/${SPARKLINE_PRICE_METRIC_ID}/`}>行情详情</Link>
+      </p> : null}
       {catalogHref ? (
         <div className="border-t border-rule px-1 py-2">
           <Link href={catalogHref} className="text-sm text-ink hover:underline">

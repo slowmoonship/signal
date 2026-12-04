@@ -93,6 +93,9 @@ export function MetricView({ id }: { readonly id: string }) {
       : null
   const isPrice = def.id === SPARKLINE_PRICE_METRIC_ID
   const share = buildMetricShareCard(def.id)
+  const premiumResult = isPrice ? loadMetric('btc-realized-premium') : null
+  const dailyPremium = premiumResult?.ok ? latestKnown(premiumResult.value.points) : null
+  const premiumPrice = dailyPremium ? points?.find((point) => point.ts === dailyPremium.ts) : null
 
   return (
     // 叠加图需要比一段正文更宽。文字块自己仍收在 max-w-prose 里。
@@ -112,7 +115,7 @@ export function MetricView({ id }: { readonly id: string }) {
         {pill && basis ? (
           <p className="mt-3 flex items-center gap-3">
             <StatusPill status={pill} locale={locale} />
-            <span className="font-mono text-xs text-ink-subtle">{isPrice ? '日频判定 · ' : ''}{basis}</span>
+            <span className="font-mono text-xs text-ink-subtle">{isPrice && reading?.ok ? `日频判定 · ${formatUtcDay(reading.asOf)} UTC · ` : ''}{basis}</span>
           </p>
         ) : null}
 
@@ -132,6 +135,13 @@ export function MetricView({ id }: { readonly id: string }) {
         {latest ? (
           <p className="mt-1 font-mono text-xs text-ink-subtle">
             {isPrice ? formatUtcDay(latest.ts) : formatUtcDateTime(new Date(latest.ts * 1000).toISOString())} UTC
+          </p>
+        ) : null}
+        {dailyPremium ? (
+          <p className="mt-2 font-mono text-xs text-ink-muted">
+            <Link className="underline" href="/metrics/btc-realized-premium/">日频链上成本偏离</Link>
+            {' '}{formatSignedPercent(dailyPremium.value, locale) ?? MISSING}（{formatUtcDay(dailyPremium.ts)} UTC
+            {premiumPrice ? ` · 同日日均参考价 ${formatValue(premiumPrice.value, def.format, locale) ?? MISSING}` : ''}）
           </p>
         ) : null}
       </header>
