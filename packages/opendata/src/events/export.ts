@@ -6,6 +6,7 @@ import { pretty, sha256 } from '../hash.js'
 import { dataCutoffOf, loadCurrentRows } from '../materialize.js'
 import { publishRelease } from '../publish.js'
 import { collectEvents, type SourceCheck } from './collect.js'
+import { applyEvidenceAudit, readEvidenceAudit, temporalQuality, type EvidenceAudit } from './evidence.js'
 import { EVENT_DATASET, eventTypes, mergeEvents, sources, validateEvent, type Event, type InputEvent } from './model.js'
 
 const textFields = {
@@ -27,9 +28,10 @@ const textFields = {
   published_at: ['行级实际公开时刻。见批次 Manifest 中经核验的发布时间。', 'Row publication time. See the verified publication time in the batch manifest.'],
   unit: ['主数值单位', 'Primary value unit'], values_json: ['多项数值、单位与公布版本', 'Structured values, units and release vintages'],
   source_name: ['主证据名称', 'Primary source name'], source_url: ['主证据链接', 'Primary evidence URL'],
-  sources_json: ['证据清单', 'All evidence'], source_event_id: ['主证据上游身份', 'Primary upstream identity'],
+  sources_json: ['证据清单及可选证据等级、时刻和语义', 'Evidence with optional class, clock and clock semantics'],
+  source_event_id: ['主证据上游身份', 'Primary upstream identity'],
   source_license: ['源内容使用范围', 'Scope of permitted source use'],
-  ingestion_method: ['整理方式', 'Ingestion method'], curator: ['人工整理身份', 'Manual curator'],
+  ingestion_method: ['整理方式', 'Ingestion method'], curator: ['整理或档案校验身份', 'Curator or archive review identity'],
   quality_status: ['证据状态', 'Evidence quality status'],
 } as const
 const numberFields = {
@@ -73,7 +75,7 @@ function toRow(event: Event): TableRow {
     actual_value: value ? String(value.value) : null, previous_value: event.previousValue === undefined ? null : String(event.previousValue), consensus_value: null, unit: value?.unit ?? null,
     values_json: event.values ? JSON.stringify(event.values) : null, source_name: source.name,
     source_url: proof.url, sources_json: JSON.stringify(event.evidence), source_event_id: proof.upstreamId,
-    source_license: source.license, ingestion_method: event.curator ? 'manual' : 'automatic', curator: event.curator ?? null,
+    source_license: source.license, ingestion_method: event.curator && event.curator !== 'signal-archive' ? 'manual' : 'automatic', curator: event.curator ?? null,
     revision: String(event.revision), is_backfilled: event.isBackfilled ? '1' : '0', quality_status: 'sourced',
   } }
 }
@@ -113,10 +115,12 @@ function count<T>(items: readonly T[], key: (item: T) => string) {
 }
 
 export function publishEvents(input: {
-  outRoot: string; checkedAt: string; establishBaseline?: boolean; incoming: readonly InputEvent[]; checks: readonly SourceCheck[]
+  outRoot: string; checkedAt: string; establishBaseline?: boolean; incoming: readonly InputEvent[]; checks: readonly SourceCheck[];
+  evidenceAudit?: readonly EvidenceAudit[]
 }) {
   const old = input.establishBaseline ? [] : loadCurrentRows(join(input.outRoot, 'btc', EVENT_DATASET), primaryKey).map(eventFromRow)
-  const { events } = mergeEvents(old, input.incoming, input.checkedAt)
+  const merged = mergeEvents(old, input.incoming, input.checkedAt)
+  const events = input.evidenceAudit ? applyEvidenceAudit(merged.events, input.evidenceAudit) : merged.events
   if (!events.length) throw new Error('No verified event candidates')
   const rows = events.map(toRow)
   const previous = new Map(old.map((event) => [event.id, event.revision]))
@@ -139,6 +143,9 @@ export function publishEvents(input: {
     coverageNoteZh: coverageZh, coverageNoteEn: coverageEn, pointInTimeZh: noteZh, pointInTimeEn: noteEn,
     rows: events.length, categories: count(rows, (r) => r.cells['category'] ?? ''), coverage,
     importance: count(rows, (r) => r.cells['importance'] ?? ''), status: count(events, (e) => e.status),
+    byYear: count(events, (event) => event.date.slice(0, 4)),
+    byCountry: count(events, (event) => event.country ?? 'unassigned'),
+    temporal: temporalQuality(events),
     method: count(rows, (r) => r.cells['ingestion_method'] ?? ''), timePrecision: count(rows, (r) => r.cells['time_precision'] ?? ''),
     sources: [...new Set(events.flatMap((e) => e.evidence.map((proof) => proof.source)))].sort(),
     historicalBackfills: events.filter((e) => e.isBackfilled).length,
@@ -174,24 +181,38 @@ export function publishEvents(input: {
     releaseDate: input.checkedAt.slice(0, 10), generatedAt: input.checkedAt, publishedAt: null,
     ...(input.establishBaseline ? { establishBaseline: true } : {}),
     inputBatchId: sha256(pretty(input.incoming)), pointInTimeZh: `${coverageZh} ${noteZh}`, noteZh, noteEn,
-    upstreamStale: stale, lineageNotes: ['历史人工整理来自 data/events/curated.json。', 'Federal Reserve、BEA 和 BLS 适配器读取官方日历。Strategy 读取已核实的 SEC 申报快照。'],
+    upstreamStale: stale, lineageNotes: [
+      '历史人工整理来自 data/events/curated.json。宏观回填来自美联储声明、BEA 已发布档案及 BLS 原始新闻稿。',
+      '正式日更读取官方日历和已核实的 Strategy 快照，不抓取完整历史档案。',
+      '证据时刻可记录官方解禁安排、原始邮件存档时间、SEC 接受时刻或核实的公开时刻，语义见 sources_json。',
+    ],
   })
   return { ...released, checks: input.checks, changes }
 }
 
-export async function exportEvents(input: { outRoot: string; dataDir: string; curatedPath: string; checkedAt: string; establishBaseline?: boolean }) {
-  const curated: unknown = JSON.parse(readFileSync(input.curatedPath, 'utf8'))
-  if (!Array.isArray(curated)) throw new Error('Manual events file must be an array')
-  const manual = curated.map((item: unknown) => {
+function reviewedEvents(path: string, archive: boolean): InputEvent[] {
+  const reviewed: unknown = JSON.parse(readFileSync(path, 'utf8'))
+  if (!Array.isArray(reviewed)) throw new Error('Event input file must be an array')
+  return reviewed.map((item: unknown) => {
     validateEvent(item)
-    if (!item.curator) throw new Error('Manual event requires curator')
-    return item
+    if (!item.curator && !archive) throw new Error('Manual event requires curator')
+    return item.curator ? item : { ...item, curator: 'signal-archive' }
   })
+}
+
+export async function exportEvents(input: { outRoot: string; dataDir: string; curatedPath: string; archivePaths?: readonly string[]; evidencePath?: string;
+  checkedAt: string; establishBaseline?: boolean }) {
+  const manual = reviewedEvents(input.curatedPath, false)
+  const curatedOccurrences = new Set(manual.filter((event) => event.status === 'occurred')
+    .map((event) => `${event.type}:${event.identity}`))
+  const archive = input.archivePaths?.flatMap((path) => reviewedEvents(path, true))
+    .filter((event) => !curatedOccurrences.has(`${event.type}:${event.identity}`)) ?? []
   const collected = await collectEvents(input.dataDir, input.checkedAt)
   const automatic = collected.flatMap(({ events }) => events)
   const automaticIds = new Set(automatic.map((event) => `${event.type}:${event.identity}`))
   const supplements = manual.filter((event) => event.status !== 'scheduled' || !automaticIds.has(`${event.type}:${event.identity}`))
-  return publishEvents({ ...input, incoming: [...automatic, ...supplements],
+  const audit = input.evidencePath ? { evidenceAudit: readEvidenceAudit(input.evidencePath) } : {}
+  return publishEvents({ ...input, ...audit, incoming: [...automatic, ...supplements, ...archive],
     checks: collected.map(({ check }) => check) })
 }
 
@@ -202,10 +223,10 @@ export function writeEventIndex(outRoot: string): void {
   const { checkedAt, checks } = JSON.parse(readFileSync(join(dir, 'quality.json'), 'utf8')) as { checkedAt: string; checks: SourceCheck[] }
   writeFileSync(join(dir, 'events-index.json'), pretty({
     checkedAt, checks, rows: rows.map((row) => {
-      const event = eventFromRow(row)
+      const { evidence, ...event } = eventFromRow(row)
       return { ...event, category: row.cells['category'], importance: row.cells['importance'],
         importanceReason: row.cells['importance_reason'], precision: row.cells['time_precision'],
-        sources: event.evidence.map((e) => ({ name: sources[e.source].name, url: e.url, license: sources[e.source].license })) }
+        sources: evidence.map((e) => ({ name: sources[e.source].name, url: e.url, license: sources[e.source].license })) }
     }),
   }))
 }

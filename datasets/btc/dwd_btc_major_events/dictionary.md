@@ -37,11 +37,11 @@ Suitable for historical review and exploratory research. Strict point-in-time st
 | values_json | string | 多项数值、单位与公布版本 | Structured values, units and release vintages |
 | source_name | string | 主证据名称 | Primary source name |
 | source_url | string | 主证据链接 | Primary evidence URL |
-| sources_json | string | 证据清单 | All evidence |
+| sources_json | string | 证据清单及可选证据等级、时刻和语义 | Evidence with optional class, clock and clock semantics |
 | source_event_id | string | 主证据上游身份 | Primary upstream identity |
 | source_license | string | 源内容使用范围 | Scope of permitted source use |
 | ingestion_method | string | 整理方式 | Ingestion method |
-| curator | string | 人工整理身份 | Manual curator |
+| curator | string | 整理或档案校验身份 | Curator or archive review identity |
 | quality_status | string | 证据状态 | Evidence quality status |
 | actual_value | number | 主公布值 | Primary published value |
 | previous_value | number | 原公告提供且口径相同的前值 | Comparable prior value supplied in the release |

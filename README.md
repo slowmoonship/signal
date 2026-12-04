@@ -7,7 +7,7 @@ Signal 是 SlowMoonShip 面向公众的比特币市场与链上数据研究平�
 
 ## 状态
 
-**产品版本 V1.2.1**。包含每周事件观察和 [BTC 大事件数据集](docs/BTC_EVENTS.md)。
+**产品版本 V1.2.2**。扩充 [BTC 大事件数据集](docs/BTC_EVENTS.md) 的历史与宏观档案，并核验公告及可得时刻。详见 [历史事件研究报告](docs/BTC_EVENTS_V122_RESEARCH.md)。
 
 - **Bitcoin Market** 提供比特币市场三态、场景分析、45 项指标、历史曲线与原创定投等待期。
 - **Signal Open Data** 提供八张 BTC 业务表的 CSV、Parquet、不可变基线与每日增量。

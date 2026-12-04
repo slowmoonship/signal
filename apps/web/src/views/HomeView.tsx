@@ -35,6 +35,7 @@ import { loadAll, type LoadResult } from '@/data/load'
 import { siteRead } from '@/data/read'
 import { getDictionary } from '@/i18n/dictionaries'
 import { formatAge, formatUtcDateTime } from '@/lib/format-time'
+import { DAY_MS, utcDay } from '@/lib/events'
 import { ShareButton } from '@/share/ShareButton'
 import { buildHomeShareCard } from '@/share/model'
 
@@ -148,7 +149,7 @@ export function HomeView() {
           />
         </div>
       </div>
-      <WeeklyEvents index={loadEventIndex()} initialNow={nowMs} />
+      <WeeklyEvents index={loadEventIndex(utcDay(nowMs - 28 * DAY_MS))} initialNow={nowMs} />
     </div>
   )
 }

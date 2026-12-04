@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { blsEvents, collectEvents } from '../src/events/collect.js'
+import { applyEvidenceAudit, temporalQuality } from '../src/events/evidence.js'
 import { publishEvents, eventFromRow } from '../src/events/export.js'
 import { easternTime, mergeEvents, validateEvent, type InputEvent } from '../src/events/model.js'
 import { loadCurrentRows, reconstructTable } from '../src/materialize.js'
@@ -17,6 +18,24 @@ const scheduled: InputEvent = {
 }
 
 describe('事件时点与身份', () => {
+  it('保留档案时钟的语义，禁止以解禁时间替代公众可得时间', () => {
+    const time = '2026-12-10T13:30:00Z'
+    const available = mergeEvents([], [{ ...scheduled, status: 'occurred', announcedAt: time, availableAt: time }],
+      '2026-12-10T14:00:00Z').events
+    const embargo = { eventId: 'us-cpi:2026-11', announcedAt: null, availableAt: null,
+      evidence: { ...scheduled.evidence[0], source: 'bls' as const, url: 'https://www.bls.gov/news.release/cpi.htm',
+        upstreamId: '2026-11', kind: 'official-release' as const,
+        clock: { at: time, precision: 'minute' as const, meaning: 'stated-embargo' as const } },
+    }
+    const audited = applyEvidenceAudit(available, [embargo])
+    expect(audited[0]?.availableAt).toBeUndefined()
+    expect(audited[0]?.announcedAt).toBeUndefined()
+    expect(audited[0]?.scheduledAt).toBe(time)
+    expect(applyEvidenceAudit(audited, [embargo])).toEqual(audited)
+    expect(temporalQuality(audited)).toMatchObject({ availableAt: 0, officialEmbargo: 1, macroSurpriseEligible: 0 })
+    expect(() => applyEvidenceAudit(audited, [{ ...embargo, availableAt: time }])).toThrow('Unsupported availableAt')
+  })
+
   it('Eastern 日历按发布日适用的冬令时或夏令时转换', () => {
     expect(easternTime('2026-03-06', 8, 30)).toBe('2026-03-06T13:30:00.000Z')
     expect(easternTime('2026-03-09', 8, 30)).toBe('2026-03-09T12:30:00.000Z')

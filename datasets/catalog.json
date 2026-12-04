@@ -191,7 +191,7 @@
       "summaryZh": "BTC 重大事件精选及官方经济日历。各类别覆盖不均，历史突发事件主要由人工整理，部分来源有访问限制。缺少记录不能据此推断事件没有发生。",
       "grainZh": "每个稳定事件身份一行",
       "coverage": {
-        "start": "2009-01-03",
+        "start": "2008-10-31",
         "end": "2027-11-17",
         "noteZh": "这是表内日期的最小和最大，不是发布日。各字段自己的最后观测在 quality.json。"
       },
@@ -199,16 +199,16 @@
         "event_id"
       ],
       "baselinePublishedAt": "2026-12-03T00:39:58Z",
-      "rows": 222,
+      "rows": 718,
       "columns": 38,
       "businessFields": 38,
-      "publishedAt": "2026-12-03T00:39:58Z",
-      "generatedAt": "2026-12-02T11:11:57.059Z",
+      "publishedAt": null,
+      "generatedAt": "2026-12-03T08:42:21.985Z",
       "frequencyZh": "每日检查",
       "bytes": {
-        "csv": 188601,
-        "parquet": 31159,
-        "latestDelta": null
+        "csv": 796720,
+        "parquet": 92035,
+        "latestDelta": 92004
       },
       "license": {
         "name": "CC BY 4.0 (Signal compilation)",
@@ -228,8 +228,15 @@
         "schema": "btc/dwd_btc_major_events/schema.json",
         "manifest": "btc/dwd_btc_major_events/manifest.json",
         "lineage": "btc/dwd_btc_major_events/lineage.json",
-        "latestDelta": null,
-        "deltas": []
+        "latestDelta": "btc/dwd_btc_major_events/daily/2026-12-03/delta.parquet",
+        "deltas": [
+          {
+            "releaseDate": "2026-12-03",
+            "revision": 1,
+            "batchId": "2026-12-03.r1",
+            "path": "btc/dwd_btc_major_events/daily/2026-12-03/delta.parquet"
+          }
+        ]
       }
     },
     {
