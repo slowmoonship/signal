@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 
-import { computeAllFeatures, FEATURE_SPECS, RAINBOW_FIT_UNTIL, registry, type SeriesPoint } from '@slowmoonship/metrics'
+import { computeAllFeatures, FEATURE_SPECS, RAINBOW_FIT_UNTIL, REALIZED_PRICE_STATUS_RULE, registry, type SeriesPoint } from '@slowmoonship/metrics'
 
 import { rowKey, type Cell, type TableRow } from './encode.js'
 import { loadCurrentRows } from './materialize.js'
@@ -157,7 +157,13 @@ export function mergeAdsRows(previous: readonly TableRow[], incoming: readonly T
     }
     // A successful retry may see new source revisions. Keep the first stored observation.
     if (old.cells['calculation_mode'] === 'observed') continue
-    if (Object.entries(row.cells).every(([name, value]) => REVISION_METADATA.has(name) || value === (old.cells[name] ?? null))) continue
+    // The retrospective key is stable. Keep the old lineage when the cost rule
+    // migration yields identical evidence; changed readings get a real revision.
+    const migratingCostRule = old.cells['status_rule_id'] === 'realized-price-v1'
+      && row.cells['status_rule_id'] === REALIZED_PRICE_STATUS_RULE.id
+    if (Object.entries(row.cells).every(([name, value]) => REVISION_METADATA.has(name)
+      || (migratingCostRule && (name === 'status_rule_id' || name === 'status_rule_version'))
+      || value === (old.cells[name] ?? null))) continue
     byKey.set(key, { ...row, cells: { ...row.cells, revision: String(Number(old.cells['revision'] ?? 1) + 1) } })
   }
   return [...byKey.values()].sort((a, b) => rowKey(a) < rowKey(b) ? -1 : rowKey(a) > rowKey(b) ? 1 : 0)
