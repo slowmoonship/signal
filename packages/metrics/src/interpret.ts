@@ -27,6 +27,11 @@ import type { LocalizedText, MetricStatus } from './status.js'
 import type { MetricModel, SeriesPoint } from './types.js'
 
 export const HOME_READ_VERSION = 'home-read-v1'
+export const REALIZED_PRICE_STATUS_RULE = { id: 'realized-price-v2', version: 'home-read-v2' } as const
+
+function ruleVersion(ruleId: string): string {
+  return ruleId === REALIZED_PRICE_STATUS_RULE.id ? REALIZED_PRICE_STATUS_RULE.version : HOME_READ_VERSION
+}
 
 export type BasisKind = 'threshold' | 'percentile' | 'flow' | 'change'
 
@@ -67,7 +72,7 @@ function fail(
   return {
     metricId,
     ruleId,
-    ruleVersion: HOME_READ_VERSION,
+    ruleVersion: ruleVersion(ruleId),
     asOf: 0,
     basisKind,
     ok: false,
@@ -95,7 +100,7 @@ function done(
   return {
     metricId,
     ruleId,
-    ruleVersion: HOME_READ_VERSION,
+    ruleVersion: ruleVersion(ruleId),
     asOf,
     basisKind,
     ok: true,
@@ -491,20 +496,21 @@ function gapText(pct: number): string {
 function realizedPrice(input: InterpretInput): HomeReading {
   const id = 'btc-realized-price'
   const cost = lastPoint(input.series[id])
-  if (!cost || cost.value === null || !(cost.value > 0)) return fail(id, 'realized-price-v1', 'missing', 'threshold')
-  const price = lastPoint(input.series['price'])
-  if (!price || price.value === null || !(price.value > 0)) {
-    return done(id, 'realized-price-v1', 'threshold', cost.ts, 'mid', { en: 'no price to compare', zh: '没有可比现价' }, 'flat', { en: 'cost', zh: '成本' })
+  if (!cost || cost.value === null || !(cost.value > 0)) return fail(id, REALIZED_PRICE_STATUS_RULE.id, 'missing', 'threshold')
+  // The displayed cost and its status must use the same research day.
+  const price = input.series['price']?.find((point) => point.ts === cost.ts)
+  if (!price || price.value === null || !Number.isFinite(price.value) || !(price.value > 0)) {
+    return fail(id, REALIZED_PRICE_STATUS_RULE.id, 'missing', 'threshold')
   }
   const pct = (price.value / cost.value - 1) * 100
   const shown = gapText(pct)
   if (Math.abs(pct) < REALIZED_NEAR_PERCENT) {
-    return done(id, 'realized-price-v1', 'threshold', cost.ts, 'mid', { en: `${shown}% from cost`, zh: `与成本相差 ${shown}%` }, 'flat', { en: 'near', zh: '接近' })
+    return done(id, REALIZED_PRICE_STATUS_RULE.id, 'threshold', cost.ts, 'mid', { en: `${shown}% from cost`, zh: `与成本相差 ${shown}%` }, 'flat', { en: 'near', zh: '接近' })
   }
   if (pct > 0) {
-    return done(id, 'realized-price-v1', 'threshold', cost.ts, 'mid', { en: `${shown}% above cost`, zh: `高于链上成本 ${shown}%` }, 'flat', { en: 'above', zh: '成本上' })
+    return done(id, REALIZED_PRICE_STATUS_RULE.id, 'threshold', cost.ts, 'mid', { en: `${shown}% above cost`, zh: `高于链上成本 ${shown}%` }, 'flat', { en: 'above', zh: '成本上' })
   }
-  return done(id, 'realized-price-v1', 'threshold', cost.ts, 'mid', { en: `${shown}% below cost`, zh: `低于链上成本 ${shown}%` }, 'flat', { en: 'below', zh: '成本下' })
+  return done(id, REALIZED_PRICE_STATUS_RULE.id, 'threshold', cost.ts, 'mid', { en: `${shown}% below cost`, zh: `低于链上成本 ${shown}%` }, 'flat', { en: 'below', zh: '成本下' })
 }
 
 function realizedPremium(input: InterpretInput): HomeReading {

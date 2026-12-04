@@ -80,6 +80,7 @@ export function exportBtcMetricStatus(input: AdsInput) {
       const stale = day.stale[id] === true || metricParents(id).some((parent) => day.stale[parent] === true)
       const quality = limited ? 'limited' : stale ? 'stale' : value === null ? 'missing' : expired ? 'expired' : 'ok'
       const status = quality === 'ok' && reading.ok
+      // This suffix identifies the retrospective series and survives revisions.
       const recordId = observed ? `observed:${input.production?.id}:${id}` : `${dt}:retrospective:${id}:${HOME_READ_VERSION}`
       const referenceMetric = id === 'btc-realized-premium' ? 'btc-realized-price' : id === 'btc-realized-price' ? id : null
       const reference = referenceMetric === null ? null : day.series[referenceMetric]?.at(-1)

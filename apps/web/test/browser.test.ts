@@ -87,6 +87,7 @@ if (!available) {
 type Box = { x: number; y: number; width: number; height: number }
 
 type Locator = {
+  locator: (selector: string) => Locator
   first: () => Locator
   innerText: () => Promise<string>
   count: () => Promise<number>
@@ -95,6 +96,7 @@ type Locator = {
   getAttribute: (name: string) => Promise<string | null>
   click: (opts?: { timeout?: number; clickCount?: number }) => Promise<void>
   fill: (value: string) => Promise<void>
+  hover: () => Promise<void>
   selectOption: (value: string) => Promise<unknown>
 }
 
@@ -761,6 +763,108 @@ describe.skipIf(!available)('真实浏览器：BTC 大事件', () => {
     return await response.json() as EventIndex
   }
 
+  it('价格图按需加载事件，按日对齐首个价格点，筛选联动并折叠密集标记', async () => {
+    const browser = await launch()
+    try {
+      const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+      const requested: string[] = []
+      page.on('response', (res) => {
+        if (/events-index\.json|chart-events\//.test(res.url())) requested.push(res.url())
+      })
+      const index = await eventIndex()
+      const historical = index.rows.filter((row) => row.status === 'occurred' && row.date <= new Date().toISOString().slice(0, 10))
+      const major = historical.filter((row) => row.importance === 'major')
+      await page.goto(`${SITE}/metrics/price/`, { waitUntil: 'networkidle' })
+      expect(await page.locator('#price-events [data-chart-line]').count()).toBeGreaterThan(0)
+      expect(requested).toEqual([])
+      await page.locator('#price-events input[type="checkbox"]').click()
+      await page.locator('[data-price-event-chart]').waitFor({ timeout: TIMEOUT })
+      expect(await page.locator('[data-visible-events]').getAttribute('data-visible-events')).toBe(String(major.length))
+      expect(requested).toHaveLength(1)
+      expect(requested[0]).toMatch(/chart-events\/index.json$/)
+      const markers = page.locator('[data-price-event-marker]')
+      expect(await markers.count()).toBeLessThan(major.length)
+      const earlyGroup = markers.first()
+      const earliest = major.map((event) => event.date).sort()[0]
+      expect(await earlyGroup.getAttribute('data-first')).toBe(earliest)
+      await earlyGroup.hover()
+      expect(await earlyGroup.getAttribute('title')).toContain(earliest)
+      expect(await page.evaluate(`(() => {
+        const svg = document.querySelector('[data-price-event-chart] svg')
+        const line = svg.querySelector('polyline')
+        const firstMarker = document.querySelector('[data-price-event-marker]')
+        return Number(line.getAttribute('points').split(',')[0]) / svg.viewBox.baseVal.width
+          > parseFloat(firstMarker.style.left) / 100
+      })()`)).toBe(true)
+      await earlyGroup.click()
+      const earlyDetails = page.locator('#price-event-details')
+      const earlyEntry = earlyDetails.locator('summary').first()
+      if (await earlyEntry.count()) await earlyEntry.click()
+      const whitePaper = earlyDetails.locator('[data-price-event-id="protocol-publication:bitcoin-white-paper"]')
+      await whitePaper.locator('a').first().waitFor({ timeout: TIMEOUT })
+      expect(await whitePaper.innerText()).toContain('同期完整日均参考价 缺失')
+      expect(await earlyGroup.getAttribute('title')).toContain(await earlyGroup.getAttribute('data-last'))
+      await page.keyboard.press('Escape')
+      expect(await earlyDetails.count()).toBe(0)
+      await page.locator('label:has-text("重要程度") select').selectOption('')
+      expect(await page.locator('[data-visible-events]').getAttribute('data-visible-events')).toBe(String(historical.length))
+      await page.locator('label:has-text("事件分类") select').selectOption('corporate')
+      await page.locator('label:has-text("重要程度") select').selectOption('routine')
+      expect(await page.locator('[data-visible-events]').getAttribute('data-visible-events'))
+        .toBe(String(historical.filter((event) => event.importance === 'routine' && event.category === 'corporate').length))
+      const allCorporate = Number(await page.locator('[data-visible-events]').getAttribute('data-visible-events'))
+      await page.locator('label:has-text("时间范围") select').selectOption('90')
+      expect(Number(await page.locator('[data-visible-events]').getAttribute('data-visible-events'))).toBeLessThan(allCorporate)
+      await page.locator('label:has-text("价格坐标") select').selectOption('linear')
+      expect(await page.locator('[data-price-event-chart] svg[role=img]').getAttribute('aria-label')).toContain('线性')
+      await page.locator('#price-events input[type="checkbox"]').click()
+      expect(await markers.count()).toBe(0)
+      expect(await page.locator('#price-events [data-chart-line]').count()).toBeGreaterThan(0)
+    } finally {
+      await browser.close()
+    }
+  }, TIMEOUT)
+
+  it('从时间轴定位事件并在窄屏展开和关闭同日证据，切换语言与深浅主题', async () => {
+    const browser = await launch()
+    try {
+      const page = await browser.newPage({ viewport: { width: 375, height: 800 } })
+      await page.goto(`${SITE}/events/`, { waitUntil: 'networkidle' })
+      expect(await page.locator('a[href$="/metrics/price/#price-events"]').count()).toBe(1)
+      await page.locator('input[type="search"]').fill('MiCA')
+      const id = 'regulatory-policy:eu-mica-official-journal'
+      const record = page.locator(`[data-event-id="${id}"]`)
+      await record.locator('a[href$="#price-events"]').click()
+      await page.locator('[data-price-event-chart]').waitFor({ timeout: TIMEOUT })
+      expect(await page.locator('[data-price-event-marker][data-located]').count()).toBe(1)
+      expect(await page.locator('[data-price-event-chart] svg[role=img]').getAttribute('aria-label')).toContain('2023-05-10 – 2023-07-09')
+      await page.locator('label:has-text("重要程度") select').selectOption('')
+      await page.setViewportSize({ width: 1440, height: 800 })
+      const sameDay = '[data-first="2023-06-09"][data-last="2023-06-09"][data-count="2"]'
+      // Two June 9 records have one marker at full desktop width.
+      await page.locator(sameDay).click({ timeout: 10_000 })
+      expect(await page.locator('#price-event-details [data-price-event-id]').count()).toBe(2)
+      await page.locator(`[data-price-event-id="${id}"] summary`).click()
+      await page.locator(`[data-price-event-id="${id}"] a`).waitFor({ timeout: TIMEOUT })
+      const official = await page.locator(`[data-price-event-id="${id}"] a`).first().getAttribute('href')
+      const entry = (await eventIndex()).rows.find((row) => row.id === id)
+      expect(official).toBe(entry?.sources[0]?.url)
+      await page.locator('#price-event-details button').click()
+      await page.locator('[data-price-event-chart] button:text-is("English")').click()
+      expect(await page.locator('[data-price-event-chart] label').first().innerText()).toContain('Date range')
+      for (const [width, theme] of [[320, 'dark'], [375, 'light'], [1440, 'dark']] as const) {
+        await page.setViewportSize({ width, height: 800 })
+        await page.emulateMedia({ colorScheme: theme })
+        expect(await page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')).toBe(true)
+        await page.locator('[data-price-event-marker][data-located]').click()
+        expect(await page.locator('#price-event-details').count()).toBe(1)
+        await page.locator('button:text-is("Close event details")').click()
+      }
+    } finally {
+      await browser.close()
+    }
+  }, TIMEOUT)
+
   it('历史时间轴接受 2008 年的独立事件，首页只加载近期观察数据', async () => {
     const browser = await launch()
     try {
@@ -1056,6 +1160,44 @@ describe.skipIf(!available)('真实浏览器：静态导出', () => {
     }
   }, TIMEOUT)
 
+  it('紧凑行情跨越 UTC 午夜轮询，保留时间、署名与缓存标记', async () => {
+    const browser = await launch()
+    try {
+      const page = await browser.newPage({ viewport: { width: 320, height: 800 } })
+      await page.clock.install({ time: new Date('2026-12-04T23:59:10Z') })
+      let requests = 0
+      await page.route('https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?*', (route) => {
+        const end = new URL(route.request().url()).searchParams.get('end_time')
+        if (end) return route.fulfill({ json: { data: [] } })
+        requests += 1
+        if (requests > 1) return route.abort()
+        return route.fulfill({ json: { data: [{ asset: 'btc', time: '2026-12-04T23:59:00Z', ReferenceRateUSD: '53073.11' }] } })
+      })
+      await page.goto(`${SITE}/`)
+      const live = page.locator('[data-live-price="live"]')
+      await live.waitFor({ timeout: TIMEOUT })
+      expect(await live.locator('p').count()).toBe(2)
+      expect(await live.locator('time [aria-hidden]').innerText()).toBe('23:59 UTC')
+      expect(await live.innerText()).toContain('24h —')
+      expect(await page.evaluate(`(() => {
+        const table = document.querySelector('[data-live-price]').closest('table')
+        return table.getBoundingClientRect().right <= table.parentElement.getBoundingClientRect().right
+      })()`)).toBe(true)
+      expect(await page.locator('main a[href="https://creativecommons.org/licenses/by-nc/4.0/"]').count()).toBeGreaterThan(0)
+      await page.clock.fastForward(30_000)
+      const cached = page.locator('[data-live-price="cached"]')
+      await cached.waitFor({ timeout: TIMEOUT })
+      expect(requests).toBe(2)
+      expect(await cached.innerText()).toContain('缓存')
+      expect(await cached.locator('time [aria-hidden]').innerText()).toBe('2026-12-04 23:59 UTC')
+      await page.clock.fastForward(30_000)
+      expect(requests).toBe(2)
+      expect(await cached.locator('time [aria-hidden]').innerText()).toBe('2026-12-04 23:59 UTC')
+    } finally {
+      await browser.close()
+    }
+  }, TIMEOUT)
+
   it('报价接口不可用时首页、价格详情与首页海报显示日均参考价', async () => {
     const browser = await launch()
     try {
@@ -1248,15 +1390,25 @@ describe.skipIf(!available)('真实浏览器：静态导出', () => {
       expect(parquetDownload.suggestedFilename()).toBe('full.parquet')
       const parquetFile = join(tmpdir(), `dwd-btc-daily-${Date.now()}.parquet`)
       await parquetDownload.saveAs(parquetFile)
-      expect(readFileSync(parquetFile).subarray(0, 4).toString()).toBe('PAR1')
+      const parquetBytes = readFileSync(parquetFile)
+      expect(parquetBytes.subarray(0, 4).toString()).toBe('PAR1')
+      expect(parquetBytes.subarray(-4).toString()).toBe('PAR1')
+      const footerSize = parquetBytes.readUInt32LE(parquetBytes.length - 8)
+      expect(footerSize).toBeGreaterThan(0)
+      expect(footerSize).toBeLessThan(parquetBytes.length - 12)
+      const manifest = await fetch(`${SITE}/datasets/btc/dwd_btc_daily/manifest.json`)
+      expect(manifest.ok).toBe(true)
+      const { latest } = await manifest.json() as { latest: { files: { parquet: { bytes: number; sha256: string } } } }
+      expect(parquetBytes.length).toBe(latest.files.parquet.bytes)
+      expect(createHash('sha256').update(parquetBytes).digest('hex')).toBe(latest.files.parquet.sha256)
       rmSync(parquetFile, { force: true })
 
       const parquet = (await page.evaluate(
         `fetch(${JSON.stringify(`${BASE_PATH}/datasets/btc/dwd_btc_daily/full.parquet`)}).then(async (res) => ({ status: res.status, type: res.headers.get('content-type'), size: (await res.arrayBuffer()).byteLength }))`,
       )) as { status: number; type: string | null; size: number }
       expect(parquet.status).toBe(200)
-      expect(parquet.type).toContain('parquet')
-      expect(parquet.size).toBeGreaterThan(1000)
+      expect(parquet.type?.split(';')[0]?.trim().toLowerCase()).toMatch(/^application\/(?:vnd\.apache\.parquet|x-parquet|parquet|octet-stream)$/)
+      expect(parquet.size).toBe(parquetBytes.length)
 
       const narrow = await browser.newPage({ viewport: { width: 375, height: 800 } })
       await narrow.goto(`${SITE}/datasets/`, { waitUntil: 'networkidle', timeout: TIMEOUT })

@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { AHR999_VERSION, interpretAny, piCrossDay } from '@slowmoonship/metrics'
 import { expect, it } from 'vitest'
 
-import { DAY } from '../src/ads.js'
+import { DAY, mergeAdsRows } from '../src/ads.js'
 import { parseCsv } from '../src/encode.js'
 import { exportBtcMetricStatus } from '../src/export-metric-status.js'
 
@@ -44,4 +44,26 @@ it('用现有状态规则，保留显式空值和真实上穿日，屏蔽拟合�
   } finally {
     rmSync(root, { recursive: true, force: true })
   }
+})
+
+it('同日成本规则升级只修订变动的历史判定，真实生产观测保留原证据', () => {
+  const at = Date.parse('2026-12-02') / 1000
+  const reading = interpretAny('btc-realized-price', { features: {}, series: {
+    'btc-realized-price': [{ ts: at, value: 100 }],
+    price: [{ ts: at, value: 120 }, { ts: at + DAY, value: 100 }],
+  } })
+  expect(reading).toMatchObject({ ruleId: 'realized-price-v2', ruleVersion: 'home-read-v2', asOf: at })
+  const old = { dt: '2026-12-02', key: 'cost', cells: {
+    record_id: 'cost', calculation_mode: 'retrospective', revision: '1', status_rule_id: 'realized-price-v1',
+    status_rule_version: 'home-read-v1', basis_zh: reading.basis.zh,
+  } }
+  const upgraded = { ...old, cells: { ...old.cells, status_rule_id: reading.ruleId, status_rule_version: reading.ruleVersion } }
+  expect(mergeAdsRows([old], [upgraded], 'record_id')).toEqual([old])
+  const changed = { ...old, cells: { ...old.cells, basis_zh: '错误的跨日比较' } }
+  expect(mergeAdsRows([changed], [upgraded], 'record_id')).toEqual([
+    { ...upgraded, cells: { ...upgraded.cells, revision: '2' } },
+  ])
+  const observed = { ...changed, cells: { ...changed.cells, calculation_mode: 'observed' } }
+  expect(mergeAdsRows([observed], [{ ...upgraded, cells: { ...upgraded.cells, calculation_mode: 'observed' } }], 'record_id'))
+    .toEqual([observed])
 })
