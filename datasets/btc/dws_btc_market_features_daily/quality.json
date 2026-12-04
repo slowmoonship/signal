@@ -77,7 +77,7 @@
       "name": "observed_value",
       "observations": 163967,
       "nulls": 52018,
-      "zeros": 835,
+      "zeros": 837,
       "firstDt": "2010-01-03",
       "lastDt": "2026-12-04",
       "coverageDays": 365,
@@ -232,7 +232,7 @@
     {
       "field": "observed_value",
       "kind": "real-zero",
-      "noteZh": "observed_value 有 835 个真实零值。零是观测结果，不是缺失。"
+      "noteZh": "observed_value 有 837 个真实零值。零是观测结果，不是缺失。"
     },
     {
       "field": "percentile",
@@ -281,7 +281,7 @@
     }
   ],
   "issues": [
-    "observed_value 有 835 个真实零值。零是观测结果，不是缺失。",
+    "observed_value 有 837 个真实零值。零是观测结果，不是缺失。",
     "percentile 有 93 个真实零值。零是观测结果，不是缺失。",
     "observed_value 从 2010-01-03 才有观测，之前 365 个日期为空。",
     "percentile 从 2010-01-03 才有观测，之前 365 个日期为空。",
