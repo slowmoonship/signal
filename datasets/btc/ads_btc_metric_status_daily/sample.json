@@ -41,15 +41,15 @@
       }
     },
     {
-      "dt": "2017-12-24",
+      "dt": "2017-12-25",
       "values": {
-        "record_id": "2017-12-24:retrospective:ma-2y:home-read-v1",
+        "record_id": "2017-12-25:retrospective:ma-2y:home-read-v1",
         "metric_id": "ma-2y",
         "metric_category": "valuation",
-        "value": "6.531916754661141",
+        "value": "6.500682178539945",
         "unit": "index",
-        "formatted_zh": "6.53",
-        "formatted_en": "6.53",
+        "formatted_zh": "6.5",
+        "formatted_en": "6.5",
         "status_code": "above",
         "status_zh": "上轨上",
         "status_en": "above",
@@ -62,15 +62,15 @@
         "comparison_pct": null,
         "reference_metric_id": null,
         "event_date": null,
-        "observation_at": "2017-12-24T00:00:00.000Z",
-        "status_at": "2017-12-24T00:00:00.000Z",
+        "observation_at": "2017-12-25T00:00:00.000Z",
+        "status_at": "2017-12-25T00:00:00.000Z",
         "quality_status": "ok",
         "missing_reason": null,
         "formula_version": "ma-2y-730d-v1",
         "status_rule_id": "ma-2y-v1",
         "status_rule_version": "home-read-v1",
         "calculation_mode": "retrospective",
-        "reference_at": "2017-12-24T00:00:00.000Z",
+        "reference_at": "2017-12-25T00:00:00.000Z",
         "calculated_at": "2026-11-30T14:17:10.028Z",
         "available_at": null,
         "published_at": null,
@@ -80,9 +80,9 @@
       }
     },
     {
-      "dt": "2026-12-04",
+      "dt": "2026-12-05",
       "values": {
-        "record_id": "2026-12-04:retrospective:tx-count:home-read-v1",
+        "record_id": "2026-12-05:retrospective:tx-count:home-read-v1",
         "metric_id": "tx-count",
         "metric_category": "onchain",
         "value": null,
@@ -109,13 +109,13 @@
         "status_rule_id": "catalog-change-v1",
         "status_rule_version": "home-read-v1",
         "calculation_mode": "retrospective",
-        "reference_at": "2026-12-04T02:47:44.000Z",
-        "calculated_at": "2026-12-04T02:53:47.854Z",
+        "reference_at": "2026-12-05T13:31:24.000Z",
+        "calculated_at": "2026-12-05T13:46:52.376Z",
         "available_at": null,
         "published_at": null,
-        "input_batch": "39f2bf9cceb483477cfda23cfa737d4fbff60010d99d9d49618f1e68bd6699b3",
+        "input_batch": "ac7f0fea3ecdb443f0f850e8ba1f5ea96e8858f251e8753ab187bff9c3e39dd2",
         "production_run_id": null,
-        "revision": "2"
+        "revision": "1"
       }
     }
   ]

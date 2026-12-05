@@ -69,8 +69,8 @@
       },
       "quality": {
         "path": "quality.json",
-        "sha256": "d491a47de013107e7713d0e7b15b1fd028e98bfee5b6d534f680952a6af5a6df",
-        "bytes": 20861
+        "sha256": "bdead942bb3604709cf1bb160911a16c10911e5b28702a2429b7ed970c514171",
+        "bytes": 20635
       },
       "license": {
         "path": "LICENSE.md",

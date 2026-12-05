@@ -23,28 +23,28 @@
       }
     },
     {
-      "dt": "2017-12-19",
+      "dt": "2017-12-20",
       "values": {
-        "feature_id": "onchain.tx30",
-        "metric_id": "tx-count",
-        "feature_kind": "percentChange",
-        "window_days": "30",
+        "feature_id": "cycle.ma2y",
+        "metric_id": "ma-2y",
+        "feature_kind": "direct",
+        "window_days": "1",
         "history_days": "365",
-        "observed_value": "41.71309192200556",
-        "percentile": "0.9301369863013699",
+        "observed_value": "7.951863076256742",
+        "percentile": null,
         "band": "high",
         "direction": null,
         "previous_direction": null,
         "quality_status": "ok",
         "failure_reason": null,
-        "source_time": "2017-12-19T00:00:00.000Z",
+        "source_time": "2017-12-20T00:00:00.000Z",
         "available_at": null,
         "feature_version": "signal-features-v1",
         "calculation_mode": "retrospective"
       }
     },
     {
-      "dt": "2026-12-04",
+      "dt": "2026-12-05",
       "values": {
         "feature_id": "valuation.rainbow",
         "metric_id": "rainbow-zone",
@@ -58,7 +58,7 @@
         "previous_direction": null,
         "quality_status": "ok",
         "failure_reason": null,
-        "source_time": "2026-12-03T00:00:00.000Z",
+        "source_time": "2026-12-04T00:00:00.000Z",
         "available_at": null,
         "feature_version": "signal-features-v1",
         "calculation_mode": "retrospective"
