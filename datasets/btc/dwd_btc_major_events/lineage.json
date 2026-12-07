@@ -6,7 +6,7 @@
     "noteZh": "这是表内日期的最小和最大，不是发布日。各字段自己的最后观测在 quality.json。"
   },
   "generatedAt": "2026-12-07T16:12:46.287Z",
-  "publishedAt": null,
+  "publishedAt": "2026-12-07T16:14:47Z",
   "baselinePublishedAt": "2026-12-03T00:39:58Z",
   "history": "incremental",
   "inputBatch": "818c1919b78c2fdcbc7eb559b7bf750332f176ed9627a6189ecd07fa1759bef7",
@@ -17,5 +17,6 @@
     "历史人工整理来自 data/events/curated.json。宏观回填来自美联储声明、BEA 已发布档案及 BLS 原始新闻稿。",
     "正式日更读取官方日历和已核实的 Strategy 快照，不抓取完整历史档案。",
     "证据时刻可记录官方解禁安排、原始邮件存档时间、SEC 接受时刻或核实的公开时刻，语义见 sources_json。"
-  ]
+  ],
+  "publicationEvidence": "https://github.com/slowmoonship/signal/actions/runs/47861929550/job/146785098237"
 }
