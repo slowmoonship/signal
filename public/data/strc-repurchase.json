@@ -72,10 +72,14 @@
     {
       "ts": 1795910400,
       "value": 2316243
+    },
+    {
+      "ts": 1796515200,
+      "value": 3033157
     }
   ],
-  "sourceTime": "2026-11-30T00:00:00.000Z",
-  "ingestedAt": "2026-12-06T13:53:59.440Z",
+  "sourceTime": "2026-12-07T00:00:00.000Z",
+  "ingestedAt": "2026-12-07T16:06:11.266Z",
   "stale": false,
   "sources": [
     {
@@ -99,15 +103,15 @@
     "kind": "disclosure",
     "version": "strategy-8k-v1",
     "quality": "ok",
-    "asOf": "2026-11-29",
-    "filedOn": "2026-11-30",
-    "periodStart": "2026-11-23",
-    "periodEnd": "2026-11-29",
-    "accession": "0001193125-26-480940",
+    "asOf": "2026-12-06",
+    "filedOn": "2026-12-07",
+    "periodStart": "2026-11-30",
+    "periodEnd": "2026-12-06",
+    "accession": "0001193125-26-488929",
     "deltaClass": "buy",
-    "btcDelta": 1195,
-    "holdings": 852500,
-    "averageUsd": 75424,
-    "proceedsUsd": 227100000
+    "btcDelta": 500,
+    "holdings": 853000,
+    "averageUsd": 75409,
+    "proceedsUsd": 292700000
   }
 }

@@ -5,10 +5,9 @@
     "end": "2027-11-17",
     "noteZh": "这是表内日期的最小和最大，不是发布日。各字段自己的最后观测在 quality.json。"
   },
-  "generatedAt": "2026-12-03T08:42:21.985Z",
-  "publishedAt": "2026-12-04T00:20:08Z",
+  "generatedAt": "2026-12-07T16:12:46.287Z",
+  "publishedAt": null,
   "baselinePublishedAt": "2026-12-03T00:39:58Z",
-  "publicationEvidence": "https://github.com/slowmoonship/signal/actions/runs/47234352488/job/144712796390",
   "history": "incremental",
   "inputBatch": "818c1919b78c2fdcbc7eb559b7bf750332f176ed9627a6189ecd07fa1759bef7",
   "upstreamStale": true,
