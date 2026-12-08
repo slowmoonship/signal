@@ -1,6 +1,6 @@
 {
   "dataset": "dwd_btc_major_events",
-  "checkedAt": "2026-12-07T16:12:46.287Z",
+  "checkedAt": "2026-12-08T15:58:25.242Z",
   "completeness": "partial",
   "checks": [
     {
@@ -48,7 +48,7 @@
     }
   ],
   "changes": {
-    "inserts": 1,
+    "inserts": 0,
     "revisions": 0
   },
   "coverageNoteZh": "BTC 重大事件精选及官方经济日历。各类别覆盖不均，历史突发事件主要由人工整理，部分来源有访问限制。缺少记录不能据此推断事件没有发生。",
@@ -457,7 +457,7 @@
       "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "event_id",
@@ -468,7 +468,7 @@
       "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "category",
@@ -479,7 +479,7 @@
       "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "event_type",
@@ -490,7 +490,7 @@
       "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "title_zh",
@@ -501,7 +501,7 @@
       "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "title_en",
@@ -512,7 +512,7 @@
       "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "summary_zh",
@@ -523,7 +523,7 @@
       "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "summary_en",
@@ -534,7 +534,7 @@
       "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "entity",
@@ -545,7 +545,7 @@
       "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "country_code",
@@ -556,7 +556,7 @@
       "firstDt": "2010-01-27",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "importance",
@@ -567,7 +567,7 @@
       "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "importance_reason",
@@ -578,7 +578,7 @@
       "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "status",
@@ -589,7 +589,7 @@
       "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "scheduled_at",
@@ -600,7 +600,7 @@
       "firstDt": "2010-01-29",
       "lastDt": "2026-12-23",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "original_scheduled_date",
@@ -611,7 +611,7 @@
       "firstDt": "2026-12-04",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "original_scheduled_at",
@@ -622,7 +622,7 @@
       "firstDt": "2010-01-29",
       "lastDt": "2026-12-23",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "occurred_at",
@@ -633,7 +633,7 @@
       "firstDt": "2009-01-03",
       "lastDt": "2024-04-20",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "announced_at",
@@ -644,7 +644,7 @@
       "firstDt": "2008-10-31",
       "lastDt": "2026-10-28",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "reference_period",
@@ -655,7 +655,7 @@
       "firstDt": "2010-01-29",
       "lastDt": "2026-12-23",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "time_precision",
@@ -666,7 +666,7 @@
       "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "first_seen_at",
@@ -677,7 +677,7 @@
       "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "available_at",
@@ -688,7 +688,7 @@
       "firstDt": "2010-01-27",
       "lastDt": "2026-10-28",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "published_at",
@@ -699,7 +699,7 @@
       "firstDt": null,
       "lastDt": null,
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "unit",
@@ -710,7 +710,7 @@
       "firstDt": "2009-01-03",
       "lastDt": "2026-12-07",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "values_json",
@@ -721,7 +721,7 @@
       "firstDt": "2009-01-03",
       "lastDt": "2026-12-07",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "source_name",
@@ -732,7 +732,7 @@
       "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "source_url",
@@ -743,7 +743,7 @@
       "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "sources_json",
@@ -754,7 +754,7 @@
       "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "source_event_id",
@@ -765,7 +765,7 @@
       "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "source_license",
@@ -776,7 +776,7 @@
       "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "ingestion_method",
@@ -787,7 +787,7 @@
       "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "curator",
@@ -798,7 +798,7 @@
       "firstDt": "2008-10-31",
       "lastDt": "2026-12-10",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "quality_status",
@@ -809,7 +809,7 @@
       "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "actual_value",
@@ -820,7 +820,7 @@
       "firstDt": "2009-01-03",
       "lastDt": "2026-12-07",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "previous_value",
@@ -831,7 +831,7 @@
       "firstDt": "2026-11-10",
       "lastDt": "2026-11-25",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "consensus_value",
@@ -842,7 +842,7 @@
       "firstDt": null,
       "lastDt": null,
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "revision",
@@ -853,7 +853,7 @@
       "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     },
     {
       "name": "is_backfilled",
@@ -864,7 +864,7 @@
       "firstDt": "2008-10-31",
       "lastDt": "2027-11-17",
       "sourceTime": null,
-      "ingestedAt": "2026-12-07T16:12:46.287Z"
+      "ingestedAt": "2026-12-08T15:58:25.242Z"
     }
   ],
   "findings": [

@@ -25,14 +25,14 @@
     {
       "dt": "2017-12-21",
       "values": {
-        "feature_id": "cycle.ma2y",
-        "metric_id": "ma-2y",
-        "feature_kind": "direct",
-        "window_days": "1",
+        "feature_id": "onchain.tx30",
+        "metric_id": "tx-count",
+        "feature_kind": "percentChange",
+        "window_days": "30",
         "history_days": "365",
-        "observed_value": "7.4803973241975035",
-        "percentile": null,
-        "band": "high",
+        "observed_value": "-10.412347385395071",
+        "percentile": "0.27534246575342464",
+        "band": "mid",
         "direction": null,
         "previous_direction": null,
         "quality_status": "ok",
@@ -44,7 +44,7 @@
       }
     },
     {
-      "dt": "2026-12-07",
+      "dt": "2026-12-08",
       "values": {
         "feature_id": "valuation.rainbow",
         "metric_id": "rainbow-zone",
@@ -58,7 +58,7 @@
         "previous_direction": null,
         "quality_status": "ok",
         "failure_reason": null,
-        "source_time": "2026-12-06T00:00:00.000Z",
+        "source_time": "2026-12-07T00:00:00.000Z",
         "available_at": null,
         "feature_version": "signal-features-v1",
         "calculation_mode": "retrospective"
