@@ -6,7 +6,7 @@
     "noteZh": "这是表内日期的最小和最大，不是发布日。各字段自己的最后观测在 quality.json。"
   },
   "generatedAt": "2026-12-08T15:56:40.895Z",
-  "publishedAt": null,
+  "publishedAt": "2026-12-08T16:00:29Z",
   "baselinePublishedAt": "2026-11-30T14:20:41Z",
   "history": "incremental",
   "inputBatch": "544f89b36ac2a5fcf5585d02f6ed10c4efd1e6751728c6eda6e4a042d903a7fc",
@@ -15,5 +15,6 @@
   "pointInTimeZh": "历史回填按日截断，仍会看到事后修订。observed 来自实际生产采集。",
   "notesZh": [
     "以 BTC 指标注册表为范围，先核对父数据许可。按观察日截断现有指标快照，调用 interpretAny 和站内格式化。"
-  ]
+  ],
+  "publicationEvidence": "https://github.com/slowmoonship/signal/actions/runs/48098527816/job/147597940194"
 }
