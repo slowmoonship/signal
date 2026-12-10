@@ -36,11 +36,10 @@
     "publicationEvidence": "https://github.com/slowmoonship/signal/actions/runs/47004008917/job/143907890188"
   },
   "latest": {
-    "batchId": "2026-12-07.r1",
-    "releaseDate": "2026-12-07",
-    "generatedAt": "2026-12-07T16:12:46.287Z",
-    "publishedAt": "2026-12-07T16:14:47Z",
-    "publicationEvidence": "https://github.com/slowmoonship/signal/actions/runs/47861929550/job/146785098237",
+    "batchId": "2026-12-10.r1",
+    "releaseDate": "2026-12-10",
+    "generatedAt": "2026-12-10T20:11:45.730Z",
+    "publishedAt": null,
     "revision": 1,
     "isBackfilled": false,
     "rowCount": 719,
@@ -49,13 +48,13 @@
     "files": {
       "csv": {
         "path": "full.csv",
-        "sha256": "5ae904a59329250bd2806a8cc3f6f7d65c2c72902bc9dbb28ef69940903b9456",
-        "bytes": 797694
+        "sha256": "edde14a8d3270dba951aa364053e6f2ab49735372edd3904971a9dd2e24ef2b6",
+        "bytes": 797847
       },
       "parquet": {
         "path": "full.parquet",
-        "sha256": "f4cd62b6f467079b916cf9aeda27cc52d0b23947fe33496d92f678967865146e",
-        "bytes": 92180
+        "sha256": "d704339aa275f7a300e0196b88506b54a6a9825ca2dacfb681411657e72ce793",
+        "bytes": 92255
       },
       "schema": {
         "path": "schema.json",
@@ -69,7 +68,7 @@
       },
       "quality": {
         "path": "quality.json",
-        "sha256": "c9c91b3fb858db9156ebf2774891ad8e7dac2be3db0cf8995afd8bd2325e197a",
+        "sha256": "c4bf3ed09a6baca3a7447cd532122399ee4759d17cb1b825d1a7ff4e667fbe31",
         "bytes": 20635
       },
       "license": {
@@ -133,6 +132,32 @@
         "bytes": 5775
       },
       "publicationEvidence": "https://github.com/slowmoonship/signal/actions/runs/47861929550/job/146785098237"
+    },
+    {
+      "batchId": "2026-12-10.r1",
+      "releaseDate": "2026-12-10",
+      "generatedAt": "2026-12-10T20:11:45.730Z",
+      "publishedAt": null,
+      "revision": 1,
+      "isBackfilled": false,
+      "path": "daily/2026-12-10/delta.zip",
+      "manifestPath": "daily/2026-12-10/manifest.json",
+      "sha256": "4f49ce6e8e80bbf881d8306953dd8454614d29460caec18119645216eb7c4a84",
+      "bytes": 929,
+      "inputBatchId": "c89dc937d526387c2c4f0f3e45f8d7975a7530ce977619f935907e496eed0dc3",
+      "changes": {
+        "start": "2026-12-09",
+        "end": "2026-12-09",
+        "inserts": 0,
+        "updates": 1
+      },
+      "upserts": 1,
+      "deletes": 0,
+      "parquet": {
+        "path": "daily/2026-12-10/delta.parquet",
+        "sha256": "5f96b5620fc6b6a7208de9f0e18380cc4d8f16fc1f77dd196676617e9ca12aef",
+        "bytes": 5413
+      }
     }
   ],
   "storage": {
@@ -147,7 +172,7 @@
     "noteZh": "最新全量 CSV 与最新全量 Parquet 由构建生成，不提交进 Git。基线写入后不改。增量 ZIP 仍用来重建；增量 Parquet 是每日下载。"
   },
   "parquetCodec": "SNAPPY",
-  "latestInputBatchId": "d76c2b6a28476771a11bff1b5a6c9dd48f701537474c3813d973336955a2eb62",
+  "latestInputBatchId": "c89dc937d526387c2c4f0f3e45f8d7975a7530ce977619f935907e496eed0dc3",
   "inputBatch": {
     "id": "818c1919b78c2fdcbc7eb559b7bf750332f176ed9627a6189ecd07fa1759bef7",
     "noteZh": "这个 id 是导出当时 public/data 里 JSON 字节的 SHA-256。四张表的 id 相同，才是同一次输入。"
