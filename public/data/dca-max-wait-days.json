@@ -9380,10 +9380,14 @@
     {
       "ts": 1797033600,
       "value": 340
+    },
+    {
+      "ts": 1797120000,
+      "value": 340
     }
   ],
-  "sourceTime": "2026-12-12T00:00:00.000Z",
-  "ingestedAt": "2026-12-13T19:27:51.318Z",
+  "sourceTime": "2026-12-13T00:00:00.000Z",
+  "ingestedAt": "2026-12-14T21:30:12.724Z",
   "stale": false,
   "sources": [
     {
@@ -9404,11 +9408,11 @@
   ],
   "warnings": [
     "由 \"price\" 序列本地回测（3650 天窗口，+5% 阈值）",
-    "最近一个 as-of 日有 3568 个起点参与计算，82 个起点在窗口内未达 +5%，已作为右删失排除"
+    "最近一个 as-of 日有 3567 个起点参与计算，83 个起点在窗口内未达 +5%，已作为右删失排除"
   ],
   "coverage": {
-    "included": 3568,
-    "censored": 82,
+    "included": 3567,
+    "censored": 83,
     "invalidated": 0
   },
   "worstCase": {
@@ -9418,7 +9422,7 @@
     "maxDrawdownPercent": -33.46800517687611
   },
   "distribution": {
-    "count": 3568,
+    "count": 3567,
     "min": 1,
     "p50": 16,
     "p90": 81,

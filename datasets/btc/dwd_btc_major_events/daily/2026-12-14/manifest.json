@@ -1,0 +1,26 @@
+{
+  "dataset": "dwd_btc_major_events",
+  "protocol": "signal-opendata-delta-v1",
+  "batchId": "2026-12-14.r1",
+  "releaseDate": "2026-12-14",
+  "generatedAt": "2026-12-14T21:35:22.082Z",
+  "publishedAt": null,
+  "revision": 1,
+  "isBackfilled": false,
+  "op": "upsert-full-row",
+  "primaryKey": [
+    "event_id"
+  ],
+  "inputBatchId": "1324ded3dac639eda9d2db6737251f6f4fe7318f28de7e8cbacbc887e906a703",
+  "changes": {
+    "start": "2026-12-14",
+    "end": "2026-12-14",
+    "inserts": 1,
+    "updates": 0
+  },
+  "upserts": 1,
+  "deletes": 0,
+  "sha256": "a845aa14a07825238f861766c6dd1c26a4bd8303fa26e743747bca609902fbaa",
+  "parquetSha256": "42459f5efcc7133503d2e01930c2d3e1985381aae3a3a74446d39e997e603c63",
+  "parquetBytes": 5775
+}
