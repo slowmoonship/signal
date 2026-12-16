@@ -36,20 +36,20 @@
       }
     },
     {
-      "dt": "2023-10-10",
+      "dt": "2023-10-11",
       "values": {
-        "record_id": "2023-10-10:retrospective:dca-max-wait-v1",
+        "record_id": "2023-10-11:retrospective:dca-max-wait-v1",
         "lookback_days": "3650",
         "daily_investment_usd": "1",
         "target_return_pct": "5",
         "total_cohorts": "3650",
-        "completed_cohorts": "3568",
-        "censored_cohorts": "82",
+        "completed_cohorts": "3567",
+        "censored_cohorts": "83",
         "invalid_cohorts": "0",
-        "completed_ratio": "0.9775342465753425",
+        "completed_ratio": "0.9772602739726027",
         "max_wait_days": "488",
         "min_wait_days": "1",
-        "mean_wait_days": "36.8262331838565",
+        "mean_wait_days": "36.83515559293524",
         "median_wait_days": "15",
         "p25_wait_days": "6",
         "p75_wait_days": "35",
@@ -60,7 +60,7 @@
         "formula_version": "dca-max-wait-v1",
         "quality_status": "ok",
         "calculation_mode": "retrospective",
-        "reference_at": "2023-10-10T00:00:00.000Z",
+        "reference_at": "2023-10-11T00:00:00.000Z",
         "calculated_at": "2026-11-30T14:18:36.007Z",
         "available_at": null,
         "published_at": null,
@@ -72,7 +72,7 @@
     {
       "dt": "2026-12-15",
       "values": {
-        "record_id": "observed:49685617664",
+        "record_id": "observed:49834736604",
         "lookback_days": "3650",
         "daily_investment_usd": "1",
         "target_return_pct": "5",
@@ -95,11 +95,11 @@
         "quality_status": "ok",
         "calculation_mode": "observed",
         "reference_at": "2026-12-15T00:00:00.000Z",
-        "calculated_at": "2026-12-16T00:47:00.950Z",
-        "available_at": "2026-12-16T00:47:00.950Z",
+        "calculated_at": "2026-12-16T15:42:45.370Z",
+        "available_at": "2026-12-16T15:42:45.370Z",
         "published_at": null,
-        "input_batch": "53bdea16cfea582890110b6be4b1b1ce8e7f3c6116ec046225d8c18315418809",
-        "production_run_id": "49685617664",
+        "input_batch": "e87e9fb2a39446e4c992ddd674c16a851f9ee83c57a58aa19c83ddb8a36056fc",
+        "production_run_id": "49834736604",
         "revision": "1"
       }
     }

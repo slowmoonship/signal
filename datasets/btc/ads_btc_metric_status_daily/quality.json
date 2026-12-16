@@ -5,7 +5,7 @@
   "fields": [
     {
       "name": "record_id",
-      "observations": 203918,
+      "observations": 203949,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2009-01-03",
@@ -19,7 +19,7 @@
     },
     {
       "name": "metric_id",
-      "observations": 203918,
+      "observations": 203949,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2009-01-03",
@@ -33,7 +33,7 @@
     },
     {
       "name": "metric_category",
-      "observations": 203918,
+      "observations": 203949,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2009-01-03",
@@ -47,8 +47,8 @@
     },
     {
       "name": "value",
-      "observations": 164000,
-      "nulls": 39918,
+      "observations": 164049,
+      "nulls": 39900,
       "zeros": 1161,
       "firstDt": "2009-01-03",
       "lastDt": "2026-12-16",
@@ -61,7 +61,7 @@
     },
     {
       "name": "unit",
-      "observations": 203918,
+      "observations": 203949,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2009-01-03",
@@ -75,8 +75,8 @@
     },
     {
       "name": "formatted_zh",
-      "observations": 164000,
-      "nulls": 39918,
+      "observations": 164049,
+      "nulls": 39900,
       "zeros": 0,
       "firstDt": "2009-01-03",
       "lastDt": "2026-12-16",
@@ -89,8 +89,8 @@
     },
     {
       "name": "formatted_en",
-      "observations": 164000,
-      "nulls": 39918,
+      "observations": 164049,
+      "nulls": 39900,
       "zeros": 0,
       "firstDt": "2009-01-03",
       "lastDt": "2026-12-16",
@@ -103,8 +103,8 @@
     },
     {
       "name": "status_code",
-      "observations": 161548,
-      "nulls": 42370,
+      "observations": 161597,
+      "nulls": 42352,
       "zeros": 0,
       "firstDt": "2009-02-08",
       "lastDt": "2026-12-16",
@@ -117,8 +117,8 @@
     },
     {
       "name": "status_zh",
-      "observations": 161548,
-      "nulls": 42370,
+      "observations": 161597,
+      "nulls": 42352,
       "zeros": 0,
       "firstDt": "2009-02-08",
       "lastDt": "2026-12-16",
@@ -131,8 +131,8 @@
     },
     {
       "name": "status_en",
-      "observations": 161548,
-      "nulls": 42370,
+      "observations": 161597,
+      "nulls": 42352,
       "zeros": 0,
       "firstDt": "2009-02-08",
       "lastDt": "2026-12-16",
@@ -145,7 +145,7 @@
     },
     {
       "name": "basis_kind",
-      "observations": 203918,
+      "observations": 203949,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2009-01-03",
@@ -159,8 +159,8 @@
     },
     {
       "name": "basis_zh",
-      "observations": 161548,
-      "nulls": 42370,
+      "observations": 161597,
+      "nulls": 42352,
       "zeros": 0,
       "firstDt": "2009-02-08",
       "lastDt": "2026-12-16",
@@ -173,8 +173,8 @@
     },
     {
       "name": "basis_en",
-      "observations": 161548,
-      "nulls": 42370,
+      "observations": 161597,
+      "nulls": 42352,
       "zeros": 0,
       "firstDt": "2009-02-08",
       "lastDt": "2026-12-16",
@@ -187,8 +187,8 @@
     },
     {
       "name": "threshold_lower",
-      "observations": 6578,
-      "nulls": 197340,
+      "observations": 6579,
+      "nulls": 197370,
       "zeros": 0,
       "firstDt": "2009-01-03",
       "lastDt": "2026-12-16",
@@ -201,8 +201,8 @@
     },
     {
       "name": "threshold_upper",
-      "observations": 6578,
-      "nulls": 197340,
+      "observations": 6579,
+      "nulls": 197370,
       "zeros": 0,
       "firstDt": "2009-01-03",
       "lastDt": "2026-12-16",
@@ -215,8 +215,8 @@
     },
     {
       "name": "reference_value",
-      "observations": 18612,
-      "nulls": 185306,
+      "observations": 18615,
+      "nulls": 185334,
       "zeros": 0,
       "firstDt": "2009-01-03",
       "lastDt": "2026-12-16",
@@ -229,22 +229,22 @@
     },
     {
       "name": "comparison_pct",
-      "observations": 6012,
-      "nulls": 197906,
+      "observations": 6015,
+      "nulls": 197934,
       "zeros": 0,
       "firstDt": "2010-07-18",
-      "lastDt": "2026-12-14",
+      "lastDt": "2026-12-16",
       "coverageDays": 561,
       "internalMissing": 0,
-      "lagDays": 2,
+      "lagDays": 0,
       "sourceTime": null,
       "ingestedAt": null,
       "stale": false
     },
     {
       "name": "reference_metric_id",
-      "observations": 13156,
-      "nulls": 190762,
+      "observations": 13158,
+      "nulls": 190791,
       "zeros": 0,
       "firstDt": "2009-01-03",
       "lastDt": "2026-12-16",
@@ -258,7 +258,7 @@
     {
       "name": "event_date",
       "observations": 324,
-      "nulls": 203594,
+      "nulls": 203625,
       "zeros": 0,
       "firstDt": "2013-04-06",
       "lastDt": "2021-04-22",
@@ -271,8 +271,8 @@
     },
     {
       "name": "observation_at",
-      "observations": 164000,
-      "nulls": 39918,
+      "observations": 164049,
+      "nulls": 39900,
       "zeros": 0,
       "firstDt": "2009-01-03",
       "lastDt": "2026-12-16",
@@ -285,8 +285,8 @@
     },
     {
       "name": "status_at",
-      "observations": 161548,
-      "nulls": 42370,
+      "observations": 161597,
+      "nulls": 42352,
       "zeros": 0,
       "firstDt": "2009-02-08",
       "lastDt": "2026-12-16",
@@ -299,7 +299,7 @@
     },
     {
       "name": "quality_status",
-      "observations": 203918,
+      "observations": 203949,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2009-01-03",
@@ -313,8 +313,8 @@
     },
     {
       "name": "missing_reason",
-      "observations": 42370,
-      "nulls": 161548,
+      "observations": 42352,
+      "nulls": 161597,
       "zeros": 0,
       "firstDt": "2009-01-03",
       "lastDt": "2026-12-16",
@@ -327,8 +327,8 @@
     },
     {
       "name": "formula_version",
-      "observations": 85514,
-      "nulls": 118404,
+      "observations": 85527,
+      "nulls": 118422,
       "zeros": 0,
       "firstDt": "2009-01-03",
       "lastDt": "2026-12-16",
@@ -341,7 +341,7 @@
     },
     {
       "name": "status_rule_id",
-      "observations": 203918,
+      "observations": 203949,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2009-01-03",
@@ -355,7 +355,7 @@
     },
     {
       "name": "status_rule_version",
-      "observations": 203918,
+      "observations": 203949,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2009-01-03",
@@ -369,7 +369,7 @@
     },
     {
       "name": "calculation_mode",
-      "observations": 203918,
+      "observations": 203949,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2009-01-03",
@@ -383,7 +383,7 @@
     },
     {
       "name": "reference_at",
-      "observations": 203918,
+      "observations": 203949,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2009-01-03",
@@ -397,7 +397,7 @@
     },
     {
       "name": "calculated_at",
-      "observations": 203918,
+      "observations": 203949,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2009-01-03",
@@ -411,7 +411,7 @@
     },
     {
       "name": "available_at",
-      "observations": 651,
+      "observations": 682,
       "nulls": 203267,
       "zeros": 0,
       "firstDt": "2026-11-29",
@@ -426,7 +426,7 @@
     {
       "name": "published_at",
       "observations": 0,
-      "nulls": 203918,
+      "nulls": 203949,
       "zeros": 0,
       "firstDt": null,
       "lastDt": null,
@@ -439,7 +439,7 @@
     },
     {
       "name": "input_batch",
-      "observations": 203918,
+      "observations": 203949,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2009-01-03",
@@ -453,7 +453,7 @@
     },
     {
       "name": "production_run_id",
-      "observations": 651,
+      "observations": 682,
       "nulls": 203267,
       "zeros": 0,
       "firstDt": "2026-11-29",
@@ -467,7 +467,7 @@
     },
     {
       "name": "revision",
-      "observations": 203918,
+      "observations": 203949,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2009-01-03",
@@ -537,11 +537,6 @@
       "noteZh": "missing_reason 在首尾观测之间有 389 个日期没有值。"
     },
     {
-      "field": "comparison_pct",
-      "kind": "delay",
-      "noteZh": "comparison_pct 的最后观测是 2026-12-14，比表内最后日期早 2 天。"
-    },
-    {
       "field": "event_date",
       "kind": "delay",
       "noteZh": "event_date 的最后观测是 2021-04-22，比表内最后日期早 2064 天。"
@@ -569,7 +564,6 @@
     "status_at 从 2009-02-08 才有观测，之前 36 个日期为空。",
     "event_date 在首尾观测之间有 2615 个日期没有值。",
     "missing_reason 在首尾观测之间有 389 个日期没有值。",
-    "comparison_pct 的最后观测是 2026-12-14，比表内最后日期早 2 天。",
     "event_date 的最后观测是 2021-04-22，比表内最后日期早 2064 天。",
     "推荐费率、矿池集中度、未经确认许可的时点数据及其间接判定排除。",
     "彩虹图在拟合窗结束前留空。回填可能含事后源修订，真实可得时刻未知。"
