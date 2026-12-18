@@ -1,0 +1,27 @@
+{
+  "dataset": "dws_btc_market_features_daily",
+  "protocol": "signal-opendata-delta-v1",
+  "batchId": "2026-12-18.r1",
+  "releaseDate": "2026-12-18",
+  "generatedAt": "2026-12-18T10:47:21.785Z",
+  "publishedAt": null,
+  "revision": 1,
+  "isBackfilled": false,
+  "op": "upsert-full-row",
+  "primaryKey": [
+    "dt",
+    "feature_id"
+  ],
+  "inputBatchId": "70621f6aab49212e8c24fbad5266c13eb0e5a1ea0df2180144238c71a9d1aaec",
+  "changes": {
+    "start": "2026-12-17",
+    "end": "2026-12-18",
+    "inserts": 33,
+    "updates": 29
+  },
+  "upserts": 62,
+  "deletes": 0,
+  "sha256": "58644f2c375b6cdae74f5d46efa5f7a5566c68f4d7bb06876b64055f147c2baf",
+  "parquetSha256": "26813e147c23e648960f0b6053a7ab5ec4db6d7a7c0faf90cc4eeec7520b0f66",
+  "parquetBytes": 7948
+}
