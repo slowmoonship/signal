@@ -4,7 +4,7 @@
   "batchId": "2026-12-22.r1",
   "releaseDate": "2026-12-22",
   "generatedAt": "2026-12-22T12:05:47.383Z",
-  "publishedAt": null,
+  "publishedAt": "2026-12-22T12:09:38Z",
   "revision": 1,
   "isBackfilled": false,
   "op": "upsert-full-row",
@@ -23,5 +23,6 @@
   "deletes": 0,
   "sha256": "556b9e9e1e4341062980cd088d84d0aed905ef3bfae09c6125549642728fb7e0",
   "parquetSha256": "88d3662c893dcacb9addc71e94e63e1070519d3d9b9202fd8ecdb8c69388154b",
-  "parquetBytes": 14686
+  "parquetBytes": 14686,
+  "publicationEvidence": "https://github.com/slowmoonship/signal/actions/runs/51051814170/job/157631968502"
 }
