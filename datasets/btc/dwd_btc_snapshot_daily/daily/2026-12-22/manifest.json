@@ -1,0 +1,26 @@
+{
+  "dataset": "dwd_btc_snapshot_daily",
+  "protocol": "signal-opendata-delta-v1",
+  "batchId": "2026-12-22.r1",
+  "releaseDate": "2026-12-22",
+  "generatedAt": "2026-12-22T12:01:58.233Z",
+  "publishedAt": null,
+  "revision": 1,
+  "isBackfilled": false,
+  "op": "upsert-full-row",
+  "primaryKey": [
+    "dt"
+  ],
+  "inputBatchId": "5642c2af0af2babf7fbcab6ebd5c6f14b8153b5d32125073b8f466a98484671a",
+  "changes": {
+    "start": "2026-12-22",
+    "end": "2026-12-22",
+    "inserts": 1,
+    "updates": 0
+  },
+  "upserts": 1,
+  "deletes": 0,
+  "sha256": "7f1e3b3fa289e5557b1c82f82cbfc9edfb2b359d8829aee23305b41024fc9579",
+  "parquetSha256": "5e2ee27733f2f8f2743c8b45f366a4ba5142be5e6ed0447964318cc69d236f87",
+  "parquetBytes": 1658
+}
