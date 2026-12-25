@@ -40,6 +40,7 @@
     "releaseDate": "2026-12-24",
     "generatedAt": "2026-12-24T12:00:02.120Z",
     "publishedAt": "2026-12-24T12:02:00Z",
+    "publicationEvidence": "https://github.com/slowmoonship/signal/actions/runs/51579339977/job/159421734203",
     "revision": 1,
     "isBackfilled": false,
     "rowCount": 721,
@@ -68,7 +69,7 @@
       },
       "quality": {
         "path": "quality.json",
-        "sha256": "e5d4993e9cb88d95b0b66ab51e8828adb06a6925c36673caeb2795e478c006a5",
+        "sha256": "74bebd9595024a25f378fd7c12dc04b455719da40129ae97282ef64611c4e13b",
         "bytes": 20635
       },
       "license": {
@@ -76,8 +77,7 @@
         "sha256": "d7bfaae5832e2076347cd8e89fad1ef92b48471e9d782baf8f903902832c85d6",
         "bytes": 283
       }
-    },
-    "publicationEvidence": "https://github.com/slowmoonship/signal/actions/runs/51579339977/job/159421734203"
+    }
   },
   "deltas": [
     {

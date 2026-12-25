@@ -41,23 +41,23 @@
       }
     },
     {
-      "dt": "2026-12-23",
+      "dt": "2026-12-24",
       "values": {
-        "price_usd": "46998.7944614991",
-        "market_cap_usd": "946045539772.5054",
-        "circulating_supply_btc": "20129144.81343762",
-        "active_addresses": "620193",
-        "tx_count": "494108",
-        "block_count": "117",
-        "hashrate_hs": "783290377027056200000",
-        "issuance_btc": "365.625",
-        "issuance_usd": "17183934.224985607",
-        "total_fees_btc": "2.72362879",
-        "exchange_inflow_btc": "21407.41933023",
-        "exchange_outflow_btc": "73884.04701131",
-        "exchange_netflow_btc": "-52476.627681080005",
-        "exchange_balance_btc": "2375492.99469887",
-        "mvrv": "0.9505494590079825"
+        "price_usd": "49214.5973543834",
+        "market_cap_usd": "990666981515.9736",
+        "circulating_supply_btc": "20129535.43808152",
+        "active_addresses": "629916",
+        "tx_count": "554613",
+        "block_count": "125",
+        "hashrate_hs": "836848697689639900000",
+        "issuance_btc": "390.625",
+        "issuance_usd": "19224452.091556016",
+        "total_fees_btc": "3.23965914",
+        "exchange_inflow_btc": "24324.1492662",
+        "exchange_outflow_btc": "63224.506076",
+        "exchange_netflow_btc": "-38900.356809799996",
+        "exchange_balance_btc": "2393156.53180313",
+        "mvrv": "0.9952852310025226"
       }
     }
   ]
