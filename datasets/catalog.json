@@ -21,7 +21,7 @@
       "rows": 6565,
       "columns": 16,
       "businessFields": 15,
-      "publishedAt": null,
+      "publishedAt": "2026-12-25T11:53:00Z",
       "generatedAt": "2026-12-25T11:47:49.086Z",
       "frequencyZh": "每日。计划时刻为北京时间 12:37。实际发布时间是 publishedAt；generatedAt 只是导出程序的本地时间。",
       "bytes": {
@@ -232,7 +232,7 @@
       "rows": 448,
       "columns": 11,
       "businessFields": 10,
-      "publishedAt": null,
+      "publishedAt": "2026-12-25T11:53:00Z",
       "generatedAt": "2026-12-25T11:47:49.832Z",
       "frequencyZh": "每日。计划时刻为 04:37 UTC。逐行采集时间未保存。",
       "bytes": {
@@ -565,7 +565,7 @@
       "rows": 6565,
       "columns": 52,
       "businessFields": 51,
-      "publishedAt": null,
+      "publishedAt": "2026-12-25T11:53:00Z",
       "generatedAt": "2026-12-25T11:47:50.263Z",
       "frequencyZh": "每日。与父指标同一批 UTC 日频快照。",
       "bytes": {
@@ -777,7 +777,7 @@
       "rows": 216678,
       "columns": 17,
       "businessFields": 16,
-      "publishedAt": null,
+      "publishedAt": "2026-12-25T11:53:00Z",
       "generatedAt": "2026-12-25T11:47:52.028Z",
       "frequencyZh": "每日。历史部分是事后重建，不是当时保存的特征快照。",
       "bytes": {
@@ -1022,7 +1022,7 @@
       "rows": 6035,
       "columns": 35,
       "businessFields": 34,
-      "publishedAt": null,
+      "publishedAt": "2026-12-25T11:53:00Z",
       "generatedAt": "2026-12-25T11:49:06.892Z",
       "frequencyZh": "每日，使用同一轮采集快照。",
       "bytes": {
@@ -1255,7 +1255,7 @@
       "rows": 204507,
       "columns": 35,
       "businessFields": 34,
-      "publishedAt": null,
+      "publishedAt": "2026-12-25T11:53:00Z",
       "generatedAt": "2026-12-25T11:50:21.572Z",
       "frequencyZh": "每日，使用同一轮采集快照。",
       "bytes": {
@@ -1488,7 +1488,7 @@
       "rows": 2386,
       "columns": 30,
       "businessFields": 29,
-      "publishedAt": null,
+      "publishedAt": "2026-12-25T11:53:00Z",
       "generatedAt": "2026-12-25T11:51:28.807Z",
       "frequencyZh": "每日，使用同一轮采集快照。",
       "bytes": {
