@@ -556,10 +556,14 @@
     {
       "ts": 1797724800,
       "value": 855000
+    },
+    {
+      "ts": 1798329600,
+      "value": 855000
     }
   ],
-  "sourceTime": "2026-12-21T00:00:00.000Z",
-  "ingestedAt": "2026-12-27T11:25:24.251Z",
+  "sourceTime": "2026-12-28T00:00:00.000Z",
+  "ingestedAt": "2026-12-28T13:38:52.468Z",
   "stale": false,
   "sources": [
     {
@@ -583,13 +587,13 @@
     "kind": "disclosure",
     "version": "strategy-8k-v1",
     "quality": "ok",
-    "asOf": "2026-12-20",
-    "filedOn": "2026-12-21",
-    "periodStart": "2026-12-14",
-    "periodEnd": "2026-12-20",
-    "accession": "0001193125-26-504333",
-    "deltaClass": "buy",
-    "btcDelta": 1500,
+    "asOf": "2026-12-27",
+    "filedOn": "2026-12-28",
+    "periodStart": "2026-12-21",
+    "periodEnd": "2026-12-27",
+    "accession": "0001193125-26-509243",
+    "deltaClass": "unchanged",
+    "btcDelta": 0,
     "holdings": 855000,
     "averageUsd": 75340
   },
@@ -2374,6 +2378,19 @@
       "aggregateBillions": 64.42,
       "accession": "0001193125-26-504333",
       "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526504333/0001193125-26-504333-index.html"
+    },
+    {
+      "holdingsAsOf": "2026-12-27",
+      "filedOn": "2026-12-28",
+      "periodStart": "2026-12-21",
+      "periodEnd": "2026-12-27",
+      "btcDelta": 0,
+      "flowClass": "unchanged",
+      "holdings": 855000,
+      "averageUsd": 75340,
+      "aggregateBillions": 64.42,
+      "accession": "0001193125-26-509243",
+      "sourceUrl": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/0001193125-26-509243-index.html"
     }
   ]
 }
