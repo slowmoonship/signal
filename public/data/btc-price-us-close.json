@@ -3008,10 +3008,14 @@
     {
       "ts": 1798491600,
       "value": 48631.05
+    },
+    {
+      "ts": 1798578000,
+      "value": 47916.05
     }
   ],
-  "sourceTime": "2026-12-28T21:00:00.000Z",
-  "ingestedAt": "2026-12-29T13:00:12.286Z",
+  "sourceTime": "2026-12-29T21:00:00.000Z",
+  "ingestedAt": "2026-12-30T12:12:27.741Z",
   "stale": false,
   "sources": [
     {
@@ -3036,7 +3040,7 @@
     "version": "binance-vision-1h-v1",
     "quality": "ok",
     "quoteType": "close",
-    "sessionDate": "2026-12-28",
-    "asOf": "2026-12-28"
+    "sessionDate": "2026-12-29",
+    "asOf": "2026-12-29"
   }
 }

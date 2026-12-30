@@ -32,16 +32,16 @@
       }
     },
     {
-      "dt": "2026-12-29",
+      "dt": "2026-12-30",
       "values": {
-        "scheduled_at": "2026-12-29T04:37:00.000Z",
+        "scheduled_at": "2026-12-30T04:37:00.000Z",
         "observed_at": null,
-        "block_timestamp": "2026-12-29T12:53:27.000Z",
+        "block_timestamp": "2026-12-30T11:55:49.000Z",
         "block_height": null,
         "difficulty": "126670117964737.34",
-        "block_weight_wu": "3994013",
+        "block_weight_wu": "3993725",
         "block_weight_timestamp": null,
-        "block_tx_count": "2722",
+        "block_tx_count": "9605",
         "block_tx_timestamp": null,
         "block_fields_aligned": "aligned"
       }
