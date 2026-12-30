@@ -40,7 +40,7 @@
     "batchId": "2026-12-30.r1",
     "releaseDate": "2026-12-30",
     "generatedAt": "2026-12-30T12:13:18.128Z",
-    "publishedAt": null,
+    "publishedAt": "2026-12-30T12:20:36Z",
     "revision": 1,
     "isBackfilled": false,
     "rowCount": 216843,
@@ -77,7 +77,8 @@
         "sha256": "c7a3019bc957293ec75071b518b4be3e7ec1b78c57195c4e7001b59985052c53",
         "bytes": 418
       }
-    }
+    },
+    "publicationEvidence": "https://github.com/slowmoonship/signal/actions/runs/52747199965/job/163259839288"
   },
   "deltas": [
     {
@@ -1056,7 +1057,7 @@
       "batchId": "2026-12-30.r1",
       "releaseDate": "2026-12-30",
       "generatedAt": "2026-12-30T12:13:18.128Z",
-      "publishedAt": null,
+      "publishedAt": "2026-12-30T12:20:36Z",
       "revision": 1,
       "isBackfilled": false,
       "path": "daily/2026-12-30/delta.zip",
@@ -1076,7 +1077,8 @@
         "path": "daily/2026-12-30/delta.parquet",
         "sha256": "361fe7face10be21fd1ed11240c464d8efe1986a7de8c1304869599011657c22",
         "bytes": 7947
-      }
+      },
+      "publicationEvidence": "https://github.com/slowmoonship/signal/actions/runs/52747199965/job/163259839288"
     }
   ],
   "storage": {
