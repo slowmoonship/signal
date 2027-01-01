@@ -1,6 +1,6 @@
 {
   "dataset": "dwd_btc_major_events",
-  "checkedAt": "2026-12-31T12:44:58.914Z",
+  "checkedAt": "2027-01-01T13:13:38.195Z",
   "completeness": "partial",
   "checks": [
     {
@@ -22,8 +22,8 @@
       "merged": 0,
       "detail": null,
       "httpStatus": 200,
-      "through": "2026-12-23",
-      "throughOccurred": "2026-12-23"
+      "through": "2027-12-22",
+      "throughOccurred": null
     },
     {
       "id": "bls",
@@ -48,20 +48,20 @@
     }
   ],
   "changes": {
-    "inserts": 0,
+    "inserts": 21,
     "revisions": 0
   },
   "coverageNoteZh": "BTC 重大事件精选及官方经济日历。各类别覆盖不均，历史突发事件主要由人工整理，部分来源有访问限制。缺少记录不能据此推断事件没有发生。",
   "coverageNoteEn": "Selected Bitcoin milestones and official economic calendars. Coverage varies by category. Historical unscheduled events are mostly curated and some sources have access restrictions. Missing records do not establish that no event took place.",
   "pointInTimeZh": "适合历史回顾和探索性研究。严格的 point-in-time 研究须筛选具有证据支持的 available_at 记录，并按信息可得时刻对齐。未知时刻保留 NULL。实际公开时间见核验后的批次 Manifest。",
   "pointInTimeEn": "Suitable for historical review and exploratory research. Strict point-in-time studies must filter to records with evidence-backed available_at and align on that instant. Unknown times remain NULL. See the verified batch manifest for publication time.",
-  "rows": 722,
+  "rows": 743,
   "categories": {
     "corporate": 134,
     "etf": 7,
     "infrastructure": 11,
     "security": 4,
-    "macro": 540,
+    "macro": 561,
     "protocol": 10,
     "government": 2,
     "regulation": 14
@@ -93,15 +93,15 @@
     },
     {
       "type": "us-pce",
-      "rows": 200,
+      "rows": 212,
       "first": "2010-02-01",
-      "last": "2026-12-23"
+      "last": "2027-12-22"
     },
     {
       "type": "us-gdp",
-      "rows": 179,
+      "rows": 188,
       "first": "2010-01-29",
-      "last": "2026-12-23"
+      "last": "2027-12-22"
     },
     {
       "type": "regulatory-ruling",
@@ -225,13 +225,13 @@
     }
   ],
   "importance": {
-    "high": 366,
+    "high": 375,
     "major": 23,
-    "routine": 333
+    "routine": 345
   },
   "status": {
     "occurred": 712,
-    "scheduled": 10
+    "scheduled": 31
   },
   "byYear": {
     "2008": 1,
@@ -253,10 +253,10 @@
     "2024": 56,
     "2025": 77,
     "2026": 87,
-    "2027": 8
+    "2027": 29
   },
   "byCountry": {
-    "US": 694,
+    "US": 715,
     "HK": 1,
     "CA": 1,
     "JP": 3,
@@ -267,8 +267,8 @@
     "GB": 1
   },
   "temporal": {
-    "total": 722,
-    "dated": 722,
+    "total": 743,
+    "dated": 743,
     "occurred": 712,
     "occurredAt": 8,
     "announcedAt": 119,
@@ -345,8 +345,8 @@
         "macroSurpriseEligible": 0
       },
       "macro": {
-        "total": 540,
-        "dated": 540,
+        "total": 561,
+        "dated": 561,
         "occurred": 530,
         "occurredAt": 0,
         "announcedAt": 117,
@@ -399,7 +399,7 @@
     },
     "proofKinds": {
       "official-archive": 136,
-      "published-source": 49,
+      "published-source": 70,
       "official-release": 530,
       "official-research": 117,
       "ledger": 8,
@@ -409,11 +409,11 @@
   },
   "method": {
     "manual": 69,
-    "automatic": 653
+    "automatic": 674
   },
   "timePrecision": {
     "date": 712,
-    "second": 10
+    "second": 31
   },
   "sources": [
     "bea",
@@ -446,425 +446,425 @@
     "tsx"
   ],
   "historicalBackfills": 706,
-  "initialDedup": 8,
+  "initialDedup": 5,
   "fields": [
     {
       "name": "dt",
       "stale": false,
-      "observations": 722,
+      "observations": 743,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2008-10-31",
-      "lastDt": "2027-11-17",
+      "lastDt": "2027-12-22",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "event_id",
       "stale": false,
-      "observations": 722,
+      "observations": 743,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2008-10-31",
-      "lastDt": "2027-11-17",
+      "lastDt": "2027-12-22",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "category",
       "stale": false,
-      "observations": 722,
+      "observations": 743,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2008-10-31",
-      "lastDt": "2027-11-17",
+      "lastDt": "2027-12-22",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "event_type",
       "stale": false,
-      "observations": 722,
+      "observations": 743,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2008-10-31",
-      "lastDt": "2027-11-17",
+      "lastDt": "2027-12-22",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "title_zh",
       "stale": false,
-      "observations": 722,
+      "observations": 743,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2008-10-31",
-      "lastDt": "2027-11-17",
+      "lastDt": "2027-12-22",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "title_en",
       "stale": false,
-      "observations": 722,
+      "observations": 743,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2008-10-31",
-      "lastDt": "2027-11-17",
+      "lastDt": "2027-12-22",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "summary_zh",
       "stale": false,
-      "observations": 722,
+      "observations": 743,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2008-10-31",
-      "lastDt": "2027-11-17",
+      "lastDt": "2027-12-22",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "summary_en",
       "stale": false,
-      "observations": 722,
+      "observations": 743,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2008-10-31",
-      "lastDt": "2027-11-17",
+      "lastDt": "2027-12-22",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "entity",
       "stale": false,
-      "observations": 722,
+      "observations": 743,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2008-10-31",
-      "lastDt": "2027-11-17",
+      "lastDt": "2027-12-22",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "country_code",
       "stale": false,
-      "observations": 707,
+      "observations": 728,
       "nulls": 15,
       "zeros": 0,
       "firstDt": "2010-01-27",
-      "lastDt": "2027-11-17",
+      "lastDt": "2027-12-22",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "importance",
       "stale": false,
-      "observations": 722,
+      "observations": 743,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2008-10-31",
-      "lastDt": "2027-11-17",
+      "lastDt": "2027-12-22",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "importance_reason",
       "stale": false,
-      "observations": 722,
+      "observations": 743,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2008-10-31",
-      "lastDt": "2027-11-17",
+      "lastDt": "2027-12-22",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "status",
       "stale": false,
-      "observations": 722,
+      "observations": 743,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2008-10-31",
-      "lastDt": "2027-11-17",
+      "lastDt": "2027-12-22",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "scheduled_at",
       "stale": false,
-      "observations": 478,
+      "observations": 499,
       "nulls": 244,
       "zeros": 0,
       "firstDt": "2010-01-29",
-      "lastDt": "2026-12-23",
+      "lastDt": "2027-12-22",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "original_scheduled_date",
       "stale": false,
-      "observations": 13,
+      "observations": 34,
       "nulls": 709,
       "zeros": 0,
       "firstDt": "2026-12-04",
-      "lastDt": "2027-11-17",
+      "lastDt": "2027-12-22",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "original_scheduled_at",
       "stale": false,
-      "observations": 478,
+      "observations": 499,
       "nulls": 244,
       "zeros": 0,
       "firstDt": "2010-01-29",
-      "lastDt": "2026-12-23",
+      "lastDt": "2027-12-22",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "occurred_at",
       "stale": false,
       "observations": 8,
-      "nulls": 714,
+      "nulls": 735,
       "zeros": 0,
       "firstDt": "2009-01-03",
       "lastDt": "2024-04-20",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "announced_at",
       "stale": false,
       "observations": 119,
-      "nulls": 603,
+      "nulls": 624,
       "zeros": 0,
       "firstDt": "2008-10-31",
       "lastDt": "2026-10-28",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "reference_period",
       "stale": false,
-      "observations": 528,
+      "observations": 549,
       "nulls": 194,
       "zeros": 0,
       "firstDt": "2010-01-29",
-      "lastDt": "2026-12-28",
+      "lastDt": "2027-12-22",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "time_precision",
       "stale": false,
-      "observations": 722,
+      "observations": 743,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2008-10-31",
-      "lastDt": "2027-11-17",
+      "lastDt": "2027-12-22",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "first_seen_at",
       "stale": false,
-      "observations": 722,
+      "observations": 743,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2008-10-31",
-      "lastDt": "2027-11-17",
+      "lastDt": "2027-12-22",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "available_at",
       "stale": false,
       "observations": 117,
-      "nulls": 605,
+      "nulls": 626,
       "zeros": 0,
       "firstDt": "2010-01-27",
       "lastDt": "2026-10-28",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "published_at",
       "stale": false,
       "observations": 0,
-      "nulls": 722,
+      "nulls": 743,
       "zeros": 0,
       "firstDt": null,
       "lastDt": null,
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "unit",
       "stale": false,
       "observations": 624,
-      "nulls": 98,
+      "nulls": 119,
       "zeros": 0,
       "firstDt": "2009-01-03",
       "lastDt": "2026-12-28",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "values_json",
       "stale": false,
       "observations": 624,
-      "nulls": 98,
+      "nulls": 119,
       "zeros": 0,
       "firstDt": "2009-01-03",
       "lastDt": "2026-12-28",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "source_name",
       "stale": false,
-      "observations": 722,
+      "observations": 743,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2008-10-31",
-      "lastDt": "2027-11-17",
+      "lastDt": "2027-12-22",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "source_url",
       "stale": false,
-      "observations": 722,
+      "observations": 743,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2008-10-31",
-      "lastDt": "2027-11-17",
+      "lastDt": "2027-12-22",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "sources_json",
       "stale": false,
-      "observations": 722,
+      "observations": 743,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2008-10-31",
-      "lastDt": "2027-11-17",
+      "lastDt": "2027-12-22",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "source_event_id",
       "stale": false,
-      "observations": 722,
+      "observations": 743,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2008-10-31",
-      "lastDt": "2027-11-17",
+      "lastDt": "2027-12-22",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "source_license",
       "stale": false,
-      "observations": 722,
+      "observations": 743,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2008-10-31",
-      "lastDt": "2027-11-17",
+      "lastDt": "2027-12-22",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "ingestion_method",
       "stale": false,
-      "observations": 722,
+      "observations": 743,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2008-10-31",
-      "lastDt": "2027-11-17",
+      "lastDt": "2027-12-22",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "curator",
       "stale": false,
       "observations": 578,
-      "nulls": 144,
+      "nulls": 165,
       "zeros": 0,
       "firstDt": "2008-10-31",
       "lastDt": "2026-12-10",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "quality_status",
       "stale": false,
-      "observations": 722,
+      "observations": 743,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2008-10-31",
-      "lastDt": "2027-11-17",
+      "lastDt": "2027-12-22",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "actual_value",
       "stale": false,
       "observations": 624,
-      "nulls": 98,
+      "nulls": 119,
       "zeros": 50,
       "firstDt": "2009-01-03",
       "lastDt": "2026-12-28",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "previous_value",
       "stale": false,
       "observations": 3,
-      "nulls": 719,
+      "nulls": 740,
       "zeros": 0,
       "firstDt": "2026-11-10",
       "lastDt": "2026-11-25",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "consensus_value",
       "stale": false,
       "observations": 0,
-      "nulls": 722,
+      "nulls": 743,
       "zeros": 0,
       "firstDt": null,
       "lastDt": null,
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "revision",
       "stale": false,
-      "observations": 722,
+      "observations": 743,
       "nulls": 0,
       "zeros": 0,
       "firstDt": "2008-10-31",
-      "lastDt": "2027-11-17",
+      "lastDt": "2027-12-22",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     },
     {
       "name": "is_backfilled",
       "stale": false,
-      "observations": 722,
+      "observations": 743,
       "nulls": 0,
-      "zeros": 16,
+      "zeros": 37,
       "firstDt": "2008-10-31",
-      "lastDt": "2027-11-17",
+      "lastDt": "2027-12-22",
       "sourceTime": null,
-      "ingestedAt": "2026-12-31T12:44:58.914Z"
+      "ingestedAt": "2027-01-01T13:13:38.195Z"
     }
   ],
   "findings": [

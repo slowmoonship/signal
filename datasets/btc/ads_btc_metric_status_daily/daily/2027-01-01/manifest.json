@@ -1,0 +1,27 @@
+{
+  "dataset": "ads_btc_metric_status_daily",
+  "protocol": "signal-opendata-delta-v1",
+  "batchId": "2027-01-01.r1",
+  "releaseDate": "2027-01-01",
+  "generatedAt": "2027-01-01T13:12:10.431Z",
+  "publishedAt": null,
+  "revision": 1,
+  "isBackfilled": false,
+  "op": "upsert-full-row",
+  "primaryKey": [
+    "dt",
+    "record_id"
+  ],
+  "inputBatchId": "a248de0d70ef1113b1427331357e27091ae79fdd54d4d20f5fa949c1d925c3bc",
+  "changes": {
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "inserts": 62,
+    "updates": 28
+  },
+  "upserts": 90,
+  "deletes": 0,
+  "sha256": "cff681c4542fcef9101f6d499fcd8b5ac640ef054712d81d8acdd21338e35f4e",
+  "parquetSha256": "0c2021e4710c339601366a689885a240b558e673b26fa1c5ec16e19b33b0fbb6",
+  "parquetBytes": 12645
+}
